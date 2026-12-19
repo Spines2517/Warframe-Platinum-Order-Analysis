@@ -208,6 +208,13 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
 #side .ft{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 12px;border-top:1px solid #16232f}
 #side .ft button{height:34px;font-size:14px;padding:0 10px;width:100%;white-space:nowrap}
 .empty{padding:40px;color:var(--dim);text-align:center;font-size:18px;line-height:1.9}
+html.rp,html.rp *{cursor:none!important}
+#mcur.nat svg{filter:none}
+#rpcd{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;font:900 300px/1 "Noto Sans TC",sans-serif;color:#fff;text-shadow:0 0 40px rgba(82,214,234,.6)}
+#rpshield{position:fixed;inset:0;z-index:99990}
+#rpfl{position:fixed;inset:0;z-index:100001;background:#fff;opacity:0;pointer-events:none}
+#rpbadge{position:fixed;right:10px;bottom:10px;z-index:100000;background:rgba(200,30,30,.92);color:#fff;font:700 14px sans-serif;padding:4px 10px;border-radius:12px;display:none}
+html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
 </style>
 </head>
 <body>
@@ -241,6 +248,8 @@ td.rk{width:40px;text-align:center;color:var(--gold);font-weight:700}
    <label><span data-t="日期">日期</span><input type="range" min="0" max="200" step="5" data-g="gd"><output></output></label>
    </div>
   <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div></div>
+  <div class="gl rpp"><div class="gh" data-t="操作錄製與重播">操作錄製與重播</div><div style="display:flex;gap:8px"><button id="rpr"></button><button id="rpl"></button></div>
+   <div class="cvn" style="font-size:12px;color:#8fa3b3;line-height:1.5;margin-top:8px" data-t="影片用：錄一次操作，之後可用任何語言重播。快捷鍵 Ctrl+Alt+R 錄製／停止、Ctrl+Alt+P 重播">影片用：錄一次操作，之後可用任何語言重播。快捷鍵 Ctrl+Alt+R 錄製／停止、Ctrl+Alt+P 重播</div></div>
   <div class="gl cv"><div class="gh" data-t="影片封面">影片封面</div>
    <canvas id="cvpv" width="1280" height="720"></canvas>
    <div class="cvr"><span class="cvl" data-t="預覽">預覽</span><button id="cvr169" data-t="16:9">16:9</button><button id="cvr43" data-t="4:3">4:3</button></div>
@@ -274,13 +283,13 @@ let S={page:'intro',lang:'t',hidden:{},tab:{},groups:{'週':true,'日':false},st
 try{const o=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(S,o);S.hist=Object.assign({metric:'sell0',win:7,mode:'ago',minPrice:5,top:60},o.hist||{});S.opp=Object.assign({tab:'up',basis:'latest',upMode:'bid',grade:'0',metric:'sell0',win:30,minPrice:5},o.opp||{})}catch(e){}
 Object.keys(S.hidden||{}).forEach(k=>{if(/^video\|[^|]+\|g\d+\|/.test(k))delete S.hidden[k]}); /* 舊版概覽的隱藏鑰匙已不通用，清掉 */
 if(S.zoom)Z=Math.min(1.4,Math.max(.8,+S.zoom||1));fit();
-function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function save(){if(window.__rp)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 let query='',sortState={},groupSel={};
 const PK={};
 const pkGet=p=>PK[p.id]||(PK[p.id]={sel:Object.assign({},(p.pick&&p.pick.keep&&S.pk&&S.pk[p.id])||{}),mode:'pick'});
 const pkSave=p=>{if(p.pick&&p.pick.keep){S.pk=S.pk||{};S.pk[p.id]=PK[p.id].sel;save()}};
 
-const UIEN={"天數":"Days","每日 平均核心/白金":"Daily avg endo per plat","每週 平均核心/白金":"Weekly avg endo per plat","買":"Buy","賣":"Sell","滑鼠圖示":"Mouse cursor","滑鼠":"Cursor","原生":"Native","箭頭":"Arrow","準星":"Crosshair","菱晶":"Crystal","光環":"Halo","鋒刃":"Blade","放大鏡":"Lens","圖示":"Icon","封面背光":"Cover glow","從選單移除":"Remove from menu","日期":"Date","標題文字":"Title text","重設背光":"Reset glow","顯示全部頁面":"Show all pages","新商品（資料最久不超過一週）":"New Items (data no older than one week)","主要入手方式":"Main source","其他入手方式":"Other sources","商品數":"Items","標籤":"Tags","入手方式一覽 (商品數)":"Sources overview (item count)","全部商品的入手方式":"Sources of all items","0等":"Rank 0","全部商品":"All items","類別":"Category","週 各入手方式最佳 (0等)":"Weekly: best per source (Rank 0)","週 各入手方式最佳 (滿等)":"Weekly: best per source (Max rank)","週 每白金聲望排行 (最高買單 0等)":"Weekly: standing per plat ranking (highest buy, Rank 0)","週 每白金聲望排行 (最高買單 滿等)":"Weekly: standing per plat ranking (highest buy, Max rank)","日 各入手方式最佳 (0等)":"Daily: best per source (Rank 0)","日 各入手方式最佳 (滿等)":"Daily: best per source (Max rank)","日 每白金聲望排行 (最高買單 0等)":"Daily: standing per plat ranking (highest buy, Rank 0)","日 每白金聲望排行 (最高買單 滿等)":"Daily: standing per plat ranking (highest buy, Max rank)","本週重點一頁看完：聲望、豆卡、兌換、虛空塵":"The week at a glance: standing, Mods For Dissolution, exchange, Vosfor","先挑入手方式，再看哪些貨有人買、價差夠大":"Pick a source first, then see which items have buyers and a wide spread","查單一商品怎麼取得，對照買賣單數與價差判斷好不好賣":"Look up how to get an item; use buy/sell counts and spread to judge how easily it sells","每種入手方式有多少商品，商品多代表可挑選的貨多":"How many items each source has; more items means more to choose from","今日價格下，每種入手方式裡最划算的一項":"Today's prices: the best-value item in each source","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","價差大且買單多的商品轉手最有利；聲望要夠才換得到":"Items with a wide spread and many buy orders flip best; you need enough standing to buy them","每白金/聲望越小，同樣的聲望換到的白金越多":"The smaller the standing per plat, the more plat the same standing earns","每種入手方式裡最划算的一項，挑自己聲望夠的來源":"The best-value item in each source; pick sources your standing can afford","由小到大排：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","由小到大排：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","只算十等；每日反應短期行情":"Rank 10 only; daily reflects short-term prices","只算十等；每週較穩定":"Rank 10 only; weekly is more stable","塑像專用：不鑲星=0等，鑲滿星=滿等，照這張表算":"For sculptures: no stars = Rank 0, fully socketed = Max rank; use this table","核心換算對照表":"Endo conversion table","每日、以最低賣單價計算":"Daily, based on the lowest sell price","每日、以最高買單價計算":"Daily, based on the highest buy price","每週、以最低賣單價計算（較穩）":"Weekly, based on the lowest sell price (more stable)","每週、以最高買單價計算（較穩）":"Weekly, based on the highest buy price (more stable)","比較豆子與白金的兌換效率，先看前幾名的買賣單數":"Compare endo-to-plat efficiency; check buy/sell counts of the top few first","特殊MOD專用：照這張表算":"For special mods: use this table","特殊MOD換算表(安魂/防毒/效價)":"Special mod conversion table (Requiem/Antivirus/Potency)","阿耶檀識塑像換算表":"Ayatan sculpture conversion table","類型":"Type","依價格由高到低排，看哪種資源最值錢":"Sorted by price, high to low; see which resource is worth the most","平原資源行情；價差小、買單多的最好脫手":"Plains resource prices; a small spread with many buy orders is easiest to sell","平原資源：價格高且買單多的，才賣得掉":"Plains resources: only items with a high price and many buy orders will sell","各儲藏箱開一次平均能賣多少白金，越高越值得開":"Average plat from opening each stash once; higher is worth opening","期望值＝抽一次平均能賣到的白金，越高越值得開":"Expected value = average plat per draw; higher is worth opening","每項的抽取機率、買賣價與期望值；買單太少的就算期望值高也不好賣":"Drop rate, prices and expected value per item; even a high value is hard to sell with few buy orders","價格/兌換、價格/每小時越高越賺，先看有買單的":"The higher the price per exchange / per hour, the more you earn; look at items with buy orders first","每 1 兌換數賣得的白金，由高到低；越高越值得換":"Plat earned per 1 exchange, high to low; higher is worth exchanging","每個兌換商品的買賣價與需兌換數；價差大、買單多的優先":"Prices and exchange cost per item; prefer a wide spread with many buy orders","每小時能賺的白金（今日），由高到低；反應短期行情":"Plat earned per hour (today), high to low; reflects short-term prices","每小時能賺的白金（週中位數），由高到低；看穩定的":"Plat earned per hour (weekly median), high to low; look for stable ones","每種兌換物一輪與一小時能拿多少，搭配價格換算時薪":"Yield per run and per hour for each exchange item; combine with prices for an hourly rate","各來源抽一次平均能賣多少白金，越高越值得拿來抽":"Average plat from one draw per source; higher is worth drawing","期望值越高，同樣的兌換數換到的白金越多":"The higher the expected value, the more plat the same exchange count earns","每 1 兌換數的白金價值，由高到低":"Plat value per 1 exchange, high to low","每項的買賣單數與價差；買單太少的就算期望值高也不好賣":"Buy/sell counts and spread per item; even a high value is hard to sell with few buy orders","白金/每電波幣越高越划算，買單多的才好賣":"The higher the plat per Nightwave credit, the better; items with many buy orders sell easier","白金/每杜卡德金幣越高越划算，優先考慮":"The higher the plat per ducat, the better; consider these first","比較今天與 N 天前的價格，找漲跌特別大的商品":"Compare today with N days ago to find items with big price moves","找現在值得買賣的商品，下單前再核對買賣單數":"Find items worth trading now; double-check buy/sell counts before ordering","掛單轉手：掛買單收、掛賣單賣，兩邊都成交才賺到，價差是上限不是保證":"Order flipping: buy with a buy order, sell with a sell order; you only profit if both fill. The spread is a ceiling, not a guarantee","波動越小價格越穩；波動大代表行情不穩、風險較高":"Lower volatility means a steadier price; high volatility means an unstable market and more risk","目前價格在區間內的位置：低位可留意買入，高位可留意賣出":"Where the current price sits in its range: watch for buys when low, sells when high","買 0 等、升到滿等再賣，利潤越高越好；未計入升級材料成本":"Buy at Rank 0, upgrade to max, then sell; the higher the profit the better. Upgrade material costs are not included","買單遠多於賣單＝好賣；賣單遠多於買單＝難賣":"Far more buy than sell orders = sells easily; far more sell than buy orders = hard to sell",
+const UIEN={"操作錄製與重播":"Record & replay actions","錄製":"Record","停止錄製":"Stop","重播":"Replay","影片用：錄一次操作，之後可用任何語言重播。快捷鍵 Ctrl+Alt+R 錄製／停止、Ctrl+Alt+P 重播":"For videos: record once, replay in any language. Hotkeys: Ctrl+Alt+R record/stop, Ctrl+Alt+P replay","天數":"Days","每日 平均核心/白金":"Daily avg endo per plat","每週 平均核心/白金":"Weekly avg endo per plat","買":"Buy","賣":"Sell","滑鼠圖示":"Mouse cursor","滑鼠":"Cursor","原生":"Native","箭頭":"Arrow","準星":"Crosshair","菱晶":"Crystal","光環":"Halo","鋒刃":"Blade","放大鏡":"Lens","圖示":"Icon","封面背光":"Cover glow","從選單移除":"Remove from menu","日期":"Date","標題文字":"Title text","重設背光":"Reset glow","顯示全部頁面":"Show all pages","新商品（資料最久不超過一週）":"New Items (data no older than one week)","主要入手方式":"Main source","其他入手方式":"Other sources","商品數":"Items","標籤":"Tags","入手方式一覽 (商品數)":"Sources overview (item count)","全部商品的入手方式":"Sources of all items","0等":"Rank 0","全部商品":"All items","類別":"Category","週 各入手方式最佳 (0等)":"Weekly: best per source (Rank 0)","週 各入手方式最佳 (滿等)":"Weekly: best per source (Max rank)","週 每白金聲望排行 (最高買單 0等)":"Weekly: standing per plat ranking (highest buy, Rank 0)","週 每白金聲望排行 (最高買單 滿等)":"Weekly: standing per plat ranking (highest buy, Max rank)","日 各入手方式最佳 (0等)":"Daily: best per source (Rank 0)","日 各入手方式最佳 (滿等)":"Daily: best per source (Max rank)","日 每白金聲望排行 (最高買單 0等)":"Daily: standing per plat ranking (highest buy, Rank 0)","日 每白金聲望排行 (最高買單 滿等)":"Daily: standing per plat ranking (highest buy, Max rank)","本週重點一頁看完：聲望、豆卡、兌換、虛空塵":"The week at a glance: standing, Mods For Dissolution, exchange, Vosfor","先挑入手方式，再看哪些貨有人買、價差夠大":"Pick a source first, then see which items have buyers and a wide spread","查單一商品怎麼取得，對照買賣單數與價差判斷好不好賣":"Look up how to get an item; use buy/sell counts and spread to judge how easily it sells","每種入手方式有多少商品，商品多代表可挑選的貨多":"How many items each source has; more items means more to choose from","今日價格下，每種入手方式裡最划算的一項":"Today's prices: the best-value item in each source","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","價差大且買單多的商品轉手最有利；聲望要夠才換得到":"Items with a wide spread and many buy orders flip best; you need enough standing to buy them","每白金/聲望越小，同樣的聲望換到的白金越多":"The smaller the standing per plat, the more plat the same standing earns","每種入手方式裡最划算的一項，挑自己聲望夠的來源":"The best-value item in each source; pick sources your standing can afford","由小到大排：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","由小到大排：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","只算十等；每日反應短期行情":"Rank 10 only; daily reflects short-term prices","只算十等；每週較穩定":"Rank 10 only; weekly is more stable","塑像專用：不鑲星=0等，鑲滿星=滿等，照這張表算":"For sculptures: no stars = Rank 0, fully socketed = Max rank; use this table","核心換算對照表":"Endo conversion table","每日、以最低賣單價計算":"Daily, based on the lowest sell price","每日、以最高買單價計算":"Daily, based on the highest buy price","每週、以最低賣單價計算（較穩）":"Weekly, based on the lowest sell price (more stable)","每週、以最高買單價計算（較穩）":"Weekly, based on the highest buy price (more stable)","比較豆子與白金的兌換效率，先看前幾名的買賣單數":"Compare endo-to-plat efficiency; check buy/sell counts of the top few first","特殊MOD專用：照這張表算":"For special mods: use this table","特殊MOD換算表(安魂/防毒/效價)":"Special mod conversion table (Requiem/Antivirus/Potency)","阿耶檀識塑像換算表":"Ayatan sculpture conversion table","類型":"Type","依價格由高到低排，看哪種資源最值錢":"Sorted by price, high to low; see which resource is worth the most","平原資源行情；價差小、買單多的最好脫手":"Plains resource prices; a small spread with many buy orders is easiest to sell","平原資源：價格高且買單多的，才賣得掉":"Plains resources: only items with a high price and many buy orders will sell","各儲藏箱開一次平均能賣多少白金，越高越值得開":"Average plat from opening each stash once; higher is worth opening","期望值＝抽一次平均能賣到的白金，越高越值得開":"Expected value = average plat per draw; higher is worth opening","每項的抽取機率、買賣價與期望值；買單太少的就算期望值高也不好賣":"Drop rate, prices and expected value per item; even a high value is hard to sell with few buy orders","價格/兌換、價格/每小時越高越賺，先看有買單的":"The higher the price per exchange / per hour, the more you earn; look at items with buy orders first","每 1 兌換數賣得的白金，由高到低；越高越值得換":"Plat earned per 1 exchange, high to low; higher is worth exchanging","每個兌換商品的買賣價與需兌換數；價差大、買單多的優先":"Prices and exchange cost per item; prefer a wide spread with many buy orders","每小時能賺的白金（今日），由高到低；反應短期行情":"Plat earned per hour (today), high to low; reflects short-term prices","每小時能賺的白金（週中位數），由高到低；看穩定的":"Plat earned per hour (weekly median), high to low; look for stable ones","每種兌換物一輪與一小時能拿多少，搭配價格換算時薪":"Yield per run and per hour for each exchange item; combine with prices for an hourly rate","各來源抽一次平均能賣多少白金，越高越值得拿來抽":"Average plat from one draw per source; higher is worth drawing","期望值越高，同樣的兌換數換到的白金越多":"The higher the expected value, the more plat the same exchange count earns","每 1 兌換數的白金價值，由高到低":"Plat value per 1 exchange, high to low","每項的買賣單數與價差；買單太少的就算期望值高也不好賣":"Buy/sell counts and spread per item; even a high value is hard to sell with few buy orders","白金/每電波幣越高越划算，買單多的才好賣":"The higher the plat per Nightwave credit, the better; items with many buy orders sell easier","白金/每杜卡德金幣越高越划算，優先考慮":"The higher the plat per ducat, the better; consider these first","比較今天與 N 天前的價格，找漲跌特別大的商品":"Compare today with N days ago to find items with big price moves","找現在值得買賣的商品，下單前再核對買賣單數":"Find items worth trading now; double-check buy/sell counts before ordering","掛單轉手：掛買單收、掛賣單賣，兩邊都成交才賺到，價差是上限不是保證":"Order flipping: buy with a buy order, sell with a sell order; you only profit if both fill. The spread is a ceiling, not a guarantee","波動越小價格越穩；波動大代表行情不穩、風險較高":"Lower volatility means a steadier price; high volatility means an unstable market and more risk","目前價格在區間內的位置：低位可留意買入，高位可留意賣出":"Where the current price sits in its range: watch for buys when low, sells when high","買 0 等、升到滿等再賣，利潤越高越好；未計入升級材料成本":"Buy at Rank 0, upgrade to max, then sell; the higher the profit the better. Upgrade material costs are not included","買單遠多於賣單＝好賣；賣單遠多於買單＝難賣":"Far more buy than sell orders = sells easily; far more sell than buy orders = hard to sell",
 '開場(本週日期)':'Intro (This Week)','概覽':'Overview','最低值':'Min Value','入手方式分類篩選':'Source Category Filter','以聲望為基準的項目表':'Standing-Based Items','豆卡表':'Mods For Dissolution','平原資源相關':'Plains Resources','兌換':'Exchange','賦能組合包':'Arcane Bundles','儲藏箱':'Storage Containers','周/日價差比較':'Weekly/Daily Spread','交易機會榜':'Trade Opportunities',
 '聲望 · 0等':'Standing · Rank 0','聲望 · 滿等':'Standing · Max Rank','入手方式':'Source','每白金/聲望':'Standing per Plat','名稱':'Name','滿等':'Max Rank','0等':'Rank 0','每日(僅十等) 最高買價':'Daily (Rank 10 only) Highest Bid','每白金換多少豆子':'Endo per Plat','每日(僅十等) 最低賣價':'Daily (Rank 10 only) Lowest Ask','每白金投入多少豆子':'Endo Spent per Plat','每週(僅十等) 最高買價':'Weekly (Rank 10 only) Highest Bid','每週(僅十等) 最低賣價':'Weekly (Rank 10 only) Lowest Ask',
 '商品名':'Item','最高買單價格(0等)':'Highest Bid (Rank 0)','價格':'Price','最高買單價格(滿等)':'Highest Bid (Max Rank)','價格/每兌換':'Price per Exchange','各自期望值':'Expected Value by Source','期望值 週 價格/兌換數':'Expected · Weekly · Price/Exchange','期望值 日 價格/兌換數':'Expected · Daily · Price/Exchange',
@@ -352,7 +361,7 @@ function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.
 function startDate(){return S.start?new Date(S.start+'T00:00:00'):monday(new Date())}
 
 const rerun=()=>S.page==='hist'?renderHist():S.page==='opp'?renderOpp():renderBlocks();
-function applyStatic(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();$('#ldt').textContent=H&&H.last?conv('最新資料',S.lang)+' '+H.last.slice(0,16):''}
+function applyStatic(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();try{rpBtn()}catch(e){}$('#ldt').textContent=H&&H.last?conv('最新資料',S.lang)+' '+H.last.slice(0,16):''}
 /* ---------- 左側選單 ---------- */
 const NAMES={intro:'封面',hl:'本週重點',new:'新商品',video:'概覽',src:'入手方式',rep:'集團聲望',endo:'豆卡',plain:'平原資源',exch:'兌換',nw:'午夜電波',baro:'虛空商人',arc:'虛空塵',prime:'Prime重生',box:'儲藏箱',hist:'週/日價差比較',opp:'交易機會榜'};
 D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
@@ -1163,6 +1172,109 @@ function renderOpp(){
     }
   }
 }
+/* ---------- 操作錄製與重播（影片用）：錄一次操作，之後可用任何語言重播；不影響一般使用 ---------- */
+const RPQ=new URLSearchParams(location.search);
+const RP={rec:false,play:false,lang:null,t0:null,hx:5,hy:4};
+const RPLANG={t:'t',tw:'t','zh-tw':'t',s:'s',cn:'s','zh-cn':'s',e:'e',en:'e'};
+const RPARROW='<svg viewBox="0 0 32 32"><path d="M5 4 L5 24 L10.5 19 L14.5 28 L18 26.5 L14 17.8 L21.5 17.8 Z" fill="#d8e2ea" stroke="#0b1620" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+document.body.insertAdjacentHTML('beforeend','<div id="rpcd"></div><div id="rpfl"></div><div id="rpbadge">● REC</div><input type="file" id="rpf" accept=".json,application/json" style="display:none">');
+function rpBtn(){const a=$('#rpr'),b=$('#rpl');if(!a||!b)return;a.textContent=(RP.rec?'■ '+conv('停止錄製',S.lang):'● '+conv('錄製',S.lang));b.textContent='▶ '+conv('重播',S.lang)}
+let rpMX=5000,rpMY=5000,rpN=0;
+const rpT=()=>Math.round(performance.now()-RP.t0);
+document.addEventListener('mousemove',e=>{rpMX=Math.round(e.clientX/innerWidth*1e4);rpMY=Math.round(e.clientY/innerHeight*1e4);
+  if(RP.rec&&RP.t0!=null){const t=rpT(),L=RP.M[RP.M.length-1];if(!L||t-L[0]>=8)RP.M.push([t,rpMX,rpMY])}},true);
+document.addEventListener('mousedown',()=>{if(RP.rec&&RP.t0!=null)RP.C.push([rpT(),1,rpMX,rpMY])},true);
+document.addEventListener('mouseup',()=>{if(RP.rec&&RP.t0!=null)RP.C.push([rpT(),0,rpMX,rpMY])},true);
+function rpFlat(){const m={};Object.keys(S).forEach(k=>{if(k==='lang'||S[k]===undefined)return;m['S:'+k]=JSON.stringify(S[k])});
+  m.q=JSON.stringify(query);m.so=JSON.stringify(sortState);m.gs=JSON.stringify(groupSel);m.pk=JSON.stringify(PK);m.sc=JSON.stringify([sc.on?1:0,sc.spd]);return m}
+function rpScrollRead(){return [...document.querySelectorAll('#content .tw,#blocks')].map(e=>{const tb=e.classList.contains('tw')?e.querySelector('tbody'):null;
+  const mm=tb&&/translate3d\(0(?:px)?,\s*(-?[\d.]+)px/.exec(tb.style.transform||'');
+  return [Math.round(e.scrollTop*10)/10,Math.round(e.scrollLeft*10)/10,mm?-parseFloat(mm[1]):0,e.classList.contains('auto')?1:0]})}
+function rpCountdown(done){
+  if(RPQ.get('cd')==='0'){done();return}
+  const o=$('#rpcd');let n=3;o.textContent=n;o.style.display='flex';
+  const iv=setInterval(()=>{n--;if(n>0){o.textContent=n;return}clearInterval(iv);o.style.display='none';
+    const f=$('#rpfl');f.style.transition='none';f.style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='opacity .15s';f.style.opacity=0}));done()},1000)}
+function rpTick(){if(RP.t0==null)return;const t=rpT(),arr=rpScrollRead(),str=JSON.stringify(arr);
+  if(!RP.lastSc||RP.lastSc.str!==str){if(RP.lastSc&&t-RP.lastSc.t>66)RP.SC.push([t-33,RP.lastSc.arr]);RP.SC.push([t,arr]);RP.lastSc={t,arr,str}}
+  if((rpN++)%3===0){const f=rpFlat(),p=RP.prev||{},d={},del=[];
+    Object.keys(f).forEach(k=>{if(p[k]!==f[k])d[k]=JSON.parse(f[k])});Object.keys(p).forEach(k=>{if(!(k in f))del.push(k)});
+    if(Object.keys(d).length||del.length)RP.EV.push([t,d,del]);RP.prev=f}}
+function rpRecStart(){
+  if(RP.rec||RP.play)return;RP.rec=true;document.documentElement.classList.add('rec');rpBtn();
+  RP.M=[];RP.C=[];RP.EV=[];RP.SC=[];RP.prev=null;RP.lastSc=null;rpN=0;
+  rpCountdown(()=>{RP.t0=performance.now();rpTick();RP.timer=setInterval(rpTick,33)})}
+function rpRecStop(){
+  if(!RP.rec)return;clearInterval(RP.timer);rpTick();const dur=RP.t0==null?0:rpT();RP.rec=false;RP.t0=null;document.documentElement.classList.remove('rec');rpBtn();
+  const take={v:1,w:innerWidth,h:innerHeight,lang:S.lang,dur,ev:RP.EV,sc:RP.SC,m:RP.M,c:RP.C};window.__lastTake=take;
+  const d=new Date(),p=n=>String(n).padStart(2,'0'),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(take)],{type:'application/json'}));
+  a.download='wfm_take_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.json';a.click()}
+/* 重播：把 :hover 的樣式複製成 .fh，這樣假游標也能讓列、按鈕出現滑鼠移過的效果 */
+let rpHov=false;
+function rpHoverCSS(){if(rpHov)return;rpHov=true;
+  [...document.styleSheets].forEach(sh=>{let rs;try{rs=[...sh.cssRules]}catch(e){return}
+    rs.forEach(r=>{if(r.type===1&&r.selectorText&&r.selectorText.includes(':hover')){try{sh.insertRule(r.cssText.replace(/:hover/g,'.fh'),sh.cssRules.length)}catch(e){}}})})}
+function rpApply(map,first,pg){
+  const s={};Object.keys(map).forEach(k=>{if(k.startsWith('S:'))s[k.slice(2)]=map[k]});
+  const lang=RP.lang||S.lang;
+  Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,s,{lang});
+  Z=S.zoom?Math.min(1.4,Math.max(.8,+S.zoom||1)):1;
+  query=map.q||'';$('#q').value=query;sortState=map.so||{};groupSel=map.gs||{};
+  Object.keys(PK).forEach(k=>delete PK[k]);Object.assign(PK,map.pk||{});
+  fit();zlabel();applyVmode();applyGlow();mcApply();render();
+  const c=map.sc||[0,1];sc.on=!!c[0];sc.spd=c[1]||1;scLabel();
+  const k=S.cursor&&MC[S.cursor]?S.cursor:null;
+  mcEl.innerHTML=k?mcSvg(k):RPARROW;mcEl.classList.toggle('nat',!k);RP.hx=k?MC[k][1]:5;RP.hy=k?MC[k][2]:4;
+  mcEl.style.setProperty('--hx',RP.hx+'px');mcEl.style.setProperty('--hy',RP.hy+'px');delete mcEl.dataset.k;
+  if(pg)requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#content').classList.remove('fo');RP.fo=false}))}
+function rpScroll(t){const A=RP.take.sc;if(!A.length)return;
+  while(RP.si+1<A.length&&A[RP.si+1][0]<=t)RP.si++;
+  const a=A[RP.si],b=A[RP.si+1];let f=0;if(b&&b[0]-a[0]<=70&&b[1].length===a[1].length)f=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));
+  [...document.querySelectorAll('#content .tw,#blocks')].forEach((e,i)=>{const x=a[1][i];if(!x)return;const y=f>0&&b[1][i]?b[1][i]:x,L=k=>x[k]+(y[k]-x[k])*f;
+    if(e.id==='blocks'){e.style.scrollSnapType='none';e.scrollLeft=L(1);return}
+    const tb=e.querySelector('tbody');
+    if(x[3]){e.classList.add('auto');e._auto=true;if(e.scrollTop)e.scrollTop=0;const yy=L(2);if(tb)tb.style.transform=`translate3d(0,${-yy}px,0)`;
+      if(e._more&&yy+e.clientHeight>e.scrollHeight-300)e._more()}
+    else{e.classList.remove('auto');e._auto=false;if(tb&&tb.style.transform)tb.style.transform='';const st=L(0);let g=0;
+      while(e._more&&e.scrollHeight-e.clientHeight<st-1&&g++<80)e._more();if(Math.abs(e.scrollTop-st)>.2)e.scrollTop=st}})}
+function rpCursor(t){const M=RP.take.m;if(!M.length)return;
+  while(RP.mi+1<M.length&&M[RP.mi+1][0]<=t)RP.mi++;
+  const a=M[RP.mi],b=M[RP.mi+1];let x=a[1],y=a[2];
+  if(b&&b[0]-a[0]<=120&&b[0]>a[0]){const f=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));x+=(b[1]-x)*f;y+=(b[2]-y)*f}
+  const px=x/1e4*innerWidth,py=y/1e4*innerHeight;
+  mcEl.style.transform='translate('+(px-RP.hx)+'px,'+(py-RP.hy)+'px)';mcEl.classList.add('on');
+  const C=RP.take.c;while(RP.ci<C.length&&C[RP.ci][0]<=t){mcEl.classList.toggle('dn',!!C[RP.ci][1]);RP.ci++}
+  const el=document.elementsFromPoint(px,py).find(n=>n.id!=='rpshield'&&n.id!=='mcur')||null;
+  if(el!==RP.hel){document.querySelectorAll('.fh').forEach(n=>n.classList.remove('fh'));for(let n=el;n&&n.classList;n=n.parentElement)n.classList.add('fh');
+    RP.hel=el;mcEl.classList.toggle('act',!!(el&&el.closest&&el.closest('button,a,input,select,.ni,.chip,th,[draggable=true],.x,label')))}}
+function rpFrame(){
+  if(!RP.play)return;const T=RP.take,t=performance.now()-RP.t0;let dirty=false,pg=false;
+  while(RP.ei<T.ev.length&&T.ev[RP.ei][0]<=t){const e=T.ev[RP.ei++];Object.assign(RP.map,e[1]);(e[2]||[]).forEach(k=>delete RP.map[k]);dirty=true;if('S:page' in e[1])pg=true}
+  const nx=T.ev[RP.ei];if(nx&&'S:page' in nx[1]&&!RP.fo&&nx[0]-t<=230){$('#content').classList.add('fo');RP.fo=true}
+  if(dirty)rpApply(RP.map,false,pg);
+  rpScroll(t);rpCursor(t);
+  if(t<T.dur+800)requestAnimationFrame(rpFrame);else{RP.done=true;mcEl.classList.remove('on')}}
+function rpPlay(take){
+  if(RP.rec||RP.play)return;
+  RP.play=true;window.__rp=true;document.documentElement.classList.add('rp');rpHoverCSS();
+  if(!$('#rpshield'))document.body.insertAdjacentHTML('beforeend','<div id="rpshield"></div>');   /* 擋住真實滑鼠，避免真的游標移過時觸發 :hover */
+  RP.lang=RPLANG[(RPQ.get('lang')||'').toLowerCase()]||null;
+  RP.take=take;RP.map={};RP.ei=0;RP.si=0;RP.mi=0;RP.ci=0;RP.fo=false;RP.hel=null;RP.done=false;
+  $('#side').classList.remove('open');
+  while(RP.ei<take.ev.length&&take.ev[RP.ei][0]<=0){const e=take.ev[RP.ei++];Object.assign(RP.map,e[1])}
+  rpApply(RP.map,true,false);
+  rpCountdown(()=>{RP.t0=performance.now();requestAnimationFrame(rpFrame)})}
+$('#rpr').onclick=()=>RP.rec?rpRecStop():rpRecStart();
+$('#rpl').onclick=()=>$('#rpf').click();
+$('#rpf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{rpPlay(JSON.parse(t))}catch(err){alert('檔案格式不正確')}});e.target.value=''};
+document.addEventListener('keydown',e=>{
+  if(RP.play&&e.key==='Escape'){location.href=location.pathname;return}
+  if(!(e.ctrlKey&&e.altKey))return;const k=e.key.toLowerCase();
+  if(k==='r'){e.preventDefault();RP.rec?rpRecStop():rpRecStart()}else if(k==='p'){e.preventDefault();$('#rpf').click()}},true);
+window.__wfmRp={start:rpPlay,recStart:rpRecStart,recStop:rpRecStop,state:()=>RP};
+rpBtn();
+if(RPQ.get('replay'))setTimeout(()=>fetch(RPQ.get('replay')).then(r=>r.json()).then(rpPlay),0);
 render();
 })();
 </script>
