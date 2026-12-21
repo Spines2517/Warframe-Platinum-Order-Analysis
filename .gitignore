@@ -6,3 +6,5 @@ site/待處理清單.txt
 check_shots/
 # 影片操作錄製檔(只在自己電腦使用)
 wfm_take_*.json
+# check_new_items.py --csv 產生的草稿 (確認後貼進 manual/source_class.csv，草稿本身不提交)
+新商品*.csv
