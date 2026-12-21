@@ -48,6 +48,11 @@ jobs:
         continue-on-error: true
         run: python scripts/build_site.py
 
+      - name: Write run summary     # 最新快照、成功率、近 7 天快照份數、待處理清單 → 這一輪的 Summary 頁面 (只讀，不影響資料與網站)
+        if: always()
+        continue-on-error: true
+        run: python scripts/run_summary.py
+
       - name: Upload site
         if: always()
         uses: actions/upload-artifact@v7

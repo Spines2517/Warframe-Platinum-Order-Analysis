@@ -58,7 +58,11 @@ python scripts/build_site.py      # 需要先 git pull 取得最新快照
 - 兩者接在一起使用，不需要再動 `legacy/`。
 
 ## 每週／大更新的固定流程
-1. **遊戲大更新後**：`python scripts/check_new_items.py [公告名單.txt]`，列出市場網站上有、但 `manual/source_class.csv` 還沒分類的商品，補上標籤與入手方式。新賦能另外補 `manual/arcane_list.csv` (最高等級、稀有度)；新來源名稱補 `manual/src_names.csv`。
+**先看 Actions 摘要（不用開電腦建置）**：到 GitHub 的 Actions 分頁點最近一輪 Run WFM_Script，Summary 會列出最新快照時間、成功抓取比例、近 7 天每天的快照份數和待處理清單；有問題時頁面上方會有黃色警告。待處理清單是空的、也不需要改網站，就不必在本機建置。
+
+**本機一鍵跑完**：`python scripts/weekly.py`（= `git pull --rebase` → `build_site.py` → 摘要與待處理清單），加 `--check` 會接著跑 `check_site.py`，加 `--new` 會接著跑 `check_new_items.py`。任何一步失敗就會停下並說是哪一步。
+
+1. **遊戲大更新後**：`python scripts/check_new_items.py [公告名單.txt]`，列出市場網站上有、但 `manual/source_class.csv` 還沒分類的商品，補上標籤與入手方式。加 `--csv 新商品.csv` 會另外輸出 `source_class.csv` 格式的草稿列：商品名與標籤 (API 的 tags) 已填好，入手方式留空，確認後再貼進去 (草稿檔不要提交)。新賦能另外補 `manual/arcane_list.csv` (最高等級、稀有度)；新來源名稱補 `manual/src_names.csv`。
 2. **商品入庫／出庫**：把 `source_class.csv` 裡該商品的入手方式 `出庫核桃` ⇄ `入庫核桃` 對調 (Prime 重生期間另加 `Prime重生`)。
 3. **產生網站後、錄影前**：`python scripts/check_site.py`，逐頁檢查 console 錯誤、NaN、空表、超出畫面，截圖在 `check_shots/` 供目視確認。
 4. 看 `site/待處理清單.txt` 是否為「沒有待處理項目」。
