@@ -105,6 +105,8 @@ def chk(label, names):
 chk('reputation.csv', [cx.n(r[0]) for r in P.readcsv(os.path.join(MANUAL, 'reputation.csv')) if r[1].strip()])
 for fn in ('plains', 'exchange', 'augment', 'vault', 'nightwave_baro'):
     chk(fn + '.csv', [cx.n(r[1]) for r in P.readcsv(os.path.join(MANUAL, fn + '.csv'))])
+_ap = P.read_author_picks(cx)
+if _ap: chk('picks/' + _ap['week'], _ap['names'])
 for k, v in missing.items():
     todo.append(f'【{k} 裡找不到的商品名 (改名或已下架?)】\n' + '\n'.join('  ' + n for n in v))
 with open(os.path.join(OUTD, '待處理清單.txt'), 'w', encoding='utf-8') as f:

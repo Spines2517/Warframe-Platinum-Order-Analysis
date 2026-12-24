@@ -4,6 +4,9 @@ on:
   schedule:                 # 每天台灣 09:05、21:05 (UTC 1:05、13:05)。聲望每天台灣 08:00 刷新，09 點那輪抓刷新後的市場；分鐘避開整點，整點排程最擁擠、常延遲數小時
     - cron: "5 1,13 * * *"
   workflow_dispatch:        # 允許手動觸發
+  push:                     # 作者發布「本週重點」清單時，只重建並發布網站，不重抓市場資料
+    branches: [main]
+    paths: ["manual/picks/*.txt"]
 
 concurrency:                # 避免兩次執行同時提交快照而互相衝突
   group: wfm-run
@@ -39,6 +42,7 @@ jobs:
           echo "Triggered at (Local/Taiwan): $(date)"
 
       - name: Run script
+        if: github.event_name != 'push'
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
         run: python WFM_Searcher.py

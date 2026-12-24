@@ -1,5 +1,5 @@
 """由 manual/*.csv + 歷史(Store) 算出各分頁的 blocks (與 build_data.py 原本的輸出格式相同)。"""
-import csv, os
+import csv, os, re
 from wfm_core import Store
 
 def rn(x):
@@ -232,6 +232,17 @@ def page_pick(cx, src, pid, name, unit):
 
 # ---------------- 賦能組合包 / 儲藏箱 ----------------
 # ---------------- 本週重點（全商品可挑選，做法同午夜電波） ----------------
+def read_author_picks(cx):
+    """作者發布的本週重點：manual/picks/ 裡檔名排序最後的 .txt (檔名開頭是週起始日)，一行一個商品名，順序照檔案。沒有檔案 → None"""
+    d = os.path.join(cx.M, 'picks')
+    fs = sorted(f for f in (os.listdir(d) if os.path.isdir(d) else []) if re.match(r'\d{4}-\d{2}-\d{2}.*\.txt$', f))
+    if not fs: return None
+    names = []
+    for line in open(os.path.join(d, fs[-1]), encoding='utf-8-sig'):
+        n = cx.n(line.strip())
+        if n and n not in names: names.append(n)
+    return {'week': fs[-1][:10], 'names': names}
+
 def page_highlight(cx, snap_rows):
     """列出最新快照的全部商品，使用者自己勾選本週要講的商品；勾選結果存在瀏覽器，換頁、重新整理都還在。"""
     names, seen = [], set()
@@ -247,7 +258,12 @@ def page_highlight(cx, snap_rows):
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in BASE[:6]:
             cols.append({'l': l, 'g': gk, 'grp': grp})
-    return {'id': 'hl', 'name': '本週重點', 'pick': {'keep': True, 'order': True, 'list': '本週清單', 'clear': '清空本週'},
+    pick = {'keep': True, 'order': True, 'list': '本週清單', 'clear': '清空本週', 'pub': True}
+    author = read_author_picks(cx)
+    if author:
+        author['names'] = [n for n in author['names'] if n in seen]
+        if author['names']: pick['author'] = author
+    return {'id': 'hl', 'name': '本週重點', 'pick': pick,
             'blocks': [{'id': 'main', 'title': '本週重點', 'cols': cols, 'rows': rows, 'groupCol': None}]}
 
 # ---------------- 新商品（資料最久不超過 N 天） ----------------
