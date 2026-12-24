@@ -2,8 +2,6 @@ name: Test Discord notification
 
 on:
   workflow_dispatch:        # 手動觸發：確認 DISCORD_WEBHOOK_URL 設定正確
-  push:
-    branches: [notify-test]   # 暫時：推到這個分支就測一次
 
 permissions:
   contents: read
