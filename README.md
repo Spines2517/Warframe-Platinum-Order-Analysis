@@ -103,8 +103,8 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | **Storage Containers** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
 | **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
 | **Vosfor Packs** | Expected value of Vosfor packs and platinum value per exchange. |
-| **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". |
-| **Baro Ki'Teer** | Baro Ki'Teer's items; columns include "plat per ducat". Tick items to estimate total cost. |
+| **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". Ticks are saved in your browser; click "Clear" when the rotation changes. |
+| **Baro Ki'Teer** | Baro Ki'Teer's items; columns include "plat per ducat". Tick items to estimate total cost. Ticks are saved in your browser; click "Clear" when the rotation changes. |
 | **Weekly/Daily Spread** | Compares today with N days ago (or the median of the previous N days) to find big movers, with small trend charts. |
 | **Trade Opportunities** | Advanced: upgrade-profit, supply-demand imbalance, flip-profit, price-range position and stability rankings. For experienced traders as a reference; **re-check buy / sell orders before you trade**. |
 
@@ -277,8 +277,8 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **儲藏箱** | 各儲藏箱的抽取機率、買賣價與期望值。期望值＝開一次平均能賣到的白金。 |
 | **兌換** | 各種兌換商品的「價格/兌換」與「價格/每小時」排行，越高越賺；有週與日兩種基準。 |
 | **虛空塵** | 賦能組合包（Vosfor Packs）的期望值與每兌換數的白金價值。 |
-| **午夜電波** | 電波幣商品。可用挑選模式算出「這一期要換的東西」的預估總花費，欄位含「白金/每電波幣」。 |
-| **虛空商人** | Baro Ki'Teer 的商品，欄位含「白金/每杜卡德金幣」，可勾選並預估總花費。 |
+| **午夜電波** | 電波幣商品。可用挑選模式算出「這一期要換的東西」的預估總花費，欄位含「白金/每電波幣」。勾選會保存在瀏覽器，換期時按「清空本期」。 |
+| **虛空商人** | Baro Ki'Teer 的商品，欄位含「白金/每杜卡德金幣」，可勾選並預估總花費。勾選會保存在瀏覽器，換期時按「清空本期」。 |
 | **週/日價差比較** | 比較今天與 N 天前（或前 N 天中位數）的價格，找漲跌特別大的商品，並附走勢小圖。 |
 | **交易機會榜** | 進階：升級利潤榜、供需失衡榜、轉手利潤榜、價格區間位置、穩定度榜。這些是給老手看的參考，**下單前請再核對買賣單數**。 |
 
@@ -451,8 +451,8 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **储藏箱** | 各储藏箱的抽取机率、买卖价与期望值。期望值＝开一次平均能卖到的白金。 |
 | **兑换** | 各种兑换商品的「价格/兑换」与「价格/每小时」排行，越高越赚；有周与日两种基准。 |
 | **荧尘** | 赋能组合包（Vosfor Packs）的期望值与每兑换数的白金价值。 |
-| **午夜电波** | 电波币商品。可用挑选模式算出「这一期要换的东西」的预估总花费，栏位含「白金/每电波币」。 |
-| **虚空商人** | Baro Ki'Teer 的商品，栏位含「白金/每杜卡德金币」，可勾选并预估总花费。 |
+| **午夜电波** | 电波币商品。可用挑选模式算出「这一期要换的东西」的预估总花费，栏位含「白金/每电波币」。勾选会保存在浏览器，换期时按「清空本期」。 |
+| **虚空商人** | Baro Ki'Teer 的商品，栏位含「白金/每杜卡德金币」，可勾选并预估总花费。勾选会保存在浏览器，换期时按「清空本期」。 |
 | **周/日价差比较** | 比较今天与 N 天前（或前 N 天中位数）的价格，找涨跌特别大的商品，并附走势小图。 |
 | **交易机会榜** | 进阶：升级利润榜、供需失衡榜、转手利润榜、价格区间位置、稳定度榜。这些是给老手看的参考，**下单前请再核对买卖单数**。 |
 

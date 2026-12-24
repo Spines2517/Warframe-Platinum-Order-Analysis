@@ -228,7 +228,7 @@ def page_pick(cx, src, pid, name, unit):
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in ('掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '白金/每' + unit + '(0等)', '白金/每' + unit + '(滿等)'):
             cols.append({'l': l, 'g': gk, 'grp': grp})
-    return {'id': pid, 'name': name, 'pick': {'unit': unit}, 'blocks': [{'id': 'main', 'title': name, 'cols': cols, 'rows': out, 'groupCol': None}]}
+    return {'id': pid, 'name': name, 'pick': {'keep': True, 'unit': unit}, 'blocks': [{'id': 'main', 'title': name, 'cols': cols, 'rows': out, 'groupCol': None}]}
 
 # ---------------- 賦能組合包 / 儲藏箱 ----------------
 # ---------------- 本週重點（全商品可挑選，做法同午夜電波） ----------------
