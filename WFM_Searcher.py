@@ -5,10 +5,8 @@ import os
 import sys
 import time
 
-import gspread
 import requests
-from google.oauth2.service_account import Credentials
-from gspread.utils import rowcol_to_a1
+# gspread / google-auth 只有在要寫 Google 試算表時才載入 (見 write_sheets)，沒有 GOOGLE_CREDENTIALS 也能只存快照
 
 # ===================== 設定 =====================
 API_BASE = "https://api.warframe.market/v2"
@@ -104,6 +102,7 @@ def save_snapshot(records, time_str, total_items, ok_count):
 
 def update_history(ws, values_by_name, time_str, fill=0):
     """在歷史表最右邊新增一欄：第 1 列寫時間，A 欄名稱對應的列寫數值。"""
+    from gspread.utils import rowcol_to_a1
     hs_names = ws.col_values(1)[1:]  # A2:A
     if not hs_names:
         print(f"⚠️ 工作表 {ws.title} 的 A 欄沒有商品名，略過")
@@ -128,17 +127,6 @@ def update_history(ws, values_by_name, time_str, fill=0):
 
 def main():
     started = time.time()
-
-    creds_json = os.environ.get("GOOGLE_CREDENTIALS")
-    if not creds_json:
-        sys.exit("❌ 沒有讀到 GOOGLE_CREDENTIALS")
-    print("✅ 成功讀到 GOOGLE_CREDENTIALS，長度:", len(creds_json), flush=True)
-
-    scopes = ["https://www.googleapis.com/auth/spreadsheets",
-              "https://www.googleapis.com/auth/drive"]
-    creds = Credentials.from_service_account_info(json.loads(creds_json), scopes=scopes)
-    gc = gspread.authorize(creds)
-    sh = gc.open("WFM")
 
     tz = datetime.timezone(datetime.timedelta(hours=8))  # UTC+8
     time_str = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
@@ -212,13 +200,35 @@ def main():
     # ---------- 3. 資料健全性檢查：不合格就完全不寫入 ----------
     if ok_count / len(items) < MIN_SUCCESS_RATIO or not records:
         sys.exit(f"❌ 成功率過低（{ok_count}/{len(items)}），資料不可信，"
-                 f"中止，不寫入「匯入」表與歷史表")
+                 f"中止，不寫入快照與試算表")
 
-    # ---------- 3.5 先存快照（Sheets 寫入失敗也不會丟資料；快照失敗不影響 Sheets） ----------
+    # ---------- 3.5 先存快照（網站的唯一資料來源；Sheets 寫入失敗也不會丟資料） ----------
     try:
         save_snapshot(records, time_str, len(items), ok_count)
     except Exception as e:
         print(f"⚠️ 快照寫入失敗（不影響後續寫入試算表）：{e}", flush=True)
+
+    # ---------- 4～5. Google 試算表（可選）----------
+    creds_json = os.environ.get("GOOGLE_CREDENTIALS")
+    if not creds_json:
+        print("ℹ️ 沒有 GOOGLE_CREDENTIALS，略過 Google 試算表，只存快照", flush=True)
+        return
+    try:
+        write_sheets(creds_json, records, time_str, started)
+    except Exception as e:
+        # 試算表只是舊的備份輸出：寫失敗只發警告，不讓整輪失敗 (快照已經存好)
+        print(f"::warning::寫入 Google 試算表失敗（快照已存好，不影響網站）：{type(e).__name__}: {e}", flush=True)
+
+
+def write_sheets(creds_json, records, time_str, started):
+    """把本輪資料寫進名為 WFM 的 Google 試算表：「匯入」分頁 + 8 張歷史分頁。"""
+    import gspread
+    from google.oauth2.service_account import Credentials
+    print("✅ 成功讀到 GOOGLE_CREDENTIALS，長度:", len(creds_json), flush=True)
+    scopes = ["https://www.googleapis.com/auth/spreadsheets",
+              "https://www.googleapis.com/auth/drive"]
+    creds = Credentials.from_service_account_info(json.loads(creds_json), scopes=scopes)
+    sh = gspread.authorize(creds).open("WFM")
 
     # ---------- 4. 寫入「匯入」表 ----------
     worksheet = sh.worksheet("匯入")
