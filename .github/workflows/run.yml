@@ -1,8 +1,8 @@
 name: Run WFM_Script
 
 on:
-  schedule:                 # 每 12 小時自動執行一次 (UTC 0點、12點 → 台灣早上8點、晚上8點)
-    - cron: "0 */12 * * *"
+  schedule:                 # 每天台灣 09:05、21:05 (UTC 1:05、13:05)。聲望每天台灣 08:00 刷新，09 點那輪抓刷新後的市場；分鐘避開整點，整點排程最擁擠、常延遲數小時
+    - cron: "5 1,13 * * *"
   workflow_dispatch:        # 允許手動觸發
 
 concurrency:                # 避免兩次執行同時提交快照而互相衝突
@@ -44,8 +44,8 @@ jobs:
         run: python WFM_Searcher.py
 
       - name: Build site
-        if: always()            # 由快照 + manual/ 產生 site/data.js、site/history.js
-        continue-on-error: true
+        id: build
+        if: always()            # 由快照 + manual/ 產生 site/data.js、site/history.js；失敗時整輪亮紅燈，且不發布網站 (快照照樣提交)
         run: python scripts/build_site.py
 
       - name: Write run summary     # 最新快照、成功率、近 7 天快照份數、待處理清單 → 這一輪的 Summary 頁面 (只讀，不影響資料與網站)
@@ -66,7 +66,7 @@ jobs:
           retention-days: 14
 
       - name: Prepare Pages files
-        if: always()
+        if: always() && steps.build.outcome == 'success'
         continue-on-error: true
         run: |
           mkdir -p _pages
@@ -74,7 +74,7 @@ jobs:
           cp site/history.js _pages/ 2>/dev/null || true
 
       - name: Upload Pages artifact
-        if: always()
+        if: always() && steps.build.outcome == 'success'
         continue-on-error: true
         uses: actions/upload-pages-artifact@v5
         with:
@@ -92,6 +92,21 @@ jobs:
 
       - name: Deploy to GitHub Pages     # 沒在倉庫設定開啟 Pages 時這步會失敗，但不影響上面的快照提交
         id: deploy
-        if: always()
+        if: always() && steps.build.outcome == 'success'
         continue-on-error: true
         uses: actions/deploy-pages@v5
+
+      - name: Notify Discord on failure  # 需要在倉庫 Secrets 加 DISCORD_WEBHOOK_URL；沒設就略過
+        if: failure() || steps.deploy.outcome == 'failure'
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+          DEPLOY: ${{ steps.deploy.outcome }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "沒有 DISCORD_WEBHOOK_URL，略過通知"; exit 0; fi
+          what="Actions 執行失敗"
+          [ "$DEPLOY" = "failure" ] && what="$what（GitHub Pages 發布失敗）"
+          msg="⚠️ 掛單白金分析：$what｜觸發方式 $EVENT｜$(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M') (UTC+8)
+          $RUN_URL"
+          jq -n --arg c "$msg" '{content: $c}' | curl -fsS -H "Content-Type: application/json" -d @- "$WEBHOOK" || echo "::warning::Discord 通知送出失敗"

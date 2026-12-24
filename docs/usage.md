@@ -57,6 +57,14 @@ python scripts/build_site.py      # 需要先 git pull 取得最新快照
 - `legacy/` 是 2026-12-07 以前從試算表匯出的歷史價格 (每次抓取一欄)。之後的資料全部來自 `data/snapshots/`。
 - 兩者接在一起使用，不需要再動 `legacy/`。
 
+## Actions 設定 (Secrets)
+- `GOOGLE_CREDENTIALS`（可選）：有設才會把每輪資料另外寫進名為 `WFM` 的 Google 試算表；沒設、或試算表寫入失敗，都只會略過試算表並在執行頁面留警告，快照與網站照常更新。
+- `DISCORD_WEBHOOK_URL`（可選）：爬蟲、建置、快照提交或 GitHub Pages 發布失敗時，傳一則附執行連結的訊息到這個 Discord 頻道。設定方式：Discord 頻道設定 → 整合 → Webhook → 新 Webhook → 複製網址，貼到倉庫 Settings → Secrets and variables → Actions → New repository secret。
+- 排程是每天台灣 09:05、21:05（UTC 1:05、13:05），配合每天 08:00 (UTC+8) 的聲望刷新。GitHub 的排程不保證準時，延遲是正常的。
+
+## 週中位數的算法
+「週」= 近 7 天每天各自的中位數，再取中位數。某天手動多跑幾輪，那天也只算一票，不會被放大權重。「日」仍是最新一輪。
+
 ## 每週／大更新的固定流程
 **先看 Actions 摘要（不用開電腦建置）**：到 GitHub 的 Actions 分頁點最近一輪 Run WFM_Script，Summary 會列出最新快照時間、成功抓取比例、近 7 天每天的快照份數和待處理清單；有問題時頁面上方會有黃色警告。待處理清單是空的、也不需要改網站，就不必在本機建置。
 

@@ -89,8 +89,13 @@ class Store:
         raise KeyError(kind)
 
     def weekly(self, name, kind, today):
+        """週中位數 = 近 7 天「每天的中位數」再取中位數。
+        先按日期分組，避免某天手動多跑幾輪 (例如一天 6 份快照) 時，那天的權重比只有 1～2 份的日子大。"""
         ix = self.idx_window(today); s = self.series(name, kind)
-        xs = [s[i] for i in ix if s[i] is not None]
+        by_day = {}
+        for i in ix:
+            if s[i] is not None: by_day.setdefault(self.dates[i], []).append(s[i])
+        xs = [statistics.median(v) for v in by_day.values()]
         return statistics.median(xs) if xs else None
 
     def latest(self, name, kind):
