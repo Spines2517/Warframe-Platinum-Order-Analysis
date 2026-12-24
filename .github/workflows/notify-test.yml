@@ -1,0 +1,23 @@
+name: Test Discord notification
+
+on:
+  workflow_dispatch:        # 手動觸發：確認 DISCORD_WEBHOOK_URL 設定正確
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test message
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "::error::沒有讀到 DISCORD_WEBHOOK_URL"; exit 1; fi
+          msg="✅ 掛單白金分析：Discord 通知測試｜$(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M') (UTC+8)
+          之後 Actions 失敗時會在這裡通知。
+          $RUN_URL"
+          jq -n --arg c "$msg" '{content: $c}' | curl -fsS -H "Content-Type: application/json" -d @- "$WEBHOOK"
+          echo "已送出"
