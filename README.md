@@ -151,7 +151,7 @@ GitHub Actions (runs automatically every 12 hours)
 - [x] Highest buyer bids and lowest seller asks, rank 0 / max rank prices for mods and arcanes.
 - [x] Keep a snapshot every run to track price movement and history.
 - [x] Generate the website directly, with no Google Sheets dependency (2026/12).
-- [x] Website: multi-page market analysis, Traditional / Simplified / English switching, custom page order and hiding, video mode.
+- [x] Website: multi-page market analysis, Traditional / Simplified / English switching, custom page order and hiding.
 - [x] Public URL through GitHub Pages.
 - [ ] Keep filling in sources and language entries for new items.
 - [ ] Improve pages and calculations based on feedback.
@@ -323,7 +323,7 @@ GitHub Actions（每 12 小時自動執行）
 - [x] 買家最高出價、賣家最低出價，MOD 與賦能的 0 級／滿級價格。
 - [x] 每次抓取都留下快照，追蹤價格浮動與歷史。
 - [x] 不依賴 Google 試算表，直接產生網站（2026/12）。
-- [x] 網站：多頁面行情分析、繁／簡／英切換、可自訂頁面順序與隱藏、影片模式。
+- [x] 網站：多頁面行情分析、繁／簡／英切換、可自訂頁面順序與隱藏。
 - [x] 透過 GitHub Pages 提供公開網址。
 - [ ] 持續補齊新商品的入手方式與語言對照。
 - [ ] 依使用者回饋改進頁面與計算方式。
@@ -495,7 +495,7 @@ GitHub Actions（每 12 小时自动执行）
 - [x] 买家最高出价、卖家最低出价，MOD 与赋能的 0 级／满级价格。
 - [x] 每次抓取都留下快照，追踪价格浮动与历史。
 - [x] 不依赖 Google 试算表，直接产生网站（2026/12）。
-- [x] 网站：多页面行情分析、繁／简／英切换、可自订页面顺序与隐藏、影片模式。
+- [x] 网站：多页面行情分析、繁／简／英切换、可自订页面顺序与隐藏。
 - [x] 透过 GitHub Pages 提供公开网址。
 - [ ] 持续补齐新商品的入手方式与语言对照。
 - [ ] 依使用者回馈改进页面与计算方式。
