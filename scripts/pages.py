@@ -1,5 +1,5 @@
 """由 manual/*.csv + 歷史(Store) 算出各分頁的 blocks (與 build_data.py 原本的輸出格式相同)。"""
-import csv, os
+import csv, os, re
 from wfm_core import Store
 
 def rn(x):
@@ -228,10 +228,35 @@ def page_pick(cx, src, pid, name, unit):
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in ('掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '白金/每' + unit + '(0等)', '白金/每' + unit + '(滿等)'):
             cols.append({'l': l, 'g': gk, 'grp': grp})
-    return {'id': pid, 'name': name, 'pick': {'unit': unit}, 'blocks': [{'id': 'main', 'title': name, 'cols': cols, 'rows': out, 'groupCol': None}]}
+    return {'id': pid, 'name': name, 'pick': add_author(cx, pid, {'keep': True, 'unit': unit}, out), 'blocks': [{'id': 'main', 'title': name, 'cols': cols, 'rows': out, 'groupCol': None}]}
 
 # ---------------- 賦能組合包 / 儲藏箱 ----------------
 # ---------------- 本週重點（全商品可挑選，做法同午夜電波） ----------------
+def read_author_picks(cx, pid):
+    """作者發布的清單紀錄：manual/picks/<頁面id>/ 的 .txt，檔名開頭是週起始日，一行一個商品名，順序照檔案。
+    同一週有多個檔案時只留檔名排序最後的那個。回傳 [{'week', 'names'}, ...]，新的在前。"""
+    d = os.path.join(cx.M, 'picks', pid)
+    last = {}
+    for f in sorted(os.listdir(d) if os.path.isdir(d) else []):
+        if re.match(r'\d{4}-\d{2}-\d{2}.*\.txt$', f): last[f[:10]] = f
+    out = []
+    for week in sorted(last, reverse=True):
+        names = []
+        for line in open(os.path.join(d, last[week]), encoding='utf-8-sig'):
+            n = cx.n(line.strip())
+            if n and n not in names: names.append(n)
+        out.append({'week': week, 'names': names})
+    return out
+
+def add_author(cx, pid, pick, rows):
+    """可勾選的頁面：開放發布 (pub)，並附上作者過去每週的清單 (只留這一頁還有的商品)"""
+    live = {r[1] for r in rows}
+    hist = [{'week': a['week'], 'names': [n for n in a['names'] if n in live]} for a in read_author_picks(cx, pid)]
+    hist = [a for a in hist if a['names']]
+    pick['pub'] = True
+    if hist: pick['author'] = hist
+    return pick
+
 def page_highlight(cx, snap_rows):
     """列出最新快照的全部商品，使用者自己勾選本週要講的商品；勾選結果存在瀏覽器，換頁、重新整理都還在。"""
     names, seen = [], set()
@@ -247,7 +272,8 @@ def page_highlight(cx, snap_rows):
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in BASE[:6]:
             cols.append({'l': l, 'g': gk, 'grp': grp})
-    return {'id': 'hl', 'name': '本週重點', 'pick': {'keep': True, 'order': True, 'list': '本週清單', 'clear': '清空本週'},
+    pick = add_author(cx, 'hl', {'keep': True, 'order': True, 'list': '本週清單', 'clear': '清空本週'}, rows)
+    return {'id': 'hl', 'name': '本週重點', 'pick': pick,
             'blocks': [{'id': 'main', 'title': '本週重點', 'cols': cols, 'rows': rows, 'groupCol': None}]}
 
 # ---------------- 新商品（資料最久不超過 N 天） ----------------
@@ -292,7 +318,7 @@ def page_prime(cx, snap_rows):
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in BASE[:6]:
             cols.append({'l': l, 'g': gk, 'grp': grp})
-    return {'id': 'prime', 'name': 'Prime重生', 'pick': {'keep': True, 'order': True, 'list': '本期清單', 'clear': '清空本期'},
+    return {'id': 'prime', 'name': 'Prime重生', 'pick': add_author(cx, 'prime', {'keep': True, 'order': True, 'list': '本期清單', 'clear': '清空本期'}, rows),
             'blocks': [{'id': 'main', 'title': 'Prime重生', 'cols': cols, 'rows': rows, 'groupCol': None}]}
 
 def page_arcane_like(cx, key, pid, name, ev_bug=False, exchange=True):

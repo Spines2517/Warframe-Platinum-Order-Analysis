@@ -4,9 +4,12 @@ on:
   schedule:                 # 每天台灣 09:05、21:05 (UTC 1:05、13:05)。聲望每天台灣 08:00 刷新，09 點那輪抓刷新後的市場；分鐘避開整點，整點排程最擁擠、常延遲數小時
     - cron: "5 1,13 * * *"
   workflow_dispatch:        # 允許手動觸發
+  push:                     # 作者發布清單 (manual/picks/) 時，只重建並發布網站，不重抓市場資料
+    branches: [main]
+    paths: ["manual/picks/**/*.txt"]
 
 concurrency:                # 避免兩次執行同時提交快照而互相衝突
-  group: wfm-run
+  group: ${{ github.event_name == 'push' && 'wfm-picks' || 'wfm-run' }}   # 發布清單自己一組：不用等抓資料跑完，也不會擠掉排隊中的抓資料
   cancel-in-progress: false
 
 permissions:
@@ -39,9 +42,15 @@ jobs:
           echo "Triggered at (Local/Taiwan): $(date)"
 
       - name: Run script
+        if: github.event_name != 'push'
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
         run: python WFM_Searcher.py
+
+      - name: Pull picks published during the crawl   # 抓資料要半小時，期間發布的清單先拉進來，免得發布時蓋掉
+        if: always() && github.event_name != 'push'
+        continue-on-error: true
+        run: git pull --ff-only
 
       - name: Build site
         id: build
