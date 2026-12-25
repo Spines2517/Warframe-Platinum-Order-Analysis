@@ -22,7 +22,7 @@ Every 12 hours it fetches all tradable items' buy and sell orders from [warframe
 - Buy orders, sell orders and spread in one view, with both rank 0 and max rank prices.
 - Calculations built for farming: standing per plat, mod / endo conversion, storage container expected value, exchange profit per hour.
 - Traditional / Simplified Chinese and English, and items can be searched in any of them.
-- Reorderable pages and sub-pages, a pickable "This Week" list, and a video mode for recording.
+- Reorderable pages and sub-pages and a pickable "This Week" list.
 - Data comes only from warframe.market's public API, fetched well below the official rate limit.
 
 > Author: Howard Lin / 小刺 Spines
@@ -65,9 +65,8 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | **Sort** | Click a column header to sort; click again to reverse. |
 | **Language** | **繁 / 简 / EN** at the top right. |
 | **Font size** | **A− / A+** at the top right, 80% to 140%. |
-| **Scroll** | **▶ Auto-scroll** scrolls the table by itself; pick the speed next to it. Handy for recording. |
 | **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. |
-| **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the cover glow sliders, the mouse-cursor picker, and backup export / import. |
+| **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the mouse-cursor picker, and backup export / import. |
 | **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
 
 </details>
@@ -79,8 +78,7 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 - **Hide a page**: the "×" on the right of a menu entry. "Show all pages" at the bottom restores them at once.
 - **Sub-pages**: the tabs at the top of a page (e.g. each Standing ranking), the blocks on Overview, the tabs on Trade Opportunities, and the gainers / losers on the price-change page can all be **dragged to reorder**, and show an "×" on hover to hide them. The buttons at the top of pick pages (This Week, Nightwave, Baro) can be hidden too. Once something is hidden, "Show all sub-pages of this page" appears at the bottom of the menu.
 - **Reset everything**: "↺ Reset all pages and sub-pages" at the bottom of the menu restores page order and all hidden pages and sub-pages (your hidden rows, checklists and language are untouched).
-- **View mode / Video mode**: toggle at the bottom of the menu. Video mode hides search, min orders, language, font, hidden items, every "×" and the right panel, for a cleaner picture when recording.
-- **Mouse cursor**: pick one of six site-styled cursors in the right panel. It replaces your native cursor on the page only, and its glow follows the "Cursor" slider. If your recording software captures the cursor, turn that off to avoid two cursors.
+- **Mouse cursor**: pick one of six site-styled cursors in the right panel. It replaces your native cursor on the page only, and its glow follows the "Cursor" slider.
 
 > All of these settings live in **your own browser**; they return to default on another computer or after clearing browser data.
 
@@ -92,7 +90,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 
 | Page | Purpose and how to read it |
 |---|---|
-| **Cover** | Shows this week's date range (the start date is editable), the disclaimer and credit. |
+| **Cover** | Shows this week's date range, the disclaimer and credit. |
 | **This Week's Highlights** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. "Author's picks" shows what the author picked for the week's video; past weeks can be selected from the menu next to it (also on Prime Resurgence, Nightwave and Baro Ki'Teer). |
 | **New Items** | Items whose first data point is **no more than a week old** (just listed or just got orders); prices are usually unsettled. |
 | **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
@@ -194,7 +192,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 - 買單、賣單、價差一次看，並提供 0 等／滿等兩種價格。
 - 針對刷取玩法的換算：每白金聲望、豆卡（endo）換算、儲藏箱期望值、兌換每小時收益。
 - 繁體／簡體／英文切換，商品可用任一語言搜尋。
-- 可自訂頁面與小頁面順序、挑選「本週重點」，另有影片模式，適合錄影。
+- 可自訂頁面與小頁面順序、挑選「本週重點」。
 - 資料只來自 warframe.market 公開 API，抓取頻率遠低於官方上限。
 
 > 作者：Howard Lin ／ 小刺 Spines
@@ -237,9 +235,8 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **排序** | 點欄位標題排序，再點一次反向。 |
 | **語言** | 右上角 **繁／简／EN** 切換。 |
 | **字體大小** | 右上角 **A−／A+**，80% 到 140%。 |
-| **滾動** | **▶ 滾動** 會讓表格自動往下捲，旁邊可切換速度，適合錄影。 |
 | **隱藏商品列** | 滑鼠移到表格某一列最左邊，會出現「×」，點了就隱藏該列。 |
-| **隱藏項目面板** | 滑鼠移到畫面**最右邊**，面板滑出，列出所有隱藏的項目，可逐筆還原，下方有封面背光調整、滑鼠圖示選擇與備份匯出／匯入。 |
+| **隱藏項目面板** | 滑鼠移到畫面**最右邊**，面板滑出，列出所有隱藏的項目，可逐筆還原，下方有滑鼠圖示選擇與備份匯出／匯入。 |
 | **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
 
 </details>
@@ -251,9 +248,8 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 - **隱藏頁面**：選單項目右邊的「×」。最下方的「顯示全部頁面」可以一次復原。
 - **小頁面**：頁面上方的分頁（例如集團聲望的各個排行）、概覽的各個區塊、交易機會榜的分頁、價差比較的漲幅／跌幅榜，都可以**拖曳換位置**，滑鼠移上去會出現「×」可以隱藏。挑選頁（本週重點、午夜電波、虛空商人）上方的按鈕也可以隱藏。隱藏後選單最下方會出現「顯示此頁全部小頁面」。
 - **全部還原預設**：選單最下方的「↺ 全部頁面與小頁面還原預設」，一次把頁面順序、隱藏的頁面與小頁面都還原（不會動你的隱藏列、勾選清單與語言設定）。
-- **檢視模式／影片模式**：選單最下方切換。影片模式會隱藏搜尋、最少買賣單、語言、字體、隱藏項目等操作元件，以及所有「×」和右側面板，畫面更乾淨，適合錄影。
 
-- **滑鼠圖示**：右側面板可選 6 款網站風格的滑鼠，只在網頁內取代原生滑鼠，背光跟「滑鼠」滑桿連動。錄影軟體若有開「擷取游標」請關掉，以免出現兩個滑鼠。
+- **滑鼠圖示**：右側面板可選 6 款網站風格的滑鼠，只在網頁內取代原生滑鼠，背光跟「滑鼠」滑桿連動。
 
 > 以上設定都存在**你自己的瀏覽器**，不同電腦或清除瀏覽器資料後會回到預設。
 
@@ -265,7 +261,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 | 頁面 | 用途與看法 |
 |---|---|
-| **封面** | 顯示本週日期範圍（可改起始日），以及免責聲明與署名。 |
+| **封面** | 顯示本週日期範圍，以及免責聲明與署名。 |
 | **本週重點** | 列出**全部商品**，用「挑選模式」勾選這週想講／想追蹤的商品，再切到「本週清單」只看你挑的，並依你勾選的順序排列。可用「貼上名單」一次貼上一長串商品名（見下）。勾選會保存在瀏覽器。「作者清單」可看作者這週影片選了哪些商品，旁邊的選單可切換到過去幾週（Prime重生、午夜電波、虛空商人也有）。 |
 | **新商品** | 第一筆資料距今**不超過一週**的商品（剛上架或剛有人掛單），價格通常還不穩定。 |
 | **Prime重生** | 入庫、出庫核桃與 Prime 戰甲、武器（含一套與各部件），欄位同新商品，可用「挑選模式」勾出本期要看的，切到「本期清單」只看你挑的。位置在虛空塵與午夜電波之間。 |
@@ -368,7 +364,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 - 买单、卖单、价差一次看，并提供 0 等／满等两种价格。
 - 针对刷取玩法的换算：每白金声望、豆卡（endo）换算、储藏箱期望值、兑换每小时收益。
 - 繁体／简体／英文切换，商品可用任一语言搜寻。
-- 可自订页面与小页面顺序、挑选「本周重点」，另有影片模式，适合录影。
+- 可自订页面与小页面顺序、挑选「本周重点」。
 - 资料只来自 warframe.market 公开 API，抓取频率远低于官方上限。
 
 > 作者：Howard Lin ／ 小刺 Spines
@@ -411,9 +407,8 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **排序** | 点栏位标题排序，再点一次反向。 |
 | **语言** | 右上角 **繁／简／EN** 切换。 |
 | **字体大小** | 右上角 **A−／A+**，80% 到 140%。 |
-| **滚动** | **▶ 滚动** 会让表格自动往下卷，旁边可切换速度，适合录影。 |
 | **隐藏商品列** | 滑鼠移到表格某一列最左边，会出现「×」，点了就隐藏该列。 |
-| **隐藏项目面板** | 滑鼠移到画面**最右边**，面板滑出，列出所有隐藏的项目，可逐笔还原，下方有封面背光调整、滑鼠图示选择与备份汇出／汇入。 |
+| **隐藏项目面板** | 滑鼠移到画面**最右边**，面板滑出，列出所有隐藏的项目，可逐笔还原，下方有滑鼠图示选择与备份汇出／汇入。 |
 | **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |
 
 </details>
@@ -425,9 +420,8 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 - **隐藏页面**：选单项目右边的「×」。最下方的「显示全部页面」可以一次复原。
 - **小页面**：页面上方的分页（例如集团声望的各个排行）、概览的各个区块、交易机会榜的分页、价差比较的涨幅／跌幅榜，都可以**拖曳换位置**，滑鼠移上去会出现「×」可以隐藏。挑选页（本周重点、午夜电波、虚空商人）上方的按钮也可以隐藏。隐藏后选单最下方会出现「显示此页全部小页面」。
 - **全部还原预设**：选单最下方的「↺ 全部页面与小页面还原预设」，一次把页面顺序、隐藏的页面与小页面都还原（不会动你的隐藏列、勾选清单与语言设定）。
-- **检视模式／影片模式**：选单最下方切换。影片模式会隐藏搜寻、最少买卖单、语言、字体、隐藏项目等操作元件，以及所有「×」和右侧面板，画面更干净，适合录影。
 
-- **滑鼠图示**：右侧面板可选 6 款网站风格的滑鼠，只在网页内取代原生滑鼠，背光跟「滑鼠」滑杆连动。录影软体若有开「撷取游标」请关掉，以免出现两个滑鼠。
+- **滑鼠图示**：右侧面板可选 6 款网站风格的滑鼠，只在网页内取代原生滑鼠，背光跟「滑鼠」滑杆连动。
 
 > 以上设定都存在**你自己的浏览器**，不同电脑或清除浏览器资料后会回到预设。
 
@@ -439,7 +433,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 | 页面 | 用途与看法 |
 |---|---|
-| **封面** | 显示本周日期范围（可改起始日），以及免责声明与署名。 |
+| **封面** | 显示本周日期范围，以及免责声明与署名。 |
 | **本周重点** | 列出**全部商品**，用「挑选模式」勾选这周想讲／想追踪的商品，再切到「本周清单」只看你挑的，并依你勾选的顺序排列。可用「贴上名单」一次贴上一长串商品名（见下）。勾选会保存在浏览器。「作者清单」可看作者这周影片选了哪些商品，旁边的选单可切换到过去几周（Prime重生、午夜电波、虚空商人也有）。 |
 | **新商品** | 第一笔资料距今**不超过一周**的商品（刚上架或刚有人挂单），价格通常还不稳定。 |
 | **Prime重生** | 入库、出库核桃与 Prime 战甲、武器（含一套与各部件），栏位同新商品，可用「挑选模式」勾出本期要看的，切到「本期清单」只看你挑的。位置在荧尘与午夜电波之间。 |

@@ -38,6 +38,9 @@ html,body{width:100%;height:100%;background:#05080c;overflow:hidden;font-family:
 .vm .pubw,.vm .ndays,.vm #q,.vm #l1,.vm #minb,.vm #l2,.vm #mins,.vm #zoom,.vm #sidebtn,.vm #lang{display:none!important}
 .vm .tw td.x,.vm .tw th:first-child{visibility:hidden}
 .vm #intro .ed{visibility:hidden}
+/* 只有作者拍影片會用到的功能：沒開作者模式 (?author=1) 就不顯示 */
+html:not(.au) #vmode,html:not(.au) #scrollbtn,html:not(.au) #spdbtn,html:not(.au) #side .auo,html:not(.au) #glr,html:not(.au) #intro .ed{display:none!important}
+html:not(.au) #rall{grid-column:1/-1}
 .vm .blk .bx,.vm .chip .cx,.vm .pw .pwx{display:none!important}
 #vmode{margin:14px 14px 4px;border:1px solid var(--line);align-self:flex-start}
 #vmode button{height:32px;font-size:14px;min-width:0;padding:0 14px;white-space:nowrap}
@@ -242,16 +245,17 @@ html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
  <div id="side" class="bev">
   <div class="bt"><span><span data-t="已隱藏項目">已隱藏項目</span> <span id="hcnt"></span></span><button id="sideclose" class="hx" style="width:28px">×</button></div>
   <div class="list" id="hlist"></div>
-  <div class="gl"><div class="gh" data-t="封面背光">封面背光</div>
+  <div class="gl auo"><div class="gh" data-t="封面背光">封面背光</div>
    <label><span data-t="圖示">圖示</span><input type="range" min="0" max="200" step="5" data-g="gl"><output></output></label>
    <label><span data-t="標題文字">標題文字</span><input type="range" min="0" max="200" step="5" data-g="gt"><output></output></label>
-   <label><span data-t="滑鼠">滑鼠</span><input type="range" min="0" max="200" step="5" data-g="gc"><output></output></label>
    <label><span data-t="日期">日期</span><input type="range" min="0" max="200" step="5" data-g="gd"><output></output></label>
    </div>
-  <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div></div>
-  <div class="gl rpp"><div class="gh" data-t="操作錄製與重播">操作錄製與重播</div><div style="display:flex;gap:8px"><button id="rpr"></button><button id="rpl"></button></div>
+  <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div><div class="gl" style="padding:8px 0 0;border:0">
+   <label><span data-t="滑鼠">滑鼠</span><input type="range" min="0" max="200" step="5" data-g="gc"><output></output></label>
+   </div></div>
+  <div class="gl rpp auo"><div class="gh" data-t="操作錄製與重播">操作錄製與重播</div><div style="display:flex;gap:8px"><button id="rpr"></button><button id="rpl"></button></div>
    <div class="cvn" style="font-size:12px;color:#8fa3b3;line-height:1.5;margin-top:8px" data-t="影片用：錄一次操作，之後可用任何語言重播。快捷鍵 Ctrl+Alt+R 錄製／停止、Ctrl+Alt+P 重播">影片用：錄一次操作，之後可用任何語言重播。快捷鍵 Ctrl+Alt+R 錄製／停止、Ctrl+Alt+P 重播</div></div>
-  <div class="gl cv"><div class="gh" data-t="影片封面">影片封面</div>
+  <div class="gl cv auo"><div class="gh" data-t="影片封面">影片封面</div>
    <canvas id="cvpv" width="1280" height="720"></canvas>
    <div class="cvr"><span class="cvl" data-t="預覽">預覽</span><button id="cvr169" data-t="16:9">16:9</button><button id="cvr43" data-t="4:3">4:3</button></div>
    <input type="text" id="cvhook" maxlength="24" data-tp="關鍵字（選填，會放在日期上方）" placeholder="關鍵字（選填，會放在日期上方）">
@@ -291,7 +295,8 @@ const pkGet=p=>{if(PK[p.id])return PK[p.id];const sel=Object.assign({},(p.pick&&
 function pkWeek(p,i){const k=PK[p.id];k.wk=i;k.auth=Object.fromEntries(p.pick.author[i].names.map((n,j)=>[n,j+1]))}
 const wkText=w=>{const a=new Date(w+'T00:00:00'),e=new Date(a);e.setDate(e.getDate()+6);const f=x=>(x.getMonth()+1)+'/'+x.getDate();return (a.getFullYear()!==new Date().getFullYear()?a.getFullYear()+'/':'')+f(a)+'–'+f(e)};
 const pkCur=k=>k.mode==='auth'?k.auth:k.sel;
-/* 作者模式：網址加 ?author=1 開一次就記住 (?author=0 關閉)，只是顯示「發布」按鈕；真正能不能寫入由 GitHub 權限決定 */
+/* 作者模式：網址加 ?author=1 開一次就記住 (?author=0 關閉)，只決定要不要顯示發布與拍影片用的功能；真正能不能寫入由 GitHub 權限決定 */
+const isAu=()=>!!(S.author||window.__rp);   /* 重播錄好的操作時一律照作者模式顯示 */
 {const a=new URLSearchParams(location.search).get('author');if(a!=null){S.author=a==='1';save()}}
 const PUB_URL='https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/new/main/manual/picks';
 function pubPicks(pid,names){const d=new Date(),w=startDate(),iso=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
@@ -370,7 +375,7 @@ function fmt(v,c){
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())}`;
 function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
-function startDate(){return S.start?new Date(S.start+'T00:00:00'):monday(new Date())}
+function startDate(){return isAu()&&S.start?new Date(S.start+'T00:00:00'):monday(new Date())}
 
 const rerun=()=>S.page==='hist'?renderHist():S.page==='opp'?renderOpp():renderBlocks();
 function applyStatic(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();try{rpBtn()}catch(e){}$('#ldt').textContent=H&&H.last?conv('最新資料',S.lang)+' '+H.last.slice(0,16):''}
@@ -398,7 +403,7 @@ function xBtn(cls,fn){const x=document.createElement('button');x.className=cls;x
 function dragWire(el,handle,k,id,after){handle.draggable=true;handle.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',id);ev.dataTransfer.effectAllowed='move'};
   el.ondragover=ev=>{ev.preventDefault();el.classList.add('dover')};el.ondragleave=()=>el.classList.remove('dover');
   el.ondrop=ev=>{ev.preventDefault();el.classList.remove('dover');const f=ev.dataTransfer.getData('text/plain');if(f&&f!==id){S.blkOrder=S.blkOrder||{};const cur=(S.blkOrder[k]||[]);S.blkOrder[k]=moveIn(cur.includes(f)&&cur.includes(id)?cur:after.order,f,id);save();after.redraw()}}}
-function applyVmode(){document.getElementById('stage').classList.toggle('vm',S.vmode==='video');document.querySelectorAll('#vmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.vmode==='video'?'video':'view')))}
+function applyVmode(){document.documentElement.classList.toggle('au',isAu());document.getElementById('stage').classList.toggle('vm',isAu()&&S.vmode==='video');document.querySelectorAll('#vmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.vmode==='video'?'video':'view')))}
 document.querySelectorAll('#vmode button').forEach(b=>b.onclick=()=>{S.vmode=b.dataset.v;save();applyVmode()});
 function buildNav(){
   const box=$('#navlist');box.innerHTML='';
@@ -566,7 +571,7 @@ async function cvPreview(){
   const c=await makeCover(W,H,hook,S.cvc);if(tk!==cvTok)return;
   const pv=$('#cvpv');pv.width=W;pv.height=H;pv.getContext('2d').drawImage(c,0,0)}
 $('#cvhook').addEventListener('input',()=>cvPreview());
-setInterval(()=>{if($('#side').classList.contains('open')){cvUi();cvPreview()}},400);
+setInterval(()=>{if(isAu()&&$('#side').classList.contains('open')){cvUi();cvPreview()}},400);
 cvUi();
 
 applyGlow();
@@ -1291,11 +1296,12 @@ $('#rpl').onclick=()=>$('#rpf').click();
 $('#rpf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{rpPlay(JSON.parse(t))}catch(err){alert('檔案格式不正確')}});e.target.value=''};
 document.addEventListener('keydown',e=>{
   if(RP.play&&e.key==='Escape'){location.href=location.pathname;return}
-  if(!(e.ctrlKey&&e.altKey))return;const k=e.key.toLowerCase();
+  if(!(e.ctrlKey&&e.altKey)||!isAu())return;const k=e.key.toLowerCase();
   if(k==='r'){e.preventDefault();RP.rec?rpRecStop():rpRecStart()}else if(k==='p'){e.preventDefault();$('#rpf').click()}},true);
 window.__wfmRp={start:rpPlay,recStart:rpRecStart,recStop:rpRecStop,state:()=>RP};
 rpBtn();
-if(RPQ.get('replay'))setTimeout(()=>fetch(RPQ.get('replay')).then(r=>r.json()).then(rpPlay),0);
+/* 只讀同網站的錄製檔，免得別人用連結讓網站載入外部內容 */
+if(RPQ.get('replay')&&new URL(RPQ.get('replay'),location.href).origin===location.origin)setTimeout(()=>fetch(RPQ.get('replay')).then(r=>r.json()).then(rpPlay),0);
 render();
 })();
 </script>
