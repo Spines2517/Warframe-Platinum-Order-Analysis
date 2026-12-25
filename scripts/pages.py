@@ -511,8 +511,10 @@ def page_source(cx):
     for n, srcs in cx.sources.items():
         if not any(srcs): continue
         w = cx.weekly(n)
-        rows.append([srcs[0] or None, n, ' / '.join(s for s in srcs[1:] if s) or None, ' · '.join(t for t in cx.tags[n] if t) or None, w[0], w[1], w[2], w[3], w[4], w[5]])
+        rows.append([' / '.join(s for s in srcs if s), n, ' · '.join(t for t in cx.tags[n] if t) or None, w[0], w[1], w[2], w[3], w[4], w[5]])
     b = [{'id': 'tags', 'title': '入手方式一覽 (商品數)', 'cols': [{'l': '入手方式'}, {'l': '商品數'}], 'rows': tags, 'groupCol': None},
-         {'id': 'filt', 'title': '全部商品的入手方式', 'cols': [{'l': h, 'g': ('週' if i >= 4 else None), 'grp': ('週(上週中位數)' if i >= 4 else None)} for i, h in enumerate(['主要入手方式', '商品名', '其他入手方式', '標籤', '掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)'])],
-          'rows': rows, 'groupCol': 0}]
+         {'id': 'filt', 'title': '全部商品的入手方式', 'cols': [{'l': h, 'g': ('週' if i >= 3 else None), 'grp': ('週(上週中位數)' if i >= 3 else None)} for i, h in enumerate(['入手方式', '商品名', '標籤', '掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)'])],
+          'rows': rows, 'groupCol': 0,
+          # multi：第 0 欄是以「 / 」相連的多個入手方式，不分主次；網頁改用打字搜尋挑選、可自選隱藏欄位，並把商品名排在最前面
+          'multi': ' / ', 'ord': [1, 0, 2, 3, 4, 5, 6, 7, 8]}]
     return {'id': 'src', 'name': '入手方式分類篩選', 'layout': 'tabs', 'blocks': b}

@@ -94,7 +94,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | **This Week's Highlights** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. "Author's picks" shows what the author picked for the week's video; past weeks can be selected from the menu next to it (also on Prime Resurgence, Nightwave and Baro Ki'Teer). |
 | **New Items** | Items whose first data point is **no more than a week old** (just listed or just got orders); prices are usually unsettled. |
 | **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
-| **Sources** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. |
+| **Sources** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. Type any text to find the sources containing it and pick one; use "Columns" to temporarily hide columns. |
 | **Syndicate Standing** | Standing items for each syndicate. "Standing per Plat" = standing spent to get 1 platinum, **smaller is better**. Has rank 0 / max rank rankings and the best item per source. |
 | **Mods For Dissolution** | Mods / Arcanes converted to endo. "Endo per plat" is for **buyers** (endo gained per 1 plat spent, matching the highest buy price); "endo invested per plat" is for **sellers** (endo to invest in upgrading to earn 1 plat, matching the lowest sell price). Daily / weekly, max-rank-only and other tables, plus an endo conversion table. |
 | **Plains Resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
@@ -266,7 +266,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **新商品** | 第一筆資料距今**不超過一週**的商品（剛上架或剛有人掛單），價格通常還不穩定。 |
 | **Prime重生** | 入庫、出庫核桃與 Prime 戰甲、武器（含一套與各部件），欄位同新商品，可用「挑選模式」勾出本期要看的，切到「本期清單」只看你挑的。位置在虛空塵與午夜電波之間。 |
 | **概覽** | 把聲望、平原資源、豆卡、兌換、虛空塵等最重要的排行並排放在一頁，一頁看完。 |
-| **入手方式** | 先看每種入手方式有多少商品，再查單一商品怎麼取得，對照買賣單數與價差判斷好不好賣。 |
+| **入手方式** | 先看每種入手方式有多少商品，再查單一商品怎麼取得，對照買賣單數與價差判斷好不好賣。輸入文字就能找到含有該字的入手方式再點選，並可用「欄位」暫時隱藏不看的欄。 |
 | **集團聲望** | 各集團聲望商品。「每白金/聲望」＝換到 1 白金要花多少聲望，**越小越划算**。有 0 等／滿等排行與各入手方式最佳項。 |
 | **豆卡** | MOD／賦能與核心（endo）的換算。「每白金換豆子」給**買家**看（每花 1 白金可換到多少豆子，按最低賣價買）；「每白金投入豆子」給**賣家**看（賺 1 白金需先投入多少豆子升級，按最高買價賣）。分每日／每週、僅十等等多種表，另有核心換算表。 |
 | **平原資源** | 各平原（地球、金星、火衛二）的挖礦與捕魚、渡域捕魚，以及保育活動等資源行情。價格高且買單多的，才賣得掉。 |
@@ -438,7 +438,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **新商品** | 第一笔资料距今**不超过一周**的商品（刚上架或刚有人挂单），价格通常还不稳定。 |
 | **Prime重生** | 入库、出库核桃与 Prime 战甲、武器（含一套与各部件），栏位同新商品，可用「挑选模式」勾出本期要看的，切到「本期清单」只看你挑的。位置在荧尘与午夜电波之间。 |
 | **概览** | 把声望、平原资源、豆卡、兑换、荧尘等最重要的排行并排放在一页，一页看完。 |
-| **入手方式** | 先看每种入手方式有多少商品，再查单一商品怎么取得，对照买卖单数与价差判断好不好卖。 |
+| **入手方式** | 先看每种入手方式有多少商品，再查单一商品怎么取得，对照买卖单数与价差判断好不好卖。输入文字就能找到含有该字的入手方式再点选，并可用「栏位」暂时隐藏不看的栏。 |
 | **集团声望** | 各集团声望商品。「每白金/声望」＝换到 1 白金要花多少声望，**越小越划算**。有 0 等／满等排行与各入手方式最佳项。 |
 | **豆卡** | MOD／赋能与核心（endo）的换算。「每白金换豆子」给**买家**看（每花 1 白金可换到多少豆子，按最低卖价买）；「每白金投入豆子」给**卖家**看（赚 1 白金需先投入多少豆子升级，按最高买价卖）。分每日／每周、仅十等等多种表，另有核心换算表。 |
 | **平原资源** | 各平原（地球、金星、火卫二）的挖矿与捕鱼、渡域捕鱼，以及保育活动等资源行情。价格高且买单多的，才卖得掉。 |
