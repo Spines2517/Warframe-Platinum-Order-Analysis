@@ -389,10 +389,10 @@ function startDate(){return isAu()&&S.start?new Date(S.start+'T00:00:00'):monday
 const rerun=()=>S.page==='hist'?renderHist():S.page==='opp'?renderOpp():renderBlocks();
 function applyStatic(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();try{rpBtn()}catch(e){}$('#ldt').textContent=H&&H.last?conv('最新資料',S.lang)+' '+H.last.slice(0,16):''}
 /* ---------- 左側選單 ---------- */
-const NAMES={intro:'封面',hl:'本週重點',new:'新商品',video:'概覽',src:'入手方式',rep:'集團聲望',endo:'豆卡',plain:'平原資源',exch:'兌換',nw:'午夜電波',baro:'虛空商人',arc:'虛空塵',prime:'Prime重生',box:'儲藏箱',round:'任務輪次獎勵',hist:'週/日價差比較',opp:'交易機會榜'};
+const NAMES={intro:'封面',hl:'本週重點',new:'新商品',video:'概覽',src:'入手方式',rep:'集團聲望',endo:'豆卡',plain:'平原資源',exch:'兌換',nw:'午夜電波',baro:'虛空商人',arc:'虛空塵',prime:'Prime重生',box:'儲藏箱',round:'任務獎勵',hist:'週/日價差比較',opp:'交易機會榜'};
 D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
 Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色':'Hook color','自訂顏色':'Custom color','吸色（點選畫面上的任何顏色）':'Eyedropper (pick any color on screen)','此瀏覽器不支援吸色，請改用色盤':'Eyedropper is not supported in this browser; use the color picker','青藍':'Cyan','金':'Gold','白':'White','橘':'Orange','紅':'Red','綠':'Green','紫':'Purple','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
-['兌換','午夜電波','儲藏箱','任務輪次獎勵','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','任務輪次獎勵':'Mission Rewards','交易機會榜':'Opportunities'}[k]});
+['兌換','午夜電波','儲藏箱','任務獎勵','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','任務獎勵':'Mission Rewards','交易機會榜':'Opportunities'}[k]});
 const PAGES=[{id:'intro',name:NAMES.intro}].concat(D.pages.map(p=>({id:p.id,name:p.name,lang:p.lang}))).concat([{id:'hist',name:NAMES.hist},{id:'opp',name:NAMES.opp}]);
 if(S.page==='videosc')S.page='video';
 if(!S.minV||typeof S.minV!=='object')S.minV={};

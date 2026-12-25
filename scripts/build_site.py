@@ -39,7 +39,7 @@ nw = P.page_pick(cx, '午夜電波', 'nw', '午夜電波', '電波幣')
 baro = P.page_pick(cx, "Baro Ki'Teer", 'baro', "Baro Ki'Teer", '杜卡德金幣')
 arc = P.page_arcane_like(cx, 'augment', 'arc', '賦能組合包', ev_bug=EV_BUG)
 box = P.page_arcane_like(cx, 'vault', 'box', '儲藏箱', ev_bug=EV_BUG, exchange=False)
-rnd = P.page_arcane_like(cx, 'rounds', 'round', '任務輪次獎勵', exchange=False)
+rnd = P.page_arcane_like(cx, 'rounds', 'round', '任務獎勵', exchange=False)
 pg = {'rep': rep, 'endo': endo, 'plain': plain, 'exch': exch, 'arc': arc}
 hl = P.page_highlight(cx, latest['rows'])
 newp = P.page_newitems(cx, latest['rows'])
