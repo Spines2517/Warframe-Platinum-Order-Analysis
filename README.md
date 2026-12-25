@@ -99,7 +99,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | **Mods For Dissolution** | Mods / Arcanes converted to endo. "Endo per plat" is for **buyers** (endo gained per 1 plat spent, matching the highest buy price); "endo invested per plat" is for **sellers** (endo to invest in upgrading to earn 1 plat, matching the lowest sell price). Daily / weekly, max-rank-only and other tables, plus an endo conversion table. |
 | **Plains Resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
 | **Storage Containers** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
-| **Mission Rewards** | Rewards from Spy, Nightmare Mode, Perita Rebellion rotations and Invasions: official drop chance, buy / sell prices and expected value per reward (excluding endo, credits and relics). |
+| **Mission Rewards** | Rewards from missions, rotations, bounties and Invasions: official drop chance (blank where it is not fixed, such as bounties), buy / sell prices and expected value per reward (excluding endo, credits and relics). |
 | **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
 | **Vosfor Packs** | Expected value of Vosfor packs and platinum value per exchange. |
 | **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". Ticks are saved in your browser; click "Clear" when the rotation changes. |
@@ -272,7 +272,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **豆卡** | MOD／賦能與核心（endo）的換算。「每白金換豆子」給**買家**看（每花 1 白金可換到多少豆子，按最低賣價買）；「每白金投入豆子」給**賣家**看（賺 1 白金需先投入多少豆子升級，按最高買價賣）。分每日／每週、僅十等等多種表，另有核心換算表。 |
 | **平原資源** | 各平原（地球、金星、火衛二）的挖礦與捕魚、渡域捕魚，以及保育活動等資源行情。價格高且買單多的，才賣得掉。 |
 | **儲藏箱** | 各儲藏箱的抽取機率、買賣價與期望值。期望值＝開一次平均能賣到的白金。 |
-| **任務獎勵** | 間諜、噩夢、佩麗塔叛亂各輪與入侵的獎勵：官方掉落機率、買賣價與期望值。期望值＝拿到一次該輪獎勵平均能賣到的白金，未計入核心、信用點與遺物。 |
+| **任務獎勵** | 各種任務、輪次、賞金與入侵的獎勵：官方掉落機率（賞金等機率不固定的留空）、買賣價與期望值。期望值＝拿到一次該輪獎勵平均能賣到的白金，未計入核心、信用點與遺物。 |
 | **兌換** | 各種兌換商品的「價格/兌換」與「價格/每小時」排行，越高越賺；有週與日兩種基準。 |
 | **虛空塵** | 賦能組合包（Vosfor Packs）的期望值與每兌換數的白金價值。 |
 | **午夜電波** | 電波幣商品。可用挑選模式算出「這一期要換的東西」的預估總花費，欄位含「白金/每電波幣」。勾選會保存在瀏覽器，換期時按「清空本期」。 |
@@ -445,7 +445,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **豆卡** | MOD／赋能与核心（endo）的换算。「每白金换豆子」给**买家**看（每花 1 白金可换到多少豆子，按最低卖价买）；「每白金投入豆子」给**卖家**看（赚 1 白金需先投入多少豆子升级，按最高买价卖）。分每日／每周、仅十等等多种表，另有核心换算表。 |
 | **平原资源** | 各平原（地球、金星、火卫二）的挖矿与捕鱼、渡域捕鱼，以及保育活动等资源行情。价格高且买单多的，才卖得掉。 |
 | **储藏箱** | 各储藏箱的抽取机率、买卖价与期望值。期望值＝开一次平均能卖到的白金。 |
-| **任务奖励** | 间谍、噩梦、佩里塔叛乱各轮与入侵的奖励：官方掉落机率、买卖价与期望值。期望值＝拿到一次该轮奖励平均能卖到的白金，未计入核心、信用点与遗物。 |
+| **任务奖励** | 各种任务、轮次、赏金与入侵的奖励：官方掉落机率（赏金等机率不固定的留空）、买卖价与期望值。期望值＝拿到一次该轮奖励平均能卖到的白金，未计入核心、信用点与遗物。 |
 | **兑换** | 各种兑换商品的「价格/兑换」与「价格/每小时」排行，越高越赚；有周与日两种基准。 |
 | **荧尘** | 赋能组合包（Vosfor Packs）的期望值与每兑换数的白金价值。 |
 | **午夜电波** | 电波币商品。可用挑选模式算出「这一期要换的东西」的预估总花费，栏位含「白金/每电波币」。勾选会保存在浏览器，换期时按「清空本期」。 |
