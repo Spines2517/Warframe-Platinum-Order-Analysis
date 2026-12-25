@@ -36,6 +36,7 @@ GitHub Actions 每 12 小時自動執行
 | exchange.csv / exchange_resource.csv | 兌換商品與所需兌換數、各兌換物的資源效率 |
 | augment.csv / augment_sources.csv、vault.csv / vault_sources.csv | 商品、抽取機率、需兌換數、期望值來源清單 (儲藏箱頁只用抽取機率與期望值，不使用需兌換數) |
 | rounds.csv / rounds_sources.csv | 任務獎勵頁：商品、該輪抽取機率 (官方掉落表)、期望值來源清單。沒有固定機率的來源 (賞金、入侵等) 機率留空，也不列入期望值 |
+| enemies.csv / enemies_sources.csv | 敵人掉落頁：商品、打倒一隻的掉落機率與掉落敵人 (官方掉落表的英文名)；enemies_sources.csv 決定歸在一般敵人或特殊敵人，期望值欄填 Y 才計算期望值 |
 | nightwave_baro.csv | 午夜電波與 Baro 的商品與花費 (來源欄決定放哪一頁) |
 | lang_table.csv | 語言對照表 (繁／簡／英)，**唯一依據**：建置時不再自動翻譯或用 OpenCC 轉換商品名。新商品上架後要自己補一列；表上沒有的商品會列在 `待處理清單.txt`，簡體與英文暫時顯示繁體原文 |
 | src_names.csv | 來源、陣營、任務等名稱的繁／簡／英 |

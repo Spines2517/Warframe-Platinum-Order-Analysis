@@ -1,0 +1,415 @@
+﻿來源,商品名,抽取機率,需兌換數(0等),需兌換數(滿等),掉落敵人
+一般敵人掉落,串聯彈匣,0.2529,1,1,Alad V
+一般敵人掉落,取回,0.0328,1,1,Gyre Hyena
+一般敵人掉落,打撈掃描器,0.2211,1,1,Lephantis
+一般敵人掉落,數學證明片段,,1,1,
+一般敵人掉落,汽化,0.0114,1,1,Powerfist
+一般敵人掉落,突擊模式,0.0379,1,1,Ghoul Auger
+一般敵人掉落,箭型彈頭,0.0076,1,1,Brood Mother
+一般敵人掉落,粉碎器,0.0506,1,1,Terra Manker
+一般敵人掉落,重創,0.0002,1,1,Drekar Lancer
+日常敵人掉落,未完之刺,0.0114,1,1,Deimos Saxum
+日常敵人掉落,構造強化,0.0116,1,1,Anti Moa
+日常敵人掉落,精算蓄能,0.0114,1,1,Powerfist
+日常敵人掉落,蓄能重劃,0.0116,1,1,Scavenger Drone
+日常敵人掉落,金屬纖維,0.0759,1,1,Terra Crewman
+日常敵人掉落,鋼鐵纖維,0.2581,1,1,Tyl Regor
+日常掉落,劍風,0.3794,1,1,Raptor
+日常掉落,肢解,0.3794,1,1,Raptor
+日常掉落,阿耶檀識琥珀星,,1,1,
+日常掉落,阿耶檀識青藍星,,1,1,
+日常掉落,非凡技巧,0.3794,1,1,General Sargas Ruk
+G系敵人掉落,保溫服,0.1012,1,1,Manic Bombard
+G系敵人掉落,冷面狂怒,0.0017,1,1,Powerfist
+G系敵人掉落,天啟異象,0.0034,1,1,Grineer Manic
+G系敵人掉落,守護光罩,0.0002,1,1,Kuva Bombard
+G系敵人掉落,惡毒猛禽,0.0003,1,1,Powerfist
+G系敵人掉落,撕裂鶴擊,0.0017,1,1,Napalm
+G系敵人掉落,火焰防護,0.0076,1,1,Flameblade
+G系敵人掉落,碎裂衝擊,0.0057,1,1,Drekar Butcher
+G系敵人掉落,秋風落葉,0.0003,1,1,Arid Butcher
+G系敵人掉落,積穢驍龍,0.0003,1,1,Scorpion
+G系敵人掉落,至尊浪人,0.0020,1,1,Kuva Heavy Gunner
+G系敵人掉落,衝擊干擾,0.0057,1,1,Trooper
+G系敵人掉落,避雷針,0.0759,1,1,Ghoul Expired
+G系敵人掉落,鋸齒彈鏈,0.0228,1,1,Grineer Manic
+G系敵人掉落,隔熱,0.0076,1,1,Napalm
+C系敵人掉落,微光利爪,0.0002,1,1,Leech Osprey
+C系敵人掉落,母神悲歌,0.0100,1,1,Ryoku
+C系敵人掉落,沉沒之爪,0.0017,1,1,Orm Numon
+C系敵人掉落,狡狐詐面,0.0100,1,1,Ryoku
+C系敵人掉落,盜賊天賦,0.3872,1,1,The Sergeant
+C系敵人掉落,纏旋風切,0.0001,1,1,Sniper Crewman
+C系敵人掉落,鋸刃,0.0010,1,1,Terra Crewman
+C系敵人掉落,隼目,0.0074,1,1,Terra Attack Drone
+I系敵人掉落,加速充能,0.0022,1,1,Boiler
+I系敵人掉落,取回,0.0050,1,1,Undying Flyer
+I系敵人掉落,天啟異象,0.0003,1,1,Undying Flyer
+I系敵人掉落,易爆即返,0.0033,1,1,Deimos Saxum
+I系敵人掉落,易爆反彈,0.0002,1,1,Deimos Saxum
+I系敵人掉落,火焰防護,0.0076,1,1,Ancient Healer
+I系敵人掉落,破裂,0.0228,1,1,Electric Crawler
+I系敵人掉落,積穢驍龍,0.0002,1,1,Deimos Saxum
+I系敵人掉落,連牙追襲,0.0033,1,1,Void Shade
+I系敵人掉落,重生,0.0057,1,1,Charger
+I系敵人掉落,震撼衝拳,0.0003,1,1,Leaper
+I系敵人掉落,鷹眼,0.0022,1,1,Crawler
+S系敵人掉落,復仇亡靈,0.0113,1,1,Aerolyst
+S系敵人掉落,戰爭之劍 刀刃,0.0050,1,1,Aerolyst
+S系敵人掉落,戰爭之劍 握柄,0.0050,1,1,Aerolyst
+S系敵人掉落,纏旋風切,0.0113,1,1,Aerolyst
+墮落敵人掉落,入侵者,0.0228,1,1,Corrupted Bombard
+墮落敵人掉落,多流抽擊,0.0002,1,1,Corrupted Bombard
+墮落敵人掉落,彈藥儲轉箱,0.0114,1,1,Corrupted Lancer
+墮落敵人掉落,縱橫雙子,0.0066,1,1,Corrupted Moa
+墮落敵人掉落,致命誘惑,0.0076,1,1,Corrupted Moa
+墮落敵人掉落,血色萬柳,0.0003,1,1,Corrupted Moa
+墮落敵人掉落,過熱射擊,0.0003,1,1,Corrupted Crewman
+並合體敵人掉落,反重力陣列,0.0100,1,1,Amalgam Phase Moa
+並合體敵人掉落,庫娃的優雅,0.0100,1,1,Amalgam Phase Moa
+並合體敵人掉落,氣息療癒,0.0100,1,1,Amalgam Phase Moa
+並合體敵人掉落,狂風猛踢,0.0100,1,1,Amalgam Phase Moa
+並合體敵人掉落,空飛 俯瞰,0.0086,1,1,Amalgam Phase Moa
+並合體敵人掉落,空飛 邊際,0.0543,1,1,Amalgam Phase Moa
+並合體敵人掉落,質子 吸附,0.0022,1,1,Amalgam Phase Moa
+並合體敵人掉落,質子 噴射,0.0086,1,1,Amalgam Phase Moa
+並合體敵人掉落,質子 脈衝,0.0327,1,1,Amalgam Phase Moa
+並合體敵人掉落,躍動 信號,0.0327,1,1,Amalgam Phase Moa
+並合體敵人掉落,躍動 衝擊,0.0086,1,1,Amalgam Phase Moa
+並合體敵人掉落,躍動 設局,0.0022,1,1,Amalgam Phase Moa
+赤毒敵人掉落,靈樞 刀刃,0.0500,1,1,Kuva Guardian
+赤毒敵人掉落,靈樞 圓盤,0.0500,1,1,Kuva Jester
+Archwing敵人掉落,加力燃燒,,1,1,
+Archwing敵人掉落,填彈加速,0.0028,1,1,Vena
+Archwing敵人掉落,寒流來襲,,1,1,
+Archwing敵人掉落,能量力場,,1,1,
+Archwing敵人掉落,能量擴散,0.0147,1,1,Vapos Aquila
+Archwing敵人掉落,超越推進,0.0040,1,1,Locust Drone
+Archwing敵人掉落,輔助動力,0.0028,1,1,Gyre Raider
+九重天敵人掉落,虛空黑洞,0.0300,1,1,Elite Exo Cutter
+九重天敵人掉落,超越推進,0.0040,1,1,Locust Drone
+九重天G系敵人掉落,Granum 的天敵,0.0300,1,1,Elite Exo Cutter
+九重天G系敵人掉落,三角旗 藍圖,0.0731,1,1,Pyr Captain
+九重天G系敵人掉落,入侵停滯,0.0095,1,1,Exo Outrider
+九重天G系敵人掉落,反制對策,0.1138,1,1,Kosma Outrider
+九重天G系敵人掉落,堅毅戰陣,0.0095,1,1,Exo Outrider
+九重天G系敵人掉落,封鎖脈衝,0.0025,1,1,Elite Gyre Flak
+九重天G系敵人掉落,弩砲測距,0.0010,1,1,Gyre Supressor
+九重天G系敵人掉落,戰鬥崗位,0.0095,1,1,Exo Outrider
+九重天G系敵人掉落,戰鬥鍛造,0.0095,1,1,Exo Outrider
+九重天G系敵人掉落,火砲速度,0.0020,1,1,Exo Outrider
+九重天G系敵人掉落,砲塔速度,0.0020,1,1,Exo Outrider
+九重天G系敵人掉落,砲彈旋渦,0.0555,1,1,Elite Exo Taktis
+九重天G系敵人掉落,突擊戰陣,0.0277,1,1,Elite Gyre Flak
+九重天G系敵人掉落,粒子撞擊,0.0021,1,1,Elite Exo Flak
+九重天G系敵人掉落,繫鏈,0.0095,1,1,Exo Outrider
+九重天G系敵人掉落,聚結編隊,0.0095,1,1,Exo Outrider
+九重天G系敵人掉落,蛆蟲的苦難,0.0300,1,1,Elite Exo Cutter
+九重天G系敵人掉落,連發爆破,0.0518,1,1,Elite Exo Flak
+九重天G系敵人掉落,鎮壓者 藍圖,0.0731,1,1,Pyr Captain
+九重天G系敵人掉落,鐵鎧戰陣,0.0151,1,1,Elite Kosma Taktis
+九重天C系敵人掉落,反制對策,0.1077,1,1,Vorac Gox
+九重天C系敵人掉落,封鎖脈衝,0.0021,1,1,Elite Vorac Basilisk
+九重天C系敵人掉落,砲彈旋渦,0.0227,1,1,Elite Vorac Basilisk
+九重天C系敵人掉落,繫鏈,0.0083,1,1,Orm Gox
+九重天C系敵人掉落,連發爆破,0.0533,1,1,Corpus Ramsled
+火衛二敵人掉落,嗜肉者 巨顎,0.0759,1,1,Infested Oni
+火衛二敵人掉落,嗜肉者 甲殼,0.0221,1,1,Infested Oni
+火衛二敵人掉落,嗜肉者 螫刺,0.0020,1,1,Infested Oni
+火衛二敵人掉落,岩者 唾沫,0.0020,1,1,Deimos Saxum
+火衛二敵人掉落,岩者 甲殼,0.0221,1,1,Deimos Saxum
+火衛二敵人掉落,岩者 胸廓,0.0759,1,1,Deimos Saxum
+火衛二庫娃掉落,侵略領土,0.0611,1,1,Kavat
+火衛二庫娃掉落,恐懼感應,0.0611,1,1,Kavat
+火衛二庫娃掉落,猛撲,0.0611,1,1,Kavat
+火衛二庫娃掉落,貓眼,0.0083,1,1,Kavat
+火衛二庫娃掉落,頑皮,0.0083,1,1,Kavat
+木星敵人掉落,空飛 俯瞰,0.0086,1,1,Amalgam Moa
+木星敵人掉落,空飛 邊際,0.0543,1,1,Amalgam Moa
+木星敵人掉落,質子 吸附,0.0022,1,1,Amalgam Moa
+木星敵人掉落,質子 噴射,0.0086,1,1,Amalgam Moa
+木星敵人掉落,質子 脈衝,0.0327,1,1,Amalgam Moa
+木星敵人掉落,躍動 信號,0.0327,1,1,Amalgam Moa
+木星敵人掉落,躍動 衝擊,0.0086,1,1,Amalgam Moa
+木星敵人掉落,躍動 設局,0.0022,1,1,Amalgam Moa
+札里曼敵人掉落,狂風破曉,0.0022,1,1,Kuva Trokarian
+佩麗塔敵人掉落,腐蝕侵毀,0.0086,1,1,Sump Captor
+佩麗塔敵人掉落,腐蝕嗜血,0.0086,1,1,Sump Captor
+佩麗塔敵人掉落,腐蝕彈鼓,0.0086,1,1,Sump Captor
+佩麗塔敵人掉落,腐蝕機緣,0.0086,1,1,Sump Captor
+佩麗塔敵人掉落,腐蝕誘發,0.0086,1,1,Sump Captor
+佩麗塔敵人掉落,腐蝕跨度,0.0086,1,1,Sump Captor
+佩麗塔敵人掉落,腐蝕酷烈,0.0086,1,1,Sump Captor
+揚升 敵人掉落,半自動手槍砲轟,0.0043,1,1,Juno Sapper Moa
+揚升 敵人掉落,半自動步槍砲轟,0.0043,1,1,Juno Sapper Moa
+揚升 敵人掉落,半自動霰彈槍砲轟,0.0043,1,1,Juno Sapper Moa
+揚升 敵人掉落,手槍元素士,0.0043,1,1,Juno Sapper Moa
+揚升 敵人掉落,步槍元素士,0.0043,1,1,Juno Sapper Moa
+揚升 敵人掉落,近戰元素士,0.0043,1,1,Juno Sapper Moa
+揚升 敵人掉落,霰彈元素士,0.0043,1,1,Juno Sapper Moa
+指數場敵人掉落,動力回彈,0.0125,1,1,Azoth
+指數場敵人掉落,寵物治療套件,0.0125,1,1,Azoth
+指數場敵人掉落,熱磁彈藥,0.0125,1,1,Azoth
+指數場敵人掉落,痛苦閾值,0.0125,1,1,Azoth
+指數場敵人掉落,繫繩榴彈,0.0125,1,1,Azoth
+指數場敵人掉落,護盾充能,0.0125,1,1,Azoth
+指數場敵人掉落,通量射線超載,0.0125,1,1,Azoth
+指數場敵人掉落,靜電釋放,0.0125,1,1,Azoth
+科腐者敵人掉落,免疫護罩,0.0114,1,1,Techrot Scaart
+科腐者敵人掉落,即時保護,0.0114,1,1,Techrot Scaart
+科腐者敵人掉落,威脅攔截,0.0066,1,1,Techrot Scaart
+科腐者敵人掉落,快速糾正,0.0011,1,1,Techrot Babau
+科腐者敵人掉落,手槍敏銳,0.0013,1,1,Techrot Skuzzi
+科腐者敵人掉落,極限保護,0.0011,1,1,Techrot Babau
+科腐者敵人掉落,磁力掃射,0.0011,1,1,Techrot Babau
+科腐者敵人掉落,磁力爪子,0.0013,1,1,Techrot Galliflex
+科腐者敵人掉落,磁化核心,0.0011,1,1,Techrot Babau
+科腐者敵人掉落,磁性載量,0.0013,1,1,Techrot Galliflex
+科腐者敵人掉落,磁擊瘀疤,0.0013,1,1,Techrot Skuzzi
+科腐者敵人掉落,磁氣猛攻,0.0013,1,1,Techrot Galliflex
+科腐者敵人掉落,磁轉循環,0.0011,1,1,Techrot Babau
+清剿隊敵人掉落,主要敏銳,0.0019,1,1,Scaldra Dedicant
+清剿隊敵人掉落,信賴情誼,0.0047,1,1,Scaldra Jaeger
+清剿隊敵人掉落,冷酷交火,0.0010,1,1,Scaldra Dedicant
+清剿隊敵人掉落,召喚師盛怒,0.0091,1,1,Scaldra Eradicator
+清剿隊敵人掉落,幽魅 膛線,0.0010,1,1,Scaldra Dedicant
+清剿隊敵人掉落,手槍敏銳,0.0009,1,1,Scaldra Eradicator
+清剿隊敵人掉落,氡氣爪子,0.0010,1,1,Scaldra Jaeger
+恐鳥敵人掉落,自爆,0.0003,1,1,Fusion Moa
+競技場敵人,寂靜炮組,0.0917,1,1,Executioner Dhurnam
+Tau星S系敵人掉落,Sentient 訓練,0.0016,1,1,Drowner Soldato
+Tau星S系敵人掉落,元素聚焦,0.0016,1,1,Drowner Soldato
+Tau星S系敵人掉落,再生生命力,0.0016,1,1,Drowner Soldato
+Tau星S系敵人掉落,定點吸引,0.0005,1,1,Drowner Aerofolis
+Tau星S系敵人掉落,引爆注射器,0.0066,1,1,Drowner Soldato
+Tau星S系敵人掉落,感智刀鋒,0.0016,1,1,Drowner Aerofolis
+Tau星S系敵人掉落,感智射擊,0.0016,1,1,Drowner Raknolyst
+Tau星S系敵人掉落,感智彈丸,0.0016,1,1,Drowner Aerofolis
+Tau星S系敵人掉落,感智彈頭,0.0016,1,1,Drowner Clotholyst
+Tau星S系敵人掉落,感智打擊,0.0016,1,1,Drowner Clotholyst
+Tau星S系敵人掉落,感智槍管,0.0016,1,1,Drowner Raknolyst
+Tau星S系敵人掉落,感智爪子,0.0005,1,1,Drowner Clotholyst
+Tau星S系敵人掉落,最終慈悲,0.0005,1,1,Drowner Clotholyst
+Tau星S系敵人掉落,死亡使者,0.0005,1,1,Drowner Raknolyst
+Tau星S系敵人掉落,神準射擊,0.0005,1,1,Drowner Raknolyst
+Tau星S系敵人掉落,精華虹吸,0.0066,1,1,Drowner Soldato
+Tau星S系敵人掉落,趁虛而入,0.0005,1,1,Drowner Clotholyst
+Tau星S系敵人掉落,過度殺戮,0.0005,1,1,Drowner Aerofolis
+Tau星S系敵人掉落,閃避恢復,0.0016,1,1,Drowner Soldato
+Tau星S系敵人掉落,集中火力,0.0005,1,1,Drowner Clotholyst
+爪喀掉落,保護,0.0001,1,1,Drahk
+爪喀掉落,兇惡終結,0.0001,1,1,Drahk
+爪喀掉落,取回,,1,1,
+爪喀掉落,咬碎,0.0001,1,1,Drahk
+爪喀掉落,嚎聲,0.0001,1,1,Drahk
+爪喀掉落,庇護,0.0011,1,1,Drahk
+爪喀掉落,忠實搭檔,0.0076,1,1,Drahk
+爪喀掉落,急速偏斜,0.0011,1,1,Drahk
+爪喀掉落,挖掘,0.0001,1,1,Drahk
+爪喀掉落,捶擊,0.0011,1,1,Drahk
+爪喀掉落,狩獵,0.0001,1,1,Drahk
+爪喀掉落,蒐集,0.0076,1,1,Drahk
+爪喀掉落,連動 生命力,0.0011,1,1,Drahk
+爪喀掉落,連動 纖維,0.0011,1,1,Drahk
+爪喀掉落,連動 蓄能,0.0011,1,1,Drahk
+爪喀掉落,釋放,0.0001,1,1,Drahk
+爪喀掉落,野蠻壓制,0.0001,1,1,Drahk
+爪喀掉落,隱密追蹤,0.0001,1,1,Drahk
+爪喀掉落,領袖,0.0076,1,1,Drahk
+鬣貓掉落,反射,0.0083,1,1,Hyekka
+鬣貓掉落,招福,0.0083,1,1,Hyekka
+鬣貓掉落,揮擊,0.0917,1,1,Hyekka
+鬣貓掉落,磨鋒之爪,0.0917,1,1,Hyekka
+蛛行機掉落,大使 槍托,0.0500,1,1,Narmer Raknoid
+蛛行機掉落,大使 槍機,0.0500,1,1,Narmer Raknoid
+蛛行機掉落,大使 槍管,0.0500,1,1,Narmer Raknoid
+蛛行機掉落,慧黠斬剃,0.0097,1,1,Coolant Raknoid
+無人機掉落,修補套件,,1,1,
+Orokin無人機掉落,冷卻液外泄,0.0002,1,1,Orokin Drone
+Orokin無人機掉落,守護者,0.0076,1,1,Orokin Drone
+Orokin無人機掉落,消音器,0.0076,1,1,Orokin Drone
+Orokin無人機掉落,過熱射擊,0.0002,1,1,Orokin Drone
+共生使掉落,舍杜 槍把,0.0100,1,1,Symbilyst
+共生使掉落,舍杜 槍機,0.0100,1,1,Symbilyst
+共生使掉落,舍杜 槍管,0.0100,1,1,Symbilyst
+共生使掉落,舍杜 機架,0.0100,1,1,Symbilyst
+屍鬼掉落,割裂羽翼,0.0051,1,1,Ghoul Auger Alpha
+屍鬼掉落,屠夫縱宴,0.0010,1,1,Ghoul Rictus
+喃喃者掉落,加速核種,0.0006,1,1,Rogue Culverin
+喃喃者掉落,原子輻塵,0.0006,1,1,Rogue Arcocanid
+喃喃者掉落,寒顫觸染,0.0061,1,1,The Fragmented Suzerain
+喃喃者掉落,封鎖突破,0.0025,1,1,Lumbering Fragment
+喃喃者掉落,毀滅喃喃者,0.0019,1,1,Lumbering Fragment
+喃喃者掉落,淨化喃喃者,0.0061,1,1,The Hollow Vein
+喃喃者掉落,滅亡喃喃者,0.0061,1,1,The Anatomizer
+喃喃者掉落,精準 聚精會神,0.0061,1,1,The Fragmented Suzerain
+喃喃者掉落,聚焦氡氣,0.0006,1,1,Rogue Arcocanid
+喃喃者掉落,能量連結,0.0100,1,1,Rogue Voidrig
+喃喃者掉落,輻射裝填,0.0100,1,1,Rogue Voidrig
+喃喃者掉落,關鍵熔毀,0.0025,1,1,Lumbering Fragment
+喃喃者掉落,驅逐喃喃者,0.0061,1,1,The Severed Warden
+Tau星小小黑掉落,投資賦能,0.2000,1,21,Hokra-Zef
+Tau星小小黑掉落,次要圓盾,0.2000,1,21,Hokra-Zef
+Tau星小小黑掉落,熱力學賦能,0.2000,1,21,Hokra-Zef
+Tau星小小黑掉落,障礙賦能,0.2000,1,21,Hokra-Zef
+Tau星小小黑掉落,魔導相位,0.2000,1,21,Hokra-Zef
+小小黑掉落,主要嫻熟,0.1667,1,21,Angst
+小小黑掉落,主要摘首,0.1667,1,21,Angst
+小小黑掉落,主要無情,0.1667,1,21,Angst
+小小黑掉落,次要嫻熟,0.1667,1,21,Angst
+小小黑掉落,次要摘首,0.1667,1,21,Angst
+小小黑掉落,次要無情,0.1667,1,21,Angst
+鋼鐵Vor水星掉落,主要阻擾,0.125,1,21,Captain Vor
+鋼鐵Vor水星掉落,動力高漲賦能,0.125,1,21,Captain Vor
+鋼鐵Vor水星掉落,堅決賦能,0.125,1,21,Captain Vor
+鋼鐵Vor水星掉落,庇祐賦能,0.125,1,21,Captain Vor
+鋼鐵Vor水星掉落,次要遽湧,0.125,1,21,Captain Vor
+鋼鐵Vor水星掉落,近戰旋渦,0.125,1,21,Captain Vor
+鋼鐵Vor水星掉落,連貫閃焰,0.125,1,21,Captain Vor
+鋼鐵Vor水星掉落,電池賦能,0.125,1,21,Captain Vor
+剝削者圓蛛掉落,12 號甲板場景,,1,1,
+剝削者圓蛛掉落,弱點專精,0.0451,1,1,Exploiter Orb
+剝削者圓蛛掉落,手槍精通,0.3872,1,1,Exploiter Orb
+剝削者圓蛛掉落,消音,0.3872,1,1,Exploiter Orb
+剝削者圓蛛掉落,深層冷凍,0.0451,1,1,Exploiter Orb
+剝削者圓蛛掉落,火焰裝填,0.0451,1,1,Exploiter Orb
+剝削者圓蛛掉落,病原彈頭,0.0451,1,1,Exploiter Orb
+剝削者圓蛛掉落,痙攣,0.0451,1,1,Exploiter Orb
+土星六號之狼,惡狼戰鎚 藍圖,0.2500,1,1,Wolf Of Saturn Six
+土星六號之狼,惡狼戰鎚握柄,0.2500,1,1,Wolf Of Saturn Six
+土星六號之狼,惡狼戰鎚鎚頭,0.2500,1,1,Wolf Of Saturn Six
+土星六號之狼,惡狼戰鎚馬達,0.2500,1,1,Wolf Of Saturn Six
+夜靈兆力使,偏折賦能,0.0602,1,21,Eidolon Teralyst (Capture)
+夜靈兆力使,全面接觸,0.0833,1,1,Eidolon Teralyst
+夜靈兆力使,冰冷賦能,0.1495,1,21,Eidolon Teralyst
+夜靈兆力使,動量賦能,0.1495,1,21,Eidolon Teralyst
+夜靈兆力使,勝利賦能,0.0602,1,21,Eidolon Teralyst (Capture)
+夜靈兆力使,強力猛擊,0.0833,1,1,Eidolon Teralyst
+夜靈兆力使,復原賦能,0.0602,1,21,Eidolon Teralyst (Capture)
+夜靈兆力使,抗毒賦能,0.0678,1,21,Eidolon Teralyst
+夜靈兆力使,極限速度,0.2222,1,1,Eidolon Teralyst
+夜靈兆力使,消磁賦能,0.1495,1,21,Eidolon Teralyst
+夜靈兆力使,溫暖賦能,0.1495,1,21,Eidolon Teralyst
+夜靈兆力使,節奏賦能,0.1850,1,21,Eidolon Teralyst
+夜靈兆力使,結果賦能,0.1495,1,21,Eidolon Teralyst
+夜靈兆力使,致命動量,0.2222,1,1,Eidolon Teralyst
+夜靈兆力使,致死加速,0.2222,1,1,Eidolon Teralyst
+夜靈兆力使,衝擊巨力,0.0833,1,1,Eidolon Teralyst
+夜靈兆力使,連續衝擊,0.0833,1,1,Eidolon Teralyst
+夜靈水力使,優雅賦能,0.0500,1,21,Eidolon Hydrolyst (Capture)
+夜靈水力使,充沛賦能,0.0500,1,21,Eidolon Hydrolyst (Capture)
+夜靈水力使,壁壘賦能,0.0500,1,21,Eidolon Hydrolyst (Capture)
+夜靈水力使,尖牙連射,0.0833,1,1,Eidolon Hydrolyst
+夜靈水力使,復仇者賦能,0.1170,1,21,Eidolon Hydrolyst
+夜靈水力使,憤怒賦能,0.1376,1,21,Eidolon Hydrolyst
+夜靈水力使,掃蕩鋸齒,0.0833,1,1,Eidolon Hydrolyst
+夜靈水力使,敗興虐殺,0.0833,1,1,Eidolon Hydrolyst
+夜靈水力使,狂怒賦能,0.1376,1,21,Eidolon Hydrolyst
+夜靈水力使,神槍手,0.2222,1,1,Eidolon Hydrolyst
+夜靈水力使,致殘槍彈,0.0833,1,1,Eidolon Hydrolyst
+夜靈水力使,蜘蛛賦能,0.1376,1,21,Eidolon Hydrolyst
+夜靈水力使,詭計賦能,0.2478,1,21,Eidolon Hydrolyst
+夜靈水力使,迅速賦能,0.2223,1,21,Eidolon Hydrolyst
+夜靈水力使,霰彈彈幕,0.2222,1,1,Eidolon Hydrolyst
+夜靈水力使,靈敏扳機,0.2222,1,1,Eidolon Hydrolyst
+夜靈巨力使,保衛者賦能,0.1568,1,21,Eidolon Gantulyst
+夜靈巨力使,加速賦能,0.1020,1,21,Eidolon Gantulyst
+夜靈巨力使,幻象賦能,0.1020,1,21,Eidolon Gantulyst
+夜靈巨力使,恆久折磨,0.3221,1,1,Eidolon Gantulyst
+夜靈巨力使,槍膛,0.0084,1,1,Eidolon Gantulyst
+夜靈巨力使,永恆苦痛,0.3221,1,1,Eidolon Gantulyst
+夜靈巨力使,無盡苦難,0.3221,1,1,Eidolon Gantulyst
+夜靈巨力使,爆發賦能,0.1020,1,21,Eidolon Gantulyst
+夜靈巨力使,生機賦能,0.0529,1,21,Eidolon Gantulyst (Capture)
+夜靈巨力使,破裂填裝,0.0084,1,1,Eidolon Gantulyst
+夜靈巨力使,神盾賦能,0.0529,1,21,Eidolon Gantulyst (Capture)
+夜靈巨力使,穿甲口徑,0.0084,1,1,Eidolon Gantulyst
+夜靈巨力使,精確賦能,0.0702,1,21,Eidolon Gantulyst
+夜靈巨力使,螺鑽打擊,0.0084,1,1,Eidolon Gantulyst
+夜靈巨力使,覺醒賦能,0.1825,1,21,Eidolon Gantulyst
+夜靈巨力使,通牒賦能,0.0529,1,21,Eidolon Gantulyst (Capture)
+夜靈巨力使,速攻賦能,0.1825,1,21,Eidolon Gantulyst
+夜靈巨力使,靈敏賦能,0.1020,1,21,Eidolon Gantulyst
+蘭花魅影,團結一致,0.2982,1,1,Orphid Specter
+蘭花魅影,快速休整,0.3860,1,1,Orphid Specter
+蘭花魅影,深淵之火,0.2105,1,1,Orphid Specter
+蘭花魅影,雙蛇牙突,0.1053,1,1,Orphid Specter
+精靈之王魅影,強化刀鋒,0.0606,1,1,Feyarch Specter
+精靈之王魅影,日正當中,0.0606,1,1,Feyarch Specter
+精靈之王魅影,最終先驅,0.3636,1,1,Feyarch Specter
+精靈之王魅影,霰彈槍增幅,0.5152,1,1,Feyarch Specter
+無賴魅影,成長之力,0.0606,1,1,Knave Specter
+無賴魅影,手槍增幅,0.5152,1,1,Knave Specter
+無賴魅影,無明制裁,0.3636,1,1,Knave Specter
+無賴魅影,赤紅狂舞,0.0606,1,1,Knave Specter
+墮落的Vor,毒素彈幕,0.2500,1,1,Corrupted Vor
+墮落的Vor,瘟疫手槍,0.2500,1,1,Corrupted Vor
+墮落的Vor,致命火力,0.2500,1,1,Corrupted Vor
+墮落的Vor,致病禍害,0.2500,1,1,Corrupted Vor
+Kela De Thaym,哈庫那瞄具,0.1111,1,1,Kela De Thaym
+Kela De Thaym,夜巡燃燒彈,0.1111,1,1,Kela De Thaym
+Kela De Thaym,巨人促進劑,0.1111,1,1,Kela De Thaym
+Kela De Thaym,火神閃擊,0.1111,1,1,Kela De Thaym
+Kela De Thaym,獵人骨鋸,0.1111,1,1,Kela De Thaym
+Kela De Thaym,裂縫打擊,0.1111,1,1,Kela De Thaym
+Kela De Thaym,酸性彈藥,0.1111,1,1,Kela De Thaym
+Kela De Thaym,醫療射線,0.1111,1,1,Kela De Thaym
+Kela De Thaym,電磁防護,0.1111,1,1,Kela De Thaym
+雷凡魔像,彈跳,0.3794,1,1,Lephantis
+雷凡魔像,快速收回,0.3794,1,1,Lephantis
+雷凡魔像,打撈掃描器,0.2211,1,1,Lephantis
+雷凡魔像,穩定,0.0201,1,1,Lephantis
+鬣狗掉落,冰凍雙顎,0.0006,1,1,Gyre Hyena
+鬣狗掉落,劇毒之牙,0.0006,1,1,Gyre Hyena
+鬣狗掉落,取回,0.0328,1,1,Gyre Hyena
+鬣狗掉落,戲法增幅,0.2323,1,1,Hyena Ng
+鬣狗掉落,打帶跑,0.0677,1,1,Hyena Ng
+鬣狗掉落,斬鐵,0.2323,1,1,Hyena Ng
+鬣狗掉落,火焰腺體,0.0006,1,1,Gyre Hyena
+鬣狗掉落,盜賊大師,0.0006,1,1,Gyre Hyena
+鬣狗掉落,電擊項圈,0.0006,1,1,Gyre Hyena
+Zenuka,Scimitar 飛航系統 藍圖,0.1765,1,1,Zanuka Hunter
+Stalker,Scimitar 引擎 藍圖,0.0587,1,1,Stalker
+三霸,Scimitar 機身 藍圖,0.1250,1,1,Vem Tabook
+破壞巨人戰艦,低溫外殼,0.0500,1,1,Fomorian Sabotage
+破壞巨人戰艦,傳染性注射,0.0500,1,1,Fomorian Sabotage
+破壞巨人戰艦,冷凍包覆,0.0500,1,1,Fomorian Sabotage
+破壞巨人戰艦,凱旋將軍 破壞者 槍機,0.1000,1,1,Fomorian Sabotage
+破壞巨人戰艦,凱旋將軍 破壞者 槍管,0.1000,1,1,Fomorian Sabotage
+破壞巨人戰艦,凱旋將軍 破壞者 藍圖,0.1000,1,1,Fomorian Sabotage
+破壞巨人戰艦,帶電子彈,0.0500,1,1,Fomorian Sabotage
+破壞巨人戰艦,毒染套管,0.0500,1,1,Fomorian Sabotage
+破壞巨人戰艦,離子注入,0.0500,1,1,Fomorian Sabotage
+利刃豺狼艦隊,槍膛,0.0553,1,1,Razorback
+利刃豺狼艦隊,熔岩彈膛,0.0101,1,1,Razorback
+利刃豺狼艦隊,熾燃鋼鐵,0.0101,1,1,Razorback
+利刃豺狼艦隊,破裂填裝,0.0553,1,1,Razorback
+利刃豺狼艦隊,穿甲口徑,0.0553,1,1,Razorback
+利刃豺狼艦隊,蛇髮女妖 亡魂 槍托,0.1897,1,1,Razorback
+利刃豺狼艦隊,蛇髮女妖 亡魂 槍機,0.1897,1,1,Razorback
+利刃豺狼艦隊,蛇髮女妖 亡魂 槍管,0.1897,1,1,Razorback
+利刃豺狼艦隊,蛇髮女妖 亡魂 藍圖,0.1897,1,1,Razorback
+利刃豺狼艦隊,螺鑽打擊,0.0553,1,1,Razorback
+地球平原重擊者,動力轉移,0.0188,1,1,Tusk Thumper Doma
+地球平原重擊者,私法 侵犯,0.0188,1,1,Tusk Thumper
+地球平原重擊者,私法 補給,0.0188,1,1,Tusk Thumper
+地球平原重擊者,簧壓刀刃,0.0188,1,1,Tusk Thumper Doma
+地球平原重擊者,螫刺狂棘,0.0188,1,1,Tusk Thumper
+地球平原重擊者,角鬥士 箝制,0.0188,1,1,Tusk Thumper
+地球平原重擊者,角鬥士 靈巧,0.0188,1,1,Tusk Thumper
+地球平原重擊者,鎖定目標,0.0188,1,1,Tusk Thumper
+地球平原重擊者,預言 探求,0.0188,1,1,Tusk Thumper
+地球平原重擊者,預言 神密,0.0188,1,1,Tusk Thumper
+C系玄骸,伐嚇穩椎 藍圖,0.0833,1,1,
+C系玄骸,刻菈腳架 藍圖,0.0833,1,1,
+C系玄骸,婉慈穩椎 藍圖,0.0833,1,1,
+C系玄骸,朵瑪犬首 藍圖,0.0833,1,1,
+C系玄骸,烏迦腳架 藍圖,0.0833,1,1,
+C系玄骸,興達穩椎,0.0833,1,1,
+C系玄骸,艾蕾核心 藍圖,0.0833,1,1,
+C系玄骸,萊優核心 藍圖,0.0833,1,1,
+C系玄骸,諸柏腳架 藍圖,0.0833,1,1,
+C系玄骸,赫克犬首 藍圖,0.0833,1,1,
+C系玄骸,迦姆核心 藍圖,0.0833,1,1,
+C系玄骸,陪臚犬首 藍圖,0.0833,1,1,
+I系玄骸掉落,技改細胞勾瘩體巨蛋,,1,1,
