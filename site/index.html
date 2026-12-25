@@ -254,7 +254,7 @@ html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
   <div class="gl cv"><div class="gh" data-t="影片封面">影片封面</div>
    <canvas id="cvpv" width="1280" height="720"></canvas>
    <div class="cvr"><span class="cvl" data-t="預覽">預覽</span><button id="cvr169" data-t="16:9">16:9</button><button id="cvr43" data-t="4:3">4:3</button></div>
-   <input type="text" id="cvhook" maxlength="24" data-tp="關鍵字（選填，會放在日期上方）" placeholder="關鍵字（選填，會放在日期上方）">
+   <input type="text" id="cvhook" maxlength="90" data-tp="關鍵字（選填，會放在日期上方）" placeholder="關鍵字（選填，會放在日期上方）">
    <div class="cvc"><span class="cvl" data-t="關鍵字顏色">關鍵字顏色</span><div id="cvsw"></div>
     <input type="color" id="cvcol" data-ti="自訂顏色">
     <button id="cveye" data-ti="吸色（點選畫面上的任何顏色）"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 1-8 8-4 1 1-4 8-8z"/><path d="M13 5l6 6"/><path d="M5 19l-1 1"/></svg></button></div>
@@ -271,7 +271,7 @@ html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-10 r30';
+const VER='2026-12-25 r31';
 let Z=1;
 function hintFit(){const h=document.getElementById('hint');if(!h)return;h.style.display='';if(h.textContent&&h.clientWidth<120)h.style.display='none'}
 function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const s=Math.min(innerWidth/1920,innerHeight/1080)*Z;stage.style.transform=`scale(${s})`;stage.style.width=(innerWidth/s)+'px';stage.style.height=(innerHeight/s)+'px';stage.style.left='0px';stage.style.top='0px';hintFit();if(typeof fitIntro==='function')fitIntro()}
@@ -511,7 +511,18 @@ async function makeCover(W,H,hook,hcol){
   let y=0;lines.forEach(l=>{y+=l.mt;l.y=y;y+=l.h});
   const dvY=y+24;y=dvY+dvH+22;
   const extra=[];
-  if(hook){const hc=hcol||'#52d6ea',hm=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hc),hg=hm?'rgba('+parseInt(hm[1],16)+','+parseInt(hm[2],16)+','+parseInt(hm[3],16)+',.45)':'rgba(82,214,234,.45)';extra.push({t:hook,size:46,ls:.04,w:700,col:hc,gl:hg,gb:14,y:y,h:56});y+=62}
+  /* 關鍵字：放得下就一行 46px；太長先略縮，再不行就斷成兩行（優先斷在標點或空格）並縮到放得下 */
+  if(hook){const hc=hcol||'#52d6ea',hm=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hc),hg=hm?'rgba('+parseInt(hm[1],16)+','+parseInt(hm[2],16)+','+parseInt(hm[3],16)+',.45)':'rgba(82,214,234,.45)';
+    const hw=(t,z)=>wm(t,z,.04,700),HM=W-56-((W-LW-GAP-tw)/2+LW+GAP);let hs=46,hl=[hook];
+    while(hs>38&&hw(hook,hs)>HM)hs-=2;
+    if(hw(hook,hs)>HM){
+      const cut=[];for(let i=1;i<hook.length;i++){const p=hook[i-1],n=hook[i];
+        if(/[\s｜|，、。；：！？,;:!?\/·・&+＋]/.test(p)&&!/[\s｜|，、。；：！？,;:!?\/)）]/.test(n))cut.push([i,/\s/.test(p)&&!/[｜|，、。；：！？,;:!?\/·・&+＋]\s*$/.test(hook.slice(0,i))?1:0]);
+        else if(/[\u3400-\u9fff]/.test(p)&&/[\u3400-\u9fffA-Za-z0-9]/.test(n)||/[A-Za-z0-9]/.test(p)&&/[\u3400-\u9fff]/.test(n))cut.push([i,2])}
+      let best=null;cut.forEach(([i,pen])=>{const l=[hook.slice(0,i).trim().replace(/\s*[｜|]$/,''),hook.slice(i).trim()];if(!l[0]||!l[1])return;
+        const m=Math.max(hw(l[0],40),hw(l[1],40))*[1,1.25,1.6][pen];if(!best||m<best.m)best={m,l}});
+      if(best)hl=best.l;hs=42;while(hs>18&&Math.max(...hl.map(t=>hw(t,hs)))>HM)hs-=1}
+    hl.forEach((t,i)=>{extra.push({t,size:hs,ls:.04,w:700,col:hc,gl:hg,gb:14,y:y,h:Math.round(hs*1.22)});y+=i<hl.length-1?Math.round(hs*1.25):Math.round(hs*1.35)})}
   extra.push({t:rng,size:34,ls:.04,w:400,col:'#d8e2ea',gl:null,gb:0,y:y,h:42});y+=42;
   const bh=y,total=LW+GAP+tw,x0=(W-total)/2,tx=x0+LW+GAP,ty=(H-bh)/2;
   g.save();g.shadowColor='rgba(212,180,106,.5)';g.shadowBlur=22;g.drawImage(img,x0,(H-LH)/2,LW,LH);g.restore();
