@@ -356,6 +356,24 @@ def page_arcane_like(cx, key, pid, name, ev_bug=False, exchange=True):
     rkd = panes('rkd', '日 價格/每兌換 排行', [(rank_desc(rows, 1, 23, 0), lab, '0等'), (rank_desc(rows, 1, 24, 0), lab, '滿等')]) if exchange else None
     return {'id': pid, 'name': name, 'layout': 'tabs', 'blocks': [main, evb, rk, rkd] if exchange else [main, evb]}
 
+def page_enemy(cx):
+    """敵人掉落：enemies.csv 比儲藏箱多一欄「掉落敵人」(官方英文名)；enemies_sources.csv 決定歸一般或特殊敵人、要不要算期望值。"""
+    p = page_arcane_like(cx, 'enemies', 'enemy', '敵人掉落', exchange=False)
+    main, ev = p['blocks']
+    src = readcsv(os.path.join(cx.M, 'enemies_sources.csv'))
+    kind = {r[0].strip(): r[1].strip() for r in src}
+    want = {r[0].strip() for r in src if r[2].strip()}
+    who = [r[5].strip() for r in readcsv(os.path.join(cx.M, 'enemies.csv')) if r[1].strip()]
+    at = len(base_cols())                       # 抽取機率 的位置；敵人掉落率常小於 0.1%，改用百分比才看得出差別
+    cols = main['cols'][:at] + [col('掉落機率%', None, '掉落'), col('掉落敵人', None, '掉落')] + main['cols'][at + 1:]
+    raw = [numf(r[2]) for r in readcsv(os.path.join(cx.M, 'enemies.csv')) if r[1].strip()]
+    rows = [r[:at] + [rn(c * 100) if isinstance(c, (int, float)) else None, w or None] + r[at + 1:] for r, w, c in zip(main['rows'], who, raw)]
+    blocks = [{'id': i, 'title': k, 'cols': cols, 'rows': [r for r in rows if kind.get(r[0]) == k], 'groupCol': 0, 'find': True}
+              for i, k in (('main', '一般敵人'), ('sp', '特殊敵人'))]
+    ev['rows'] = [r for r in ev['rows'] if r[0] in want]
+    p['blocks'] = blocks + [ev]
+    return p
+
 # ---------------- 豆卡 ----------------
 def page_endo(cx, snap_rows):
     """snap_rows: 最新快照的 rows (順序=匯入分頁順序)。欄位 [slug,zh,en,tags,sell_n,min0_sell,minmax_sell,buy_n,max0_buy,maxmax_buy]"""
