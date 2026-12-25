@@ -39,11 +39,12 @@ nw = P.page_pick(cx, '午夜電波', 'nw', '午夜電波', '電波幣')
 baro = P.page_pick(cx, "Baro Ki'Teer", 'baro', "Baro Ki'Teer", '杜卡德金幣')
 arc = P.page_arcane_like(cx, 'augment', 'arc', '賦能組合包', ev_bug=EV_BUG)
 box = P.page_arcane_like(cx, 'vault', 'box', '儲藏箱', ev_bug=EV_BUG, exchange=False)
+rnd = P.page_arcane_like(cx, 'rounds', 'round', '任務輪次獎勵', exchange=False)
 pg = {'rep': rep, 'endo': endo, 'plain': plain, 'exch': exch, 'arc': arc}
 hl = P.page_highlight(cx, latest['rows'])
 newp = P.page_newitems(cx, latest['rows'])
 primep = P.page_prime(cx, latest['rows'])
-pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, exch, arc, primep, nw, baro]
+pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, rnd, exch, arc, primep, nw, baro]
 # 以 週/日 為單位的分頁：標上 g，網站的「週／日」按鈕就能切換顯示
 for _p, _m in ((endo, {'db': '日', 'ds': '日', 'vd': '日', 'wb': '週', 'ws': '週', 'vw': '週'}), (exch, {'w1': '週', 'w2': '週', 'd1': '日', 'd2': '日'}),
                (plain, {'pr': '週', 'prd': '日', 'raw': '週'}), (arc, {'rk': '週', 'rkd': '日'})):
@@ -103,7 +104,7 @@ def chk(label, names):
     bad = sorted({n for n in names if n and n not in api_names and n not in alias.values() and n not in store.val['sell0']})
     if bad: missing[label] = bad
 chk('reputation.csv', [cx.n(r[0]) for r in P.readcsv(os.path.join(MANUAL, 'reputation.csv')) if r[1].strip()])
-for fn in ('plains', 'exchange', 'augment', 'vault', 'nightwave_baro'):
+for fn in ('plains', 'exchange', 'augment', 'vault', 'rounds', 'nightwave_baro'):
     chk(fn + '.csv', [cx.n(r[1]) for r in P.readcsv(os.path.join(MANUAL, fn + '.csv'))])
 for _pid in ('hl', 'prime', 'nw', 'baro'):      # 作者發布的清單：只檢查最新一份，舊紀錄裡下架的商品不用處理
     for _a in P.read_author_picks(cx, _pid)[:1]: chk(f'picks/{_pid}/{_a["week"]}', _a['names'])
