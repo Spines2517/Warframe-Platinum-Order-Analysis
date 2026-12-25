@@ -93,7 +93,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | Page | Purpose and how to read it |
 |---|---|
 | **Cover** | Shows this week's date range (the start date is editable), the disclaimer and credit. |
-| **This Week's Highlights** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. "Author's picks" shows the items the author picked for the week's video. |
+| **This Week's Highlights** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. "Author's picks" shows what the author picked for the week's video; past weeks can be selected from the menu next to it (also on Prime Resurgence, Nightwave and Baro Ki'Teer). |
 | **New Items** | Items whose first data point is **no more than a week old** (just listed or just got orders); prices are usually unsettled. |
 | **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
 | **Sources** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. |
@@ -266,7 +266,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | 頁面 | 用途與看法 |
 |---|---|
 | **封面** | 顯示本週日期範圍（可改起始日），以及免責聲明與署名。 |
-| **本週重點** | 列出**全部商品**，用「挑選模式」勾選這週想講／想追蹤的商品，再切到「本週清單」只看你挑的，並依你勾選的順序排列。可用「貼上名單」一次貼上一長串商品名（見下）。勾選會保存在瀏覽器。「作者本週重點」可看作者這週影片選了哪些商品。 |
+| **本週重點** | 列出**全部商品**，用「挑選模式」勾選這週想講／想追蹤的商品，再切到「本週清單」只看你挑的，並依你勾選的順序排列。可用「貼上名單」一次貼上一長串商品名（見下）。勾選會保存在瀏覽器。「作者清單」可看作者這週影片選了哪些商品，旁邊的選單可切換到過去幾週（Prime重生、午夜電波、虛空商人也有）。 |
 | **新商品** | 第一筆資料距今**不超過一週**的商品（剛上架或剛有人掛單），價格通常還不穩定。 |
 | **Prime重生** | 入庫、出庫核桃與 Prime 戰甲、武器（含一套與各部件），欄位同新商品，可用「挑選模式」勾出本期要看的，切到「本期清單」只看你挑的。位置在虛空塵與午夜電波之間。 |
 | **概覽** | 把聲望、平原資源、豆卡、兌換、虛空塵等最重要的排行並排放在一頁，一頁看完。 |
@@ -440,7 +440,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | 页面 | 用途与看法 |
 |---|---|
 | **封面** | 显示本周日期范围（可改起始日），以及免责声明与署名。 |
-| **本周重点** | 列出**全部商品**，用「挑选模式」勾选这周想讲／想追踪的商品，再切到「本周清单」只看你挑的，并依你勾选的顺序排列。可用「贴上名单」一次贴上一长串商品名（见下）。勾选会保存在浏览器。「作者本周重点」可看作者这周影片选了哪些商品。 |
+| **本周重点** | 列出**全部商品**，用「挑选模式」勾选这周想讲／想追踪的商品，再切到「本周清单」只看你挑的，并依你勾选的顺序排列。可用「贴上名单」一次贴上一长串商品名（见下）。勾选会保存在浏览器。「作者清单」可看作者这周影片选了哪些商品，旁边的选单可切换到过去几周（Prime重生、午夜电波、虚空商人也有）。 |
 | **新商品** | 第一笔资料距今**不超过一周**的商品（刚上架或刚有人挂单），价格通常还不稳定。 |
 | **Prime重生** | 入库、出库核桃与 Prime 战甲、武器（含一套与各部件），栏位同新商品，可用「挑选模式」勾出本期要看的，切到「本期清单」只看你挑的。位置在荧尘与午夜电波之间。 |
 | **概览** | 把声望、平原资源、豆卡、兑换、荧尘等最重要的排行并排放在一页，一页看完。 |
