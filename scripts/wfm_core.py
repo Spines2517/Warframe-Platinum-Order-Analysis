@@ -90,13 +90,18 @@ class Store:
 
     def weekly(self, name, kind, today):
         """週中位數 = 近 7 天「每天的中位數」再取中位數。
-        先按日期分組，避免某天手動多跑幾輪 (例如一天 6 份快照) 時，那天的權重比只有 1～2 份的日子大。"""
+        先按日期分組，避免某天手動多跑幾輪 (例如一天 6 份快照) 時，那天的權重比只有 1～2 份的日子大。
+        價格與價差：0 代表那次沒人掛單，不是 0 白金。大多數時間有人掛單的商品，只取有掛單的那幾次，價格才不會被 0 拉低；
+        大多數時間沒人掛單的照舊顯示 0，不進排行 (偶爾一張掛單不能代表行情)。掛單總數一律把 0 算進去。"""
         ix = self.idx_window(today); s = self.series(name, kind)
-        by_day = {}
-        for i in ix:
-            if s[i] is not None: by_day.setdefault(self.dates[i], []).append(s[i])
-        xs = [statistics.median(v) for v in by_day.values()]
-        return statistics.median(xs) if xs else None
+        def med(skip0):
+            by_day = {}
+            for i in ix:
+                if s[i] is not None and not (skip0 and s[i] == 0): by_day.setdefault(self.dates[i], []).append(s[i])
+            xs = [statistics.median(v) for v in by_day.values()]
+            return statistics.median(xs) if xs else None
+        m = med(False)
+        return med(True) if m and kind not in ('sell_n', 'buy_n') else m
 
     def latest(self, name, kind):
         s = self.series(name, kind)
