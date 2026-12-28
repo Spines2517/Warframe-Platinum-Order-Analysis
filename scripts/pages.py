@@ -314,6 +314,25 @@ def page_newitems(cx, snap_rows, days=60, default=7):
             cols.append({'l': l, 'g': gk, 'grp': grp})
     return {'id': 'new', 'name': '新商品', 'blocks': [{'id': 'main', 'title': '新商品', 'cols': cols, 'rows': rows, 'groupCol': None, 'age': age, 'ageDefault': default}]}
 
+# ---------------- 快照紀錄（每一次抓到的全部商品，不取中位數、不篩選） ----------------
+def snapshot_files(cx, snaps):
+    """回傳 (商品名清單, [(時間, 列)])。列 = [商品名編號, 買單數, 賣單數, 買0, 賣0, 買滿, 賣滿]；0 代表那個等級沒有掛單。"""
+    names, idx, out = [], {}, []
+    for s in snaps:
+        rows = []
+        for r in s['rows']:
+            n = cx.n((r[1] or '').strip())
+            if not n: continue
+            if n not in idx: idx[n] = len(names); names.append(n)
+            rows.append([idx[n], r[7], r[4], r[8], r[5], r[9], r[6]])
+        out.append((s['time'], rows))
+    return names, out
+
+def page_snapshot(names, times):
+    """網頁選到哪一次才載入 snaps/ 裡的那一份。raw：買賣單數只用在這一頁自己的篩選，不影響其他頁。"""
+    cols = [{'l': '來源', 'hid': True}, {'l': '商品名'}] + [{'l': l} for l in BASE[:6]]
+    return {'id': 'snap', 'name': '快照紀錄', 'blocks': [{'id': 'main', 'title': '快照紀錄', 'cols': cols, 'rows': [], 'groupCol': None, 'raw': True, 'snapNames': names, 'snapTimes': times}]}
+
 # ---------------- Prime重生（入庫、出庫核桃 + Prime 戰甲／武器，可挑選，欄位同新商品） ----------------
 def page_prime(cx, snap_rows):
     """入手方式含「入庫核桃」「出庫核桃」「Prime重生」的遺物，加上 Prime 戰甲／武器 (標籤有 prime，且有 warframe 或 weapon，排除 MOD)。

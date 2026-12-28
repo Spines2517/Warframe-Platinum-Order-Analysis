@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""由 爬蟲快照 + 手動維護表 (manual/) 產生網站用的 site/data.js 與 site/history.js。
+"""由 爬蟲快照 + 手動維護表 (manual/) 產生網站用的 site/data.js、site/history.js 與 site/snaps/ (歷次快照)。
 用法 (在 repo 根目錄): python3 scripts/build_site.py
 不再需要 Google 試算表。"""
 import csv, glob, gzip, json, os, re, subprocess, sys, datetime as dt
@@ -44,9 +44,10 @@ rnd['blocks'][0]['find'] = True      # 來源很多，網頁改用打字搜尋�
 enm = P.page_enemy(cx)
 pg = {'rep': rep, 'endo': endo, 'plain': plain, 'exch': exch, 'arc': arc}
 hl = P.page_highlight(cx, latest['rows'])
+snap_names, snap_rows = P.snapshot_files(cx, snaps)
 newp = P.page_newitems(cx, latest['rows'])
 primep = P.page_prime(cx, latest['rows'])
-pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, rnd, enm, exch, arc, primep, nw, baro]
+pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, rnd, enm, exch, arc, primep, nw, baro, P.page_snapshot(snap_names, [t for t, _ in reversed(snap_rows)])]
 # 以 週/日 為單位的分頁：標上 g，網站的「週／日」按鈕就能切換顯示
 for _p, _m in ((endo, {'db': '日', 'ds': '日', 'vd': '日', 'wb': '週', 'ws': '週', 'vw': '週'}), (exch, {'w1': '週', 'w2': '週', 'd1': '日', 'd2': '日'}),
                (plain, {'pr': '週', 'prd': '日', 'raw': '週'}), (arc, {'rk': '週', 'rkd': '日'})):
@@ -91,6 +92,12 @@ UI_S = {'虛空塵': '荧尘'}      # 介面用詞：簡體的固定叫法 (不�
 data = {'pages': pages, 'cond': P.read_conditions(cx), 't2s_terms': {**{t: s for t, s in LS.items() if t != s}, **UI_S}, 't2s_chars': t2s_chars,
         'e_terms': {t: e for t, e in LE.items() if t != e}, 'se_terms': {s_: e for s_, e in SE.items() if s_ != e}}
 os.makedirs(OUTD, exist_ok=True)
+# ---- 快照紀錄：每份快照一個檔，網頁選到才載入 ----
+SNAPD = os.path.join(OUTD, 'snaps'); os.makedirs(SNAPD, exist_ok=True)
+for f in glob.glob(os.path.join(SNAPD, '*.js')): os.remove(f)
+for t, rows_ in snap_rows:
+    with open(os.path.join(SNAPD, re.sub(r'\D', '', t) + '.js'), 'w', encoding='utf-8') as f:
+        f.write(f'(window.WFM_SNAPS=window.WFM_SNAPS||{{}})[{json.dumps(t)}]=' + json.dumps(rows_, separators=(',', ':')) + ';')
 with open(os.path.join(OUTD, 'data.js'), 'w', encoding='utf-8') as f:
     f.write('window.WFM_DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';')
 print('data.js', os.path.getsize(os.path.join(OUTD, 'data.js')) // 1024, 'KB', '| 快照', len(snaps), '| 最新', latest['time'])

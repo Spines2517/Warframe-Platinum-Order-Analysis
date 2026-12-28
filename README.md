@@ -46,7 +46,7 @@ Every 12 hours it fetches all tradable items' buy and sell orders from [warframe
 | Method | Description |
 |---|---|
 | **Click the URL (recommended)** | Open the live site above. It updates twice a day and needs no download or install. |
-| Download the Actions artifact | In the GitHub **Actions** tab, open the latest successful **Run WFM_Script**, download `wfm-site` from **Artifacts** at the bottom, unzip it and open `index.html` (keep `data.js` and `history.js` in the same folder). Kept for 14 days. |
+| Download the Actions artifact | In the GitHub **Actions** tab, open the latest successful **Run WFM_Script**, download `wfm-site` from **Artifacts** at the bottom, unzip it and open `index.html` (keep `data.js`, `history.js` and `snaps` in the same folder). Kept for 14 days. |
 | Build on your own computer | `git pull` for the latest snapshots, run `python scripts/build_site.py`, then open `site/index.html`. See [docs/usage.md](docs/usage.md). |
 
 A desktop browser (Edge / Chrome) is recommended. The layout is designed for 1920×1080 and scales proportionally to the window.
@@ -61,6 +61,7 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | **Next / previous page** | Move the mouse to the **bottom centre** for a down arrow (next page, skipping hidden pages), or the **top centre** for an up arrow (previous page). |
 | **Search** | The search box at the top accepts Traditional, Simplified or English item names. |
 | **Min buy / min sell orders** | Show only items with at least this many buy / sell orders, to filter out things nobody buys or sells. |
+| **Min Expected Value** | The number box next to the title of tables with expected values (Stashes, Mission Rewards, Enemy Drops, arcane packs). Rows whose four expected values are all below it are hidden, as are rows with no expected value; 0 shows everything. Each table remembers its own number. |
 | **Week / Day** | Switch between the "last week's median" and "latest day" prices. Weekly prices are steadier; daily prices follow short-term moves. On pages with tabs (Standing, Mod/Endo, Exchange) the matching week / day tabs are shown; by default only week is shown, and lighting both shows all. |
 | **Sort** | Click a column header to sort; click again to reverse. |
 | **Language** | **繁 / 简 / EN** at the top right. |
@@ -106,6 +107,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | **Baro Ki'Teer** | Baro Ki'Teer's items; columns include "plat per ducat". Tick items to estimate total cost. Ticks are saved in your browser; click "Clear" when the rotation changes. |
 | **Weekly/Daily Spread** | Compares today with N days ago (or the median of the previous N days) to find big movers, with small trend charts. |
 | **Trade Opportunities** | Advanced: upgrade-profit, supply-demand imbalance, flip-profit, price-range position and stability rankings. For experienced traders as a reference; **re-check buy / sell orders before you trade**. |
+| **Snapshots** | Every item from each crawl, exactly as listed at that moment. Opens on the latest; pick an earlier one from the list: no medians, no cleanup. Extreme joke prices are included; 0 means no orders. |
 
 #### How to use "Paste List"
 
@@ -217,7 +219,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | 方式 | 說明 |
 |---|---|
 | **直接點網址（推薦）** | 打開上方的線上網站網址即可，每天兩次自動更新，不需要下載或安裝任何東西。 |
-| 下載 Actions 產物 | 到 GitHub 的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**，在最下面的 **Artifacts** 下載 `wfm-site` 解壓縮後打開 `index.html`（`data.js`、`history.js` 要放在同一個資料夾）。保留 14 天。 |
+| 下載 Actions 產物 | 到 GitHub 的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**，在最下面的 **Artifacts** 下載 `wfm-site` 解壓縮後打開 `index.html`（`data.js`、`history.js`、`snaps` 要放在同一個資料夾）。保留 14 天。 |
 | 在自己的電腦建置 | `git pull` 取得最新快照後執行 `python scripts/build_site.py`，再開啟 `site/index.html`。詳見 [docs/usage.md](docs/usage.md)。 |
 
 建議使用電腦版瀏覽器（Edge／Chrome）。畫面以 1920×1080 為基準，會依視窗大小等比縮放。
@@ -281,6 +283,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **虛空商人** | Baro Ki'Teer 的商品，欄位含「白金/每杜卡德金幣」，可勾選並預估總花費。勾選會保存在瀏覽器，換期時按「清空本期」。 |
 | **週/日價差比較** | 比較今天與 N 天前（或前 N 天中位數）的價格，找漲跌特別大的商品，並附走勢小圖。 |
 | **交易機會榜** | 進階：升級利潤榜、供需失衡榜、轉手利潤榜、價格區間位置、穩定度榜。這些是給老手看的參考，**下單前請再核對買賣單數**。 |
+| **快照紀錄** | 每一次抓到的全部商品，直接列出當時的掛單。預設是最新一次，可以從清單選更早的紀錄；沒有取中位數也沒有整理，所以會看到亂掛的極端價格；0 代表沒有掛單。 |
 
 #### 「貼上名單」怎麼用
 
@@ -392,7 +395,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | 方式 | 说明 |
 |---|---|
 | **直接点网址（推荐）** | 打开上方的线上网站网址即可，每天两次自动更新，不需要下载或安装任何东西。 |
-| 下载 Actions 产物 | 到 GitHub 的 **Actions** 分页，点最新一次成功的 **Run WFM_Script**，在最下面的 **Artifacts** 下载 `wfm-site` 解压缩后打开 `index.html`（`data.js`、`history.js` 要放在同一个资料夹）。保留 14 天。 |
+| 下载 Actions 产物 | 到 GitHub 的 **Actions** 分页，点最新一次成功的 **Run WFM_Script**，在最下面的 **Artifacts** 下载 `wfm-site` 解压缩后打开 `index.html`（`data.js`、`history.js`、`snaps` 要放在同一个资料夹）。保留 14 天。 |
 | 在自己的电脑建置 | `git pull` 取得最新快照后执行 `python scripts/build_site.py`，再开启 `site/index.html`。详见 [docs/usage.md](docs/usage.md)。 |
 
 建议使用电脑版浏览器（Edge／Chrome）。画面以 1920×1080 为基准，会依视窗大小等比缩放。
@@ -455,6 +458,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **虚空商人** | Baro Ki'Teer 的商品，栏位含「白金/每杜卡德金币」，可勾选并预估总花费。勾选会保存在浏览器，换期时按「清空本期」。 |
 | **周/日价差比较** | 比较今天与 N 天前（或前 N 天中位数）的价格，找涨跌特别大的商品，并附走势小图。 |
 | **交易机会榜** | 进阶：升级利润榜、供需失衡榜、转手利润榜、价格区间位置、稳定度榜。这些是给老手看的参考，**下单前请再核对买卖单数**。 |
+| **快照纪录** | 每一次抓到的全部商品，直接列出当时的挂单。预设是最新一次，可以从清单选更早的纪录；没有取中位数也没有整理，所以会看到乱挂的极端价格；0 代表没有挂单。 |
 
 #### 「贴上名单」怎么用
 
