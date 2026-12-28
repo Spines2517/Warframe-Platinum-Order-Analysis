@@ -15,7 +15,7 @@ GitHub Actions 每 12 小時自動執行
 也可以下載產物自己開：
 1. 到 GitHub 專案的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**。
 2. 拉到最下面的 **Artifacts**，下載 **wfm-site**，解壓縮。
-3. 用瀏覽器開啟 `index.html` (資料檔 `data.js`、`history.js` 要和它放在同一個資料夾)。
+3. 用瀏覽器開啟 `index.html` (資料檔 `data.js`、`history.js` 和資料夾 `snaps` 要和它放在同一個資料夾)。
 4. 同一個壓縮檔裡的 `待處理清單.txt` 會告訴你有哪些商品需要補資料 (見下方)。
 
 ## 手動維護的表 (manual/ 資料夾)
