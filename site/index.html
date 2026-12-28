@@ -977,10 +977,10 @@ function blockEl(p,b){
   /* 「各入手方式最佳」：每個入手方式只留一名第一名，套用最少買賣單／最低值後，要從剩下的候選裡重新選，而不是把整列拿掉 */
   function bestRows(){const mn=S.minV[key]||0,o=[];
     b.rows.forEach(r=>{const c=b.cand[r[0]];if(!c){o.push(r);return}
-      let bs=null;for(const [v,n] of c){if(v<mn)continue;
+      let bs=null;for(const [v,n,...x] of c){if(v<mn)continue;
         if(S.minB||S.minS){const e=CNT[n]||CNT[conv(n,'s')];if(e&&!(e.b>=S.minB&&e.s>=S.minS))continue}
-        if(bs==null||v<bs[0])bs=[v,n]}
-      if(bs)o.push([r[0],bs[0],bs[1]].concat(r.slice(3)))});
+        if(bs==null||v<bs[0])bs=[v,n,...x]}
+      if(bs)o.push([r[0],...bs].slice(0,b.cols.length))});
     return o}
   function filtered(){
     const gs=grpSel?grpSel.value:'';
