@@ -258,6 +258,21 @@ def add_author(cx, pid, pick, rows):
     if hist: pick['author'] = hist
     return pick
 
+def read_conditions(cx):
+    """每週條件 (例如這週爬塔有沒有獎勵層)：manual/conditions.csv 列出條件和受影響的入手方式，
+    manual/picks/cond/ 記錄作者的設定，一行一個「條件=有」或「條件=沒有」。只認檔名排序最後的那個檔，沒有再發布就一直沿用；沒寫到的條件視為「有」。
+    回傳 {'v': 檔名, 'list': [{'id', 'src', 'on'}, ...]}，網站依此決定要不要把那些入手方式列入每小時收益。"""
+    src = {}
+    for r in readcsv(os.path.join(cx.M, 'conditions.csv')):
+        if len(r) >= 2 and r[0].strip() and r[1].strip(): src.setdefault(r[0].strip(), []).append(r[1].strip())
+    d = os.path.join(cx.M, 'picks', 'cond')
+    fs = sorted(f for f in (os.listdir(d) if os.path.isdir(d) else []) if re.match(r'\d{4}-\d{2}-\d{2}.*\.txt$', f))
+    state = {}
+    for line in (open(os.path.join(d, fs[-1]), encoding='utf-8-sig') if fs else []):
+        k, eq, v = line.strip().partition('=')
+        if eq: state[k.strip()] = v.strip() != '沒有'
+    return {'v': fs[-1] if fs else '', 'list': [{'id': k, 'src': v, 'on': state.get(k, True)} for k, v in src.items()]}
+
 def page_highlight(cx, snap_rows):
     """列出最新快照的全部商品，使用者自己勾選本週要講的商品；勾選結果存在瀏覽器，換頁、重新整理都還在。"""
     names, seen = [], set()
