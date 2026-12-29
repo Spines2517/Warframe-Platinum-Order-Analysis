@@ -1,5 +1,5 @@
 """由 manual/*.csv + 歷史(Store) 算出各分頁的 blocks (與 build_data.py 原本的輸出格式相同)。"""
-import csv, os, re
+import csv, datetime as dt, os, re
 from wfm_core import Store
 
 def rn(x):
@@ -215,17 +215,44 @@ def page_exchange(cx):
     return {'id': 'exch', 'name': '兌換', 'layout': 'tabs', 'blocks': b}
 
 # ---------------- 午夜電波 / Baro ----------------
+def baro_last(cx):
+    """虛空商人上次帶來每樣商品的日期 {商品名: 'YYYY-MM-DD' 或 '每次都有'}。
+    先看作者發布的清單 (manual/picks/baro/)：清單上的商品算那一週星期五帶來。清單沒有的，用 WIKI 抓下來的 manual/baro_last.csv。
+    兩邊都有時取較新的那天，免得漏發布一次清單後日期停在舊的。"""
+    f = os.path.join(cx.M, 'baro_last.csv')
+    out = {cx.n(r[0].strip()): r[2].strip() for r in readcsv(f) if len(r) > 2 and r[2].strip()} if os.path.exists(f) else {}
+    known = {d for d in out.values() if d[:2] == '20'}
+    ref = dt.date.fromisoformat(max(known)) if known else None
+    prev = None
+    for a in reversed(read_author_picks(cx, 'baro')):      # 舊的在前
+        names = set(a['names'])
+        if names == prev: continue                         # 和上一份一樣 = 沿用上次的勾選，不是新帶來的
+        prev = names
+        week = dt.date.fromisoformat(a['week']); fri = week + dt.timedelta(days=(4 - week.weekday()) % 7)
+        m = re.match(r'(\d\d)(\d\d)-(\d\d)', a['at'])
+        if m:       # 星期五 21:00 (台灣) 前發布的，商人這週還沒到，往回找上一次來的星期五 (每兩週一次)
+            mo, da, hh = map(int, m.groups())
+            at = dt.datetime(week.year + (mo < week.month), mo, da, hh)
+            if at < dt.datetime(fri.year, fri.month, fri.day, 21):
+                fri -= dt.timedelta(days=7)
+                while ref and fri.isoformat() not in known and (ref - fri).days % 14: fri -= dt.timedelta(days=7)
+        d = fri.isoformat()
+        for n in names:
+            if out.get(n, '') < d: out[n] = d              # '每次都有' 排在數字後面，不會被蓋掉
+    return out
+
 def page_pick(cx, src, pid, name, unit):
-    out = []
+    out = []; last = baro_last(cx) if pid == 'baro' else None
     for r in readcsv(os.path.join(cx.M, 'nightwave_baro.csv')):
         if r[0].strip() != src or not r[1].strip(): continue
         cost = numf(r[2]); it = item_row(cx, src, cx.n(r[1].strip()))
         ratio = lambda v: round(v / cost, 4) if (isinstance(v, (int, float)) and cost) else None
-        row = [src, it[1], cost]
+        row = [src, it[1], cost] + ([last.get(it[1])] if last is not None else [])
         for off in (2, 10):
             row += it[off:off + 6] + [ratio(it[off + 2]), ratio(it[off + 4])]
         out.append(row)
     cols = [{'l': '來源', 'g': None, 'grp': None, 'hid': True}, {'l': '商品名', 'g': None, 'grp': None}, {'l': '花費(' + unit + ')', 'g': None, 'grp': None}]
+    if last is not None: cols.append({'l': '上次帶來', 'g': None, 'grp': None, 'ago': True})     # 網頁會在日期後面加上距今天數
     for gk, grp in (('週', '週(上週中位數)'), ('日', '日(最新一天)')):
         for l in ('掛買單總數', '掛賣單總數', '最高買(0等)', '最低賣(0等)', '最高買(滿等)', '最低賣(滿等)', '白金/每' + unit + '(0等)', '白金/每' + unit + '(滿等)'):
             cols.append({'l': l, 'g': gk, 'grp': grp})
@@ -246,7 +273,7 @@ def read_author_picks(cx, pid):
         for line in open(os.path.join(d, last[week]), encoding='utf-8-sig'):
             n = cx.n(line.strip())
             if n and n not in names: names.append(n)
-        out.append({'week': week, 'names': names})
+        out.append({'week': week, 'at': last[week][11:-4], 'names': names})
     return out
 
 def add_author(cx, pid, pick, rows):

@@ -117,6 +117,8 @@ for fn in ('plains', 'exchange', 'augment', 'vault', 'rounds', 'enemies', 'night
     chk(fn + '.csv', [cx.n(r[1]) for r in P.readcsv(os.path.join(MANUAL, fn + '.csv'))])
 for _pid in ('hl', 'prime', 'nw', 'baro'):      # 作者發布的清單：只檢查最新一份，舊紀錄裡下架的商品不用處理
     for _a in P.read_author_picks(cx, _pid)[:1]: chk(f'picks/{_pid}/{_a["week"]}', _a['names'])
+_nd = [r[1] for r in baro['blocks'][0]['rows'] if not r[3]]
+if _nd: todo.append('【虛空商人沒有「上次帶來」日期的商品】 執行 python scripts/update_baro.py 更新 manual/baro_last.csv\n' + '\n'.join('  ' + n for n in _nd))
 for k, v in missing.items():
     todo.append(f'【{k} 裡找不到的商品名 (改名或已下架?)】\n' + '\n'.join('  ' + n for n in v))
 with open(os.path.join(OUTD, '待處理清單.txt'), 'w', encoding='utf-8') as f:

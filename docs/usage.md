@@ -38,6 +38,7 @@ GitHub Actions 每 12 小時自動執行
 | rounds.csv / rounds_sources.csv | 任務獎勵頁：商品、該輪抽取機率 (官方掉落表)、期望值來源清單。沒有固定機率的來源 (賞金、入侵等) 機率留空，也不列入期望值 |
 | enemies.csv / enemies_sources.csv | 敵人掉落頁：商品、打倒一隻的掉落機率與掉落敵人 (官方掉落表的英文名)；enemies_sources.csv 決定歸在一般敵人或特殊敵人，期望值欄填 Y 才計算期望值 |
 | nightwave_baro.csv | 午夜電波與 Baro 的商品與花費 (來源欄決定放哪一頁) |
+| baro_last.csv | Baro 上次帶來每樣商品的日期，由 `python scripts/update_baro.py` 從 WIKI 產生；較新的日期會自動取自 `picks/baro/` 的清單 |
 | lang_table.csv | 語言對照表 (繁／簡／英)，**唯一依據**：建置時不再自動翻譯或用 OpenCC 轉換商品名。新商品上架後要自己補一列；表上沒有的商品會列在 `待處理清單.txt`，簡體與英文暫時顯示繁體原文 |
 | src_names.csv | 來源、陣營、任務等名稱的繁／簡／英 |
 | name_aliases.csv | 舊名稱 → 新名稱 (遊戲改名時，讓舊資料接到新商品) |
