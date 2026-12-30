@@ -381,7 +381,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-30 r48';
+const VER='2026-12-30 r49';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -600,7 +600,7 @@ function buildNav(){
 function nextPage(){const hid=navHid();const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i<0?null:i<vis.length-1?vis[i+1]:S.page==='intro'?null:PAGES.find(p=>p.id==='intro')||null}
 /* 分頁列太長溢出時：不顯示捲軸，按住 Shift 再滾滑鼠滾輪左右移動 */
 document.addEventListener('wheel',e=>{if(!e.shiftKey)return;const c=e.target.closest&&e.target.closest('.chips');if(!c||c.scrollWidth<=c.clientWidth)return;e.preventDefault();c.scrollLeft+=(e.deltaX||e.deltaY)},{passive:false});
-function prevPage(){const hid=navHid();const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i>0?vis[i-1]:null}
+function prevPage(){const hid=navHid();const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i>0?vis[i-1]:S.page==='intro'&&vis.length&&vis[vis.length-1].id!=='intro'?vis[vis.length-1]:null}   /* 封面的上一頁是最後一頁，和「最後一頁回封面」對稱 */
 /* 手機版的固定按鈕列與切換鈕 */
 const PH='<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>',PC='<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>';
 function mbLabel(){const m=isMb(),b=$('#mtog'),t=conv(m?'電腦版':'手機版',S.lang);b.innerHTML=(m?PC:'')+'<span></span>';b.lastChild.textContent=t;b.title=conv(m?'切換成電腦版':'切換成手機版',S.lang)}

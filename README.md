@@ -58,7 +58,7 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | Feature | How to use |
 |---|---|
 | **Change page** | Move the mouse to the **far left** of the screen (small gold arrow) and the menu slides out; click a page name. |
-| **Next / previous page** | Small blue arrows sit at the **bottom centre** (next page, skipping hidden pages; on the last page it returns to the cover) and the **top centre** (previous page). They grow when the mouse gets there; click to turn the page. |
+| **Next / previous page** | Small blue arrows sit at the **bottom centre** (next page, skipping hidden pages; on the last page it returns to the cover) and the **top centre** (previous page; on the cover it goes to the last page). They grow when the mouse gets there; click to turn the page. |
 | **Search** | The search box at the top accepts Traditional, Simplified or English item names. |
 | **Min buy / min sell orders** | Show only items with at least this many buy / sell orders, to filter out things nobody buys or sells. |
 | **Min Expected Value** | The number box next to the title of tables with expected values (Stashes, Mission Rewards, Enemy Drops, arcane packs). Rows whose four expected values are all below it are hidden, as are rows with no expected value; 0 shows everything. Each table remembers its own number. |
@@ -237,7 +237,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | 功能 | 怎麼用 |
 |---|---|
 | **換頁** | 滑鼠移到畫面**最左邊**（金色小箭頭），選單會滑出來，點頁名切換。 |
-| **下一頁／上一頁** | 畫面**正下方中間**有藍色小箭頭，滑鼠移過去會變大，點一下到下一頁（略過已隱藏的頁面，最後一頁會回到封面）；**正上方中間**的箭頭回上一頁。 |
+| **下一頁／上一頁** | 畫面**正下方中間**有藍色小箭頭，滑鼠移過去會變大，點一下到下一頁（略過已隱藏的頁面，最後一頁會回到封面）；**正上方中間**的箭頭回上一頁（封面會到最後一頁）。 |
 | **搜尋** | 上方搜尋框，可以輸入繁體、簡體或英文商品名。 |
 | **最少買單／最少賣單** | 只顯示買單數、賣單數達到門檻的商品，用來濾掉沒人買、賣不掉的東西。 |
 | **最低期望值** | 有期望值的表（儲藏箱、任務獎勵、敵人掉落、虛空塵）標題旁的數字框。週、日的 0 等和滿等四項都低於這個數字的列不顯示，沒有期望值的列也不顯示；設 0 就全部顯示。每張表分開記。 |
@@ -419,7 +419,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | 功能 | 怎么用 |
 |---|---|
 | **换页** | 滑鼠移到画面**最左边**（金色小箭头），选单会滑出来，点页名切换。 |
-| **下一页／上一页** | 画面**正下方中间**有蓝色小箭头，滑鼠移过去会变大，点一下到下一页（略过已隐藏的页面，最后一页会回到封面）；**正上方中间**的箭头回上一页。 |
+| **下一页／上一页** | 画面**正下方中间**有蓝色小箭头，滑鼠移过去会变大，点一下到下一页（略过已隐藏的页面，最后一页会回到封面）；**正上方中间**的箭头回上一页（封面会到最后一页）。 |
 | **搜寻** | 上方搜寻框，可以输入繁体、简体或英文商品名。 |
 | **最少买单／最少卖单** | 只显示买单数、卖单数达到门槛的商品，用来滤掉没人买、卖不掉的东西。 |
 | **最低期望值** | 有期望值的表（储藏箱、任务奖励、敌人掉落、虚空尘）标题旁的数字框。周、日的 0 级和满级四项都低于这个数字的列不显示，没有期望值的列也不显示；设 0 就全部显示。每张表分开记。 |
