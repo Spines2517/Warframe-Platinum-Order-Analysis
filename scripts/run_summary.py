@@ -22,7 +22,7 @@ def main():
         latest = json.load(gzip.open(files[-1], 'rt', encoding='utf-8'))
         ok, total = latest.get('fetched_ok', 0), latest.get('api_items', 0)
         out.append('| 項目 | 數值 |\n| --- | --- |')
-        out.append(f"| 最新快照 (UTC+8) | {latest['time']} |")
+        out.append(f"| 最新快照：開始～抓完 (UTC+8) | {latest['time']} ～ {latest.get('end', '—')} |")
         out.append(f"| 成功抓取 | {ok} / {total} ({ok / total:.1%}) |" if total else f'| 成功抓取 | {ok} |')
         out.append(f"| 有掛單的商品 | {len(latest['rows'])} |")
         # 近 7 天每天有幾份快照：週中位數是「所有輪次」的中位數，某天輪次特別多，那天的權重就比較大

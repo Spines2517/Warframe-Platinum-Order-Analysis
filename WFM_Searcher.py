@@ -153,14 +153,15 @@ def update_catalog(items, time_str):
     return len(changes)
 
 
-def save_snapshot(records, time_str, total_items, ok_count):
+def save_snapshot(records, time_str, end_str, total_items, ok_count):
     """把本次抓到的資料原樣存成 gzip JSON（不依賴 Google Sheets，之後網頁直接用）。
     以 slug 當穩定鍵值：遊戲改名時，商品名會變但 slug 不變。"""
     os.makedirs(SNAPSHOT_DIR, exist_ok=True)
     fname = time_str.replace(" ", "_").replace(":", "") + ".json.gz"
     path = os.path.join(SNAPSHOT_DIR, fname)
     payload = {
-        "time": time_str,                 # UTC+8
+        "time": time_str,                 # 開始抓取的時間 (UTC+8)，也是這份快照的編號
+        "end": end_str,                   # 抓完的時間 (UTC+8)；舊快照沒有這個欄位
         "api_items": total_items,         # 物品清單總數
         "fetched_ok": ok_count,           # 成功抓到的物品數
         "crossplay": True,                # 含其他平台可跨平台交易的掛單；舊快照沒有這個欄位 (只有 PC)
@@ -263,6 +264,7 @@ def main():
             print(f"進度 {n}/{len(items)}｜成功 {ok_count}｜失敗 {fail_count}｜"
                   f"有掛單 {len(records)}｜{time.time() - started:.0f}s", flush=True)
 
+    end_str = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
     print(f"抓取結束：成功 {ok_count}，失敗 {fail_count}，有掛單 {len(records)}", flush=True)
 
     # ---------- 3. 資料健全性檢查：不合格就完全不寫入 ----------
@@ -272,7 +274,7 @@ def main():
 
     # ---------- 3.5 先存快照（網站的唯一資料來源；Sheets 寫入失敗也不會丟資料） ----------
     try:
-        save_snapshot(records, time_str, len(items), ok_count)
+        save_snapshot(records, time_str, end_str, len(items), ok_count)
     except Exception as e:
         print(f"⚠️ 快照寫入失敗（不影響後續寫入試算表）：{e}", flush=True)
 

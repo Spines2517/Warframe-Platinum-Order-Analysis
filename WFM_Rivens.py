@@ -3,6 +3,7 @@
 輸出 (data/riven/)：
   names.json     武器與詞條的官方名稱 {weapons|attrs: {slug: [繁, 簡, 英]}}
   weekly.json    {週: {武器英文名(小寫): [未洗中位數, 已洗中位數, 熱門度]}}
+  run.json       最近一次抓掛單的開始與結束時間 (UTC+8)
   listings.json  {武器 slug: 掛單數、最低的幾個賣價、正面／負面詞條各有幾張}
 掛單查詢一次最多給 100 筆，所以條件要切細再合併，全部武器一輪抓不完：每次先抓最久沒更新的，時間到就存檔，下一次接著抓。
 """
@@ -154,7 +155,8 @@ def summarize(auctions, full, now):
 
 def main():
     minutes = float(sys.argv[1]) if len(sys.argv) > 1 else 300
-    t0 = time.time(); end = t0 + minutes * 60
+    now8 = lambda: dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S")
+    start = now8(); t0 = time.time(); end = t0 + minutes * 60
     os.makedirs(OUT, exist_ok=True)
     weekly = update_weekly(); names = update_names()
     listings = {k: v for k, v in load("listings.json", {}).items() if k in names["weapons"]}
@@ -171,6 +173,7 @@ def main():
     except Blocked as e:
         print(f"::warning::紫卡掛單查詢一直失敗，先存目前抓到的 {done} 把：{e}", flush=True)
     store("listings.json", listings)
+    if done: store("run.json", {"start": start, "end": now8(), "weapons": done})
     print(f"完成 {done} / {len(order)} 把，已有資料 {len(listings)} 把，{time.time() - t0:.0f}s", flush=True)
     if not done: sys.exit(1)
 

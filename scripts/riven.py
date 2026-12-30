@@ -24,6 +24,8 @@ def build(root):
     got = load(root)
     if not got: return [], None, {}
     names, weekly, listings = got
+    f = os.path.join(root, 'data', 'riven', 'run.json')
+    run = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
     lang, label = {}, {}
     for slug, (t, s, e) in names['weapons'].items():      # 官方中文名 + 英文名，玩家兩種都在用
         label[slug] = t if t == e else f'{t} ({e})'
@@ -50,7 +52,7 @@ def build(root):
              for s, v in listings.items() if v['n']]
     share.sort(key=lambda r: -r[1])
     data = {'weeks': [_monday(w).isoformat() for w in weeks], 'trend': trend, 'attrs': [names['attrs'][a][0] for a in attrs], 'share': share,
-            'total': len(names['weapons'])}
+            'run': run and [run['start'], run['end']]}
     blk = lambda i, t: {'id': i, 'title': t, 'rv': i, 'cols': [], 'rows': [], 'groupCol': None}
     pages = [{'id': 'riven', 'name': '紫卡行情', 'layout': 'tabs', 'blocks': [blk('hot', '熱門武器'), blk('up', '已洗漲價'), blk('dn', '已洗跌價'), blk('rise', '熱度上升')]},
              {'id': 'rvattr', 'name': '紫卡詞條', 'blocks': [blk('attr', '各武器詞條占比')]}]
