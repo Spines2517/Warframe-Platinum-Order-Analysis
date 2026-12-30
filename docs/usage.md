@@ -4,7 +4,7 @@
 
 ```
 GitHub Actions 每 12 小時自動執行
-   └─ WFM_Searcher.py   抓 warframe.market → 存快照 data/snapshots/*.json.gz
+   └─ WFM_Searcher.py   抓 warframe.market → 存快照 data/snapshots/*.json.gz、官方商品資料 data/items.json、商品變動紀錄 data/item_changes.csv
    └─ scripts/build_site.py   快照 + manual/ 的手動表 → site/data.js、site/history.js
    └─ 打包成 artifact「wfm-site」(保留 14 天) 供下載，並發布到 GitHub Pages
 ```

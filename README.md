@@ -23,7 +23,7 @@ Every 12 hours it fetches all tradable items' buy and sell orders from [warframe
 - Calculations built for farming: standing per plat, mod / endo conversion, storage container expected value, exchange profit per hour.
 - Traditional / Simplified Chinese and English, and items can be searched in any of them.
 - Reorderable pages and sub-pages and a pickable "This Week" list.
-- Data comes only from warframe.market's public API, fetched well below the official rate limit.
+- Data comes only from warframe.market's public API, fetched below the official rate limit, and includes cross-platform (crossplay) orders.
 
 > Author: Howard Lin / 小刺 Spines
 
@@ -34,7 +34,7 @@ Every 12 hours it fetches all tradable items' buy and sell orders from [warframe
 - This is an **unofficial**, fan-made tool. It has **no affiliation, license or endorsement** from Digital Extremes Ltd. (DE) or warframe.market.
 - Warframe and related names and images are trademarks or property of Digital Extremes Ltd. This project does not use DE or Warframe logos, images or game music.
 - Price data comes from warframe.market's public API and is an **order snapshot**, for reference only: it is not guaranteed to be real-time, complete or correct, and is **not trading or investment advice**. Always check the game and warframe.market for actual prices.
-- This project follows warframe.market's API rules: it fetches well below the official limit (about 3 requests per second or less) and uses an identifiable User-Agent. The site only shows pre-fetched snapshots; visitors' browsers never send requests to warframe.market.
+- This project follows warframe.market's API rules: it fetches below the official limit (about 3 requests per second or less) and uses an identifiable User-Agent. The site only shows pre-fetched snapshots; visitors' browsers never send requests to warframe.market.
 - Released under the [MIT License](LICENSE). Use at your own risk.
 
 ---
@@ -68,7 +68,7 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | **Font size** | **A− / A+** at the top right, 80% to 140%. |
 | **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. |
 | **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the mouse-cursor picker, and backup export / import. |
-| **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
+| **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). For relics, rank 0 = Intact and max rank = Radiant; for Ayatan sculptures, rank 0 = no stars and max rank = all stars socketed. Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
 
 </details>
 
@@ -196,7 +196,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 - 針對刷取玩法的換算：每白金聲望、豆卡（endo）換算、儲藏箱期望值、兌換每小時收益。
 - 繁體／簡體／英文切換，商品可用任一語言搜尋。
 - 可自訂頁面與小頁面順序、挑選「本週重點」。
-- 資料只來自 warframe.market 公開 API，抓取頻率遠低於官方上限。
+- 資料只來自 warframe.market 公開 API，抓取頻率低於官方上限，並包含可跨平台交易的掛單。
 
 > 作者：Howard Lin ／ 小刺 Spines
 
@@ -241,7 +241,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **字體大小** | 右上角 **A−／A+**，80% 到 140%。 |
 | **隱藏商品列** | 滑鼠移到表格某一列最左邊，會出現「×」，點了就隱藏該列。 |
 | **隱藏項目面板** | 滑鼠移到畫面**最右邊**，面板滑出，列出所有隱藏的項目，可逐筆還原，下方有滑鼠圖示選擇與備份匯出／匯入。 |
-| **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
+| **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。遺物的 0 等是完整、滿等是光輝；阿耶檀識塑像的 0 等是不鑲星、滿等是全部鑲滿。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
 
 </details>
 
@@ -372,7 +372,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 - 针对刷取玩法的换算：每白金声望、豆卡（endo）换算、储藏箱期望值、兑换每小时收益。
 - 繁体／简体／英文切换，商品可用任一语言搜寻。
 - 可自订页面与小页面顺序、挑选「本周重点」。
-- 资料只来自 warframe.market 公开 API，抓取频率远低于官方上限。
+- 资料只来自 warframe.market 公开 API，抓取频率低于官方上限，并包含可跨平台交易的挂单。
 
 > 作者：Howard Lin ／ 小刺 Spines
 
@@ -417,7 +417,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **字体大小** | 右上角 **A−／A+**，80% 到 140%。 |
 | **隐藏商品列** | 滑鼠移到表格某一列最左边，会出现「×」，点了就隐藏该列。 |
 | **隐藏项目面板** | 滑鼠移到画面**最右边**，面板滑出，列出所有隐藏的项目，可逐笔还原，下方有滑鼠图示选择与备份汇出／汇入。 |
-| **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |
+| **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。遗物的 0 等是完整、满等是光辉；阿耶檀识塑像的 0 等是不镶星、满等是全部镶满。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |
 
 </details>
 

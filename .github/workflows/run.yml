@@ -42,6 +42,7 @@ jobs:
           echo "Triggered at (Local/Taiwan): $(date)"
 
       - name: Run script
+        id: crawl
         if: github.event_name != 'push'
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
@@ -96,7 +97,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots
+          git add data
           git diff --cached --quiet || git commit -m "snapshot $(date -u +%F_%H%M)"
           git pull --rebase
           git push
@@ -106,6 +107,18 @@ jobs:
         if: always() && steps.build.outcome == 'success'
         continue-on-error: true
         uses: actions/deploy-pages@v5
+
+      - name: Notify Discord on item changes  # 市場網站新增、下架、改名、入庫／出庫商品時通知；沒設 DISCORD_WEBHOOK_URL 就略過
+        if: always() && steps.crawl.outputs.item_changes > 0
+        continue-on-error: true
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          N: ${{ steps.crawl.outputs.item_changes }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "沒有 DISCORD_WEBHOOK_URL，略過通知"; exit 0; fi
+          msg="📦 掛單白金分析：市場商品清單有 $N 筆變動
+          $(tail -n "$N" data/item_changes.csv | head -n 25 | cut -d, -f2,4,5)"
+          jq -n --arg c "${msg:0:1900}" '{content: $c, allowed_mentions: {parse: []}}' | curl -fsS -H "Content-Type: application/json" -d @- "$WEBHOOK"
 
       - name: Notify Discord on failure  # 需要在倉庫 Secrets 加 DISCORD_WEBHOOK_URL；沒設就略過
         if: failure() || steps.deploy.outcome == 'failure'
