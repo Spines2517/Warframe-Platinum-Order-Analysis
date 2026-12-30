@@ -53,6 +53,11 @@ jobs:
         continue-on-error: true
         run: git pull --ff-only
 
+      - name: Update weekly riven trades   # 官方每週一台灣 08:00 公布上一週的紫卡成交；失敗就沿用舊資料
+        if: always() && github.event_name != 'push'
+        continue-on-error: true
+        run: python WFM_Rivens.py weekly
+
       - name: Build site
         id: build
         if: always()            # 由快照 + manual/ 產生 site/data.js、site/history.js；失敗時整輪亮紅燈，且不發布網站 (快照照樣提交)

@@ -1,5 +1,6 @@
 """紫卡資料：官方每週成交統計 + 市場網站的紫卡掛單 (只存統計結果，不存賣家與單張掛單)。
 用法 (在 repo 根目錄): python WFM_Rivens.py [最多跑幾分鐘]     # 需要能連 api.warframe.market
+                        python WFM_Rivens.py weekly             # 只更新官方每週成交 (幾秒)，每輪建站前執行
 輸出 (data/riven/)：
   names.json     武器與詞條的官方名稱 {weapons|attrs: {slug: [繁, 簡, 英]}}
   weekly.json    {週: {武器英文名(小寫): [未洗中位數, 已洗中位數, 熱門度]}}
@@ -154,6 +155,8 @@ def summarize(auctions, full, now):
 
 
 def main():
+    if sys.argv[1:] == ["weekly"]:
+        os.makedirs(OUT, exist_ok=True); update_weekly(); return
     minutes = float(sys.argv[1]) if len(sys.argv) > 1 else 300
     now8 = lambda: dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S")
     start = now8(); t0 = time.time(); end = t0 + minutes * 60
