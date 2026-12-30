@@ -289,7 +289,7 @@ html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-30 r40';
+const VER='2026-12-30 r41';
 let Z=1;
 function hintFit(){const h=document.getElementById('hint');if(!h)return;h.style.display='';if(h.textContent&&h.clientWidth<120)h.style.display='none'}
 function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const s=Math.min(innerWidth/1920,innerHeight/1080)*Z;stage.style.transform=`scale(${s})`;stage.style.width=(innerWidth/s)+'px';stage.style.height=(innerHeight/s)+'px';stage.style.left='0px';stage.style.top='0px';hintFit();if(typeof fitIntro==='function')fitIntro()}
@@ -432,14 +432,14 @@ Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色
 Object.entries({'漲跌顏色':'Rise / fall colors','紅漲綠跌':'Red up, green down','綠漲紅跌':'Green up, red down','切換語言時跟著改（中文紅漲、英文綠漲）':'Change with language (Chinese red up, English green up)',
  '紫卡行情':'Riven Prices','紫卡詞條':'Riven Stats','熱門武器':'Popular Weapons','已洗漲價':'Rolled: Rising','已洗跌價':'Rolled: Falling','熱度上升':'Gaining Popularity','各武器詞條占比':'Stat Share by Weapon',
  '武器':'Weapon','熱門':'Popularity','排名':'Rank','掛單數':'Listings','未洗（官方成交中位數）':'Unrolled (official trade median)','已洗（官方成交中位數）':'Rolled (official trade median)','本週':'This week','上週':'Last week','漲跌':'Change',
- '目前最低賣價':'Lowest listing','掛單更新日':'Listings updated','比較週數':'Compare weeks','正面詞條':'Positive stats','負面詞條':'Negative stats','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All',
+ '目前最低賣價':'Lowest listing','掛單更新日':'Listings updated','比較週數':'Compare weeks','正面詞條':'Positive stats','負面詞條':'Negative stats','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All','比較區間跨過 2026/10/22 取消傾向的改版，漲跌含改版影響':'Spans the 2026/10/22 update that removed disposition, which also moved prices',
  '官方每週公布的成交中位數，看哪些武器的紫卡變熱門、漲價或跌價；最低賣價不計開價超過 2000 白金或掛超過 90 天的':'Official weekly trade medians: see which weapons\' rivens are getting popular, rising or falling. Lowest listing ignores asks over 2,000 platinum or older than 90 days',
  '目前掛在市場上的紫卡，每種詞條出現在幾 % 的掛單上；不分價格全部計算，只是統計，不代表好壞':'Share of current riven listings that carry each stat. All prices are counted; this is a count, not a rating',
  '依官方公布的本週交易熱門度排名':'Ranked by this week\'s official trade popularity',
  '只列交易熱門度 10 以上、漲幅 10% 以上的武器；成交太少的中位數會亂跳':'Weapons with popularity 10+ and a rise of 10% or more; medians jump around when few are traded',
  '只列交易熱門度 10 以上、跌幅 10% 以上的武器；成交太少的中位數會亂跳':'Weapons with popularity 10+ and a drop of 10% or more; medians jump around when few are traded',
  '只列交易熱門度 10 以上、排名上升 10 名以上的武器':'Weapons with popularity 10+ that climbed 10 or more places'}).forEach(([k,v])=>{if(UIEN[k]===undefined)UIEN[k]=v});
-for(let n=1;n<=60;n++){UIEN[n+'週前']=n+(n>1?' wks ago':' wk ago');UIEN['比'+n+'週前']='vs '+UIEN[n+'週前']}
+for(let n=1;n<=160;n++){UIEN[n+'週前']=n+(n>1?' wks ago':' wk ago');UIEN['比'+n+'週前']='vs '+UIEN[n+'週前']}
 const PAGES=[{id:'intro',name:NAMES.intro}].concat(D.pages.map(p=>({id:p.id,name:p.name,lang:p.lang}))).concat([{id:'hist',name:NAMES.hist},{id:'opp',name:NAMES.opp}]);
 PAGES.push(...PAGES.splice(PAGES.findIndex(p=>p.id==='snap'),1));   /* 快照紀錄放最後 */
 if(S.page==='videosc')S.page='video';
@@ -1001,7 +1001,9 @@ function rvCtl(b,t,nEl){
     opts.filter(v=>v<=mx).forEach(v=>{const c=document.createElement('button');c.className='chip'+(cur===v?' on':'');c.textContent=v||conv('全部詞條',S.lang);c.onclick=()=>set(v);w.appendChild(c)});
     const i=document.createElement('input');i.type='number';i.className='n';i.min=1;i.max=mx;i.style.cssText='width:64px;height:26px;margin-left:4px';i.value=cur||'';i.onchange=()=>set(Math.min(mx,Math.max(1,Math.round(+i.value)||1)));w.appendChild(i)};
   if(b.rv==='attr'){grp('正面顯示','pos',[3,5,10,0],50);grp('負面顯示','neg',[3,5,10,0],50)}
-  else grp('比較週數','n',[1,2,4,8,12,26],rvMax());
+  else grp('比較週數','n',[1,2,4,8,12,26,52],rvMax());
+  /* 2026-10-22 取消紫卡傾向，比較區間跨過那天時提醒一下，避免把規則改變當成漲跌 */
+  if(b.rv!=='attr'&&RV.weeks[RV.weeks.length-1-rvN()]<'2026-10-26'){const x=document.createElement('span');x.className='lbl';x.style.cssText='font-size:14px;margin-left:12px;color:#e6b450';x.textContent=conv('比較區間跨過 2026/10/22 取消傾向的改版，漲跌含改版影響',S.lang);w.appendChild(x)}
   t.insertBefore(w,nEl)}
 function blockEl(p,b){
   if(b.snapTimes)snapLoad(b);
