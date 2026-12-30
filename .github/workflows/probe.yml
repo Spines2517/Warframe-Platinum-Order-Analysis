@@ -2,7 +2,7 @@ name: API probe (temporary)
 on:
   push:
     branches: [claude/project-thread-n2rb54]
-    paths: ["probe/trend.py"]
+    paths: ["probe/measure.py"]
 permissions:
   contents: write
 jobs:
@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v6
-      - run: python probe/trend.py
+      - run: python probe/measure.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
