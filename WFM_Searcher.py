@@ -1,3 +1,4 @@
+import csv
 import datetime
 import gzip
 import json
@@ -15,10 +16,13 @@ HEADERS = {
     "Accept": "application/json",
     "Language": "zh-hant",
     "Platform": "pc",
+    "Crossplay": "true",     # 連同其他平台可跨平台交易的掛單 (2026-12-30 起；之前的快照只有 PC)
 }
 MIN_INTERVAL = 0.35          # 每次請求最小間隔（秒），約 3 req/s 以下
 RETRIES = 3                  # 單一請求最多嘗試次數
 BACKOFF_BASE = 5             # 失敗後等待 5、10、20 秒
+CATALOG = os.environ.get("CATALOG", "data/items.json")            # 官方商品資料 (每輪更新，有變動才會改到檔案)
+CHANGES = os.environ.get("CHANGES", "data/item_changes.csv")      # 商品清單的變動紀錄 (只增不減)
 SNAPSHOT_DIR = os.environ.get("SNAPSHOT_DIR", "data/snapshots")   # 每次執行存一份原始快照
 MAX_CONSECUTIVE_FAILS = 8    # 連續失敗幾個物品就判定被擋，直接中止
 MIN_SUCCESS_RATIO = 0.8      # 成功抓到的物品比例低於此值，就不寫入任何資料
@@ -71,11 +75,82 @@ def unit_price(order):
     return order["platinum"] / (order.get("perTrade") or 1)
 
 
-def best(orders, pick, rank=None):
-    """取得最高買價/最低賣價（每單位）。沒有符合的訂單回傳 0。"""
-    if rank is not None:
-        orders = [o for o in orders if o.get("rank") == rank]
+def best(orders, pick, match=None):
+    """取得最高買價/最低賣價（每單位）。match：只看符合條件的訂單。沒有符合的訂單回傳 0。"""
+    if match is not None:
+        orders = [o for o in orders if match(o)]
     return clean(pick(unit_price(o) for o in orders)) if orders else 0
+
+
+def tiers(item):
+    """回傳 (0等條件, 滿等條件)；商品沒有等級之分時回傳 (None, None)，兩種價格相同。
+    MOD／賦能看等級；遺物 0等=完整、滿等=光輝；阿耶檀識塑像 0等=不鑲星、滿等=全部鑲滿。介於中間的不計價，只算進掛單數。"""
+    max_rank = item.get("maxRank")
+    if max_rank is not None:
+        return (lambda o: o.get("rank") == 0), (lambda o: o.get("rank") == max_rank)
+    if "radiant" in (item.get("subtypes") or []):
+        return (lambda o: o.get("subtype") == "intact"), (lambda o: o.get("subtype") == "radiant")
+    if item.get("maxAmberStars") or item.get("maxCyanStars"):
+        full = (item.get("maxAmberStars") or 0, item.get("maxCyanStars") or 0)
+        stars = lambda o: (o.get("amberStars") or 0, o.get("cyanStars") or 0)
+        return (lambda o: stars(o) == (0, 0)), (lambda o: stars(o) == full)
+    return None, None
+
+
+def catalog_of(items):
+    """官方商品清單 → {slug: 要留存核對的欄位}"""
+    out = {}
+    for x in items:
+        i18n = x.get("i18n", {})
+        en = (i18n.get("en") or {}).get("name", "")
+        r = {"zh": (i18n.get("zh-hant") or {}).get("name") or en, "en": en}
+        for k in ("vaulted", "ducats", "maxRank", "baseEndo", "endoMultiplier", "maxAmberStars", "maxCyanStars"):
+            if x.get(k) is not None:
+                r[k] = x[k]
+        out[x["slug"]] = r
+    return out
+
+
+def diff_catalog(old, new):
+    """比對兩份商品資料，回傳 [(類型, slug, 商品名, 說明)]"""
+    out = [("新增", s, new[s]["zh"], new[s]["en"]) for s in new if s not in old]
+    out += [("下架", s, old[s]["zh"], old[s]["en"]) for s in old if s not in new]
+    for s in new:
+        if s not in old:
+            continue
+        a, b = old[s], new[s]
+        if a["zh"] != b["zh"] or a["en"] != b["en"]:
+            out.append(("改名", s, b["zh"], f"原名 {a['zh']} / {a['en']}"))
+        if a.get("vaulted") != b.get("vaulted") and b.get("vaulted") is not None:
+            out.append(("入庫" if b["vaulted"] else "出庫", s, b["zh"], b["en"]))
+    return out
+
+
+def update_catalog(items, time_str):
+    """更新 data/items.json；與上一輪不同的地方接在 data/item_changes.csv 後面。回傳變動筆數。"""
+    new = catalog_of(items)
+    changes = []
+    if os.path.exists(CATALOG):
+        with open(CATALOG, encoding="utf-8") as f:
+            changes = diff_catalog(json.load(f), new)
+    if changes:
+        first = not os.path.exists(CHANGES)
+        with open(CHANGES, "a", encoding="utf-8-sig" if first else "utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            if first:
+                w.writerow(["時間", "類型", "slug", "商品名", "說明"])
+            w.writerows([time_str, *c] for c in changes)
+    tmp = CATALOG + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:      # 一個商品一行，git 看得出改了哪些
+        f.write("{\n" + ",\n".join(json.dumps(s) + ": " + json.dumps(new[s], ensure_ascii=False) for s in sorted(new)) + "\n}\n")
+    os.replace(tmp, CATALOG)
+    print(f"商品清單變動：{len(changes)} 筆", flush=True)
+    for c in changes[:30]:
+        print("  ", *c, sep=" | ", flush=True)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"item_changes={len(changes)}\n")
+    return len(changes)
 
 
 def save_snapshot(records, time_str, total_items, ok_count):
@@ -88,6 +163,7 @@ def save_snapshot(records, time_str, total_items, ok_count):
         "time": time_str,                 # UTC+8
         "api_items": total_items,         # 物品清單總數
         "fetched_ok": ok_count,           # 成功抓到的物品數
+        "crossplay": True,                # 含其他平台可跨平台交易的掛單；舊快照沒有這個欄位 (只有 PC)
         "fields": ["slug", "zh", "en", "tags", "sell_n", "min0_sell", "minmax_sell",
                    "buy_n", "max0_buy", "maxmax_buy", "zhs"],
         "rows": [[r["slug"], r["name"], r["en"], r["tags"], r["sell_n"], r["min0_sell"],
@@ -169,17 +245,9 @@ def main():
         buy_orders = [o for o in orders if o["type"] == "buy" and o["user"].get("status") == "ingame"]
         sell_orders = [o for o in orders if o["type"] == "sell" and o["user"].get("status") == "ingame"]
 
-        max_rank = item.get("maxRank")
-        if max_rank is not None:
-            max0_buy = best(buy_orders, max, 0)
-            maxmax_buy = best(buy_orders, max, max_rank)
-            min0_sell = best(sell_orders, min, 0)
-            minmax_sell = best(sell_orders, min, max_rank)
-        else:
-            max0_buy = best(buy_orders, max)
-            maxmax_buy = max0_buy
-            min0_sell = best(sell_orders, min)
-            minmax_sell = min0_sell
+        low, high = tiers(item)
+        max0_buy, maxmax_buy = best(buy_orders, max, low), best(buy_orders, max, high)
+        min0_sell, minmax_sell = best(sell_orders, min, low), best(sell_orders, min, high)
 
         if max0_buy == 0 and maxmax_buy == 0 and min0_sell == 0 and minmax_sell == 0:
             continue
@@ -207,6 +275,12 @@ def main():
         save_snapshot(records, time_str, len(items), ok_count)
     except Exception as e:
         print(f"⚠️ 快照寫入失敗（不影響後續寫入試算表）：{e}", flush=True)
+
+    # ---------- 3.6 官方商品資料與變動提醒 ----------
+    try:
+        update_catalog(items, time_str)
+    except Exception as e:
+        print(f"::warning::商品資料更新失敗（不影響快照）：{type(e).__name__}: {e}", flush=True)
 
     # ---------- 4～5. Google 試算表（可選）----------
     creds_json = os.environ.get("GOOGLE_CREDENTIALS")

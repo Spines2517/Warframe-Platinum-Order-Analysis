@@ -437,6 +437,33 @@ def page_enemy(cx):
     p['blocks'] = blocks + [ev]
     return p
 
+# ---------------- 用官方商品資料核對手動表 (只列出不一致，不會自動改) ----------------
+def check_official(cx, items):
+    """items: data/items.json。回傳待處理清單的段落。"""
+    by = {v['zh']: v for v in items.values()}
+    out, bad = [], []
+    for r in readcsv(os.path.join(cx.M, 'source_class.csv')):
+        v = by.get(cx.n(r[0].strip()))
+        if not v or 'vaulted' not in v: continue
+        src = {x.strip() for x in r[7:]}
+        if v['vaulted'] and '出庫核桃' in src: bad.append(f'{r[0].strip()}：官方已入庫，表上是出庫核桃')
+        if not v['vaulted'] and '入庫核桃' in src: bad.append(f'{r[0].strip()}：官方未入庫，表上是入庫核桃')
+    if bad: out.append('【遺物入庫狀態與官方不同】 請確認 manual/source_class.csv\n' + '\n'.join('  ' + b for b in bad))
+    bad = []
+    for r in readcsv(os.path.join(cx.M, 'arcane_list.csv')):
+        v = by.get(cx.n(r[0].strip()))
+        if v and v.get('maxRank') is not None and num(r[1]) != v['maxRank']: bad.append(f"{r[0].strip()}：官方 {v['maxRank']}，表上 {r[1]}")
+    if bad: out.append('【最高等級與官方不同】 請確認 manual/arcane_list.csv\n' + '\n'.join('  ' + b for b in bad))
+    bad = []
+    for r in readcsv(os.path.join(cx.M, 'ayatan_endo.csv')):
+        v = by.get(cx.n(r[0].strip()))
+        if not v or not v.get('baseEndo'): continue
+        full = (v['baseEndo'] + 100 * v.get('maxAmberStars', 0) + 50 * v.get('maxCyanStars', 0)) * (1 + v.get('endoMultiplier', 0))
+        got = max(x for x in map(num, r[1:]) if isinstance(x, (int, float)))
+        if num(r[1]) != v['baseEndo'] or abs(got - full) > 1: bad.append(f"{r[0].strip()}：官方 {v['baseEndo']}～{rn(full)}，表上 {r[1]}～{rn(got)}")
+    if bad: out.append('【塑像核心數與官方不同】 請確認 manual/ayatan_endo.csv\n' + '\n'.join('  ' + b for b in bad))
+    return out
+
 # ---------------- 豆卡 ----------------
 def page_endo(cx, snap_rows):
     """snap_rows: 最新快照的 rows (順序=匯入分頁順序)。欄位 [slug,zh,en,tags,sell_n,min0_sell,minmax_sell,buy_n,max0_buy,maxmax_buy]"""
