@@ -13,14 +13,14 @@ def q(pol,lo,hi,m0,m1,srt):
     for x in A:
         x['owner']={k:(x.get('owner') or {}).get(k) for k in ('status','platform')}
         x.pop('note',None);x.pop('note_raw',None);seen[x['id']]=x
-    log.append([pol,lo,hi,m0,m1,srt,len(A),ok]);return len(A)
+    log.append([pol,lo,hi,m0,m1,srt,len(A),ok]);return {x['id'] for x in A}
 def go(pol,lo,hi,m0,m1):
     if time.time()-T0>780: capped.append(['time',pol,lo,hi,m0,m1]);return
-    n=q(pol,lo,hi,m0,m1,'price_asc')
-    if n is None: capped.append(['err',pol,lo,hi,m0,m1]);return
-    if n<100: return
-    before=len(seen);n2=q(pol,lo,hi,m0,m1,'price_desc')
-    if n2 is not None and len(seen)-before<100: return   # 由低到高、由高到低的 100 筆有重疊 → 已經涵蓋全部
+    a=q(pol,lo,hi,m0,m1,'price_asc')
+    if a is None: capped.append(['err',pol,lo,hi,m0,m1]);return
+    if len(a)<100: return
+    b=q(pol,lo,hi,m0,m1,'price_desc')
+    if b is not None and a&b: return   # 由低到高、由高到低的 100 筆有重疊 → 已經涵蓋全部
     if m0<m1: m=(m0+m1)//2;go(pol,lo,hi,m0,m);go(pol,lo,hi,m+1,m1)
     elif lo<hi: r=lo+max(0,min((hi-lo)//2,max(lo,5)));go(pol,lo,r,m0,m1);go(pol,r+1,hi,m0,m1)
     else: capped.append(['cap',pol,lo,hi,m0,m1])
