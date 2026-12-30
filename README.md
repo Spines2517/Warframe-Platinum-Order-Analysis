@@ -101,8 +101,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | **Plains Resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
 | **Storage Containers** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
 | **Mission Rewards** | Rewards from missions, rotations, bounties and Invasions: official drop chance (blank where it is not fixed, such as bounties), buy / sell prices and expected value per reward (excluding endo, credits and relics). |
-| **Riven Prices** | Official weekly riven trade medians (published by Digital Extremes), unrolled and rolled, compared with 1 to N weeks ago (default 4); tabs for popular, rising, falling and gaining popularity. Lowest listing ignores asks over 2,000 platinum or older than 90 days. |
-| **Riven Stats** | For each weapon, the share of current riven listings carrying each stat. Positive and negative stats are counted apart; choose how many to show (default 5 each). A plain count, not a rating. |
+| **Riven Prices** | Official weekly riven trade medians (published by Digital Extremes), unrolled and rolled, compared with 1 to N weeks ago (default 4); tabs for popular, rising, falling and gaining popularity. |
 | **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
 | **Vosfor Packs** | Expected value of Vosfor packs and platinum value per exchange. |
 | **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". Ticks are saved in your browser; click "Clear" when the rotation changes. |
@@ -141,7 +140,7 @@ Page order, hidden items, ticked lists, language and cursor are stored in your o
 ```
 GitHub Actions (runs automatically every 12 hours)
  ├─ WFM_Searcher.py        fetch orders for all tradable items on warframe.market, save as data/snapshots/*.json.gz
- ├─ WFM_Rivens.py          rivens: official weekly trade medians + listing counts per stat, once a day → data/riven/
+ ├─ WFM_Rivens.py          official weekly riven trade medians → data/riven/
  ├─ scripts/build_site.py  snapshots + hand-kept tables in manual/ → site/data.js, site/history.js
  ├─ Deploy to GitHub Pages the live site updates automatically
  └─ Commit the new snapshot back to the repository
@@ -280,8 +279,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **儲藏箱** | 各儲藏箱的抽取機率、買賣價與期望值。期望值＝開一次平均能賣到的白金。 |
 | **任務獎勵** | 各種任務、輪次、賞金與入侵的獎勵：官方掉落機率（賞金等機率不固定的留空）、買賣價與期望值。期望值＝拿到一次該輪獎勵平均能賣到的白金，未計入核心、信用點與遺物。 |
 | **敵人掉落** | 分成一般敵人與特殊敵人（頭目等）：打倒一隻的掉落機率、掉落的敵人、買賣價與期望值。同一商品有多種敵人會掉時列出機率最高的那種，查不到機率的留空。 |
-| **紫卡行情** | 官方每週公布的紫卡成交中位數，分未洗與已洗，和 1～N 週前比（預設 4 週）；分頁有熱門武器、已洗漲價、已洗跌價、熱度上升。最低賣價不計開價超過 2000 白金或掛超過 90 天的。 |
-| **紫卡詞條** | 每把武器目前的紫卡掛單上，各種詞條出現的比例；正面、負面分開算，各自選要顯示幾項（預設 5）。只是統計，不代表好壞。 |
+| **紫卡行情** | 官方每週公布的紫卡成交中位數，分未洗與已洗，和 1～N 週前比（預設 4 週）；分頁有熱門武器、已洗漲價、已洗跌價、熱度上升。 |
 | **兌換** | 各種兌換商品的「價格/兌換」與「價格/每小時」排行，越高越賺；有週與日兩種基準。 |
 | **虛空塵** | 賦能組合包（Vosfor Packs）的期望值與每兌換數的白金價值。 |
 | **午夜電波** | 電波幣商品。可用挑選模式算出「這一期要換的東西」的預估總花費，欄位含「白金/每電波幣」。勾選會保存在瀏覽器，換期時按「清空本期」。 |
@@ -320,7 +318,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 ```
 GitHub Actions（每 12 小時自動執行）
  ├─ WFM_Searcher.py        抓 warframe.market 所有可交易商品的掛單，存成 data/snapshots/*.json.gz
- ├─ WFM_Rivens.py          紫卡：官方每週成交 + 各武器掛單統計，每天一次 → data/riven/
+ ├─ WFM_Rivens.py          官方每週公布的紫卡成交 → data/riven/
  ├─ scripts/build_site.py  快照 + manual/ 的手動表 → site/data.js、site/history.js
  ├─ 發布到 GitHub Pages     線上網站自動更新
  └─ 把新快照提交回倉庫
@@ -458,8 +456,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **平原资源** | 各平原（地球、金星、火卫二）的挖矿与捕鱼、渡域捕鱼，以及保育活动等资源行情。价格高且买单多的，才卖得掉。 |
 | **储藏箱** | 各储藏箱的抽取机率、买卖价与期望值。期望值＝开一次平均能卖到的白金。 |
 | **任务奖励** | 各种任务、轮次、赏金与入侵的奖励：官方掉落机率（赏金等机率不固定的留空）、买卖价与期望值。期望值＝拿到一次该轮奖励平均能卖到的白金，未计入核心、信用点与遗物。 |
-| **紫卡行情** | 官方每周公布的紫卡成交中位数，分未洗与已洗，和 1～N 周前比（默认 4 周）；分页有热门武器、已洗涨价、已洗跌价、热度上升。最低卖价不计开价超过 2000 白金或挂超过 90 天的。 |
-| **紫卡词条** | 每把武器目前的紫卡挂单上，各种词条出现的比例；正面、负面分开算，各自选要显示几项（默认 5）。只是统计，不代表好坏。 |
+| **紫卡行情** | 官方每周公布的紫卡成交中位数，分未洗与已洗，和 1～N 周前比（默认 4 周）；分页有热门武器、已洗涨价、已洗跌价、热度上升。 |
 | **兑换** | 各种兑换商品的「价格/兑换」与「价格/每小时」排行，越高越赚；有周与日两种基准。 |
 | **荧尘** | 赋能组合包（Vosfor Packs）的期望值与每兑换数的白金价值。 |
 | **午夜电波** | 电波币商品。可用挑选模式算出「这一期要换的东西」的预估总花费，栏位含「白金/每电波币」。勾选会保存在浏览器，换期时按「清空本期」。 |
@@ -498,7 +495,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 ```
 GitHub Actions（每 12 小时自动执行）
  ├─ WFM_Searcher.py        抓 warframe.market 所有可交易商品的挂单，存成 data/snapshots/*.json.gz
- ├─ WFM_Rivens.py          紫卡：官方每周成交 + 各武器挂单统计，每天一次 → data/riven/
+ ├─ WFM_Rivens.py          官方每周公布的紫卡成交 → data/riven/
  ├─ scripts/build_site.py  快照 + manual/ 的手动表 → site/data.js、site/history.js
  ├─ 发布到 GitHub Pages     线上网站自动更新
  └─ 把新快照提交回仓库

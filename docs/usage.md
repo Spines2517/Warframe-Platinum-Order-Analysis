@@ -8,7 +8,7 @@ GitHub Actions 每 12 小時自動執行
    └─ scripts/build_site.py   快照 + manual/ 的手動表 → site/data.js、site/history.js
    └─ 打包成 artifact「wfm-site」(保留 14 天) 供下載，並發布到 GitHub Pages
 ```
-紫卡另外由 `.github/workflows/riven.yml` 每天執行一次 `WFM_Rivens.py`，寫進 `data/riven/`（只存統計，不存賣家），下一輪建站時一起發布。掛單查詢官方限速約每分鐘 10～20 次，所以每次先抓最久沒更新的武器，時間到就存檔、下次接著抓；網頁上每把武器都有「掛單更新日」。
+紫卡的成交資料由 `WFM_Rivens.py` 在每次建站前更新（→ `data/riven/`）：DE 官方每週一台灣 08:00 公布前一週的成交，只要幾秒。
 
 ## 每週看網站
 最簡單：直接打開線上網站 https://spines2517.github.io/Warframe-Platinum-Order-Analysis/ （由 GitHub Pages 發布，每次 Actions 執行後自動更新；第一次使用需在倉庫 Settings → Pages 把來源設為 GitHub Actions）。

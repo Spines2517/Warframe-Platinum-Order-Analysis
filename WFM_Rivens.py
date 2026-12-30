@@ -1,26 +1,18 @@
-"""紫卡資料：官方每週成交統計 + 市場網站的紫卡掛單 (只存統計結果，不存賣家與單張掛單)。
-用法 (在 repo 根目錄): python WFM_Rivens.py [最多跑幾分鐘]     # 需要能連 api.warframe.market
-                        python WFM_Rivens.py weekly             # 只更新官方每週成交 (幾秒)，每輪建站前執行
+"""紫卡資料：DE 官方每週公布的成交統計 (每週一台灣 08:00 更新，內容是前一週的成交)。不抓市場網站的掛單。
+用法 (在 repo 根目錄): python WFM_Rivens.py     # 幾秒；每輪建站前執行
 輸出 (data/riven/)：
-  names.json     武器與詞條的官方名稱 {weapons|attrs: {slug: [繁, 簡, 英]}}
+  names.json     武器的官方名稱 {slug: [繁, 簡, 英]}
   weekly.json    {週: {武器英文名(小寫): [未洗中位數, 已洗中位數, 熱門度]}}
-  run.json       最近一次抓掛單的開始與結束時間 (UTC+8)
-  listings.json  {武器 slug: 掛單數、最低的幾個賣價、正面／負面詞條各有幾張}
-掛單查詢一次最多給 100 筆，所以條件要切細再合併，全部武器一輪抓不完：每次先抓最久沒更新的，時間到就存檔，下一次接著抓。
 """
-import collections, datetime as dt, json, os, re, sys, time
+import datetime as dt, json, os, re, time
 import requests
 
 API = "https://api.warframe.market"
 DE = "https://www-static.warframe.com/repos/weeklyRivensPC.json"
 ARCHIVE = "https://warframe-weekly-rivens-archive.pages.dev/PC/{}_weeklyRivensPC.json"   # 社群保存的歷史檔 (MIT)，只用來補缺的週
 OUT = os.environ.get("RIVEN_DIR", "data/riven")
-FIRST_WEEK = "2025_W41"      # 社群歷史檔最早的一週
+FIRST_WEEK = "2025_W41"      # 社群歷史檔從這一週起每週都有
 KEEP_WEEKS = 157             # 最多留三年
-INTERVAL = 4.0               # 掛單查詢官方說明約每分鐘 10～20 次 → 每 4 秒一次
-CAP = 100                    # 一次查詢最多回傳幾筆
-MAX_AGE, MAX_PRICE = 90, 2000   # 掛超過 90 天、開價超過 2000 白金的不算認真賣 (只影響最低價，詞條占比照算)
-KEEP_LOW = 15                # 每把武器各留幾個最低賣價 (網站建置時再排除 1 白金之類的佔位價)
 HEADERS = {"User-Agent": "WFM-Searcher/1.0 (+https://github.com/Spines2517/Warframe-Platinum-Order-Analysis)",
            "Accept": "application/json", "Platform": "pc", "Crossplay": "true"}
 session = requests.Session(); session.headers.update(HEADERS)
@@ -100,85 +92,18 @@ def update_weekly():
 
 
 def update_names():
-    names = load("names.json", {"weapons": {}, "attrs": {}})
-    for key, path in (("weapons", "weapons"), ("attrs", "attributes")):
-        got = {}
-        for i, lang in enumerate(("zh-hant", "zh-hans")):
-            for x in get(f"{API}/v2/riven/{path}", Language=lang).json()["data"]:
-                en = x["i18n"]["en"]["name"]
-                got.setdefault(x["slug"], [en, en, en])[i] = (x["i18n"].get(lang) or {}).get("name") or en
-        if got: names[key] = got
-    store("names.json", names)
-    return names
-
-
-# ---------- 掛單 ----------
-def search(weapon, sort, **q):
-    u = f"{API}/v1/auctions/search?type=riven&weapon_url_name={weapon}&sort_by={sort}" + "".join(f"&{k}={v}" for k, v in q.items())
-    r = get(u, INTERVAL)
-    return {a["id"]: a for a in r.json()["payload"]["auctions"]} if r else {}
-
-
-def crawl(weapon, deadline):
-    """回傳 (全部掛單, 有沒有抓齊)。由低到高、由高到低各查一次；兩邊沒有重疊就代表中間有缺，再切細。"""
-    seen, full = {}, [True]
-
-    def go(pol, lo, hi, m0, m1):
-        q = {}
-        if pol: q["polarity"] = pol
-        if (lo, hi) != (0, 9999): q.update(re_rolls_min=lo, re_rolls_max=hi)
-        if (m0, m1) != (8, 16): q.update(mastery_rank_min=m0, mastery_rank_max=m1)
-        a = search(weapon, "price_asc", **q); seen.update(a)
-        if len(a) < CAP: return
-        b = search(weapon, "price_desc", **q); seen.update(b)
-        if a.keys() & b.keys(): return
-        if time.time() > deadline: full[0] = False; return
-        if not pol:
-            for p in ("madurai", "vazarin", "naramon"): go(p, lo, hi, m0, m1)
-        elif lo == 0 and hi: go(pol, 0, 0, m0, m1); go(pol, 1, hi, m0, m1)
-        elif m0 < m1: m = (m0 + m1) // 2; go(pol, lo, hi, m0, m); go(pol, lo, hi, m + 1, m1)
-        elif lo < hi: r = lo + min((hi - lo) // 2, max(lo, 5)); go(pol, lo, r, m0, m1); go(pol, r + 1, hi, m0, m1)
-        else: full[0] = False
-    go(None, 0, 9999, 8, 16)
-    return seen, full[0]
-
-
-def summarize(auctions, full, now):
-    pos, neg, low = collections.Counter(), collections.Counter(), ([], [])
-    for a in auctions.values():
-        for x in a["item"].get("attributes") or []: (pos if x["positive"] else neg)[x["url_name"]] += 1
-        p = a.get("buyout_price")
-        if p and p <= MAX_PRICE and (now - dt.datetime.fromisoformat(a["created"])).days <= MAX_AGE:
-            low[1 if (a["item"].get("re_rolls") or 0) > 0 else 0].append(p)
-    return {"t": now.strftime("%Y-%m-%d"), "n": len(auctions), "full": full, "low": [sorted(x)[:KEEP_LOW] for x in low],
-            "cred": [len(x) for x in low], "pos": dict(pos.most_common()), "neg": dict(neg.most_common())}
+    got = {}
+    for i, lang in enumerate(("zh-hant", "zh-hans")):
+        for x in get(f"{API}/v2/riven/weapons", Language=lang).json()["data"]:
+            en = x["i18n"]["en"]["name"]
+            got.setdefault(x["slug"], [en, en, en])[i] = (x["i18n"].get(lang) or {}).get("name") or en
+    if got: store("names.json", got)
 
 
 def main():
-    if sys.argv[1:] == ["weekly"]:
-        os.makedirs(OUT, exist_ok=True); update_weekly(); return
-    minutes = float(sys.argv[1]) if len(sys.argv) > 1 else 300
-    now8 = lambda: dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S")
-    start = now8(); t0 = time.time(); end = t0 + minutes * 60
     os.makedirs(OUT, exist_ok=True)
-    weekly = update_weekly(); names = update_names()
-    listings = {k: v for k, v in load("listings.json", {}).items() if k in names["weapons"]}
-    pop = {k: v[2] for k, v in weekly[max(weekly)].items()}
-    # 最久沒更新的先抓；同一天的 (含從沒抓過的) 依熱門度
-    order = sorted(names["weapons"], key=lambda s: (listings.get(s, {}).get("t", ""), -pop.get(names["weapons"][s][2].lower(), 0)))
-    done = 0
-    try:
-        for s in order:
-            if time.time() > end: break
-            got, full = crawl(s, end + 600)
-            listings[s] = summarize(got, full, dt.datetime.now(dt.timezone.utc)); done += 1
-            if done % 10 == 0: store("listings.json", listings); print(f"{done} 把，{time.time() - t0:.0f}s，{s} {len(got)} 張", flush=True)
-    except Blocked as e:
-        print(f"::warning::紫卡掛單查詢一直失敗，先存目前抓到的 {done} 把：{e}", flush=True)
-    store("listings.json", listings)
-    if done: store("run.json", {"start": start, "end": now8(), "weapons": done})
-    print(f"完成 {done} / {len(order)} 把，已有資料 {len(listings)} 把，{time.time() - t0:.0f}s", flush=True)
-    if not done: sys.exit(1)
+    update_weekly()
+    update_names()
 
 
 if __name__ == "__main__":

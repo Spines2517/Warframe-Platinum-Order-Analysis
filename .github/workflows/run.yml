@@ -54,9 +54,9 @@ jobs:
         run: git pull --ff-only
 
       - name: Update weekly riven trades   # 官方每週一台灣 08:00 公布上一週的紫卡成交；失敗就沿用舊資料
-        if: always() && github.event_name != 'push'
+        if: always()
         continue-on-error: true
-        run: python WFM_Rivens.py weekly
+        run: python WFM_Rivens.py
 
       - name: Build site
         id: build
