@@ -64,9 +64,9 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | **Min Expected Value** | The number box next to the title of tables with expected values (Stashes, Mission Rewards, Enemy Drops, arcane packs). Rows whose four expected values are all below it are hidden, as are rows with no expected value; 0 shows everything. Each table remembers its own number. |
 | **Week / Day** | Switch between the "last week's median" and "latest day" prices. Weekly prices are steadier; daily prices follow short-term moves. On pages with tabs (Standing, Mod/Endo, Exchange) the matching week / day tabs are shown; by default only week is shown, and lighting both shows all. |
 | **Sort** | Click a column header to sort; click again to reverse. |
-| **Language** | **繁 / 简 / EN** at the top right. |
-| **Font size** | **A− / A+** at the top right, 80% to 140%. |
-| **Mobile / desktop version** | One button switches between them, on every page: at the bottom right in the desktop version, at the end of the button row in the mobile version. Phones start in the mobile version; your choice is remembered on that device. In the mobile version, the page menu, previous, next and settings buttons always stay on screen. |
+| **Language** | Move the mouse to the **right edge** (see the “‹”) to open Settings, then pick **繁 / 简 / EN**. In the mobile version, tap Settings. Item links also open warframe.market in that language. |
+| **Font size** | Also in Settings: **A− / A+**, 80% to 140%. |
+| **Mobile / desktop version** | One button switches between them, on every page: at the top right in both versions (hidden while a recording is replayed). Phones start in the mobile version; your choice is remembered on that device. In the mobile version, the page menu, previous, next and settings buttons always stay on screen. To avoid sideways scrolling, the spread, trade opportunity and riven pages show key columns only; switch to desktop for all of them. |
 | **Open an item on warframe.market** | Click an item name. On rankings based on buy or sell orders, and on buy or sell prices in tables, the link opens that side of the orders. Riven pages have no item links. |
 | **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. |
 | **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the mouse-cursor picker, and backup export / import. |
@@ -243,12 +243,12 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **最低期望值** | 有期望值的表（儲藏箱、任務獎勵、敵人掉落、虛空塵）標題旁的數字框。週、日的 0 等和滿等四項都低於這個數字的列不顯示，沒有期望值的列也不顯示；設 0 就全部顯示。每張表分開記。 |
 | **週／日** | 切換顯示「上週中位數」和「最新一天」的價格。週價較穩，日價反應短期行情。有分頁的頁面（集團聲望、豆卡、兌換）會依此顯示對應的週／日分頁，預設只顯示週；兩個都按亮就全部顯示。 |
 | **排序** | 點欄位標題排序，再點一次反向。 |
-| **語言** | 右上角 **繁／简／EN** 切換。 |
-| **字體大小** | 右上角 **A−／A+**，80% 到 140%。 |
-| **手機版／電腦版** | 每一頁都有同一個切換按鈕：電腦版在右下角，手機版在按鈕列的最後一格。手機第一次開會自動用手機版，之後記住你選的（只記在這台裝置）。手機版的頁面選單、上一頁、下一頁、其他設定都固定在畫面上，不會隱藏。 |
+| **語言** | 滑鼠移到畫面**最右邊**（右上角有「‹」），在「其他設定」裡切換 **繁／简／EN**；手機版按下方的「其他設定」。商品連結也會開對應語言的 warframe.market。 |
+| **字體大小** | 同樣在「其他設定」，**A−／A+**，80% 到 140%。 |
+| **手機版／電腦版** | 每一頁都有同一個切換按鈕：在畫面右上角，兩種版本都一樣；重播錄好的操作時不會顯示。手機第一次開會自動用手機版，之後記住你選的（只記在這台裝置）。手機版的頁面選單、上一頁、下一頁、其他設定都固定在畫面上，不會隱藏；為了不用左右滑，價差比較、交易機會榜和紫卡兩頁只列重點欄位，要看全部欄位請切到電腦版。 |
 | **打開 warframe.market 商品頁** | 點商品名。只看買單或賣單的排行，以及表格裡的買價、賣價，會直接開在那一邊的掛單。紫卡頁沒有商品連結。 |
 | **隱藏商品列** | 滑鼠移到表格某一列最左邊，會出現「×」，點了就隱藏該列。 |
-| **隱藏項目面板** | 滑鼠移到畫面**最右邊**，面板滑出，列出所有隱藏的項目，可逐筆還原，下方有滑鼠圖示選擇與備份匯出／匯入。 |
+| **其他設定面板** | 滑鼠移到畫面**最右邊**，面板滑出，最上面是語言和字體大小，接著列出所有隱藏的項目，可逐筆還原，下方有滑鼠圖示選擇與備份匯出／匯入。 |
 | **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。遺物的 0 等是完整、滿等是光輝；阿耶檀識塑像的 0 等是不鑲星、滿等是全部鑲滿。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
 
 </details>
@@ -425,12 +425,12 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **最低期望值** | 有期望值的表（储藏箱、任务奖励、敌人掉落、虚空尘）标题旁的数字框。周、日的 0 级和满级四项都低于这个数字的列不显示，没有期望值的列也不显示；设 0 就全部显示。每张表分开记。 |
 | **周／日** | 切换显示「上周中位数」和「最新一天」的价格。周价较稳，日价反应短期行情。有分页的页面（集团声望、豆卡、兑换）会依此显示对应的周／日分页，预设只显示周；两个都按亮就全部显示。 |
 | **排序** | 点栏位标题排序，再点一次反向。 |
-| **语言** | 右上角 **繁／简／EN** 切换。 |
-| **字体大小** | 右上角 **A−／A+**，80% 到 140%。 |
-| **手机版／电脑版** | 每一页都有同一个切换按钮：电脑版在右下角，手机版在按钮列的最后一格。手机第一次开会自动用手机版，之后记住你选的（只记在这台装置）。手机版的页面选单、上一页、下一页、其他设定都固定在画面上，不会隐藏。 |
+| **语言** | 滑鼠移到画面**最右边**（右上角有「‹」），在「其他设定」里切换 **繁／简／EN**；手机版按下方的「其他设定」。商品链接也会开对应语言的 warframe.market。 |
+| **字体大小** | 同样在「其他设定」，**A−／A+**，80% 到 140%。 |
+| **手机版／电脑版** | 每一页都有同一个切换按钮：在画面右上角，两种版本都一样；重播录好的操作时不会显示。手机第一次开会自动用手机版，之后记住你选的（只记在这台装置）。手机版的页面选单、上一页、下一页、其他设定都固定在画面上，不会隐藏；为了不用左右滑，价差比较、交易机会榜和紫卡两页只列重点栏位，要看全部栏位请切到电脑版。 |
 | **打开 warframe.market 商品页** | 点商品名。只看买单或卖单的排行，以及表格里的买价、卖价，会直接开在那一边的挂单。紫卡页没有商品链接。 |
 | **隐藏商品列** | 滑鼠移到表格某一列最左边，会出现「×」，点了就隐藏该列。 |
-| **隐藏项目面板** | 滑鼠移到画面**最右边**，面板滑出，列出所有隐藏的项目，可逐笔还原，下方有滑鼠图示选择与备份汇出／汇入。 |
+| **其他设定面板** | 滑鼠移到画面**最右边**，面板滑出，最上面是语言和字体大小，接着列出所有隐藏的项目，可逐笔还原，下方有滑鼠图示选择与备份汇出／汇入。 |
 | **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。遗物的 0 等是完整、满等是光辉；阿耶檀识塑像的 0 等是不镶星、满等是全部镶满。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |
 
 </details>
