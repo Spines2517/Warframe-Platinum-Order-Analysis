@@ -292,7 +292,7 @@ html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-30 r44';
+const VER='2026-12-30 r45';
 let Z=1;
 function hintFit(){const h=document.getElementById('hint');if(!h)return;h.style.display='';if(h.textContent&&h.clientWidth<120)h.style.display='none'}
 function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const s=Math.min(innerWidth/1920,innerHeight/1080)*Z;stage.style.transform=`scale(${s})`;stage.style.width=(innerWidth/s)+'px';stage.style.height=(innerHeight/s)+'px';stage.style.left='0px';stage.style.top='0px';hintFit();if(typeof fitIntro==='function')fitIntro()}
@@ -792,10 +792,10 @@ const HINTS={
   'rep.r1d':'今日價格的排行：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）',
   'rep.s0d':'今日價格下，每種入手方式裡最划算的一項',
   'rep.s1d':'今日價格下，每種入手方式裡最划算的一項',
-  'endo.db':'每日、以最高買單價計算',
-  'endo.ds':'每日、以最低賣單價計算',
-  'endo.wb':'每週、以最高買單價計算（較穩）',
-  'endo.ws':'每週、以最低賣單價計算（較穩）',
+  'endo.db':'每日、以最低賣單價計算',
+  'endo.ds':'每日、以最高買單價計算',
+  'endo.wb':'每週、以最低賣單價計算（較穩）',
+  'endo.ws':'每週、以最高買單價計算（較穩）',
   'endo.vd':'只算十等；每日反應短期行情',
   'endo.vw':'只算十等；每週較穩定',
   'endo.conv':'核心換算對照表',
@@ -977,7 +977,14 @@ function snapLoad(b){
 /* 商品名連到 warframe.market 的商品頁 (開新分頁)。資料裡可能是繁體或簡體名，兩種都查得到；影片模式不能點，免得錄影時誤開 */
 let slugS=null;
 function wfmUrl(n){const m=D.slug||{};let s=m[n];if(!s){if(!slugS){slugS={};for(const k in m)slugS[conv(k,'s')]=m[k]}s=slugS[n]}return s?'https://warframe.market/items/'+encodeURIComponent(s):null}
-function putName(td,n,txt){const u=wfmUrl(n);if(!u){td.appendChild(document.createTextNode(txt));return}
+/* 網址加 ?type=buy／sell 就直接開在買單／賣單。整張表只看一邊的 (例如用最高買價排的排行)，商品名帶那一邊；
+   買賣單都有的表，商品名開預設頁，點買價或賣價的數字才帶那一邊 */
+const tdir=s=>{const x=/買/.test(s||''),y=/賣/.test(s||'');return x&&!y?'buy':y&&!x?'sell':''};
+const BDIR={plain:{pr:'buy',prd:'buy'},exch:{w1:'buy',w2:'buy',d1:'buy',d2:'buy'},arc:{rk:'buy',rkd:'buy'},rep:{r0:'buy',r1:'buy',s0:'buy',s1:'buy',r0d:'buy',r1d:'buy',s0d:'buy',s1d:'buy'},
+  endo:{db:'sell',wb:'sell',ds:'buy',ws:'buy',vd_0:'sell',vw_0:'sell',vd_1:'buy',vw_1:'buy'}};   /* 豆卡的「買」是跟最低賣單買來分解，「賣」是賣給最高買單 */
+const bdir=(p,b)=>{const m=BDIR[p.id]||{};return m[b.id]||m[b.id.replace(/_\d$/,'')]||(p.id==='video'&&!b.cols.some(c=>c.grp)?'buy':'')};
+const wt=(u,d)=>u&&d?u+'?type='+d:u;
+function putName(td,n,txt,d){const u=wt(wfmUrl(n),d);if(!u){td.appendChild(document.createTextNode(txt));return}
   const a=document.createElement('a');a.className='wfm';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=txt;a.draggable=false;td.appendChild(a)}
 /* 資料來源連結：只放在快照紀錄 (全部掛單) 和紫卡兩頁 */
 const GH='https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/tree/main/data/';
@@ -1187,10 +1194,10 @@ function blockEl(p,b){
         else if(typeof v==='string'){
           if(gMulti&&nameOf(grpDefs[gIdx[k]])===c.i){const gi=gIdx[k],nb=document.createElement('button');nb.className='hx';nb.textContent='×';nb.title=conv('隱藏此列',S.lang);
             nb.onclick=()=>{S.hidden[gkey(gi,grpDefs[gi].map(ci=>r[ci]))]={label:L(v,p),where:L(p.name+' › '+b.title,p)+(c.grp?' · '+L(c.grp,p):'')};save();draw();renderSide()};
-            td.appendChild(nb);putName(td,v,L(v,p))}
-          else if(!b.rv&&c.i!==b.groupCol&&wfmUrl(v)){putName(td,v,L(v,p));if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}
+            td.appendChild(nb);putName(td,v,L(v,p),tdir(c.grp))}
+          else if(!b.rv&&c.i!==b.groupCol&&wfmUrl(v)){putName(td,v,L(v,p),tdir(c.grp)||bdir(p,b));if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}
           else{td.textContent=b.multi&&c.i===b.groupCol?v.split(b.multi).map(x=>L(x,p)).join(b.multi):L(v,p);if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}}
-        else td.textContent=fmt(v,c);
+        else{const cd=c.num&&!b.rv&&!gMulti?tdir(c.l):'',nm=cd&&r.find(z=>typeof z==='string'&&wfmUrl(z));if(nm)putName(td,nm,fmt(v,c),cd);else td.textContent=fmt(v,c)}
         tr.appendChild(td)});
       frag.appendChild(tr);
     }
@@ -1303,14 +1310,15 @@ function mkCtl(top){
     note(t){const s=document.createElement('span');s.className='lbl';s.textContent=t;ctl.appendChild(s)}};
   return api;
 }
-function listPane(title,heads,rows){
+function listPane(title,heads,rows,dir){
+  const lk=(r,k,h)=>{const u=r[0]&&r[0].u,d=k?tdir(heads[k][0]):dir;return !u||(k&&(!d||h==='—'))?h:`<a class="wfm" href="${esc(wt(u,d))}" target="_blank" rel="noopener" draggable="false">${h}</a>`};
   const el=document.createElement('div');el.className='blk bev';
   el.innerHTML=`<div class="bt"><span>${esc(zh(title))}</span><span class="n">${rows.length}</span></div><div class="tw"></div>`;
   let h='<table class="tl"><thead><tr><th>#</th>'+heads.map(x=>`<th class="${x[1]||'r'}">${esc(zh(x[0]))}</th>`).join('')+'</tr></thead><tbody>';
-  rows.slice(0,100).forEach((r,i)=>{h+=`<tr><td class="rk">${i+1}</td>`+r.map((c,k)=>`<td class="${heads[k][1]==='l'?'t':'r'}${c&&c.cls?' '+c.cls:''}">${c&&c.h!==undefined?c.h:c}</td>`).join('')+'</tr>'});
+  rows.slice(0,100).forEach((r,i)=>{h+=`<tr><td class="rk">${i+1}</td>`+r.map((c,k)=>`<td class="${heads[k][1]==='l'?'t':'r'}${c&&c.cls?' '+c.cls:''}">${lk(r,k,c&&c.h!==undefined?c.h:c)}</td>`).join('')+'</tr>'});
   el.querySelector('.tw').innerHTML=h+'</tbody></table>';return el;
 }
-const nameCell=i=>{const n=H.items[i],t=esc(conv(n,S.lang)),u=wfmUrl(n);return {h:u?`<a class="wfm" href="${esc(u)}" target="_blank" rel="noopener" draggable="false">${t}</a>`:t}};
+const nameCell=i=>{const n=H.items[i],t=esc(conv(n,S.lang)),u=wfmUrl(n);return {h:t,u}};
 const upc=v=>({h:v,cls:'up'}),dnc=v=>({h:v,cls:'dn'});
 
 /* ---------- 周/日價差比較 ---------- */
@@ -1343,7 +1351,7 @@ function renderHist(){
   const wrap=document.createElement('div');wrap.id='hpanes';content.appendChild(wrap);
   const rows=r?r.rows:[];
   const heads=[['商品名','l'],['基準價'],['今日價'],['漲跌'],['漲跌幅'],['走勢','c']];
-  const mk=(title,list,up)=>listPane(title,heads,list.map(x=>[nameCell(x.i),f1(x.base),f1(x.now),{h:sg(x.chg,1),cls:up?'up':'dn'},{h:sg(x.pct,1)+'%',cls:up?'up':'dn'},spark(x.sp,up)]));
+  const mk=(title,list,up)=>listPane(title,heads,list.map(x=>[nameCell(x.i),f1(x.base),f1(x.now),{h:sg(x.chg,1),cls:up?'up':'dn'},{h:sg(x.pct,1)+'%',cls:up?'up':'dn'},spark(x.sp,up)]),h.metric.startsWith('buy')?'buy':'sell');
   const pH={id:'hist',blocks:[{id:'up'},{id:'dn'}]},vH=vb(pH);
   const mkH={up:()=>mk('漲幅排行',rows.filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct),true),dn:()=>mk('跌幅排行',rows.filter(x=>x.pct<0).sort((a,b)=>a.pct-b.pct),false)};
   vH.forEach(({id})=>{const el=mkH[id]();const t=el.querySelector('.bt');el.classList.add('lp');
@@ -1416,13 +1424,13 @@ function renderOpp(){
       const heads=[['商品名','l'],['現價'],['區間低'],['區間高'],['位置'],['走勢','c']];
       const row=up=>x=>[nameCell(x.i),f1(x.now),f1(x.mn),f1(x.mx),{h:(x.pos*100).toFixed(0)+'%',cls:up?'up':'dn'},spark(x.w,up)];
       const sw=(a)=>(a.mx-a.mn)/a.mn;
-      wrap.appendChild(listPane('接近區間低點 (買進時機)',heads,rows.slice().sort((a,b)=>a.pos-b.pos||sw(b)-sw(a)).map(row(false))));
-      wrap.appendChild(listPane('接近區間高點 (賣出時機)',heads,rows.slice().sort((a,b)=>b.pos-a.pos||sw(b)-sw(a)).map(row(true))));
+      wrap.appendChild(listPane('接近區間低點 (買進時機)',heads,rows.slice().sort((a,b)=>a.pos-b.pos||sw(b)-sw(a)).map(row(false)),o.metric.startsWith('buy')?'buy':'sell'));
+      wrap.appendChild(listPane('接近區間高點 (賣出時機)',heads,rows.slice().sort((a,b)=>b.pos-a.pos||sw(b)-sw(a)).map(row(true)),o.metric.startsWith('buy')?'buy':'sell'));
     }else{
       const heads=[['商品名','l'],['平均價'],['標準差'],['波動率'],['最低'],['最高'],['走勢','c']];
       const row=up=>x=>[nameCell(x.i),f1(x.m),fmt(x.sd,{dec:2}),{h:x.cv.toFixed(1)+'%',cls:up?'up':'dn'},f1(x.mn),f1(x.mx),spark(x.w,up)];
-      wrap.appendChild(listPane('最穩定 (波動率低)',heads,rows.slice().sort((a,b)=>a.cv-b.cv).map(row(false))));
-      wrap.appendChild(listPane('最劇烈 (波動率高)',heads,rows.slice().sort((a,b)=>b.cv-a.cv).map(row(true))));
+      wrap.appendChild(listPane('最穩定 (波動率低)',heads,rows.slice().sort((a,b)=>a.cv-b.cv).map(row(false)),o.metric.startsWith('buy')?'buy':'sell'));
+      wrap.appendChild(listPane('最劇烈 (波動率高)',heads,rows.slice().sort((a,b)=>b.cv-a.cv).map(row(true)),o.metric.startsWith('buy')?'buy':'sell'));
     }
   }
 }
