@@ -1,0 +1,40 @@
+name: Riven data
+
+on:
+  schedule:                 # 每天台灣 03:35 (UTC 19:35)：趕在 09:05 那輪抓資料、建網站之前跑完，網站就會帶到最新的紫卡資料
+    - cron: "35 19 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "最多跑幾分鐘"
+        default: "300"
+
+concurrency:
+  group: riven
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  riven:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+      - run: pip install requests
+      - name: Crawl rivens      # 抓不完全部武器沒關係：先抓最久沒更新的，下一次接著抓
+        run: python WFM_Rivens.py "$MINUTES"
+        env:
+          MINUTES: ${{ inputs.minutes || '300' }}
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/riven
+          git diff --cached --quiet || git commit -m "riven $(date -u +%F_%H%M)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done; exit 1

@@ -8,6 +8,7 @@ sys.path.insert(0, HERE)
 from opencc import OpenCC
 from wfm_core import Store, read_legacy, read_snapshots
 import pages as P
+import riven
 
 MANUAL = os.path.join(ROOT, 'manual'); SNAP = os.path.join(ROOT, 'data', 'snapshots')
 LEGACY = os.path.join(ROOT, 'legacy'); OUTD = os.path.join(ROOT, 'site')
@@ -47,7 +48,8 @@ hl = P.page_highlight(cx, latest['rows'])
 snap_names, snap_rows = P.snapshot_files(cx, snaps)
 newp = P.page_newitems(cx, latest['rows'])
 primep = P.page_prime(cx, latest['rows'])
-pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, rnd, enm, exch, arc, primep, nw, baro, P.page_snapshot(snap_names, [t for t, _ in reversed(snap_rows)])]
+riven_pages, riven_data, riven_lang = riven.build(ROOT)      # 紫卡：data/riven/ (WFM_Rivens.py 每天抓)
+pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, rnd, enm, exch, arc, primep, nw, baro, *riven_pages, P.page_snapshot(snap_names, [t for t, _ in reversed(snap_rows)])]
 # 以 週/日 為單位的分頁：標上 g，網站的「週／日」按鈕就能切換顯示
 for _p, _m in ((endo, {'db': '日', 'ds': '日', 'vd': '日', 'wb': '週', 'ws': '週', 'vw': '週'}), (exch, {'w1': '週', 'w2': '週', 'd1': '日', 'd2': '日'}),
                (plain, {'pr': '週', 'prd': '日', 'raw': '週'}), (arc, {'rk': '週', 'rkd': '日'})):
@@ -76,12 +78,14 @@ print(f'語言對照表：{len(LT) - len(lang_missing)} 筆 (全部來自 lang_t
 LS = {t: v[0] for t, v in LT.items()}; LE = {t: v[1] for t, v in LT.items()}
 SE = {}
 for t, (s_, e_) in LT.items(): SE.setdefault(s_, e_)
+for t, (s_, e_) in riven_lang.items():      # 紫卡的武器、詞條名稱用官方翻譯；對照表已有的以對照表為準
+    LS.setdefault(t, s_); LE.setdefault(t, e_)
 chars = set()
 def walk(o):
     if isinstance(o, str): chars.update(o)
     elif isinstance(o, list): [walk(x) for x in o]
     elif isinstance(o, dict): [walk(v) for v in o.values()]
-walk(pages)
+walk(pages); walk(riven_data)
 chars.update(open(os.path.join(OUTD, 'index.html'), encoding='utf-8').read())   # 介面文字 (index.html 內的字串) 也要有簡體對照
 t2s_chars = {}
 for ch in chars:
@@ -89,7 +93,7 @@ for ch in chars:
     s = t2s_cc.convert(ch)
     if s != ch: t2s_chars[ch] = s
 UI_S = {'虛空塵': '荧尘'}      # 介面用詞：簡體的固定叫法 (不是逐字轉換出來的「虚空尘」)
-data = {'pages': pages, 'cond': P.read_conditions(cx), 't2s_terms': {**{t: s for t, s in LS.items() if t != s}, **UI_S}, 't2s_chars': t2s_chars,
+data = {'pages': pages, 'riven': riven_data, 'cond': P.read_conditions(cx), 't2s_terms': {**{t: s for t, s in LS.items() if t != s}, **UI_S}, 't2s_chars': t2s_chars,
         'e_terms': {t: e for t, e in LE.items() if t != e}, 'se_terms': {s_: e for s_, e in SE.items() if s_ != e}}
 os.makedirs(OUTD, exist_ok=True)
 # ---- 快照紀錄：每份快照一個檔，網頁選到才載入 ----
