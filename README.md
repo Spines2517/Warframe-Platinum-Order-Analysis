@@ -66,6 +66,8 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | **Sort** | Click a column header to sort; click again to reverse. |
 | **Language** | **繁 / 简 / EN** at the top right. |
 | **Font size** | **A− / A+** at the top right, 80% to 140%. |
+| **Mobile / desktop version** | One button switches between them, on every page: at the bottom right in the desktop version, at the end of the button row in the mobile version. Phones start in the mobile version; your choice is remembered on that device. In the mobile version, the page menu, previous, next and settings buttons always stay on screen. |
+| **Open an item on warframe.market** | Click an item name. On rankings based on buy or sell orders, and on buy or sell prices in tables, the link opens that side of the orders. Riven pages have no item links. |
 | **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. |
 | **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the mouse-cursor picker, and backup export / import. |
 | **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). For relics, rank 0 = Intact and max rank = Radiant; for Ayatan sculptures, rank 0 = no stars and max rank = all stars socketed. Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
@@ -243,6 +245,8 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **排序** | 點欄位標題排序，再點一次反向。 |
 | **語言** | 右上角 **繁／简／EN** 切換。 |
 | **字體大小** | 右上角 **A−／A+**，80% 到 140%。 |
+| **手機版／電腦版** | 每一頁都有同一個切換按鈕：電腦版在右下角，手機版在按鈕列的最後一格。手機第一次開會自動用手機版，之後記住你選的（只記在這台裝置）。手機版的頁面選單、上一頁、下一頁、其他設定都固定在畫面上，不會隱藏。 |
+| **打開 warframe.market 商品頁** | 點商品名。只看買單或賣單的排行，以及表格裡的買價、賣價，會直接開在那一邊的掛單。紫卡頁沒有商品連結。 |
 | **隱藏商品列** | 滑鼠移到表格某一列最左邊，會出現「×」，點了就隱藏該列。 |
 | **隱藏項目面板** | 滑鼠移到畫面**最右邊**，面板滑出，列出所有隱藏的項目，可逐筆還原，下方有滑鼠圖示選擇與備份匯出／匯入。 |
 | **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。遺物的 0 等是完整、滿等是光輝；阿耶檀識塑像的 0 等是不鑲星、滿等是全部鑲滿。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
@@ -423,6 +427,8 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **排序** | 点栏位标题排序，再点一次反向。 |
 | **语言** | 右上角 **繁／简／EN** 切换。 |
 | **字体大小** | 右上角 **A−／A+**，80% 到 140%。 |
+| **手机版／电脑版** | 每一页都有同一个切换按钮：电脑版在右下角，手机版在按钮列的最后一格。手机第一次开会自动用手机版，之后记住你选的（只记在这台装置）。手机版的页面选单、上一页、下一页、其他设定都固定在画面上，不会隐藏。 |
+| **打开 warframe.market 商品页** | 点商品名。只看买单或卖单的排行，以及表格里的买价、卖价，会直接开在那一边的挂单。紫卡页没有商品链接。 |
 | **隐藏商品列** | 滑鼠移到表格某一列最左边，会出现「×」，点了就隐藏该列。 |
 | **隐藏项目面板** | 滑鼠移到画面**最右边**，面板滑出，列出所有隐藏的项目，可逐笔还原，下方有滑鼠图示选择与备份汇出／汇入。 |
 | **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。遗物的 0 等是完整、满等是光辉；阿耶檀识塑像的 0 等是不镶星、满等是全部镶满。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |

@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <title>Warframe 掛單白金分析</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -234,6 +235,64 @@ html.rp,html.rp *{cursor:none!important}
 #rpfl{position:fixed;inset:0;z-index:100001;background:#fff;opacity:0;pointer-events:none}
 #rpbadge{position:fixed;right:10px;bottom:10px;z-index:100000;background:rgba(200,30,30,.92);color:#fff;font:700 14px sans-serif;padding:4px 10px;border-radius:12px;display:none}
 html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
+/* ---------- 手機版：<html class="mb">。左右上下的選單改成固定在畫面下方 (橫拿時在右側) 的一排按鈕，不用滑鼠移過去才出現；
+   切換鈕 #mtog 在 #stage 外面，影片模式、檢視模式、封面都不會藏到它 ---------- */
+#mbar{position:fixed;z-index:900}
+#mbar button{clip-path:none}
+html:not(.mb) #mbar button:not(#mtog){display:none}
+html:not(.mb) #mtog{position:fixed;right:calc(24px*var(--ds,1));bottom:0;height:max(15px,calc(19px*var(--ds,1)));padding:0 8px;font-size:max(10px,calc(12px*var(--ds,1)));line-height:1;color:#8fa3b3;border-color:#2b3d4d;background:#0a121a}
+html:not(.mb) #mtog:hover{color:#fff;border-color:var(--gold)}
+@media (pointer:coarse){html:not(.mb) #mtog{right:10px;bottom:10px;height:44px;padding:0 16px;font-size:16px;color:var(--gold);border-color:var(--gold2);background:#0d1822}}
+html.rp #mbar{display:none}
+.mb{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mb #mbar{left:0;right:0;bottom:0;height:var(--mh);display:flex;background:#0b141c;border-top:1px solid var(--gold2);padding-bottom:env(safe-area-inset-bottom)}
+.mb #mbar button{flex:1 1 0;min-width:0;height:100%;padding:0 2px;border:0;border-right:1px solid var(--line);background:none;color:#cfdbe4;font-size:12px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:manipulation}
+.mb #mbar button:last-child{border-right:0}
+.mb #mbar button svg{width:20px;height:20px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mb #mbar button:disabled{opacity:.3}.mb #mbar button.on{background:#1b3144;color:#fff}
+.mb #mtog{color:var(--gold)}.mb #mbar #mtog svg{stroke:var(--gold)}
+.mb #stage{display:flex;flex-direction:column}
+.mb #prevbtn,.mb #nextbtn,.mb #rzone,.mb #sidebtn,.mb #logo,.mb #hint,.mb #scrollbtn,.mb #spdbtn,.mb .chip .cx,.mb .ni .nx,.mb #nav .grip,.mb #hctl .sep{display:none!important}
+.mb #bar{position:static;flex:none;height:auto;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;clip-path:none}.mb .bev{clip-path:none}.mb .bev::before{display:none}
+.mb #cur{flex:1 1 auto;max-width:none;font-size:18px;min-width:0}
+.mb #lang{order:-1;margin-left:auto}.mb #cur{order:-2}.mb #ldt{order:9;flex:1 1 100%;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.mb #q{flex:1 1 64px;width:auto;min-width:64px;padding:0 8px}.mb #bar .sp{display:none}
+.mb .lbl{font-size:13px}.mb input,.mb select{font-size:16px}   /* 16px 以下 iPhone 點輸入格會自動放大畫面 */
+.mb.mb .vm #lang,.mb.mb .vm #zoom{display:flex!important}
+.mb #hintbar{position:static;flex:none;height:auto;display:block;white-space:normal;font-size:12px;line-height:1.4;padding:6px 10px 0;pointer-events:auto;max-height:42px}
+.mb #hintbar:empty{display:none}.mb #hintbar span{padding-left:6px;margin-right:8px}
+.mb #content{position:relative;left:0;right:0;top:0;bottom:0;flex:1 1 0;min-height:0;margin:6px 6px 4px;display:flex;flex-direction:column}
+.mb #content .chips{flex:none;height:38px;gap:6px;margin-bottom:6px}.mb .chip{height:36px;font-size:14px;padding:0 11px}
+.mb #content .blocks,.mb #hpanes{position:relative;top:0!important;flex:1 1 0;min-height:0;gap:8px;overflow-x:auto;overflow-y:hidden;padding-bottom:0;scroll-snap-type:x mandatory}
+.mb .multi{display:contents}
+.mb .blocks .blk,.mb #hpanes .blk{flex:0 0 94%!important;width:auto!important;scroll-snap-align:start}
+.mb .blocks>.blk:only-child,.mb .blocks>.multi:only-child>.blk:only-child,.mb #hpanes>.blk:only-child{flex-basis:100%!important}
+.mb .blk .bt{flex-wrap:wrap;gap:6px 8px;padding:7px 10px;font-size:15px;letter-spacing:0}.mb .bt>span:first-child{white-space:normal}
+.mb .bt .n{font-size:12px}.mb .bt select,.mb .bt select.wksel{min-width:0;max-width:100%;margin:0;font-size:14px;height:34px}.mb .chint{flex:1 1 100%;margin:0;font-size:12px}
+.mb .spi{width:100%}.mb .spk{flex:1 1 160px}.mb .spl,.mb .cpp{left:6px!important;right:6px;width:auto;max-height:60%;overflow:auto}
+.mb .rvc{flex-wrap:wrap;gap:4px}.mb .srcl{margin-left:0;padding-left:0;font-size:12px;white-space:normal}
+.mb .tw{margin:0 2px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.mb table,.mb .row .blk,.mb .row td{font-size:14px}.mb table.nar{font-size:15px}.mb th,.mb table.nar th,.mb .row th{font-size:12.5px;padding:7px 6px}.mb th.g{font-size:12px}.mb td,.mb .row td{padding:7px 6px}
+.mb #zoom{order:-1}.mb #zv{display:none}.mb #lang button,.mb #zoom button{height:34px;padding:0 9px;min-width:36px;font-size:14px}.mb #gbtns button{height:36px;padding:0 11px;font-size:14px}.mb #gbtns:empty{display:none!important}
+.mb #hctl button{height:34px;padding:0 10px;font-size:14px}.mb #bar .n{width:38px;padding:0}.mb #bar .lbl:not(#ldt){font-size:12px}.mb #bar{column-gap:6px}
+/* 手機很窄：往右滑時只固定商品名那一欄 */
+.mb table:not(.mn) td.stk:not(.mk){position:static}.mb table:not(.mn) th.stk:not(.mk){left:auto!important;z-index:2}
+.mb td.mk,.mb th.mk{position:sticky;left:0!important;z-index:1;min-width:112px;max-width:44vw;white-space:normal;overflow-wrap:break-word;background:#0d1721}.mb tr:nth-child(even) td.mk{background:#101b26}.mb th.mk{z-index:4;background:#142230}
+.mb table.tl td:nth-child(2),.mb table.tl th:nth-child(2){position:sticky;left:0;z-index:1;min-width:120px;max-width:44vw;white-space:normal;background:#0d1721}.mb table.tl th:nth-child(2){z-index:4;background:#142230}
+.mb td.x{width:30px}.mb #hctl{height:auto;overflow:visible;flex:none;flex-wrap:wrap;gap:6px;padding:8px;margin-bottom:6px}.mb #hctl select{max-width:46vw;min-width:0}
+.mb #nav{width:min(300px,82vw);opacity:1;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}.mb #nav.open{transform:none;visibility:visible}
+.mb #nav .inner{width:100%;padding:12px 10px}.mb .ni{padding:12px;font-size:17px}
+.mb #side,.mb .vm #side{display:flex!important;top:0;bottom:0;width:min(420px,92vw);visibility:hidden;transform:translateX(102%);z-index:60}.mb #side.open{transform:none;visibility:visible}
+.mb #mshade{position:absolute;inset:0;z-index:55;background:rgba(0,0,0,.55)}#mshade{display:none}.mb #mshade.on{display:block}
+.mb #intro .ib{gap:22px;width:92vw}.mb #intro .ib>img{height:110px!important}.mb #intro .t1{font-size:15px;letter-spacing:.3em;text-align:center}.mb #intro .t2{font-size:clamp(30px,9.5vw,60px);letter-spacing:.06em;text-align:center}
+.mb #intro .rng{font-size:clamp(18px,5.6vw,40px);min-width:0;padding:12px 16px;letter-spacing:.02em;white-space:nowrap}.mb #intro .disc{width:100%;font-size:12px}.mb #intro .line{width:80vw}.mb #intro .ed{flex-wrap:wrap;justify-content:center}
+@media (orientation:landscape) and (max-height:520px){
+ .mb #mbar{left:auto;top:0;width:var(--mw);height:auto;flex-direction:column;border-top:0;border-left:1px solid var(--gold2);padding-bottom:0}
+ .mb #mbar button{height:auto;border-right:0;border-bottom:1px solid var(--line)}
+ .mb #bar{padding:4px 10px}.mb #hintbar{display:none}.mb #ldt{flex:0 1 auto}.mb #cur{flex:0 1 auto}
+ .mb #content .chips{height:36px;margin-bottom:4px}
+ .mb #intro .ib{gap:10px}.mb #intro .ib>img{height:70px!important}
+}
 </style>
 </head>
 <body>
@@ -257,6 +316,7 @@ html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
  <button id="prevbtn" aria-label="上一頁"><svg viewBox="0 0 32 20"><polyline points="3,16 16,4 29,16"/></svg></button>
  <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
  <div id="rzone"><span>‹</span></div>
+ <div id="mshade"></div>
  <div id="side" class="bev">
   <div class="bt"><span><span data-t="已隱藏項目">已隱藏項目</span> <span id="hcnt"></span></span><button id="sideclose" class="hx" style="width:28px">×</button></div>
   <div class="list" id="hlist"></div>
@@ -286,16 +346,28 @@ html.rec #rpbadge{display:block}#stage.vm~#rpbadge{display:none!important}
   <div class="vr"><span id="ver"></span></div>
  </div>
 </div>
+<div id="mbar">
+ <button id="mnav"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span data-t="頁面">頁面</span></button>
+ <button id="mprev"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><span data-t="上一頁">上一頁</span></button>
+ <button id="mnext"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><span data-t="下一頁">下一頁</span></button>
+ <button id="mside"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span data-t="其他設定">其他設定</span></button>
+ <button id="mtog"></button>
+</div>
 <script src="data.js"></script>
 <script src="history.js" onerror="this.remove()"></script>
 <script>
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-30 r45';
+const VER='2026-12-30 r46';
 let Z=1;
+/* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份與錄製重播都不受影響；重播一律用電腦版 */
+const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
+const isMb=()=>!window.__rp&&(mbS!=null?mbS==='1':matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600);
 function hintFit(){const h=document.getElementById('hint');if(!h)return;h.style.display='';if(h.textContent&&h.clientWidth<120)h.style.display='none'}
-function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const s=Math.min(innerWidth/1920,innerHeight/1080)*Z;stage.style.transform=`scale(${s})`;stage.style.width=(innerWidth/s)+'px';stage.style.height=(innerHeight/s)+'px';stage.style.left='0px';stage.style.top='0px';hintFit();if(typeof fitIntro==='function')fitIntro()}
+function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const R=document.documentElement,mb=isMb(),ls=mb&&innerWidth>innerHeight&&innerHeight<=520,W=innerWidth-(ls?72:0),HH=innerHeight-(mb&&!ls?56:0);R.classList.toggle('mb',mb);
+  const s=mb?Z:Math.min(innerWidth/1920,innerHeight/1080)*Z;R.style.setProperty('--ds',s/Z);R.style.setProperty('--mh','56px');R.style.setProperty('--mw','72px');
+  stage.style.transform=`scale(${s})`;stage.style.width=(W/s)+'px';stage.style.height=(HH/s)+'px';stage.style.left='0px';stage.style.top='0px';hintFit();if(typeof fitIntro==='function')fitIntro()}
 addEventListener('resize',fit);fit();
 
 /* ---------- 狀態 ---------- */
@@ -350,7 +422,7 @@ function condUi(gb){
 applyCond();
 const pkSave=p=>{if(p.pick&&p.pick.keep){S.pk=S.pk||{};S.pk[p.id]=PK[p.id].sel;save()}};
 
-const UIEN={'上次帶來':'Last brought','每次都有':'Every visit','快照紀錄':'Snapshots','選擇要看哪一次抓到的資料':'Choose which crawl to view','載入中…':'Loading…','這份快照載入失敗，請重新整理網頁再試':'This snapshot failed to load. Refresh the page and try again','最新':'Latest','每一次抓到的全部商品，直接列出當時的掛單，沒有取中位數也沒有整理，可能有亂掛的極端價格；0 代表沒有掛單':'Every item from each crawl, listed as is: no medians, no cleanup, so extreme prices may appear. 0 means no orders',"本週沒有":"This week: no","相關兌換不列入每小時收益":"Related exchanges are left out of the per-hour rankings","發布設定":"Publish setting","操作錄製與重播":"Record & replay actions","錄製":"Record","停止錄製":"Stop","重播":"Replay","影片用：錄一次操作，之後可用任何語言重播。快捷鍵 Ctrl+Alt+R 錄製／停止、Ctrl+Alt+P 重播":"For videos: record once, replay in any language. Hotkeys: Ctrl+Alt+R record/stop, Ctrl+Alt+P replay","天數":"Days","每日 平均核心/白金":"Daily avg endo per plat","每週 平均核心/白金":"Weekly avg endo per plat","買":"Buy","賣":"Sell","滑鼠圖示":"Mouse cursor","滑鼠":"Cursor","原生":"Native","箭頭":"Arrow","準星":"Crosshair","菱晶":"Crystal","光環":"Halo","鋒刃":"Blade","放大鏡":"Lens","圖示":"Icon","封面背光":"Cover glow","從選單移除":"Remove from menu","日期":"Date","標題文字":"Title text","重設背光":"Reset glow","顯示全部頁面":"Show all pages","新商品（資料最久不超過一週）":"New Items (data no older than one week)","主要入手方式":"Main source","其他入手方式":"Other sources","商品數":"Items","標籤":"Tags","入手方式一覽 (商品數)":"Sources overview (item count)","全部商品的入手方式":"Sources of all items","0等":"Rank 0","全部商品":"All items","類別":"Category","週 各入手方式最佳 (0等)":"Weekly: best per source (Rank 0)","週 各入手方式最佳 (滿等)":"Weekly: best per source (Max rank)","週 每白金聲望排行 (最高買單 0等)":"Weekly: standing per plat ranking (highest buy, Rank 0)","週 每白金聲望排行 (最高買單 滿等)":"Weekly: standing per plat ranking (highest buy, Max rank)","日 各入手方式最佳 (0等)":"Daily: best per source (Rank 0)","日 各入手方式最佳 (滿等)":"Daily: best per source (Max rank)","日 每白金聲望排行 (最高買單 0等)":"Daily: standing per plat ranking (highest buy, Rank 0)","日 每白金聲望排行 (最高買單 滿等)":"Daily: standing per plat ranking (highest buy, Max rank)","本週重點一頁看完：聲望、豆卡、兌換、虛空塵":"The week at a glance: standing, Mods For Dissolution, exchange, Vosfor","先挑入手方式，再看哪些貨有人買、價差夠大":"Pick a source first, then see which items have buyers and a wide spread","查單一商品怎麼取得，對照買賣單數與價差判斷好不好賣":"Look up how to get an item; use buy/sell counts and spread to judge how easily it sells","每種入手方式有多少商品，商品多代表可挑選的貨多":"How many items each source has; more items means more to choose from","今日價格下，每種入手方式裡最划算的一項":"Today's prices: the best-value item in each source","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","價差大且買單多的商品轉手最有利；聲望要夠才換得到":"Items with a wide spread and many buy orders flip best; you need enough standing to buy them","每白金/聲望越小，同樣的聲望換到的白金越多":"The smaller the standing per plat, the more plat the same standing earns","每種入手方式裡最划算的一項，挑自己聲望夠的來源":"The best-value item in each source; pick sources your standing can afford","由小到大排：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","由小到大排：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","只算十等；每日反應短期行情":"Rank 10 only; daily reflects short-term prices","只算十等；每週較穩定":"Rank 10 only; weekly is more stable","塑像專用：不鑲星=0等，鑲滿星=滿等，照這張表算":"For sculptures: no stars = Rank 0, fully socketed = Max rank; use this table","核心換算對照表":"Endo conversion table","每日、以最低賣單價計算":"Daily, based on the lowest sell price","每日、以最高買單價計算":"Daily, based on the highest buy price","每週、以最低賣單價計算（較穩）":"Weekly, based on the lowest sell price (more stable)","每週、以最高買單價計算（較穩）":"Weekly, based on the highest buy price (more stable)","比較豆子與白金的兌換效率，先看前幾名的買賣單數":"Compare endo-to-plat efficiency; check buy/sell counts of the top few first","特殊MOD專用：照這張表算":"For special mods: use this table","特殊MOD換算表(安魂/防毒/效價)":"Special mod conversion table (Requiem/Antivirus/Potency)","阿耶檀識塑像換算表":"Ayatan sculpture conversion table","類型":"Type","依價格由高到低排，看哪種資源最值錢":"Sorted by price, high to low; see which resource is worth the most","平原資源行情；價差小、買單多的最好脫手":"Plains resource prices; a small spread with many buy orders is easiest to sell","平原資源：價格高且買單多的，才賣得掉":"Plains resources: only items with a high price and many buy orders will sell","各儲藏箱開一次平均能賣多少白金，越高越值得開":"Average plat from opening each stash once; higher is worth opening","擊敗敵人會掉的商品，機率以打倒一隻計算":"Items dropped by enemies; chance is per kill","同一商品有多種敵人會掉時，列出機率最高的那種；空白代表沒有查到機率":"When several enemies drop an item, the one with the highest chance is shown; blank means no known chance","頭目與特殊出現的敵人；空白代表沒有查到機率":"Bosses and special spawns; blank means no known chance","打倒一次平均能賣多少白金；滿等賦能已除以合成所需份數，未計入核心、資源等其他掉落物":"Average plat per kill; maxed arcanes are divided by copies needed; Endo, resources and other drops not counted","期望值＝拿到一次該輪獎勵平均能賣到的白金，越高越值得刷":"Expected value = average plat per reward from that rotation; higher is worth farming","每項的機率、買賣價與期望值；賞金、入侵等機率不固定的項目沒有機率，只看買賣價":"Drop chance, prices and expected value; bounties, Invasions and others without a fixed chance show prices only","各任務每拿一次該輪獎勵平均能賣多少白金；滿等賦能已除以合成所需份數，未計入核心、信用點與遺物":"Average plat per reward from each rotation; max-rank arcanes are divided by the copies needed; endo, credits and relics not included","期望值＝抽一次平均能賣到的白金，越高越值得開":"Expected value = average plat per draw; higher is worth opening","每項的抽取機率、買賣價與期望值；買單太少的就算期望值高也不好賣":"Drop rate, prices and expected value per item; even a high value is hard to sell with few buy orders","價格/兌換、價格/每小時越高越賺，先看有買單的":"The higher the price per exchange / per hour, the more you earn; look at items with buy orders first","每 1 兌換數賣得的白金，由高到低；越高越值得換":"Plat earned per 1 exchange, high to low; higher is worth exchanging","每個兌換商品的買賣價與需兌換數；價差大、買單多的優先":"Prices and exchange cost per item; prefer a wide spread with many buy orders","每小時能賺的白金（今日），由高到低；反應短期行情":"Plat earned per hour (today), high to low; reflects short-term prices","每小時能賺的白金（週中位數），由高到低；看穩定的":"Plat earned per hour (weekly median), high to low; look for stable ones","每種兌換物一輪與一小時能拿多少，搭配價格換算時薪":"Yield per run and per hour for each exchange item; combine with prices for an hourly rate","各來源抽一次平均能賣多少白金，越高越值得拿來抽":"Average plat from one draw per source; higher is worth drawing","期望值越高，同樣的兌換數換到的白金越多":"The higher the expected value, the more plat the same exchange count earns","每 1 兌換數的白金價值，由高到低":"Plat value per 1 exchange, high to low","每項的買賣單數與價差；買單太少的就算期望值高也不好賣":"Buy/sell counts and spread per item; even a high value is hard to sell with few buy orders","白金/每電波幣越高越划算，買單多的才好賣":"The higher the plat per Nightwave credit, the better; items with many buy orders sell easier","白金/每杜卡德金幣越高越划算，優先考慮":"The higher the plat per ducat, the better; consider these first","比較今天與 N 天前的價格，找漲跌特別大的商品":"Compare today with N days ago to find items with big price moves","找現在值得買賣的商品，下單前再核對買賣單數":"Find items worth trading now; double-check buy/sell counts before ordering","掛單轉手：掛買單收、掛賣單賣，兩邊都成交才賺到，價差是上限不是保證":"Order flipping: buy with a buy order, sell with a sell order; you only profit if both fill. The spread is a ceiling, not a guarantee","波動越小價格越穩；波動大代表行情不穩、風險較高":"Lower volatility means a steadier price; high volatility means an unstable market and more risk","目前價格在區間內的位置：低位可留意買入，高位可留意賣出":"Where the current price sits in its range: watch for buys when low, sells when high","買 0 等、升到滿等再賣，利潤越高越好；未計入升級材料成本":"Buy at Rank 0, upgrade to max, then sell; the higher the profit the better. Upgrade material costs are not included","買單遠多於賣單＝好賣；賣單遠多於買單＝難賣":"Far more buy than sell orders = sells easily; far more sell than buy orders = hard to sell",
+const UIEN={'頁面':'Pages','上一頁':'Previous','下一頁':'Next','其他設定':'Settings','手機版':'Mobile','電腦版':'Desktop','切換成手機版':'Switch to mobile version','切換成電腦版':'Switch to desktop version','上次帶來':'Last brought','每次都有':'Every visit','快照紀錄':'Snapshots','選擇要看哪一次抓到的資料':'Choose which crawl to view','載入中…':'Loading…','這份快照載入失敗，請重新整理網頁再試':'This snapshot failed to load. Refresh the page and try again','最新':'Latest','每一次抓到的全部商品，直接列出當時的掛單，沒有取中位數也沒有整理，可能有亂掛的極端價格；0 代表沒有掛單':'Every item from each crawl, listed as is: no medians, no cleanup, so extreme prices may appear. 0 means no orders',"本週沒有":"This week: no","相關兌換不列入每小時收益":"Related exchanges are left out of the per-hour rankings","發布設定":"Publish setting","操作錄製與重播":"Record & replay actions","錄製":"Record","停止錄製":"Stop","重播":"Replay","影片用：錄一次操作，之後可用任何語言重播。快捷鍵 Ctrl+Alt+R 錄製／停止、Ctrl+Alt+P 重播":"For videos: record once, replay in any language. Hotkeys: Ctrl+Alt+R record/stop, Ctrl+Alt+P replay","天數":"Days","每日 平均核心/白金":"Daily avg endo per plat","每週 平均核心/白金":"Weekly avg endo per plat","買":"Buy","賣":"Sell","滑鼠圖示":"Mouse cursor","滑鼠":"Cursor","原生":"Native","箭頭":"Arrow","準星":"Crosshair","菱晶":"Crystal","光環":"Halo","鋒刃":"Blade","放大鏡":"Lens","圖示":"Icon","封面背光":"Cover glow","從選單移除":"Remove from menu","日期":"Date","標題文字":"Title text","重設背光":"Reset glow","顯示全部頁面":"Show all pages","新商品（資料最久不超過一週）":"New Items (data no older than one week)","主要入手方式":"Main source","其他入手方式":"Other sources","商品數":"Items","標籤":"Tags","入手方式一覽 (商品數)":"Sources overview (item count)","全部商品的入手方式":"Sources of all items","0等":"Rank 0","全部商品":"All items","類別":"Category","週 各入手方式最佳 (0等)":"Weekly: best per source (Rank 0)","週 各入手方式最佳 (滿等)":"Weekly: best per source (Max rank)","週 每白金聲望排行 (最高買單 0等)":"Weekly: standing per plat ranking (highest buy, Rank 0)","週 每白金聲望排行 (最高買單 滿等)":"Weekly: standing per plat ranking (highest buy, Max rank)","日 各入手方式最佳 (0等)":"Daily: best per source (Rank 0)","日 各入手方式最佳 (滿等)":"Daily: best per source (Max rank)","日 每白金聲望排行 (最高買單 0等)":"Daily: standing per plat ranking (highest buy, Rank 0)","日 每白金聲望排行 (最高買單 滿等)":"Daily: standing per plat ranking (highest buy, Max rank)","本週重點一頁看完：聲望、豆卡、兌換、虛空塵":"The week at a glance: standing, Mods For Dissolution, exchange, Vosfor","先挑入手方式，再看哪些貨有人買、價差夠大":"Pick a source first, then see which items have buyers and a wide spread","查單一商品怎麼取得，對照買賣單數與價差判斷好不好賣":"Look up how to get an item; use buy/sell counts and spread to judge how easily it sells","每種入手方式有多少商品，商品多代表可挑選的貨多":"How many items each source has; more items means more to choose from","今日價格下，每種入手方式裡最划算的一項":"Today's prices: the best-value item in each source","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","今日價格的排行：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Ranking at today's prices: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","價差大且買單多的商品轉手最有利；聲望要夠才換得到":"Items with a wide spread and many buy orders flip best; you need enough standing to buy them","每白金/聲望越小，同樣的聲望換到的白金越多":"The smaller the standing per plat, the more plat the same standing earns","每種入手方式裡最划算的一項，挑自己聲望夠的來源":"The best-value item in each source; pick sources your standing can afford","由小到大排：數字越小，每 1 白金用掉的聲望越少（0等＝未升級）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Rank 0 = not upgraded)","由小到大排：數字越小，每 1 白金用掉的聲望越少（滿等＝升到最高等）":"Sorted ascending: the smaller the number, the less standing per 1 plat (Max rank = fully upgraded)","只算十等；每日反應短期行情":"Rank 10 only; daily reflects short-term prices","只算十等；每週較穩定":"Rank 10 only; weekly is more stable","塑像專用：不鑲星=0等，鑲滿星=滿等，照這張表算":"For sculptures: no stars = Rank 0, fully socketed = Max rank; use this table","核心換算對照表":"Endo conversion table","每日、以最低賣單價計算":"Daily, based on the lowest sell price","每日、以最高買單價計算":"Daily, based on the highest buy price","每週、以最低賣單價計算（較穩）":"Weekly, based on the lowest sell price (more stable)","每週、以最高買單價計算（較穩）":"Weekly, based on the highest buy price (more stable)","比較豆子與白金的兌換效率，先看前幾名的買賣單數":"Compare endo-to-plat efficiency; check buy/sell counts of the top few first","特殊MOD專用：照這張表算":"For special mods: use this table","特殊MOD換算表(安魂/防毒/效價)":"Special mod conversion table (Requiem/Antivirus/Potency)","阿耶檀識塑像換算表":"Ayatan sculpture conversion table","類型":"Type","依價格由高到低排，看哪種資源最值錢":"Sorted by price, high to low; see which resource is worth the most","平原資源行情；價差小、買單多的最好脫手":"Plains resource prices; a small spread with many buy orders is easiest to sell","平原資源：價格高且買單多的，才賣得掉":"Plains resources: only items with a high price and many buy orders will sell","各儲藏箱開一次平均能賣多少白金，越高越值得開":"Average plat from opening each stash once; higher is worth opening","擊敗敵人會掉的商品，機率以打倒一隻計算":"Items dropped by enemies; chance is per kill","同一商品有多種敵人會掉時，列出機率最高的那種；空白代表沒有查到機率":"When several enemies drop an item, the one with the highest chance is shown; blank means no known chance","頭目與特殊出現的敵人；空白代表沒有查到機率":"Bosses and special spawns; blank means no known chance","打倒一次平均能賣多少白金；滿等賦能已除以合成所需份數，未計入核心、資源等其他掉落物":"Average plat per kill; maxed arcanes are divided by copies needed; Endo, resources and other drops not counted","期望值＝拿到一次該輪獎勵平均能賣到的白金，越高越值得刷":"Expected value = average plat per reward from that rotation; higher is worth farming","每項的機率、買賣價與期望值；賞金、入侵等機率不固定的項目沒有機率，只看買賣價":"Drop chance, prices and expected value; bounties, Invasions and others without a fixed chance show prices only","各任務每拿一次該輪獎勵平均能賣多少白金；滿等賦能已除以合成所需份數，未計入核心、信用點與遺物":"Average plat per reward from each rotation; max-rank arcanes are divided by the copies needed; endo, credits and relics not included","期望值＝抽一次平均能賣到的白金，越高越值得開":"Expected value = average plat per draw; higher is worth opening","每項的抽取機率、買賣價與期望值；買單太少的就算期望值高也不好賣":"Drop rate, prices and expected value per item; even a high value is hard to sell with few buy orders","價格/兌換、價格/每小時越高越賺，先看有買單的":"The higher the price per exchange / per hour, the more you earn; look at items with buy orders first","每 1 兌換數賣得的白金，由高到低；越高越值得換":"Plat earned per 1 exchange, high to low; higher is worth exchanging","每個兌換商品的買賣價與需兌換數；價差大、買單多的優先":"Prices and exchange cost per item; prefer a wide spread with many buy orders","每小時能賺的白金（今日），由高到低；反應短期行情":"Plat earned per hour (today), high to low; reflects short-term prices","每小時能賺的白金（週中位數），由高到低；看穩定的":"Plat earned per hour (weekly median), high to low; look for stable ones","每種兌換物一輪與一小時能拿多少，搭配價格換算時薪":"Yield per run and per hour for each exchange item; combine with prices for an hourly rate","各來源抽一次平均能賣多少白金，越高越值得拿來抽":"Average plat from one draw per source; higher is worth drawing","期望值越高，同樣的兌換數換到的白金越多":"The higher the expected value, the more plat the same exchange count earns","每 1 兌換數的白金價值，由高到低":"Plat value per 1 exchange, high to low","每項的買賣單數與價差；買單太少的就算期望值高也不好賣":"Buy/sell counts and spread per item; even a high value is hard to sell with few buy orders","白金/每電波幣越高越划算，買單多的才好賣":"The higher the plat per Nightwave credit, the better; items with many buy orders sell easier","白金/每杜卡德金幣越高越划算，優先考慮":"The higher the plat per ducat, the better; consider these first","比較今天與 N 天前的價格，找漲跌特別大的商品":"Compare today with N days ago to find items with big price moves","找現在值得買賣的商品，下單前再核對買賣單數":"Find items worth trading now; double-check buy/sell counts before ordering","掛單轉手：掛買單收、掛賣單賣，兩邊都成交才賺到，價差是上限不是保證":"Order flipping: buy with a buy order, sell with a sell order; you only profit if both fill. The spread is a ceiling, not a guarantee","波動越小價格越穩；波動大代表行情不穩、風險較高":"Lower volatility means a steadier price; high volatility means an unstable market and more risk","目前價格在區間內的位置：低位可留意買入，高位可留意賣出":"Where the current price sits in its range: watch for buys when low, sells when high","買 0 等、升到滿等再賣，利潤越高越好；未計入升級材料成本":"Buy at Rank 0, upgrade to max, then sell; the higher the profit the better. Upgrade material costs are not included","買單遠多於賣單＝好賣；賣單遠多於買單＝難賣":"Far more buy than sell orders = sells easily; far more sell than buy orders = hard to sell",
 '開場(本週日期)':'Intro (This Week)','概覽':'Overview','最低值':'Min Value','最低期望值':'Min Expected Value','四項期望值都低於這個數字的列不顯示':'Hides rows whose four expected values are all below this number','入手方式分類篩選':'Source Category Filter','以聲望為基準的項目表':'Standing-Based Items','豆卡表':'Mods For Dissolution','平原資源相關':'Plains Resources','兌換':'Exchange','賦能組合包':'Arcane Bundles','儲藏箱':'Storage Containers','周/日價差比較':'Weekly/Daily Spread','交易機會榜':'Trade Opportunities',
 '聲望 · 0等':'Standing · Rank 0','聲望 · 滿等':'Standing · Max Rank','入手方式':'Source','每白金/聲望':'Standing per Plat','名稱':'Name','滿等':'Max Rank','0等':'Rank 0','每日(僅十等) 最高買價':'Daily (Rank 10 only) Highest Bid','每白金換多少豆子':'Endo per Plat','每日(僅十等) 最低賣價':'Daily (Rank 10 only) Lowest Ask','每白金投入多少豆子':'Endo Spent per Plat','每週(僅十等) 最高買價':'Weekly (Rank 10 only) Highest Bid','每週(僅十等) 最低賣價':'Weekly (Rank 10 only) Lowest Ask',
 '商品名':'Item','最高買單價格(0等)':'Highest Bid (Rank 0)','價格':'Price','最高買單價格(滿等)':'Highest Bid (Max Rank)','價格/每兌換':'Price per Exchange','各自期望值':'Expected Value by Source','期望值 週 價格/兌換數':'Expected · Weekly · Price/Exchange','期望值 日 價格/兌換數':'Expected · Daily · Price/Exchange',
@@ -423,7 +495,7 @@ function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.
 function startDate(){return isAu()&&S.start?new Date(S.start+'T00:00:00'):monday(new Date())}
 
 const rerun=()=>S.page==='hist'?renderHist():S.page==='opp'?renderOpp():renderBlocks();
-function applyStatic(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();try{rpBtn()}catch(e){}ldtSet()}
+function applyStatic(){mbLabel();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();try{rpBtn()}catch(e){}ldtSet()}
 /* 抓一輪要半小時左右：顯示「開始～抓完」；紫卡行情顯示官方那一週的日期，紫卡詞條顯示統計日期與已抓到幾把。舊快照沒有抓完時間，只顯示開始 */
 function span(a,z){a=a.slice(0,16);if(!z)return a;z=z.slice(0,16);return a+'～'+(z.slice(0,10)===a.slice(0,10)?z.slice(11):z.slice(5))}
 /* 官方檔案每週一更新，內容是前一週 (週一～週日) 的成交 */
@@ -482,7 +554,7 @@ function buildNav(){
     d.ondragover=ev=>{ev.preventDefault();d.classList.add('dover')};d.ondragleave=()=>d.classList.remove('dover');
     d.ondrop=ev=>{ev.preventDefault();d.classList.remove('dover');const from=ev.dataTransfer.getData('text/plain');if(!from||from===p.id)return;
       S.navOrder=moveIn(PAGES.map(x=>x.id),from,p.id);save();applyNavOrder();buildNav()};
-    d.onclick=()=>{if(p.id===S.page)return;fadeTo(()=>{S.page=p.id;query='';$('#q').value='';save();render()})};
+    d.onclick=()=>{if(isMb())mbOpen();if(p.id===S.page)return;fadeTo(()=>{S.page=p.id;query='';$('#q').value='';save();render()})};
     d.querySelector('.nx').onclick=ev=>{ev.stopPropagation();
       if(PAGES.length-hid.length<=1)return;
       S.navHide.push(p.id);hid.push(p.id);
@@ -505,7 +577,14 @@ function nextPage(){const hid=navHid();const vis=PAGES.filter(p=>!hid.includes(p
 /* 分頁列太長溢出時：不顯示捲軸，按住 Shift 再滾滑鼠滾輪左右移動 */
 document.addEventListener('wheel',e=>{if(!e.shiftKey)return;const c=e.target.closest&&e.target.closest('.chips');if(!c||c.scrollWidth<=c.clientWidth)return;e.preventDefault();c.scrollLeft+=(e.deltaX||e.deltaY)},{passive:false});
 function prevPage(){const hid=navHid();const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i>0?vis[i-1]:null}
-function updNext(){const b=$('#nextbtn');if(b)b.style.display=nextPage()?'':'none';const c=$('#prevbtn');if(c)c.style.display=prevPage()?'':'none'}
+/* 手機版的固定按鈕列與切換鈕 */
+const PH='<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>',PC='<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>';
+function mbLabel(){const m=isMb(),b=$('#mtog'),t=conv(m?'電腦版':'手機版',S.lang);b.innerHTML=(m?PC:'')+'<span></span>';b.lastChild.textContent=t;b.title=conv(m?'切換成電腦版':'切換成手機版',S.lang)}
+function mbOpen(w){const n=$('#nav'),d=$('#side'),no=w==='nav'&&!n.classList.contains('open'),so=w==='side'&&!d.classList.contains('open');n.classList.toggle('open',no);d.classList.toggle('open',so);$('#mnav').classList.toggle('on',no);$('#mside').classList.toggle('on',so);$('#mshade').classList.toggle('on',no||so)}
+$('#mnav').onclick=()=>mbOpen('nav');$('#mside').onclick=()=>mbOpen('side');$('#mshade').onclick=()=>mbOpen();
+$('#mprev').onclick=()=>{mbOpen();$('#prevbtn').onclick()};$('#mnext').onclick=()=>{mbOpen();$('#nextbtn').onclick()};
+$('#mtog').onclick=()=>{mbS=isMb()?'0':'1';try{localStorage.setItem(MK,mbS)}catch(e){}mbOpen();fit();render()};
+function updNext(){$('#mprev').disabled=!prevPage();$('#mnext').disabled=!nextPage();const b=$('#nextbtn');if(b)b.style.display=nextPage()?'':'none';const c=$('#prevbtn');if(c)c.style.display=prevPage()?'':'none'}
 /* 平常隱形；滑鼠移到畫面正中下方時，箭頭從下方滑上來淡入。感應區不攔截滑鼠，所以不會擋到表格操作 */
 document.addEventListener('mousemove',e=>{const b=$('#nextbtn');if(!b||b.style.display==='none')return;const r=$('#stage').getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.classList.toggle('show',x>.41&&x<.59&&y>.925)});
 /* 往上箭頭：平常隱形；感應範圍與下方箭頭對稱(正中間、離上緣 7.5% 內) */
@@ -531,8 +610,8 @@ $('#zm').onclick=()=>setZoom(-.1);$('#zp').onclick=()=>setZoom(.1);
 $('#sidebtn').onclick=()=>$('#side').classList.toggle('open');
 {const rz=$('#rzone'),sd=$('#side');let rt;
  const openS=()=>{clearTimeout(rt);sd.classList.add('open')},closeS=()=>{clearTimeout(rt);rt=setTimeout(()=>sd.classList.remove('open'),250)};
- rz.onmouseenter=openS;rz.onmouseleave=closeS;sd.onmouseenter=()=>clearTimeout(rt);sd.onmouseleave=closeS}
-$('#sideclose').onclick=()=>$('#side').classList.remove('open');
+ rz.onmouseenter=openS;rz.onmouseleave=closeS;sd.onmouseenter=()=>clearTimeout(rt);sd.onmouseleave=()=>{if(!isMb())closeS()}}
+$('#sideclose').onclick=()=>isMb()?mbOpen():$('#side').classList.remove('open');
 const GLD={gl:75,gt:75,gd:75,gc:75};
 function applyGlow(){S.glow=Object.assign({},GLD,S.glow||{});const r=document.documentElement.style;
   document.querySelectorAll('#side .gl input[data-g]').forEach(i=>{const k=i.dataset.g;i.value=S.glow[k];i.nextElementSibling.textContent=S.glow[k]+'%';r.setProperty('--'+k,S.glow[k]/100)})}
@@ -901,7 +980,7 @@ function renderBlocks(){
 /* 概覽(橫向多塊)：把相鄰區塊每「一屏」排滿內容寬度，寬度盡量取整數比例(三等分、1:1:2…)，避免第4塊露出一小截 */
 function fitRow(wrap){
   const els=[...wrap.children].filter(e=>e.classList.contains('blk')),W=wrap.clientWidth,G=14;
-  if(!els.length||W<=0)return;
+  if(!els.length||W<=0||isMb())return;
   const nat=els.map(e=>parseFloat(e.style.width)||300);let i=0;
   while(i<els.length){
     let j=i,s=0;while(j<els.length){const ns=s+nat[j]+(j>i?G:0);if(ns>W&&j>i)break;s=ns;j++}
@@ -1163,7 +1242,7 @@ function blockEl(p,b){
     if(hasGrp){h+='<tr><th class="g e"></th>';let k=0;while(k<cols.length){let j=k;while(j<cols.length&&cols[j].grp===cols[k].grp)j++;if(cols[k].grp)h+=`<th class="g${k>0?' gs':''}${gMulti&&gIdx[k]%2===1?' ga':''}" colspan="${j-k}">${esc(L(cols[k].grp,p))}</th>`;else for(let m=k;m<j;m++)h+=`<th class="g e${m===stkN-1&&m<j-1?' s2':''}"></th>`;k=j}h+='</tr>'}
     h+='<tr><th class="stk" style="left:0"></th>';
     cols.forEach((c,k)=>{const st=sortState[key],mark=st&&st.i===c.i?(st.d>0?' ▲':' ▼'):'';
-      h+=b.noHeader?'<th></th>':`<th class="${c.num&&!c.at?'r':'l'}${gs(c,k)}${ga(k)}${nmc(k)}${k<stkN?' stk'+(k===stkN-1?' s2':''):''}" data-i="${c.i}" title="${conv('點擊排序',S.lang)}">${esc(L(c.l,p))}${mark||'<span class="sa">↕</span>'}</th>`});
+      h+=b.noHeader?'<th></th>':`<th class="${c.num&&!c.at?'r':'l'}${gs(c,k)}${ga(k)}${nmc(k)}${k<stkN?' stk'+(k===stkN-1?' s2':''):''}${k===mk?' mk':''}" data-i="${c.i}" title="${conv('點擊排序',S.lang)}">${esc(L(c.l,p))}${mark||'<span class="sa">↕</span>'}</th>`});
     h+='</tr></thead><tbody></tbody></table>';tw.innerHTML=h;
     if(!view.length&&b.snapTimes&&b._t!==snapT)tw.insertAdjacentHTML('beforeend','<div class="empty">'+conv(b._st==='x'+snapT?'這份快照載入失敗，請重新整理網頁再試':'載入中…',S.lang)+'</div>');
     else if(!view.length)tw.insertAdjacentHTML('beforeend','<div class="empty">'+conv('沒有符合的項目',S.lang)+'<br><small>'+conv('請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目',S.lang)+'</small></div>');
@@ -1186,7 +1265,6 @@ function blockEl(p,b){
       x.classList.add('stk');x.style.left='0px';if(gMulti){x.innerHTML='';x.classList.add('x0')}
       cols.forEach((c,k)=>{const v=r[c.i],td=document.createElement('td');
         td.className=(c.num?'r':'t')+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');
-        if(k<stkN&&stkL[k]!=null)td.style.left=stkL[k]+'px';
         if(v==null){td.className='nul'+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'')+(b.rv&&c.num?' nr':'');td.textContent=c.at?'':'—'}
         else if(c.arr){td.textContent=v?(v>0?'▲ ':'▼ ')+fmt(Math.abs(v),{dec:0})+(c.arr==='p'?'%':''):'0'+(c.arr==='p'?'%':'');if(v)td.className+=v>0?' up':' dn'}
         else if(c.at){td.className+=' rva';td.textContent=L(v[0],p);const s=document.createElement('span');s.className='rvs';s.textContent=v[1]+'%';td.appendChild(s)}
@@ -1198,12 +1276,14 @@ function blockEl(p,b){
           else if(!b.rv&&c.i!==b.groupCol&&wfmUrl(v)){putName(td,v,L(v,p),tdir(c.grp)||bdir(p,b));if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}
           else{td.textContent=b.multi&&c.i===b.groupCol?v.split(b.multi).map(x=>L(x,p)).join(b.multi):L(v,p);if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}}
         else{const cd=c.num&&!b.rv&&!gMulti?tdir(c.l):'',nm=cd&&r.find(z=>typeof z==='string'&&wfmUrl(z));if(nm)putName(td,nm,fmt(v,c),cd);else td.textContent=fmt(v,c)}
+        if(k<stkN&&stkL[k]!=null)td.style.left=stkL[k]+'px';if(k===mk)td.classList.add('mk');
         tr.appendChild(td)});
       frag.appendChild(tr);
     }
     tb.appendChild(frag);shown=end;
   }
   const gMulti=p.layout==='row'&&cols.some(c=>c.grp)&&cols.filter(c=>b.rows.some(r=>typeof r[c.i]==='string')).length>=2,gIdx=[];{let g=0;cols.forEach((c,k)=>{if(k>0&&cols[k-1].grp!==c.grp)g++;gIdx[k]=g})}
+  const mk=gMulti?-1:Math.max(0,cols.findIndex(c=>!c.num&&/^(商品名|名稱|武器)/.test(c.l)));   /* 手機版往右滑時固定的欄位 */
   const anyGrp=cols.some(c=>c.grp);
   const ga=k=>(gMulti&&gIdx[k]%2===1?' ga':'')+(anyGrp&&(k===cols.length-1||cols[k+1].grp!==cols[k].grp)?' gl':'');
   /* 概覽的多組並排表：每一組是各自獨立的清單，隱藏只影響該組的那一個商品，其餘往上補位 */
