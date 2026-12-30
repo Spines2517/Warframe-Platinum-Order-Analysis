@@ -10,6 +10,8 @@ GitHub Actions 每 12 小時自動執行
 ```
 紫卡的成交資料由 `WFM_Rivens.py` 在每次建站前更新（→ `data/riven/`）：DE 官方每週一台灣 08:00 公布前一週的成交，只要幾秒。
 
+紫卡詞條占比由 `.github/workflows/riven-stats.yml` 執行 `WFM_RivenStats.py`，每週一輪（台灣週六起算，凌晨 03:35 跑，兩晚抓完）。沒跑、中斷、查詢失敗或沒抓齊的武器，隔天會自動補抓；補到週一還有缺會通知 Discord，也會列在待處理清單。
+
 ## 每週看網站
 最簡單：直接打開線上網站 https://spines2517.github.io/Warframe-Platinum-Order-Analysis/ （由 GitHub Pages 發布，每次 Actions 執行後自動更新；第一次使用需在倉庫 Settings → Pages 把來源設為 GitHub Actions）。
 

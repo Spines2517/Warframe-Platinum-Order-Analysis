@@ -1,4 +1,5 @@
-"""紫卡行情頁：把 data/riven/ (官方每週成交) 整理成網站要用的格式。比較幾週由網頁自己算 (index.html 的 rvTrend)。"""
+"""紫卡行情 (官方每週成交) 與紫卡詞條 (每週統計一次掛單) 兩頁：把 data/riven/ 整理成網站要用的格式。
+比較幾週、顯示幾項詞條由網頁自己算 (index.html 的 rvTrend / rvAttr)。"""
 import datetime as dt
 import json
 import os
@@ -31,4 +32,35 @@ def build(root):
             for k in range(3): h[k][i] = v[k]
     data = {'weeks': [_monday(w).isoformat() for w in weeks], 'trend': [[label[en], *h] for en, h in hist.items()]}
     blk = lambda i, t: {'id': i, 'title': t, 'rv': i, 'cols': [], 'rows': [], 'groupCol': None}
-    return [{'id': 'riven', 'name': '紫卡行情', 'layout': 'tabs', 'blocks': [blk('hot', '熱門武器'), blk('up', '已洗漲價'), blk('dn', '已洗跌價'), blk('rise', '熱度上升')]}], data, lang
+    pages = [{'id': 'riven', 'name': '紫卡行情', 'layout': 'tabs', 'blocks': [blk('hot', '熱門武器'), blk('up', '已洗漲價'), blk('dn', '已洗跌價'), blk('rise', '熱度上升')]}]
+    try:
+        attrs, stats = [json.load(open(os.path.join(root, 'data', 'riven', f), encoding='utf-8')) for f in ('attrs.json', 'stats.json')]
+    except FileNotFoundError:
+        return pages, data, lang
+    for t, s, e in attrs.values(): lang.setdefault(t, (s, e))
+    ids = sorted(attrs); ai = {a: i for i, a in enumerate(ids)}
+    # 抓取時間是 UTC，網頁顯示台灣日期
+    day = lambda t: (dt.datetime.fromisoformat(t) + dt.timedelta(hours=8)).date().isoformat()
+    share = [[label[names[s][2].lower()], v['n'], day(v['t'])] + [[[ai[a], n] for a, n in sorted(v[k].items(), key=lambda x: -x[1]) if a in ai] for k in ('pos', 'neg')]
+             for s, v in stats.items() if s in names and v['n'] and v['t']]
+    if share:
+        share.sort(key=lambda r: -r[1])
+        data.update(attrs=[attrs[a][0] for a in ids], share=share, total=len(names), got=sum(1 for s, v in stats.items() if s in names and v['t']))
+        pages.append({'id': 'rvattr', 'name': '紫卡詞條', 'blocks': [blk('attr', '各武器詞條占比')]})
+    return pages, data, lang
+
+
+def todo(root, today):
+    """待處理清單：超過 9 天沒更新 (每週應該更新一次) 或抓取有問題的武器"""
+    try:
+        names, stats, attrs = [json.load(open(os.path.join(root, 'data', 'riven', f), encoding='utf-8')) for f in ('names.json', 'stats.json', 'attrs.json')]
+    except FileNotFoundError:
+        return []
+    old = (today - dt.timedelta(days=9)).isoformat()
+    first = not all(s in stats for s in names) and min(v['t'] or '9' for v in stats.values()) >= old      # 第一輪還沒抓完不算問題
+    bad = [f"  {n[0]} ({n[2]})：{stats.get(s, {}).get('bad') or '超過 9 天沒更新'}" for s, n in names.items()
+           if s in stats and (stats[s]['t'] < old or stats[s].get('bad')) or s not in stats and not first]
+    unk = sorted({a for v in stats.values() for k in ('pos', 'neg') for a in v[k]} - set(attrs))
+    out = [f'【紫卡詞條：{len(bad)} 把武器的資料沒抓好】 通常隔天會自動補抓；連續幾天都在才需要處理\n' + '\n'.join(bad[:30])] if bad else []
+    if unk: out.append('【紫卡詞條：官方詞條清單裡找不到的詞條】 沒有列在網頁上\n' + '\n'.join('  ' + a for a in unk))
+    return out

@@ -93,7 +93,14 @@ for ch in chars:
     s = t2s_cc.convert(ch)
     if s != ch: t2s_chars[ch] = s
 UI_S = {'虛空塵': '荧尘'}      # 介面用詞：簡體的固定叫法 (不是逐字轉換出來的「虚空尘」)
-data = {'pages': pages, 'riven': riven_data, 'snapEnd': {s['time']: s['end'] for s in snaps if s.get('end')}, 'cond': P.read_conditions(cx), 't2s_terms': {**{t: s for t, s in LS.items() if t != s}, **UI_S}, 't2s_chars': t2s_chars,
+# 商品名 → warframe.market 的商品代號，網頁用來把商品名連到商品頁 (以最新快照為準，沒有掛單的用官方商品清單補)
+slugs = {}
+_f = os.path.join(ROOT, 'data', 'items.json')
+if os.path.exists(_f):
+    for _s, _i in json.load(open(_f, encoding='utf-8')).items(): slugs[cx.n((_i.get('zh') or '').strip())] = _s
+for r in latest['rows']: slugs[cx.n((r[1] or '').strip())] = r[0]
+slugs.pop('', None)
+data = {'pages': pages, 'riven': riven_data, 'slug': slugs, 'snapEnd': {s['time']: s['end'] for s in snaps if s.get('end')}, 'cond': P.read_conditions(cx), 't2s_terms': {**{t: s for t, s in LS.items() if t != s}, **UI_S}, 't2s_chars': t2s_chars,
         'e_terms': {t: e for t, e in LE.items() if t != e}, 'se_terms': {s_: e for s_, e in SE.items() if s_ != e}}
 os.makedirs(OUTD, exist_ok=True)
 # ---- 快照紀錄：每份快照一個檔，網頁選到才載入 ----
@@ -131,6 +138,7 @@ if os.path.exists(_f):
 _f = os.path.join(ROOT, 'data', 'items.json')
 if os.path.exists(_f):
     todo += P.check_official(cx, json.load(open(_f, encoding='utf-8')))
+todo += riven.todo(ROOT, today)
 for k, v in missing.items():
     todo.append(f'【{k} 裡找不到的商品名 (改名或已下架?)】\n' + '\n'.join('  ' + n for n in v))
 with open(os.path.join(OUTD, '待處理清單.txt'), 'w', encoding='utf-8') as f:

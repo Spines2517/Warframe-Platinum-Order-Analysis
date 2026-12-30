@@ -1,0 +1,53 @@
+name: Riven stats
+
+on:
+  schedule:                 # 每天台灣 03:35。每週一輪 (週六起算)：週六、週日兩晚抓完；之後幾天沒事做，幾秒就結束。前面沒跑或沒抓完，就在後面幾天自動補
+    - cron: "35 19 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: riven-stats
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345    # GitHub 單次上限 6 小時
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+      - run: pip install requests
+      - name: Crawl            # 每 50 分鐘存一次進度，中途斷掉最多只丟這一段
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          save() {
+            git add data/riven/stats.json data/riven/attrs.json 2>/dev/null || true
+            git diff --cached --quiet || git commit -qm "riven stats $(date -u +%F_%H%M)"
+            for i in 1 2 3 4; do git pull -q --rebase && git push -q && return 0; sleep 15; done; return 1
+          }
+          for part in 1 2 3 4 5 6; do
+            code=0; python WFM_RivenStats.py 50 || code=$?
+            save
+            if [ $code -ne 3 ]; then exit $code; fi
+          done
+
+      - name: Check for gaps   # 週一凌晨補抓完還有缺，就讓這一輪亮紅燈並通知
+        if: always()
+        run: python WFM_RivenStats.py check
+
+      - name: Notify Discord on failure
+        if: failure()
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "沒有 DISCORD_WEBHOOK_URL，略過通知"; exit 0; fi
+          msg="⚠️ 掛單白金分析：紫卡詞條這一輪有失敗或漏抓，已抓到的有存，隔天會自動補抓
+          $RUN_URL"
+          jq -n --arg c "$msg" '{content: $c}' | curl -fsS -H "Content-Type: application/json" -d @- "$WEBHOOK" || echo "::warning::Discord 通知送出失敗"
