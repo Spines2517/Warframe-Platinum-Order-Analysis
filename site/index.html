@@ -131,10 +131,10 @@ html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none}#prevbtn::after,#ne
 .bt select{min-width:190px;height:30px;font-size:15px}
 .spk{position:relative;display:inline-flex}.spi{width:300px;height:32px;font-size:15px;padding:0 30px 0 10px}
 .spx{position:absolute;right:4px;top:0;height:32px;line-height:30px;padding:0 6px;background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer}.spx[hidden]{display:none}.spx:hover{color:#fff}
-.bt .cpk{height:32px;font-size:15px}
+.bt .cpk{height:32px;font-size:15px;flex:none;white-space:nowrap}.bt .cpk.act{border-color:var(--cyan);color:var(--cyan)}.row .bt .cpk{height:26px;padding:0 8px;font-size:14px}
 .pop{position:absolute;z-index:30;background:#142230;border:1px solid var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:16px}.pop[hidden]{display:none}
 .spl{width:420px;max-height:min(460px,70%);overflow:auto}.spl .opt{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;cursor:pointer}.spl .opt.on,.spl .opt:hover{background:#1f3a4d;color:#fff}.spl small{color:var(--dim)}.spl .none{padding:10px 12px;color:var(--dim)}
-.cpp{padding:10px 14px;display:flex;flex-direction:column;gap:8px}.cpp input{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--gold);cursor:pointer}.cpp label{display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
+.cpp{overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px}.cpp input{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--gold);cursor:pointer}.cpp label{display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
 .bt select.wksel{height:36px;margin-left:6px;margin-right:14px}
 .tw{flex:1;overflow:auto;padding:0 0 10px;margin:0 10px}
 ::-webkit-scrollbar-corner{background:#0a1118}
@@ -282,7 +282,8 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb .blocks .blk,.mb #hpanes .blk{flex:1 1 100%!important;width:auto!important}
 .mb .blk .bt{flex-wrap:wrap;gap:6px 8px;padding:7px 10px;font-size:15px;letter-spacing:0}.mb .bt>span:first-child{white-space:normal}
 .mb .bt .n{font-size:12px;white-space:normal}.mb .bt select,.mb .bt select.wksel{min-width:0;max-width:100%;margin:0;font-size:14px;height:34px}.mb .chint{flex:1 1 100%;margin:0;font-size:12px}
-.mb .spi{width:100%}.mb .spk{flex:1 1 160px}.mb .spl,.mb .cpp{left:6px!important;right:6px;width:auto;max-height:60%;overflow:auto}
+.mb .spi{width:100%}.mb .spk{flex:1 1 160px}.mb .spl{left:6px!important;right:6px;width:auto;max-height:60%;overflow:auto}
+.mb .cpp{position:fixed;left:6px!important;right:6px;top:auto!important;bottom:calc(66px + env(safe-area-inset-bottom));max-height:58vh!important;z-index:45}.mb .cpp label{min-height:34px;white-space:normal}   /* 欄位選單：表格變矮時也不會被切掉 */
 .mb .rvc{display:flex!important;flex-wrap:wrap;flex:1 1 100%;gap:6px;margin:0!important}.mb .rvl{gap:6px;line-height:1.55}.mb td.rva{white-space:nowrap;vertical-align:top;font-size:13px}.mb .rvl span:first-child{white-space:normal}
 /* 重點欄位要一次看完的表：欄位縮窄、不用左右滑 */
 .mb .fit table{width:100%}.mb .fit .sa,.mb .fit td.x,.mb .fit th.stk:first-child,.mb .fit tr:first-child th.e:first-child{display:none}.mb .fit td,.mb .fit th{padding:7px 4px!important;font-size:13px}.mb .fit th{white-space:normal!important;font-size:12px;word-break:keep-all}.mb .fit td.mk,.mb .fit th.mk,.mb .fit table.tl td:nth-child(2),.mb .fit table.tl th:nth-child(2){min-width:0;max-width:none}
@@ -385,7 +386,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-31 r51';
+const VER='2026-12-31 r52';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -459,7 +460,7 @@ const UIEN={'頁面':'Pages','上一頁':'Previous','下一頁':'Next','其他�
 '每日 平均核心/白金 · 買':'Daily Avg Endo/Plat · Buy','每日 平均核心/白金 · 賣':'Daily Avg Endo/Plat · Sell','每週 平均核心/白金 · 買':'Weekly Avg Endo/Plat · Buy','每週 平均核心/白金 · 賣':'Weekly Avg Endo/Plat · Sell','滿等最高價':'Max Rank Highest','0等最高價':'Rank 0 Highest','滿等最低價':'Max Rank Lowest','0等最低價':'Rank 0 Lowest','核心/白金':'Endo/Plat','每日(僅十等)':'Daily (Rank 10 only)','每週(僅十等)':'Weekly (Rank 10 only)','最高買價(滿等)':'Highest Bid (Max)','最低賣價(滿等)':'Lowest Ask (Max)','每白金換豆子':'Endo per Plat','每白金投入豆子':'Endo Spent per Plat','核心換算表(可兌換/需投入)':'Endo Conversion Table','可兌換核心':'Endo Gained',
 '商品明細':'Item Details','來源':'Source','週(上週中位數)':'Weekly (Last Week Median)','日(最新一天)':'Daily (Latest)','平原資源價格':'Plains Resource Prices','保育活動等(原樣)':'Conservation etc. (Raw)','需兌換數':'Cost to Exchange','週 價格/兌換數':'Weekly Price/Exchange','週 價格/每小時':'Weekly Price/Hour','日 價格/兌換數':'Daily Price/Exchange','日 價格/每小時':'Daily Price/Hour','兌換物資源效率':'Exchange Resource Efficiency','兌換物':'Currency','一輪平均可獲得':'Avg per Run','一小時可打幾輪':'Runs per Hour','一小時平均獲得':'Avg per Hour','備註':'Notes','價格/兌換':'Price/Exchange','價格/每小時':'Price per Hour','抽取機率':'Drop Chance','抽取':'Drop','週 期望值p':'Weekly Expected p','日 期望值p':'Daily Expected p','各來源期望值':'Expected Value by Source','週 期望值(0等)':'Weekly Expected (R0)','週 期望值(滿等)':'Weekly Expected (Max)','日 期望值(0等)':'Daily Expected (R0)','日 期望值(滿等)':'Daily Expected (Max)','價格/每兌換 排行':'Price/Exchange Ranking',
 '週 價格/兌換數 排行':'Weekly Price/Exchange Ranking','週 價格/每小時 排行':'Weekly Price/Hour Ranking','日 價格/兌換數 排行':'Daily Price/Exchange Ranking','週 價格/每兌換 排行':'Weekly Price/Exchange Ranking','日 價格/每兌換 排行':'Daily Price/Exchange Ranking','週 平原資源價格':'Weekly Plains Resource Prices','日 平原資源價格':'Daily Plains Resource Prices','週 保育活動等(原樣)':'Weekly Conservation etc. (Raw)','週 聲望 · 0等':'Weekly Standing · Rank 0','週 聲望 · 滿等':'Weekly Standing · Max Rank','週 平原資源相關':'Weekly Plains Resources','週 兌換':'Weekly Exchange','日 價格/每小時 排行':'Daily Price/Hour Ranking',
-'全部來源':'All Sources','輸入文字找入手方式':'Type to find a source','找不到含有這些字的入手方式':'No source contains this text','清除':'Clear','欄位':'Columns','顯示全部欄位':'Show all columns','全部入手方式':'All sources','作者清單':"Author's picks",'作者過去的清單':"Author's past picks",'發布清單':'Publish picks','最新資料':'Latest data','點擊排序':'Click to sort','沒有符合的項目':'No matching items','請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目':'Adjust search, min orders, or restore hidden rows','字體縮小':'Smaller text','字體放大':'Larger text','午夜電波':'Nightwave','電波幣':'Creds','杜卡德金幣':'Orokin Ducats','花費(電波幣)':'Cost (Creds)','花費(杜卡德金幣)':'Cost (Orokin Ducats)','白金/每電波幣(0等)':'Plat per Cred (R0)','白金/每電波幣(滿等)':'Plat per Cred (Max)','白金/每杜卡德金幣(0等)':'Plat per Ducat (R0)','白金/每杜卡德金幣(滿等)':'Plat per Ducat (Max)','挑選模式':'Pick Items','全部頁面與小頁面還原預設':'Reset all pages and sub-pages','檢視模式':'View Mode','影片模式':'Video Mode','還原預設頁面順序':'Reset page order','顯示此頁全部小頁面':'Show all sub-pages','隱藏此小頁面':'Hide this sub-page','貼上名單':'Paste List','可用換行、逗號、句號、頓號、分號分隔（中英文符號皆可），商品名要和網站上的名稱一致。':'Separate names with new lines, commas, periods or semicolons. Names must match the site.','套用並顯示清單':'Apply and show list','關閉':'Close','已勾選 ':'Selected ',' 項':' items','附贈無法單獨交易，已略過：':'Bundled (not tradable alone), skipped: ','找不到（請確認名稱）：':'Not found (check names): ','新商品':'New Items','入庫、出庫核桃與 Prime 戰甲、武器；挑出本期要看的，買單多的才好賣':'Vaulted relics and Prime Warframes / weapons; pick the ones to watch this rotation, items with many buy orders sell easier','首次出現':'First Seen','第一筆資料距今不超過所設天數的商品（預設 7 天），剛上架或剛有人掛單，價格還不穩定':'Items whose first data is within the set number of days (default 7); prices are not stable yet','本週清單':"This Week's List",'清空本週':'Clear','本週重點':"This Week's Highlights",'挑出這週要講的商品，切到「本週清單」就只顯示你挑的，依挑選順序排列':'Pick the items to cover this week; switch to the list to show only those, in the order you picked','本期清單':'This Rotation','清空本期':'Clear','附贈，無法單獨交易':'Bundled, not tradable alone','搜尋':'Search','最少買單':'Min Buy Orders','最少賣單':'Min Sell Orders','週':'Weekly','日':'Daily','滾動':'Auto-scroll','隱藏項目':'Hidden','收合':'Collapse','展開':'Expand','隱藏此列':'Hide row','已隱藏項目':'Hidden Items','全部還原':'Restore All','匯出備份':'Export Backup','匯入備份':'Import Backup','還原':'Restore','目前沒有隱藏的項目':'No hidden items','分頁選單':'Pages','掛單白金分析':'Platinum Order Analysis','起始日(週一)':'Start (Monday)','改回本週':'This Week',
+'全部來源':'All Sources','輸入文字找入手方式':'Type to find a source','找不到含有這些字的入手方式':'No source contains this text','清除':'Clear','欄位':'Columns','顯示全部欄位':'Show all columns','選擇要顯示哪些欄位':'Choose which columns to show','全部入手方式':'All sources','作者清單':"Author's picks",'作者過去的清單':"Author's past picks",'發布清單':'Publish picks','最新資料':'Latest data','點擊排序':'Click to sort','沒有符合的項目':'No matching items','請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目':'Adjust search, min orders, or restore hidden rows','字體縮小':'Smaller text','字體放大':'Larger text','午夜電波':'Nightwave','電波幣':'Creds','杜卡德金幣':'Orokin Ducats','花費(電波幣)':'Cost (Creds)','花費(杜卡德金幣)':'Cost (Orokin Ducats)','白金/每電波幣(0等)':'Plat per Cred (R0)','白金/每電波幣(滿等)':'Plat per Cred (Max)','白金/每杜卡德金幣(0等)':'Plat per Ducat (R0)','白金/每杜卡德金幣(滿等)':'Plat per Ducat (Max)','挑選模式':'Pick Items','全部頁面與小頁面還原預設':'Reset all pages and sub-pages','檢視模式':'View Mode','影片模式':'Video Mode','還原預設頁面順序':'Reset page order','顯示此頁全部小頁面':'Show all sub-pages','隱藏此小頁面':'Hide this sub-page','貼上名單':'Paste List','可用換行、逗號、句號、頓號、分號分隔（中英文符號皆可），商品名要和網站上的名稱一致。':'Separate names with new lines, commas, periods or semicolons. Names must match the site.','套用並顯示清單':'Apply and show list','關閉':'Close','已勾選 ':'Selected ',' 項':' items','附贈無法單獨交易，已略過：':'Bundled (not tradable alone), skipped: ','找不到（請確認名稱）：':'Not found (check names): ','新商品':'New Items','入庫、出庫核桃與 Prime 戰甲、武器；挑出本期要看的，買單多的才好賣':'Vaulted relics and Prime Warframes / weapons; pick the ones to watch this rotation, items with many buy orders sell easier','首次出現':'First Seen','第一筆資料距今不超過所設天數的商品（預設 7 天），剛上架或剛有人掛單，價格還不穩定':'Items whose first data is within the set number of days (default 7); prices are not stable yet','本週清單':"This Week's List",'清空本週':'Clear','本週重點':"This Week's Highlights",'挑出這週要講的商品，切到「本週清單」就只顯示你挑的，依挑選順序排列':'Pick the items to cover this week; switch to the list to show only those, in the order you picked','本期清單':'This Rotation','清空本期':'Clear','附贈，無法單獨交易':'Bundled, not tradable alone','搜尋':'Search','最少買單':'Min Buy Orders','最少賣單':'Min Sell Orders','週':'Weekly','日':'Daily','滾動':'Auto-scroll','隱藏項目':'Hidden','收合':'Collapse','展開':'Expand','隱藏此列':'Hide row','已隱藏項目':'Hidden Items','全部還原':'Restore All','匯出備份':'Export Backup','匯入備份':'Import Backup','還原':'Restore','目前沒有隱藏的項目':'No hidden items','分頁選單':'Pages','掛單白金分析':'Platinum Order Analysis','起始日(週一)':'Start (Monday)','改回本週':'This Week',
 '賣單 0等':'Sell · Rank 0','賣單 滿等':'Sell · Max Rank','買單 0等':'Buy · Rank 0','買單 滿等':'Buy · Max Rank','指標':'Metric','區間(天)':'Window (days)','基準':'Baseline','N天前':'N days ago','前N天中位數':'Median of prior N days','基準價 ≥':'Base price ≥','基準價':'Base','今日價':'Today','漲跌':'Change','漲跌幅':'Change %','走勢':'Trend','漲幅排行':'Top Gainers','跌幅排行':'Top Losers','尚未載入歷史資料':'History data not loaded','請先用 build_history.py 由歷史分頁的 CSV 產生 history.js，放在 index.html 同一資料夾後重新整理。':'Run build_history.py on the history CSVs to create history.js, put it next to index.html, then refresh.',
 '升級利潤榜':'Upgrade Profit','供需失衡榜':'Supply/Demand Imbalance','轉手利潤榜':'Flip Profit','價格區間位置':'Price Range Position','穩定度榜':'Stability','資料基準':'Data basis','最新一筆':'Latest','近7天中位數':'7-day median','賣出對象':'Sell to','最高買單(可立即成交)':'Highest bid (instant)','最低賣單(需掛單等)':'Lowest ask (must list)','等級':'Rank','價格 ≥':'Price ≥','未計入升級所需的內融核心與信用點':'Endo and credits for upgrading not included','0等最低賣':'Rank 0 Low Ask','滿等最高買':'Max Top Bid','滿等最低賣':'Max Low Ask','利潤':'Profit','利潤率':'Profit %','利潤金額排行':'By Profit','利潤率排行':'By Profit %','買單數':'Buy Orders','賣單數':'Sell Orders','買/賣比':'Buy/Sell','最高買價':'Top Bid','最低賣價':'Low Ask','買單多賣單少 (好賣)':'More Buyers (Easy to Sell)','賣單多買單少 (難賣)':'More Sellers (Hard to Sell)','價差':'Spread','價差%':'Spread %','價差金額排行':'By Spread','價差百分比排行':'By Spread %','現價':'Price','區間低':'Low','區間高':'High','位置':'Position','接近區間低點 (買進時機)':'Near Low (Buy Timing)','接近區間高點 (賣出時機)':'Near High (Sell Timing)','平均價':'Avg','標準差':'Std Dev','波動率':'Volatility','最低':'Min','最高':'Max','最穩定 (波動率低)':'Most Stable','最劇烈 (波動率高)':'Most Volatile'
 };
@@ -535,7 +536,7 @@ D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
 Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色':'Hook color','自訂顏色':'Custom color','吸色（點選畫面上的任何顏色）':'Eyedropper (pick any color on screen)','此瀏覽器不支援吸色，請改用色盤':'Eyedropper is not supported in this browser; use the color picker','青藍':'Cyan','金':'Gold','白':'White','橘':'Orange','紅':'Red','綠':'Green','紫':'Purple','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
 ['兌換','午夜電波','儲藏箱','任務獎勵','敵人掉落','一般敵人','特殊敵人','掉落機率%','掉落','掉落敵人','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','任務獎勵':'Mission Rewards','敵人掉落':'Enemy Drops','一般敵人':'Regular Enemies','特殊敵人':'Special Enemies','掉落機率%':'Drop Chance %','掉落':'Drop','掉落敵人':'Enemy','交易機會榜':'Opportunities'}[k]});
 Object.entries({'字體大小':'Text size','選項':'Options','收起':'Close','最近沒有新商品，按「選項」把天數調大就能看更早的':'No new items recently. Tap Options and increase the days to see older ones','未洗':'Unrolled','已洗':'Rolled','最近沒有新商品，把上方的天數調大就能看更早的':'No new items recently. Increase the days above to see older ones','漲跌顏色':'Rise / fall colors','詞條顏色（紫卡）':'Riven stat colors','綠正紅負':'Green + / red −','紅正綠負':'Red + / green −','青正紫負':'Teal + / purple −','紅漲綠跌':'Red up, green down','綠漲紅跌':'Green up, red down','切換語言時跟著改（中文紅漲、英文綠漲）':'Change with language (Chinese red up, English green up)',
- '資料來源':'Source','Warframe 官方成交資料':'Official Warframe trade data','紫卡行情':'Riven Prices','紫卡詞條':'Riven Stats','各武器詞條占比':'Stat Share by Weapon','掛單數':'Listings','統計日':'Counted on','正面詞條':'Positive stats','負面詞條':'Negative stats','最少掛單':'Min listings','全部':'All','找不到的武器可能掛單較少，把「最少掛單」調低再看':'A missing weapon may have fewer listings. Lower Min listings to see it','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All','熱門武器':'Popular Weapons','已洗漲價':'Rolled: Rising','已洗跌價':'Rolled: Falling','熱度上升':'Gaining Popularity',
+ '資料來源':'Source','Warframe 官方成交資料':'Official Warframe trade data','紫卡行情':'Riven Prices','紫卡詞條':'Riven Stats','各武器詞條占比':'Stat Share','掛單數':'Listings','統計日':'Counted on','正面詞條':'Positive stats','負面詞條':'Negative stats','最少掛單':'Min listings','全部':'All','找不到的武器可能掛單較少，把「最少掛單」調低再看':'A missing weapon may have fewer listings. Lower Min listings to see it','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All','熱門武器':'Popular Weapons','已洗漲價':'Rolled: Rising','已洗跌價':'Rolled: Falling','熱度上升':'Gaining Popularity',
  '武器':'Weapon','熱門':'Popularity','排名':'Rank','未洗（官方成交中位數）':'Unrolled (official trade median)','已洗（官方成交中位數）':'Rolled (official trade median)','本週':'This week','上週':'Last week','漲跌':'Change',
  '比較週數':'Compare weeks','比較區間跨過 2026/10/22 取消傾向的改版，漲跌含改版影響':'Spans the 2026/10/22 update that removed disposition, which also moved prices',
  '官方每週公布的成交中位數，看哪些武器的紫卡變熱門、漲價或跌價；資料是最新公布的一週，每週一早上 8 點更新':'Official weekly trade medians by weapon, newest published week. Updated Mondays 00:00 UTC',
@@ -824,7 +825,7 @@ function renderSide(){
 }
 $('#rall').onclick=()=>{S.hidden={};save();renderSide();renderBlocks()};
 /* 備份：隱藏的項目、隱藏的頁面／小頁面、頁面順序、挑選的名單、最少買賣單／最低值、週日開關、封面設定、分析頁設定 */
-const BK_KEYS=['hidden','navHide','navOrder','blkHide','blkOrder','pk','minB','minS','minV','newDays','groups','cvc','cvr','hist','opp','colHide','rv','cm','cmLink'];
+const BK_KEYS=['hidden','navHide','navOrder','blkHide','blkOrder','pk','minB','minS','minV','newDays','groups','cvc','cvr','hist','opp','colHide','rv','cm','cmLink','ac'];
 $('#exp').onclick=()=>{const o={v:2,saved:new Date().toISOString()};BK_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});
   const d=new Date(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
   a.download='wfm_backup_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';a.click()};
@@ -1044,8 +1045,25 @@ function fitRow(wrap){
     i=j;
   }
 }
-/* 入手方式頁：打字搜尋入手方式再點選（繁簡英都找得到），以及暫時隱藏欄位的選單 */
-let colOpen=false;
+/* 欄位選單（每張表共用）：主要名稱固定顯示，其餘可暫時隱藏；S.colHide[key] 記住每張表藏了哪些欄。
+   items：[欄位代號, 顯示文字]；min：最少要留幾項；openId：畫面上有好幾個選單時，記住打開的是哪一個 */
+let colOpen='';
+const colHid=key=>(S.colHide||{})[key]||[];
+function colMenu(key,openId,items,el,t,min){
+  if(items.length<2)return;
+  const hid=colHid(key),n=items.filter(x=>!hid.includes(x[0])).length;
+  const cb=document.createElement('button');cb.type='button';cb.className='chip cpk';cb.title=conv('選擇要顯示哪些欄位',S.lang);
+  cb.textContent=conv('欄位',S.lang)+(n<items.length?' ('+n+'/'+items.length+')':'')+' ▾';if(n<items.length)cb.classList.add('act');
+  const pop=document.createElement('div');pop.className='pop cpp';pop.hidden=colOpen!==openId;
+  const set=a=>{S.colHide={...(S.colHide||{}),[key]:a};save();render()};
+  items.forEach(([id,txt])=>{const lb=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=!hid.includes(id);i.disabled=i.checked&&n<=(min||0);
+    i.onchange=()=>set(i.checked?colHid(key).filter(z=>z!==id):colHid(key).concat(id));lb.append(i,document.createTextNode(txt));pop.appendChild(lb)});
+  const rs=document.createElement('button');rs.type='button';rs.className='chip';rs.textContent=conv('顯示全部欄位',S.lang);rs.disabled=n===items.length;rs.onclick=()=>set([]);pop.appendChild(rs);
+  const place=()=>{pop.style.top=t.offsetHeight+'px';pop.style.maxHeight=Math.max(120,el.clientHeight-t.offsetHeight-8)+'px';pop.style.left=Math.max(4,Math.min(cb.offsetLeft,el.clientWidth-pop.offsetWidth-6))+'px'};
+  cb.onclick=()=>{const o=pop.hidden;document.querySelectorAll('.cpp').forEach(x=>x.hidden=true);colOpen=o?openId:'';pop.hidden=!o;if(o)place()};
+  el.style.position='relative';t.insertBefore(cb,t.querySelector('.n:not(input)'));el.appendChild(pop);if(!pop.hidden)requestAnimationFrame(place);
+}
+/* 入手方式頁：打字搜尋入手方式再點選（繁簡英都找得到） */
 function srcPicker(p,b,key,el,t,redraw){
   const nEl=t.querySelector('.n'),cnt={};
   b.rows.forEach(r=>(b.multi?r[b.groupCol].split(b.multi):[r[b.groupCol]]).forEach(s=>cnt[s]=(cnt[s]||0)+1));
@@ -1077,22 +1095,10 @@ function srcPicker(p,b,key,el,t,redraw){
   x.onclick=()=>pick('');x.hidden=!groupSel[key];
   w.append(inp,x);t.insertBefore(w,nEl);
   const api={get value(){return groupSel[key]||''}};
-  if(!b.multi){el.append(list);return api}
-  /* 欄位選單：商品名固定顯示，其餘可暫時隱藏；選擇會記住 */
-  const hid=()=>(S.colHide||{})[key]||[],use=b.ord.map(i=>({l:b.cols[i].l,g:b.cols[i].g,i})).filter(c=>c.i!==1&&(!c.g||S.groups[c.g]));
-  const cb=document.createElement('button');cb.type='button';cb.className='chip cpk';const nh=use.filter(c=>hid().includes(c.l)).length;
-  cb.textContent=conv('欄位',S.lang)+(nh?' ('+(use.length-nh)+'/'+use.length+')':'')+' ▾';
-  const pop=document.createElement('div');pop.className='pop cpp';pop.hidden=!colOpen;
-  const set=a=>{S.colHide={...(S.colHide||{}),[key]:a};save();render()};
-  use.forEach(c=>{const lb=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=!hid().includes(c.l);
-    i.onchange=()=>set(i.checked?hid().filter(z=>z!==c.l):hid().concat(c.l));lb.append(i,document.createTextNode(L(c.l,p)));pop.appendChild(lb)});
-  const rs=document.createElement('button');rs.type='button';rs.className='chip';rs.textContent=conv('顯示全部欄位',S.lang);rs.disabled=!hid().length;rs.onclick=()=>set([]);pop.appendChild(rs);
-  const place=()=>{pop.style.left=cb.offsetLeft+'px';pop.style.top=t.offsetHeight+'px'};
-  cb.onclick=()=>{colOpen=pop.hidden;pop.hidden=!colOpen;place()};
-  t.insertBefore(cb,nEl);el.append(list,pop);if(colOpen)requestAnimationFrame(place);
+  el.append(list);
   return api;
 }
-document.addEventListener('mousedown',e=>{if(!colOpen||e.target.closest('.cpp,.cpk'))return;colOpen=false;document.querySelectorAll('.cpp').forEach(x=>x.hidden=true)});
+document.addEventListener('mousedown',e=>{if(!colOpen||e.target.closest('.cpp,.cpk'))return;colOpen='';document.querySelectorAll('.cpp').forEach(x=>x.hidden=true)});
 /* 快照紀錄：選到哪一次才載入那一份 (snaps/時間.js)，載入後放進這張表 */
 let snapT='';
 function snapLoad(b){
@@ -1135,6 +1141,7 @@ function rvTrend(b){
   const col=(l,grp,x)=>Object.assign({l,grp,num:true,dec:0},x);
   const price=g=>[col('本週',g)].concat(n>1?[col('上週',g)]:[],[col(ago,g),col('漲跌',g,{arr:'p'})]);
   b.cols=[{l:'武器',num:false,dec:0},col('排名','熱門'),col('比'+ago,'熱門',{arr:'n'}),...price(g1),...price(g2)];
+  b.cols.forEach((c,i)=>{if(i)c.cid=c.grp.slice(0,2)+'|'+c.l.replace(/\d+(?=週前)/,'')});   /* 欄位代號不含週數，改了比較週數設定仍有效 */
   /* 手機版只留看得完的幾欄，不用左右滑：本週價與漲跌，加上該分頁在比的排名 */
   if(isMb()){const keep=b.rv==='hot'?['排名']:b.rv==='rise'?['排名','比'+ago]:[];b.cols.forEach((c,i)=>{if(i&&!keep.includes(c.l)&&!/^(本週|漲跌)$/.test(c.l))c.hid=true;if(c.l==='排名'&&b.rv==='hot')c.grp='';if(/官方成交/.test(c.grp))c.grp=c.grp.slice(0,2)})}
   const all=RV.trend.map((r,k)=>{if(!now[k])return null;const [w,u,z,pop]=r,mv=old[k]&&Math.max(pop[T],pop[B])>=10?old[k]-now[k]:null,cu=pc(u[T],u[B]),cz=pc(z[T],z[B]);
@@ -1148,10 +1155,10 @@ const rvW=v=>{const t=conv(v,S.lang),x=' ('+conv(v,'e')+')';return S.lang!=='e'&
 const apn=c=>c.at?/^正面/.test(c.grp||c.l)?' ap':' an':'';
 function rvAttr(b){
   const s=rvS(),mx=k=>Math.max(1,...RV.share.map(r=>r[k].length)),np=Math.min(s.pos||99,mx(3)),nn=Math.min(s.neg||99,mx(4));
-  const g=(n,grp)=>Array.from({length:n},(_,i)=>({l:String(i+1),grp,num:true,dec:0,at:true}));
+  const g=(n,grp)=>Array.from({length:n},(_,i)=>({l:String(i+1),grp,cid:grp,num:true,dec:0,at:true}));
   if(isMb()){   /* 手機版：每把武器一列，正面、負面各一欄，一個詞條一行 */
     const f=(a,n,c)=>a.slice(0,n).map(x=>[RV.attrs[x[0]],Math.round(x[1]/c*100)]);
-    b.cols=[{l:'武器',num:false,dec:0},{l:'正面詞條',num:true,dec:0,at:true,atl:true},{l:'負面詞條',num:true,dec:0,at:true,atl:true}];
+    b.cols=[{l:'武器',num:false,dec:0},{l:'正面詞條',cid:'正面詞條',num:true,dec:0,at:true,atl:true},{l:'負面詞條',cid:'負面詞條',num:true,dec:0,at:true,atl:true}];
     b.rows=RV.share.map(([w,c,t,p,q])=>[w,f(p,np,c),f(q,nn,c)]);return}
   b.cols=[{l:'武器',num:false,dec:0},{l:'掛單數',num:true,dec:0,grp:''},...g(np,'正面詞條'),...g(nn,'負面詞條'),{l:'統計日',num:false,dec:0,grp:'',ago:true}];
   const f=(a,n,c)=>Array.from({length:n},(_,i)=>a[i]?[RV.attrs[a[i][0]],Math.round(a[i][1]/c*100)]:null);
@@ -1172,12 +1179,18 @@ function rvCtl(b,t,nEl){
 function blockEl(p,b){
   if(b.snapTimes)snapLoad(b);
   if(b.rv)rvFill(b);
-  const el=document.createElement('div');el.className='blk bev';
-  if(p.layout==='row'){const tc=b.cols.filter((c,i)=>b.rows.some(r=>typeof r[i]==='string')).length;el.style.flex='none';el.style.width=Math.round((b.cols.length+tc*1.2)*72)+'px'}
+  const el=document.createElement('div');el.className='blk bev';const key=p.id+'|'+b.id,hk=b.rv&&b.rv!=='attr'?p.id:key;   /* hk：藏欄設定的鑰匙；紫卡行情四個分頁欄位相同，共用一份 */
+  /* allC：這張表目前能看的欄位；cols：再扣掉使用者在「欄位」選單藏起來的 */
+  const isT=i=>b.rows.some(r=>typeof r[i]==='string'),allC=(b.ord||b.cols.map((c,i)=>i)).map(i=>({...b.cols[i],i})).filter(c=>!c.hid&&(!c.g||S.groups[c.g]));
+  const gMulti=p.layout==='row'&&allC.some(c=>c.grp)&&allC.filter(c=>isT(c.i)).length>=2;   /* 概覽的多組並排表：整組一起藏 */
+  const lockC=gMulti?null:allC.find(c=>/^(商品名|名稱|武器)/.test(c.l))||allC[0],rk=c=>c.grp&&/^(0等|滿等)$/.test(c.l),cid=c=>gMulti?c.grp:c.cid||(rk(c)?c.grp.replace(/^[週日] /,'')+'|':'')+c.l;   /* 週、日的同名欄位一起藏；只寫 0等／滿等 的要加組名才分得出來 */
+  const cHid=b.noHeader?[]:colHid(hk).filter(k=>allC.some(c=>c!==lockC&&cid(c)===k)),cols=allC.filter(c=>c===lockC||!cHid.includes(cid(c)));
+  {const st=sortState[key];if(st&&allC.some(c=>c.i===st.i)&&!cols.some(c=>c.i===st.i))delete sortState[key]}   /* 排序中的欄位被藏起來，就回到原本的順序 */
+  if(p.layout==='row'){const tc=cols.filter(c=>isT(c.i)).length;el.style.flex='none';el.style.width=Math.round((cols.length+tc*1.2)*72)+'px'}
   else el.style.flex='1 1 0';
   const t=document.createElement('div');t.className='bt';
   t.innerHTML=`<span>${esc(L(b.title,p))}</span><span class="n"></span>`;el.appendChild(t);const cntEl=t.querySelector('.n');
-  let grpSel=null;const key=p.id+'|'+b.id;
+  let grpSel=null;
   if(b.multi||b.find)grpSel=srcPicker(p,b,key,el,t,()=>draw());
   else if(b.groupCol!==null&&b.groupCol!==undefined){
     const vals=[...new Set(b.rows.map(r=>r[b.groupCol]).filter(v=>v!=null))];
@@ -1190,6 +1203,7 @@ function blockEl(p,b){
     b.snapTimes.forEach((x,i)=>{const o=document.createElement('option');o.value=x;o.textContent=span(x,(D.snapEnd||{})[x])+(i?'':' ('+conv('最新',S.lang)+')');se.appendChild(o)});
     se.value=snapT;se.onchange=()=>{snapT=se.value;renderBlocks()};t.insertBefore(se,cntEl)}
   if(b.rv)rvCtl(b,t,cntEl);
+  if(!b.noHeader){const m=new Map();allC.forEach(c=>{if(c!==lockC&&!m.has(cid(c)))m.set(cid(c),gMulti?L(c.grp,p):c.at?L(c.grp||c.l,p):[c.cid||rk(c)?c.grp:'',c.l].filter(Boolean).map(x=>L(x,p).replace(/^([週周日]|Weekly|Daily) /,'').replace(/\s*[（(](官方|Official|official).*[)）]$/,'')).join(' · '))});colMenu(hk,key,[...m],el,t,gMulti?1:0)}
   srcLinks(p,t);
   if(b.key){const lb=document.createElement('span');lb.className='lbl';lb.style.cssText='font-size:14px;margin-left:8px';lb.textContent=conv('最低值',S.lang);
     const inp=document.createElement('input');inp.className='n';inp.type='number';inp.min='0';inp.style.cssText='width:84px;height:26px';inp.value=S.minV[key]||0;
@@ -1218,7 +1232,7 @@ function blockEl(p,b){
       const id=pid||['mode','list','clear','paste'][Object.keys(PKI).length];PKI[id]=x;
       w.appendChild(xBtn('pwx',()=>{hidAdd(PKK,id);w.style.display='none';buildNav()}));
       if(hidList(PKK).includes(id))w.style.display='none';t.insertBefore(w,nEl);return x};
-    const srt=()=>{const rc=cols.find(c=>c.l.startsWith('白金/每')&&c.l.endsWith('(0等)'));if(p.pick.order)delete sortState[key];else if(rc)sortState[key]={i:rc.i,d:-1}};
+    const srt=()=>{const rc=allC.find(c=>c.l.startsWith('白金/每')&&c.l.endsWith('(0等)'));if(p.pick.order)delete sortState[key];else if(rc)sortState[key]={i:rc.i,d:-1}};
     const b1=mk('',()=>{pk0.mode='pick';ctl()}),b2=mk('',()=>{pk0.mode='list';srt();ctl()}),b3=mk('',()=>{pk0.sel={};pkSave(p);ctl()});
     const b4=mk('',()=>openPaste());
     const au=p.pick.author,b5=au?mk('',()=>{pk0.mode='auth';srt();ctl()},'auth'):null;
@@ -1262,7 +1276,6 @@ function blockEl(p,b){
       if(b6){b6.textContent=conv('發布清單',S.lang);b6.disabled=!n}
       b1.className='chip'+(pk0.mode==='pick'?' on':'');b2.className='chip'+(pk0.mode==='list'?' on':'');const st=tw.scrollTop;draw();tw.scrollTop=st};
   }
-  const cols=(b.ord||b.cols.map((c,i)=>i)).map(i=>({...b.cols[i],i})).filter(c=>!c.hid&&!(b.multi&&c.i!==1&&((S.colHide||{})[key]||[]).includes(c.l))&&(!c.g||S.groups[c.g]));
   let stkN=0;while(stkN<2&&stkN<cols.length&&!cols[stkN].num)stkN++;
   const pk=p.pick?pkGet(p):null;
   let shown=0,view=[],stkL=[];
@@ -1344,14 +1357,15 @@ function blockEl(p,b){
     }
     tb.appendChild(frag);shown=end;
   }
-  const gMulti=p.layout==='row'&&cols.some(c=>c.grp)&&cols.filter(c=>b.rows.some(r=>typeof r[c.i]==='string')).length>=2,gIdx=[];{let g=0;cols.forEach((c,k)=>{if(k>0&&cols[k-1].grp!==c.grp)g++;gIdx[k]=g})}
+  const gIdx=[];{let g=0;cols.forEach((c,k)=>{if(k>0&&cols[k-1].grp!==c.grp)g++;gIdx[k]=g})}
   const mk=gMulti?-1:Math.max(0,cols.findIndex(c=>!c.num&&/^(商品名|名稱|武器)/.test(c.l)));   /* 手機版往右滑時固定的欄位 */
   const anyGrp=cols.some(c=>c.grp);
   const ga=k=>(gMulti&&gIdx[k]%2===1?' ga':'')+(anyGrp&&(k===cols.length-1||cols[k+1].grp!==cols[k].grp)?' gl':'');
   /* 概覽的多組並排表：每一組是各自獨立的清單，隱藏只影響該組的那一個商品，其餘往上補位 */
   const grpDefs=[];if(gMulti)cols.forEach((c,k)=>{if(k===0||cols[k-1].grp!==c.grp)grpDefs.push([]);grpDefs[grpDefs.length-1].push(c.i)});
+  const gOrg=i=>{let g=0;for(let k=1;k<allC.length;k++){if(allC[k-1].grp!==allC[k].grp)g++;if(allC[k].i===i)return g}return 0};   /* 這一組原本是第幾組：藏掉前面的組，隱藏商品的紀錄也不會對錯 */
   const nameOf=idxs=>idxs.find(i=>b.rows.some(r=>typeof r[i]==='string'));
-  const gkey=(gi,sub)=>{const c=b.cols[nameOf(grpDefs[gi])],s=c&&c.src?c.src:[p.id,b.id+'|g'+gi];return s[0]+'|'+s[1]+'|'+sub.slice(0,4).join('~')};
+  const gkey=(gi,sub)=>{const c=b.cols[nameOf(grpDefs[gi])],s=c&&c.src?c.src:[p.id,b.id+'|g'+gOrg(grpDefs[gi][0])];return s[0]+'|'+s[1]+'|'+sub.slice(0,4).join('~')};
   function mnCols(){const n=grpDefs.length;let h='<colgroup><col style="width:6px">';
     grpDefs.forEach((idxs,gi)=>{const w=100/n,m=idxs.length;idxs.forEach((ci,t)=>{const nm=ci===nameOf(idxs);const rest=m>1?(1-.6)/(m-1):0;h+=`<col style="width:${(nm?(m>1?.6:1):rest)*w}%">`})});return h+'</colgroup>'}
   function regroup(){
@@ -1454,13 +1468,16 @@ function mkCtl(top){
   return api;
 }
 function listPane(title,heads,rows,dir,keep){
+  const ck=S.page==='opp'?'opp|'+S.opp.tab:S.page;   /* 同一頁左右兩張表欄位相同，藏欄的設定共用 */
   if(keep&&isMb()){const ix=heads.map((x,k)=>k).filter(k=>!k||keep.includes(heads[k][0]));heads=ix.map(k=>heads[k]);rows=rows.map(r=>ix.map(k=>r[k]))}   /* keep：手機版只留這幾欄，不用左右滑 */
+  const its=heads.slice(1).map(x=>[x[0],zh(x[0])]),hd=colHid(ck);
+  if(its.some(x=>hd.includes(x[0]))){const ix=heads.map((x,k)=>k).filter(k=>!k||!hd.includes(heads[k][0]));heads=ix.map(k=>heads[k]);rows=rows.map(r=>ix.map(k=>r[k]))}
   const lk=(r,k,h)=>{const u=r[0]&&r[0].u,d=k?tdir(heads[k][0]):dir;return !u||(k&&(!d||h==='—'))?h:`<a class="wfm" href="${esc(wt(u,d))}" target="_blank" rel="noopener" draggable="false">${h}</a>`};
   const el=document.createElement('div');el.className='blk bev';
   el.innerHTML=`<div class="bt"><span>${esc(zh(title))}</span><span class="n">${rows.length}</span></div><div class="tw${keep?' fit':''}"></div>`;
   let h='<table class="tl"><thead><tr><th>#</th>'+heads.map(x=>`<th class="${x[1]||'r'}">${esc(zh(x[0]))}</th>`).join('')+'</tr></thead><tbody>';
   rows.slice(0,100).forEach((r,i)=>{h+=`<tr><td class="rk">${i+1}</td>`+r.map((c,k)=>`<td class="${heads[k][1]==='l'?'t':'r'}${c&&c.cls?' '+c.cls:''}">${lk(r,k,c&&c.h!==undefined?c.h:c)}</td>`).join('')+'</tr>'});
-  el.querySelector('.tw').innerHTML=h+'</tbody></table>';return el;
+  el.querySelector('.tw').innerHTML=h+'</tbody></table>';colMenu(ck,ck+'|'+title,its,el,el.querySelector('.bt'));return el;
 }
 const nameCell=i=>{const n=H.items[i],t=esc(conv(n,S.lang)),u=wfmUrl(n);return {h:t,u}};
 const upc=v=>({h:v,cls:'up'}),dnc=v=>({h:v,cls:'dn'});

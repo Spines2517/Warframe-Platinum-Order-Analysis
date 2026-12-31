@@ -69,6 +69,7 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | **Mobile / desktop version** | One button switches between them, on every page: at the top right in both versions. Phones start in the mobile version; your choice is remembered on that device. In the mobile version, the page menu, previous, next and settings buttons always stay on screen. The page itself does not scroll, only the tabs and the table do; filters and pick lists are under Options, and pages with several tables show one at a time. To avoid sideways scrolling, the spread, trade opportunity and riven pages show key columns only; switch to desktop for all of them. |
 | **Open an item on warframe.market** | Click an item name. On rankings based on buy or sell orders, and on buy or sell prices in tables, the link opens that side of the orders. Riven pages have no item links. |
 | **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. |
+| **Hide columns** | Click "Columns" next to a table title and untick what you do not want to see; "Show all columns" brings everything back. The name column always stays. Weekly and daily columns with the same name are hidden together. Each table remembers its own choice; the four Riven Prices tabs share one, and so do the two tables shown side by side on Weekly/Daily Spread and Trade Opportunities. In the overview, tables with several lists hide a whole list. On mobile, open "Options" first. Tables with only one value column have no such button. |
 | **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the mouse-cursor picker, and backup export / import. |
 | **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). For relics, rank 0 = Intact and max rank = Radiant; for Ayatan sculptures, rank 0 = no stars and max rank = all stars socketed. Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
 
@@ -248,6 +249,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **手機版／電腦版** | 每一頁都有同一個切換按鈕：在畫面右上角，兩種版本都一樣。手機第一次開會自動用手機版，之後記住你選的（只記在這台裝置）。手機版的頁面選單、上一頁、下一頁、其他設定都固定在畫面上，不會隱藏；整個畫面不會滑動，只有分頁列和表格可以滑，篩選和清單按「選項」展開，有好幾張表的頁面一次看一張；為了不用左右滑，價差比較、交易機會榜和紫卡兩頁只列重點欄位，要看全部欄位請切到電腦版。 |
 | **打開 warframe.market 商品頁** | 點商品名。只看買單或賣單的排行，以及表格裡的買價、賣價，會直接開在那一邊的掛單。紫卡頁沒有商品連結。 |
 | **隱藏商品列** | 滑鼠移到表格某一列最左邊，會出現「×」，點了就隱藏該列。 |
+| **隱藏欄位** | 按表格標題旁的「欄位」，取消勾選不想看的欄；按「顯示全部欄位」就全部恢復。名稱欄固定顯示，週、日的同名欄位會一起隱藏。每張表分開記；紫卡行情的四個分頁共用一份設定，價差比較和交易機會榜左右兩張表也共用。概覽裡並排好幾組清單的表，是整組隱藏。手機版先按「選項」。只有一欄數字的表沒有這個按鈕。 |
 | **其他設定面板** | 滑鼠移到畫面**最右邊**，面板滑出，最上面是語言和字體大小，接著列出所有隱藏的項目，可逐筆還原，下方有滑鼠圖示選擇與備份匯出／匯入。 |
 | **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。遺物的 0 等是完整、滿等是光輝；阿耶檀識塑像的 0 等是不鑲星、滿等是全部鑲滿。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
 
@@ -318,7 +320,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 沒有買單或賣單、或剛上架資料太少的商品，會顯示空白或 0。可以用「最少買單／最少賣單」把這類商品濾掉。
 
 **設定會跟著我走嗎？**
-頁面順序、隱藏項目、勾選清單、語言和滑鼠圖示都存在你自己的瀏覽器，換電腦或清除資料就會回到預設。可以用右側面板的備份匯出／匯入搬移。備份內容：隱藏的項目、隱藏的頁面與小頁面、頁面順序、勾選的名單、最少買賣單與最低值、週日開關、封面設定（不含語言和滑鼠圖示）。
+頁面順序、隱藏項目、勾選清單、語言和滑鼠圖示都存在你自己的瀏覽器，換電腦或清除資料就會回到預設。可以用右側面板的備份匯出／匯入搬移。備份內容：隱藏的項目、隱藏的欄位、隱藏的頁面與小頁面、頁面順序、勾選的名單、最少買賣單與最低值、週日開關、封面設定（不含語言和滑鼠圖示）。
 
 ### 專案如何運作
 
@@ -430,6 +432,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **手机版／电脑版** | 每一页都有同一个切换按钮：在画面右上角，两种版本都一样。手机第一次开会自动用手机版，之后记住你选的（只记在这台装置）。手机版的页面选单、上一页、下一页、其他设定都固定在画面上，不会隐藏；整个画面不会滑动，只有分页列和表格可以滑，筛选和清单按「选项」展开，有好几张表的页面一次看一张；为了不用左右滑，价差比较、交易机会榜和紫卡两页只列重点栏位，要看全部栏位请切到电脑版。 |
 | **打开 warframe.market 商品页** | 点商品名。只看买单或卖单的排行，以及表格里的买价、卖价，会直接开在那一边的挂单。紫卡页没有商品链接。 |
 | **隐藏商品列** | 滑鼠移到表格某一列最左边，会出现「×」，点了就隐藏该列。 |
+| **隐藏栏位** | 按表格标题旁的「栏位」，取消勾选不想看的栏；按「显示全部栏位」就全部恢复。名称栏固定显示，周、日的同名栏位会一起隐藏。每张表分开记；紫卡行情的四个分页共用一份设定，价差比较和交易机会榜左右两张表也共用。概览里并排好几组清单的表，是整组隐藏。手机版先按「选项」。只有一栏数字的表没有这个按钮。 |
 | **其他设定面板** | 滑鼠移到画面**最右边**，面板滑出，最上面是语言和字体大小，接着列出所有隐藏的项目，可逐笔还原，下方有滑鼠图示选择与备份汇出／汇入。 |
 | **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。遗物的 0 等是完整、满等是光辉；阿耶檀识塑像的 0 等是不镶星、满等是全部镶满。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |
 
@@ -499,7 +502,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 没有买单或卖单、或刚上架资料太少的商品，会显示空白或 0。可以用「最少买单／最少卖单」把这类商品滤掉。
 
 **设定会跟著我走吗？**
-页面顺序、隐藏项目、勾选清单、语言和滑鼠图示都存在你自己的浏览器，换电脑或清除资料就会回到预设。可以用右侧面板的备份汇出／汇入搬移。备份内容：隐藏的项目、隐藏的页面与小页面、页面顺序、勾选的名单、最少买卖单与最低值、周日开关、封面设定（不含语言和鼠标图标）。
+页面顺序、隐藏项目、勾选清单、语言和滑鼠图示都存在你自己的浏览器，换电脑或清除资料就会回到预设。可以用右侧面板的备份汇出／汇入搬移。备份内容：隐藏的项目、隐藏的栏位、隐藏的页面与小页面、页面顺序、勾选的名单、最少买卖单与最低值、周日开关、封面设定（不含语言和鼠标图标）。
 
 ### 专案如何运作
 
