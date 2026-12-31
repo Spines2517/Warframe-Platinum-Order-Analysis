@@ -386,7 +386,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-31 r52';
+const VER='2027-01-01 r53';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1121,7 +1121,11 @@ const BDIR={plain:{pr:'buy',prd:'buy'},exch:{w1:'buy',w2:'buy',d1:'buy',d2:'buy'
   endo:{db:'sell',wb:'sell',ds:'buy',ws:'buy',vd_0:'sell',vw_0:'sell',vd_1:'buy',vw_1:'buy'}};   /* 豆卡的「買」是跟最低賣單買來分解，「賣」是賣給最高買單 */
 const bdir=(p,b)=>{const m=BDIR[p.id]||{};return m[b.id]||m[b.id.replace(/_\d$/,'')]||(p.id==='video'&&!b.cols.some(c=>c.grp)?'buy':'')};
 const wt=(u,d)=>u&&d?u+'?type='+d:u;
-function putName(td,n,txt,d){const u=wt(wfmUrl(n),d);if(!u){td.appendChild(document.createTextNode(txt));return}
+/* 紫卡：連到該武器的紫卡搜尋頁，便宜的排前面；q 是再加上的條件 (詞條、有沒有洗過) */
+const rvUrl=(w,q)=>{const s=RV&&RV.slug&&RV.slug[w];return s?'https://warframe.market/'+(S.lang==='e'?'':S.lang==='s'?'zh-hans/':'zh-hant/')+'auctions/search?type=riven&weapon_url_name='+encodeURIComponent(s)+(q||'')+'&polarity=any&sort_by=price_asc':null};
+const rvStat=(c,n)=>{const i=RV.attrs.indexOf(n);return i<0||!RV.aid?'':(/^正面/.test(c.grp||c.l)?'&positive_stats=':'&negative_stats=')+encodeURIComponent(RV.aid[i])};
+function putName(td,n,txt,d){putLink(td,wt(wfmUrl(n),d),txt)}
+function putLink(td,u,txt){if(!u){td.appendChild(document.createTextNode(txt));return}
   const a=document.createElement('a');a.className='wfm';a.href=u;a.target='_blank';a.rel='noopener';a.textContent=txt;a.draggable=false;td.appendChild(a)}
 /* 資料來源連結：只放在快照紀錄 (全部掛單) 和紫卡兩頁 */
 const GH='https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/tree/main/data/';
@@ -1342,14 +1346,15 @@ function blockEl(p,b){
         td.className=(c.num?'r':'t')+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');
         if(v==null){td.className='nul'+apn(c)+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'')+(b.rv&&c.num?' nr':'');td.textContent=c.at?'':'—'}
         else if(c.arr){td.textContent=v?(v>0?'▲ ':'▼ ')+fmt(Math.abs(v),{dec:0})+(c.arr==='p'?'%':''):'0'+(c.arr==='p'?'%':'');if(v)td.className+=v>0?' up':' dn'}
-        else if(c.at){td.className+=' rva'+apn(c);(c.atl?v:[v]).forEach(a=>{const d=document.createElement('div'),n=document.createElement('span'),s=document.createElement('span');d.className='rvl';n.textContent=L(a[0],p);s.className='rvs';s.textContent=a[1]+'%';d.append(n,s);td.appendChild(d)})}
+        else if(c.at){td.className+=' rva'+apn(c);(c.atl?v:[v]).forEach(a=>{const d=document.createElement('div'),n=document.createElement('span'),s=document.createElement('span');d.className='rvl';putLink(n,rvUrl(r[0],rvStat(c,a[0])),L(a[0],p));s.className='rvs';s.textContent=a[1]+'%';d.append(n,s);td.appendChild(d)})}
         else if(c.ago&&/^\d{4}-\d\d-\d\d$/.test(v)){const t=new Date(),q=v.split('-');td.textContent=v+` (${Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(q[0],q[1]-1,q[2]))/864e5))}${S.lang==='e'?'d':conv('天',S.lang)})`}
         else if(typeof v==='string'){
           if(gMulti&&nameOf(grpDefs[gIdx[k]])===c.i){const gi=gIdx[k],nb=document.createElement('button');nb.className='hx';nb.textContent='×';nb.title=conv('隱藏此列',S.lang);
             nb.onclick=()=>{S.hidden[gkey(gi,grpDefs[gi].map(ci=>r[ci]))]={label:L(v,p),where:L(p.name+' › '+b.title,p)+(c.grp?' · '+L(c.grp,p):'')};save();draw();renderSide()};
             td.appendChild(nb);putName(td,v,L(v,p),tdir(c.grp))}
+          else if(b.rv&&!c.i)putLink(td,rvUrl(v),rvW(v));
           else if(!b.rv&&c.i!==b.groupCol&&wfmUrl(v)){putName(td,v,L(v,p),tdir(c.grp)||bdir(p,b));if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}
-          else{td.textContent=b.multi&&c.i===b.groupCol?v.split(b.multi).map(x=>L(x,p)).join(b.multi):b.rv&&!c.i?rvW(v):L(v,p);if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}}
+          else{td.textContent=b.multi&&c.i===b.groupCol?v.split(b.multi).map(x=>L(x,p)).join(b.multi):L(v,p);if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}}
         else{const cd=c.num&&!b.rv&&!gMulti?tdir(c.l):'',nm=cd&&r.find(z=>typeof z==='string'&&wfmUrl(z));if(nm)putName(td,nm,fmt(v,c),cd);else td.textContent=fmt(v,c)}
         if(k<stkN&&stkL[k]!=null)td.style.left=stkL[k]+'px';if(k===mk)td.classList.add('mk');
         tr.appendChild(td)});

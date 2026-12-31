@@ -30,7 +30,8 @@ def build(root):
             if en not in label: continue
             h = hist.setdefault(en, [[None] * len(weeks) for _ in range(3)])
             for k in range(3): h[k][i] = v[k]
-    data = {'weeks': [_monday(w).isoformat() for w in weeks], 'trend': [[label[en], *h] for en, h in hist.items()]}
+    data = {'weeks': [_monday(w).isoformat() for w in weeks], 'trend': [[label[en], *h] for en, h in hist.items()],
+            'slug': {label[n[2].lower()]: s for s, n in names.items()}}      # 武器連到市場的紫卡搜尋頁用
     blk = lambda i, t: {'id': i, 'title': t, 'rv': i, 'cols': [], 'rows': [], 'groupCol': None}
     pages = [{'id': 'riven', 'name': '紫卡行情', 'layout': 'tabs', 'blocks': [blk('hot', '熱門武器'), blk('up', '已洗漲價'), blk('dn', '已洗跌價'), blk('rise', '熱度上升')]}]
     try:
@@ -45,7 +46,7 @@ def build(root):
              for s, v in stats.items() if s in names and v['n'] and v['t']]
     if share:
         share.sort(key=lambda r: -r[1])
-        data.update(attrs=[attrs[a][0] for a in ids], share=share, total=len(names), got=sum(1 for s, v in stats.items() if s in names and v['t']))
+        data.update(attrs=[attrs[a][0] for a in ids], aid=ids, share=share, total=len(names), got=sum(1 for s, v in stats.items() if s in names and v['t']))
         pages.append({'id': 'rvattr', 'name': '紫卡詞條', 'blocks': [blk('attr', '各武器詞條占比')]})
     return pages, data, lang
 
