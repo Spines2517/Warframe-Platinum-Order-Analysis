@@ -177,9 +177,9 @@ td.nul{color:#52687a;text-align:center}td.nul.nr{text-align:right}
 .wfm{color:inherit;text-decoration:none}.wfm:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.vm .wfm{pointer-events:none}
 .srcl{font-size:14px;color:var(--dim);letter-spacing:0;margin-left:auto;padding-left:16px;white-space:nowrap}.srcl a{color:var(--cyan);text-decoration:none;margin-left:8px}.srcl a:hover{text-decoration:underline}
 .rvs{color:var(--dim);margin-left:8px;font-variant-numeric:tabular-nums}td.r.rva{text-align:left}.rvl{display:flex;justify-content:space-between;align-items:baseline;gap:6px}html:not(.mb) td.rva{font-size:16px;padding-left:7px;padding-right:7px}.rvl .rvs{margin-left:0}   /* 詞條靠左、百分比靠右 */
-/* 正面、負面詞條用格子底色區分：正面青、負面紫 (不用紅綠，那是漲跌的顏色)；疊在原本的隔行底色上，字的顏色不變 */
-table tbody tr td.ap{background-image:linear-gradient(rgba(60,200,225,.10),rgba(60,200,225,.10))}table tbody tr td.an{background-image:linear-gradient(rgba(190,110,235,.15),rgba(190,110,235,.15))}
-th.ap{background-image:linear-gradient(rgba(60,200,225,.20),rgba(60,200,225,.20))}th.an{background-image:linear-gradient(rgba(190,110,235,.27),rgba(190,110,235,.27))}th.g.ap{color:#7fe3f2}th.g.an{color:#d9b3f5}
+/* 正面、負面詞條用格子底色區分，字的顏色不變；疊在原本的隔行底色上。預設綠正紅負 (和遊戲內一樣)，在右側面板「詞條顏色」改，跟漲跌顏色分開 */
+:root{--apc:55,205,110;--anc:255,65,75;--apt:#8be8ae;--ant:#ffaaaa}html.acr{--apc:255,65,75;--anc:55,205,110;--apt:#ffaaaa;--ant:#8be8ae}html.acc{--apc:60,200,225;--anc:190,110,235;--apt:#7fe3f2;--ant:#d9b3f5}
+.ap{--c:var(--apc)}.an{--c:var(--anc)}table tbody tr :is(td.ap,td.an){background-image:linear-gradient(rgba(var(--c),.16),rgba(var(--c),.16))}:is(th.ap,th.an){background-image:linear-gradient(rgba(var(--c),.24),rgba(var(--c),.24))}th.g.ap{color:var(--apt)}th.g.an{color:var(--ant)}
 .rvc .chip{margin-left:4px}
 tr:nth-child(even) td{background:rgba(255,255,255,.04)}
 tr:hover td{background:rgba(82,214,234,.09)}
@@ -355,6 +355,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
    </div>
   <div class="mcs"><div class="gh" data-t="漲跌顏色">漲跌顏色</div><div id="cmsel" style="display:flex;gap:8px"><button data-c="r" data-t="紅漲綠跌">紅漲綠跌</button><button data-c="g" data-t="綠漲紅跌">綠漲紅跌</button></div>
    <label style="display:flex;align-items:center;gap:8px;margin:8px 0 6px;cursor:pointer"><input type="checkbox" id="cmlink" style="flex:none;width:18px;height:18px;margin:0;accent-color:var(--gold)"><span data-t="切換語言時跟著改（中文紅漲、英文綠漲）">切換語言時跟著改（中文紅漲、英文綠漲）</span></label></div>
+  <div class="mcs"><div class="gh" data-t="詞條顏色（紫卡）">詞條顏色（紫卡）</div><div id="acsel" style="display:flex;gap:8px"><button data-c="g" data-t="綠正紅負">綠正紅負</button><button data-c="r" data-t="紅正綠負">紅正綠負</button><button data-c="c" data-t="青正紫負">青正紫負</button></div></div>
   <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div><div class="gl" style="padding:8px 0 0;border:0">
    <label><span data-t="滑鼠">滑鼠</span><input type="range" min="0" max="200" step="5" data-g="gc"><output></output></label>
    </div></div>
@@ -384,7 +385,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2026-12-31 r50';
+const VER='2026-12-31 r51';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -522,7 +523,7 @@ function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.
 function startDate(){return isAu()&&S.start?new Date(S.start+'T00:00:00'):monday(new Date())}
 
 const rerun=()=>S.page==='hist'?renderHist():S.page==='opp'?renderOpp():renderBlocks();
-function applyStatic(){mbLabel();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();ldtSet()}
+function applyStatic(){mbLabel();applyAc();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();ldtSet()}
 /* 抓一輪要半小時左右：顯示「開始～抓完」；紫卡行情顯示官方那一週的日期，紫卡詞條顯示統計日期與已抓到幾把。舊快照沒有抓完時間，只顯示開始 */
 function span(a,z){a=a.slice(0,16);if(!z)return a;z=z.slice(0,16);return a+'～'+(z.slice(0,10)===a.slice(0,10)?z.slice(11):z.slice(5))}
 /* 官方檔案每週一更新，內容是前一週 (週一～週日) 的成交 */
@@ -533,7 +534,7 @@ const NAMES={snap:'快照紀錄',intro:'封面',hl:'本週重點',new:'新商品
 D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
 Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色':'Hook color','自訂顏色':'Custom color','吸色（點選畫面上的任何顏色）':'Eyedropper (pick any color on screen)','此瀏覽器不支援吸色，請改用色盤':'Eyedropper is not supported in this browser; use the color picker','青藍':'Cyan','金':'Gold','白':'White','橘':'Orange','紅':'Red','綠':'Green','紫':'Purple','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
 ['兌換','午夜電波','儲藏箱','任務獎勵','敵人掉落','一般敵人','特殊敵人','掉落機率%','掉落','掉落敵人','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','任務獎勵':'Mission Rewards','敵人掉落':'Enemy Drops','一般敵人':'Regular Enemies','特殊敵人':'Special Enemies','掉落機率%':'Drop Chance %','掉落':'Drop','掉落敵人':'Enemy','交易機會榜':'Opportunities'}[k]});
-Object.entries({'字體大小':'Text size','選項':'Options','收起':'Close','最近沒有新商品，按「選項」把天數調大就能看更早的':'No new items recently. Tap Options and increase the days to see older ones','未洗':'Unrolled','已洗':'Rolled','最近沒有新商品，把上方的天數調大就能看更早的':'No new items recently. Increase the days above to see older ones','漲跌顏色':'Rise / fall colors','紅漲綠跌':'Red up, green down','綠漲紅跌':'Green up, red down','切換語言時跟著改（中文紅漲、英文綠漲）':'Change with language (Chinese red up, English green up)',
+Object.entries({'字體大小':'Text size','選項':'Options','收起':'Close','最近沒有新商品，按「選項」把天數調大就能看更早的':'No new items recently. Tap Options and increase the days to see older ones','未洗':'Unrolled','已洗':'Rolled','最近沒有新商品，把上方的天數調大就能看更早的':'No new items recently. Increase the days above to see older ones','漲跌顏色':'Rise / fall colors','詞條顏色（紫卡）':'Riven stat colors','綠正紅負':'Green + / red −','紅正綠負':'Red + / green −','青正紫負':'Teal + / purple −','紅漲綠跌':'Red up, green down','綠漲紅跌':'Green up, red down','切換語言時跟著改（中文紅漲、英文綠漲）':'Change with language (Chinese red up, English green up)',
  '資料來源':'Source','Warframe 官方成交資料':'Official Warframe trade data','紫卡行情':'Riven Prices','紫卡詞條':'Riven Stats','各武器詞條占比':'Stat Share by Weapon','掛單數':'Listings','統計日':'Counted on','正面詞條':'Positive stats','負面詞條':'Negative stats','最少掛單':'Min listings','全部':'All','找不到的武器可能掛單較少，把「最少掛單」調低再看':'A missing weapon may have fewer listings. Lower Min listings to see it','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All','熱門武器':'Popular Weapons','已洗漲價':'Rolled: Rising','已洗跌價':'Rolled: Falling','熱度上升':'Gaining Popularity',
  '武器':'Weapon','熱門':'Popularity','排名':'Rank','未洗（官方成交中位數）':'Unrolled (official trade median)','已洗（官方成交中位數）':'Rolled (official trade median)','本週':'This week','上週':'Last week','漲跌':'Change',
  '比較週數':'Compare weeks','比較區間跨過 2026/10/22 取消傾向的改版，漲跌含改版影響':'Spans the 2026/10/22 update that removed disposition, which also moved prices',
@@ -646,6 +647,9 @@ function applyCm(){const m=S.cm||cmOf(S.lang);document.documentElement.classList
 document.querySelectorAll('#cmsel button').forEach(b=>b.onclick=()=>{S.cm=b.dataset.c;save();applyCm()});
 $('#cmlink').onchange=e=>{S.cmLink=e.target.checked;if(!S.cm)S.cm=cmOf(S.lang);save();applyCm()};
 applyCm();
+/* 紫卡詞條的正面、負面底色：和漲跌顏色無關，也不跟語言變 */
+function applyAc(){const a=S.ac||'g',c=document.documentElement.classList;c.toggle('acr',a==='r');c.toggle('acc',a==='c');document.querySelectorAll('#acsel button').forEach(b=>b.classList.toggle('on',b.dataset.c===a))}
+document.querySelectorAll('#acsel button').forEach(b=>b.onclick=()=>{S.ac=b.dataset.c;save();applyAc()});
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{if(S.cmLink!==false&&S.lang!==b.dataset.l)S.cm=cmOf(b.dataset.l);S.lang=b.dataset.l;applyCm();save();render();if(typeof mcApply==='function')mcApply()});
 $('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();renderBlocks()};
 $('#minb').value=S.minB;$('#mins').value=S.minS;
