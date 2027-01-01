@@ -415,6 +415,8 @@ html.rp,html.rp *{cursor:none!important}
 html:not(.mb) #mbar{display:none}
 #mtog{white-space:nowrap}
 @media (pointer:coarse){html:not(.mb) #bar{clip-path:none}html:not(.mb) #mtog{clip-path:none;position:absolute;right:0;top:0;z-index:900;height:calc(44px/var(--ds,1));padding:0 calc(16px/var(--ds,1));font-size:calc(16px/var(--ds,1));color:var(--gold);border-color:var(--gold2);background:#0d1822}}   /* 手機上開電腦版時整頁縮得很小，切換鈕維持手指按得到的大小 */
+html.rp .rvnote,html.rt .rvnote{display:none!important}   /* 重拍時影片自己疊同一句 */
+.rvnote{flex:none;padding:5px 22px 7px;font-size:16px;line-height:1.35;color:#e6b450}html.mb .rvnote{font-size:14px;padding:4px 10px 5px}
 html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mb #mbar{left:0;right:0;bottom:0;height:var(--mh);display:flex;background:#0b141c;border-top:1px solid var(--gold2);padding-bottom:env(safe-area-inset-bottom)}
@@ -579,7 +581,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r102';
+const VER='2027-01-01 r103';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -758,7 +760,7 @@ D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
 Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色':'Hook color','自訂顏色':'Custom color','吸色（點選畫面上的任何顏色）':'Eyedropper (pick any color on screen)','此瀏覽器不支援吸色，請改用色盤':'Eyedropper is not supported in this browser; use the color picker','青藍':'Cyan','金':'Gold','白':'White','橘':'Orange','紅':'Red','綠':'Green','紫':'Purple','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','商品總覽':'All Items','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
 ['兌換','午夜電波','儲藏箱','任務獎勵','敵人掉落','一般敵人','特殊敵人','掉落機率%','掉落','掉落敵人','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','任務獎勵':'Mission Rewards','敵人掉落':'Enemy Drops','一般敵人':'Regular Enemies','特殊敵人':'Special Enemies','掉落機率%':'Drop Chance %','掉落':'Drop','掉落敵人':'Enemy','交易機會榜':'Opportunities'}[k]});
 Object.entries({'四邊箭頭':'Edge arrows','按鈕式':'Buttons','感應式':'Hover','隱藏感應式':'Hidden hover','平常看不見，滑鼠移到邊緣才出現；左右會直接打開選單':'Invisible until the mouse reaches an edge. The left and right menus open right away.','有底色的按鈕，點一下才打開選單':'Solid buttons. Menus open when you click.','沒有底色的小箭頭，滑鼠移到左右邊緣就打開選單':'Small plain arrows. Menus open when the mouse reaches the left or right edge.','字體大小':'Text size','選項':'Options','收起':'Close','最近沒有新商品，按「選項」把天數調大就能看更早的':'No new items recently. Tap Options and increase the days to see older ones','未洗':'Unrolled','已洗':'Rolled','最近沒有新商品，把上方的天數調大就能看更早的':'No new items recently. Increase the days above to see older ones','漲跌顏色':'Rise / fall colors','詞條顏色（紫卡）':'Riven stat colors','綠正紅負':'Green + / red −','紅正綠負':'Red + / green −','青正紫負':'Teal + / purple −','紅漲綠跌':'Red up, green down','綠漲紅跌':'Green up, red down','切換語言時跟著改（中文紅漲、英文綠漲）':'Change with language (Chinese red up, English green up)',
- '資料來源':'Source','Warframe 官方成交資料':'Official Warframe trade data','紫卡行情':'Riven Prices','紫卡詞條':'Riven Stats','各武器詞條占比':'Stat Share','掛單數':'Listings','統計日':'Counted on','正面詞條':'Positive stats','負面詞條':'Negative stats','最少掛單':'Min listings','全部':'All','找不到的武器可能掛單較少，把「最少掛單」調低再看':'A missing weapon may have fewer listings. Lower Min listings to see it','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All','熱門武器':'Popular Weapons','已洗漲價':'Rolled: Rising','已洗跌價':'Rolled: Falling','熱度上升':'Gaining Popularity',
+ '資料來源':'Source','Warframe 官方成交資料':'Official Warframe trade data','紫卡行情':'Riven Prices','紫卡詞條':'Riven Stats','各武器詞條占比':'Stat Share','掛單數':'Listings','市場掛單統計，不代表推薦詞條':'Market listing counts, not stat recommendations','統計日':'Counted on','正面詞條':'Positive stats','負面詞條':'Negative stats','最少掛單':'Min listings','全部':'All','找不到的武器可能掛單較少，把「最少掛單」調低再看':'A missing weapon may have fewer listings. Lower Min listings to see it','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All','熱門武器':'Popular Weapons','已洗漲價':'Rolled: Rising','已洗跌價':'Rolled: Falling','熱度上升':'Gaining Popularity',
  '武器':'Weapon','熱門':'Popularity','排名':'Rank','未洗（官方成交中位數）':'Unrolled (official trade median)','已洗（官方成交中位數）':'Rolled (official trade median)','本週':'This week','上週':'Last week','漲跌':'Change',
  '比較週數':'Compare weeks','比較區間跨過 2026/10/22 取消傾向的改版，漲跌含改版影響':'Spans the 2026/10/22 update that removed disposition, which also moved prices',
  '官方每週公布的成交中位數，看哪些武器的紫卡變熱門、漲價或跌價；資料是最新公布的一週，每週一早上 8 點更新':'Official weekly trade medians by weapon, newest published week. Updated Mondays 00:00 UTC',
@@ -1372,7 +1374,7 @@ const INFO={
  riven:{see:['官方每週公布的真實成交價（中位數），不是掛單價。「未洗」是剛開出來的，「已洗」是重洗過的成品。','Real trade prices (medians) published weekly by DE, not listings. Unrolled = just opened; Rolled = rerolled.'],
   buy:['想自己洗，看「未洗」；想買現成的，看「已洗」。點武器名會開市場、便宜的排前面，掛單價明顯高於這裡的數字就可以議價或再等。','Want to roll it yourself: check Unrolled. Want a finished one: check Rolled. Click a weapon to open its market listings, cheapest first. If they are far above the price here, negotiate or wait.'],
   sell:['用這裡的價格當起點，詞條好再往上加。「熱門」越高越容易賣掉。還沒開的紫卡，到「各類開出價」比較「未開」和「未洗」，再決定要直接賣還是開掉。','Start from the price here and go higher for good stats. Higher Popularity sells faster. For a veiled riven, compare Veiled and Unrolled in By Weapon Type before deciding to sell or open it.']},
- rvattr:{see:['目前掛在市場上的紫卡，每種詞條出現在幾 % 的掛單上。只是統計數量，不代表詞條好壞，也不是價格。','How often each stat appears on rivens listed on the market. It only counts listings; it does not rate stats or show prices.'],
+ rvattr:{see:['目前掛在市場上的紫卡，每種詞條出現在幾 % 的掛單上。這是市場掛單統計，不代表推薦詞條，也不是價格。','How often each stat appears on rivens listed on the market. These are market listing counts, not stat recommendations or prices.'],
   buy:['想要的詞條百分比高，代表選擇多，可以慢慢比價；百分比低的比較難找。點詞條會開市場上符合條件的紫卡。','If the stat you want has a high percentage, there are many to compare. A low one is harder to find. Click a stat to open matching listings.'],
   sell:['先點自己紫卡的詞條，看市場上類似的開多少，再到「紫卡行情」對照成交價。你的詞條百分比越低，同類的競爭越少。','Click the stats of your riven to see what similar ones are listed for, then compare with Riven Prices. A lower percentage means fewer competing listings.']},
  hist:{see:['比較今天和前幾天的價格。左邊是漲最多的，右邊是跌最多的；「指標」可以選要看買單價還是賣單價。','Compares today with earlier days. Left: biggest rises. Right: biggest falls. Choose bid or ask prices with Metric.'],
@@ -1473,7 +1475,7 @@ const GUIDE=[
  {t:'紫卡與買賣排行',
   d:[['紫卡行情：比較週數','選擇和幾週前比，也可以自己填數字。每個分頁的漲跌都會跟著改。','Riven Prices: weeks','Choose how many weeks back to compare, or type your own number. Every tab follows it.'],
    ['紫卡行情：類型和門檻','可以只看一種武器類型。「已洗漲價」和「已洗跌價」可以填漲跌至少幾 %、已洗價至少多少，濾掉便宜又亂跳的。「各類開出價」把同類武器放在一起，估計一張未開的紫卡開出來值多少。','Riven Prices: type and limits','Show one weapon type. On Rolled: Rising and Rolled: Falling, set the minimum change in % and minimum rolled price to remove cheap, jumpy ones. By Weapon Type groups weapons to estimate what a veiled riven is worth once opened.'],
-   ['紫卡詞條','只列出掛單至少 1000 張的武器，找不到就把「最少掛單」調低。正面、負面詞條各顯示幾項也可以改。','Riven Stats','Only weapons with at least 1000 listings are shown; lower Min listings if yours is missing. You can also change how many positive and negative stats appear.'],
+   ['紫卡詞條','這是市場掛單統計，不代表推薦詞條。只列出掛單至少 1000 張的武器，找不到就把「最少掛單」調低。正面、負面詞條各顯示幾項也可以改。','Riven Stats','These are market listing counts, not stat recommendations. Only weapons with at least 1000 listings are shown; lower Min listings if yours is missing. You can also change how many positive and negative stats appear.'],
    ['紫卡連結','點武器名或詞條，直接開啟市場的搜尋結果。','Riven links','Click a weapon or a stat to open the market search.'],
    ['類別、最少價格','「週/日價差比較」和「交易機會榜」先選類別，再選來源。「基準價 ≥」和「價格 ≥」濾掉太便宜的商品，預設是 5。','Category and price','On Weekly/Daily Spread and Trade Opportunities, choose a category, then a source. Base price ≥ and Price ≥ remove very cheap items; both start at 5.'],
    ['週/日價差比較','「指標」選要看買單還是賣單；「區間(天)」選和幾天前比；「基準」選那一天的價格，或那幾天的中位數，用中位數比較不會被一天的怪價格影響。','Weekly/Daily Spread','Metric chooses bids or asks. Window sets how many days back. Baseline is either the price on that day or the median of those days; the median is less affected by one odd day.'],
@@ -2192,6 +2194,7 @@ function blockEl(p,b){
 
   if(b.multi)sq=srcBar(p,b,el,()=>{draw();tw.scrollTop=0});
   if(p.id==='src')tkClick(p,b,el,()=>{sq.sync();draw();tw.scrollTop=0});
+  if(b.rv==='attr'){const x=document.createElement('div');x.className='rvnote';x.textContent=conv('市場掛單統計，不代表推薦詞條',S.lang);el.appendChild(x)}   /* 常駐說明：只放紫卡詞條。紫卡行情是官方成交價，不能寫成掛單統計 */
   const tw=document.createElement('div');tw.className='tw'+(b.rv?' fit'+(b.rv==='attr'?' at':''):'');el.appendChild(tw);
   let sum=null;
   if(p.pick){
