@@ -112,7 +112,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". Ticks are saved in your browser; click "Clear" when the rotation changes. |
 | **Baro Ki'Teer** | Baro Ki'Teer's items; columns include "plat per ducat" and "Last brought" (date of the latest visit with that item and days since; TennoCon specials not counted; from the author's lists and the [Warframe Wiki](https://wiki.warframe.com/w/Baro_Ki%27Teer)). Tick items to estimate total cost. Ticks are saved in your browser; click "Clear" when the rotation changes. |
 | **Weekly/Daily Spread** | Compares today with N days ago (or the median of the previous N days) to find big movers, with small trend charts. |
-| **Trade Opportunities** | Advanced: upgrade-profit, supply-demand imbalance, flip-profit, price-range position and stability rankings. For experienced traders as a reference; **re-check buy / sell orders before you trade**. |
+| **Trade Opportunities** | Advanced: upgrade-profit, supply-demand imbalance, flip-profit, price-range position and stability rankings. For reference only; **re-check buy / sell orders before you trade**. |
 | **Snapshots** | Every item from each crawl, exactly as listed at that moment. Opens on the latest; pick an earlier one from the list: no medians, no cleanup. Extreme joke prices are included; 0 means no orders. |
 
 #### How to use "Paste List"
@@ -296,7 +296,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **午夜電波** | 電波幣商品。可用挑選模式算出「這一期要換的東西」的預估總花費，欄位含「白金/每電波幣」。勾選會保存在瀏覽器，換期時按「清空本期」。 |
 | **虛空商人** | Baro Ki'Teer 的商品，欄位含「白金/每杜卡德金幣」與「上次帶來」（最近一次帶來的日期與距今天數，不含 TennoCon 特別場；資料來自作者清單與 [Warframe WIKI](https://wiki.warframe.com/w/Baro_Ki%27Teer)），可勾選並預估總花費。勾選會保存在瀏覽器，換期時按「清空本期」。 |
 | **週/日價差比較** | 比較今天與 N 天前（或前 N 天中位數）的價格，找漲跌特別大的商品，並附走勢小圖。 |
-| **交易機會榜** | 進階：升級利潤榜、供需失衡榜、轉手利潤榜、價格區間位置、穩定度榜。這些是給老手看的參考，**下單前請再核對買賣單數**。 |
+| **交易機會榜** | 進階：升級利潤榜、供需失衡榜、轉手利潤榜、價格區間位置、穩定度榜。數字僅供參考，**下單前請再核對買賣單數**。 |
 | **快照紀錄** | 每一次抓到的全部商品，直接列出當時的掛單。預設是最新一次，可以從清單選更早的紀錄；沒有取中位數也沒有整理，所以會看到亂掛的極端價格；0 代表沒有掛單。 |
 
 #### 「貼上名單」怎麼用
@@ -479,7 +479,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **午夜电波** | 电波币商品。可用挑选模式算出「这一期要换的东西」的预估总花费，栏位含「白金/每电波币」。勾选会保存在浏览器，换期时按「清空本期」。 |
 | **虚空商人** | Baro Ki'Teer 的商品，栏位含「白金/每杜卡德金币」与「上次带来」（最近一次带来的日期与距今天数，不含 TennoCon 特别场；资料来自作者清单与 [Warframe WIKI](https://wiki.warframe.com/w/Baro_Ki%27Teer)），可勾选并预估总花费。勾选会保存在浏览器，换期时按「清空本期」。 |
 | **周/日价差比较** | 比较今天与 N 天前（或前 N 天中位数）的价格，找涨跌特别大的商品，并附走势小图。 |
-| **交易机会榜** | 进阶：升级利润榜、供需失衡榜、转手利润榜、价格区间位置、稳定度榜。这些是给老手看的参考，**下单前请再核对买卖单数**。 |
+| **交易机会榜** | 进阶：升级利润榜、供需失衡榜、转手利润榜、价格区间位置、稳定度榜。数字仅供参考，**下单前请再核对买卖单数**。 |
 | **快照纪录** | 每一次抓到的全部商品，直接列出当时的挂单。预设是最新一次，可以从清单选更早的纪录；没有取中位数也没有整理，所以会看到乱挂的极端价格；0 代表没有挂单。 |
 
 #### 「贴上名单」怎么用
