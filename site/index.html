@@ -29,14 +29,14 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .vm #gdbtn{display:none}   /* 影片模式不顯示使用指南 */
 #logo{cursor:pointer}#logo:hover{filter:brightness(1.25)}#logo:focus:not(:focus-visible){outline:none}
 #guide{position:absolute;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}
-.gbx{width:1480px;height:960px;max-width:calc(100% - 40px);max-height:calc(100% - 40px);display:flex;flex-direction:column;background:#0f1b27;border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.gbx{width:1640px;height:1000px;max-width:calc(100% - 40px);max-height:calc(100% - 40px);display:flex;flex-direction:column;background:#0f1b27;border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .gh1{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px 32px;font-size:28px;font-weight:700;color:var(--gold)}.gx{width:44px;height:44px;padding:0;font-size:26px;clip-path:none;border:0;background:none}
-.gtb{display:flex;gap:8px;padding:0 32px 14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}.gtb button{flex:none;height:40px;font-size:18px}
+.gtb{display:flex;flex-wrap:wrap;gap:8px;padding:0 32px 14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}.gtb button{flex:none;height:40px;font-size:18px}html:not(.mb) .gtb.en{gap:6px}html:not(.mb) .gtb.en button{font-size:16px;padding:0 9px}
 .gc{flex:1;min-height:0;overflow-y:auto;padding:22px 32px;font-size:20px;line-height:1.55;}
 .gc dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}.gc dt{font-weight:700;color:var(--gold);font-size:22px;min-height:34px}.gc dd{color:#e6edf2}.gf{margin-top:20px;color:var(--dim);font-size:18px}
 .gcx{margin-bottom:20px}.gcx p,.gcx ol{margin:0 0 10px}.gcx ol{padding-left:1.5em}.gcx b{color:var(--gold)}.gfm{display:inline-block;margin:0 0 12px;padding:8px 20px;border:1px solid var(--gold2);background:#08111a;color:var(--gold);font-size:1.3em;font-weight:700}.gfm sup{font-size:.62em}.gtw{overflow-x:auto;margin-bottom:12px}.gcx table{width:auto;font-size:.9em}.gcx :is(th,td){position:static;padding:5px 14px;text-align:center;border:1px solid var(--line);background:none;box-shadow:none;cursor:default;font-size:inherit}.gcx th{text-align:left}.gcx :is(th,td):last-child{border-right:1px solid var(--line)}.mb .gcx table{width:100%;font-size:12px}.mb .gcx :is(th,td){padding:5px 3px;font-size:12px;white-space:normal}
 .gft{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-top:1px solid var(--line)}.gft button{height:44px;min-width:130px;font-size:18px}.gft i{font-style:normal;color:var(--dim)}.gft button:disabled{opacity:.3}.gft .gn{color:#0b141c;background:var(--gold);font-weight:700}
-.gm{position:relative;width:900px;height:306px;margin:0 auto 20px;border:2px solid #3b5266;border-radius:8px;background:#0a121a;font-size:20px}
+.gm{position:relative;width:900px;height:290px;margin:0 auto 20px;border:2px solid #3b5266;border-radius:8px;background:#0a121a;font-size:20px}
 .gk{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.gk svg{width:24px;height:30px;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.gk.gk-u svg,.gk.gk-d svg{stroke:var(--cyan);width:30px;height:24px}
 .gk-l{left:10px;top:50%;transform:translateY(-50%);color:var(--gold)}.gk-r{right:10px;top:50%;transform:translateY(-50%);flex-direction:row-reverse;color:var(--gold)}.gk-u,.gk-d{left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;color:var(--cyan)}.gk-u{top:6px}.gk-d{bottom:6px;flex-direction:column-reverse}
 .gmt{position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:10px}.gmt u{width:130px;height:14px;background:#2c4052;border-radius:3px}.gmt em{margin-left:auto;font-style:normal;font-size:16px;color:var(--gold);border:1px solid var(--gold2);padding:2px 10px}
@@ -354,7 +354,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb #gbtns{flex-wrap:wrap;min-width:0}.mb #gbtns .condn{white-space:normal;font-size:14px;line-height:1.3}
 .mb #pinfo{order:-4;width:36px;height:36px;margin:0 -4px 0 -4px}.mb #ibub{position:fixed;left:8px;right:8px;top:52px;width:auto;max-height:calc(100% - 64px);overflow-y:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;padding:12px 14px;font-size:15px;line-height:1.55}.mb #ibub::before{display:none}.mb .ibs b{font-size:14px}.mb .ibs.buy b,.mb .ibs.sell b{font-size:16px}
 .mb #gdbtn{height:52px;padding:0 28px;font-size:20px;gap:10px}.mb #gdbtn .ii{width:28px;height:28px;font-size:18px}
-.mb #guide{position:fixed}.mb .gbx{max-width:none;max-height:none;width:100%;height:100%;border:0}.mb .gh1{padding:8px 8px 6px 14px;font-size:19px}.mb .gtb{padding:0 12px 8px;gap:6px;touch-action:pan-x pinch-zoom;overscroll-behavior:contain}.mb .gtb button{height:36px;font-size:14px;padding:0 11px}
+.mb #guide{position:fixed}.mb .gbx{max-width:none;max-height:none;width:100%;height:100%;border:0}.mb .gh1{padding:8px 8px 6px 14px;font-size:19px}.mb .gtb{flex-wrap:nowrap;padding:0 12px 8px;gap:6px;touch-action:pan-x pinch-zoom;overscroll-behavior:contain}.mb .gtb button{height:36px;font-size:14px;padding:0 11px}
 .mb .gc{padding:12px 14px;font-size:15px;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}.mb .gc dl{grid-template-columns:1fr;gap:10px}.mb .gc dt{font-size:16px;min-height:0}.mb .gf{font-size:14px;margin-top:12px}.mb .gft{padding:8px 14px}.mb .gft button{height:42px;min-width:96px;font-size:15px}
 .gmm{width:min(300px,100%);height:150px;margin-bottom:14px;font-size:12px}.gmm .gmt{top:8px;left:8px;right:8px}.gmm .gmt u{width:80px}.gmm .gmt em{font-size:12px}.gmm .gmb{left:12px;right:12px;top:48px;bottom:64px}.gmn{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;border-top:1px solid var(--gold2)}.gmn div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;text-align:center;color:var(--gold)}.gmn svg{width:20px;height:20px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mb .gp button{flex-direction:column;gap:2px;font-size:14px}.mb .gp b{flex:none;font-size:16px}
@@ -492,7 +492,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r83';
+const VER='2027-01-01 r84';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1253,9 +1253,9 @@ const INFO={
   sell:['「最高買」特別高時也一樣，先點商品名到市場確認那張買單還在，再決定價格。','The same goes for a very high Top Bid. Click the item and check that the order still exists before you set your price.']}
 };
 /* 長句的簡體：先換成大陸慣用的詞，再逐字轉換 */
-const SW=[['滑鼠','鼠标'],['那一列','那一行'],['選單','菜单'],['螢幕','屏幕'],['虛空塵','荧尘'],['搜尋','搜索'],['資料','数据'],['預設','默认']];
-const tx=a=>S.lang==='e'?a[1]:S.lang==='s'?conv(SW.reduce((s,[x,y])=>s.split(x).join(y),a[0]),'s'):a[0];
-Object.assign(UIEN,{'使用指南':'User Guide','這一頁怎麼看':'How to read this page','怎麼看':'How to read it','買家看這裡':'If you are buying','賣家看這裡':'If you are selling','目前的分頁':'Current tab','完整使用指南':'Full user guide','關閉':'Close','上一步':'Back','下一步':'Next','開始使用':'Start','基本操作':'Basics','回到封面':'Back to cover','比較':'Compare','增':'New','減':'Out','「比較」按鈕':'The Compare button','沒有上週資料':'No data for last week','看懂價格':'Reading Prices','週價怎麼算':'Weekly Price Formula','找商品與篩選':'Find and Filter','整理畫面':'Customize','每一頁在做什麼':'What Each Page Does'});
+const SW=[['個人資料','个人信息'],['滑鼠','鼠标'],['那一列','那一行'],['選單','菜单'],['螢幕','屏幕'],['虛空塵','荧尘'],['搜尋','搜索'],['資料','数据'],['預設','默认'],['重新整理','刷新'],['裝置','设备'],['登入','登录'],['匯出','导出'],['匯入','导入'],['連結','链接'],['檔案','文件'],['著','着']];
+const tx=a=>S.lang==='e'?a[1]:S.lang==='s'?a[0].split(/(「[^」]*」)/).map(t=>conv(t[0]==='「'?t:SW.reduce((s,[x,y])=>s.split(x).join(y),t),'s')).join(''):a[0];   /* 「」裡是畫面上的按鈕名稱，要和按鈕一致，只逐字轉換 */
+Object.assign(UIEN,{'使用指南':'User Guide','這一頁怎麼看':'How to read this page','怎麼看':'How to read it','買家看這裡':'If you are buying','賣家看這裡':'If you are selling','目前的分頁':'Current tab','完整使用指南':'Full user guide','關閉':'Close','上一步':'Back','下一步':'Next','開始使用':'Start','基本操作':'Basics','回到封面':'Back to cover','比較':'Compare','增':'New','減':'Out','「比較」按鈕':'The Compare button','沒有上週資料':'No data for last week','看懂價格':'Reading Prices','週價怎麼算':'Weekly Price Formula','找商品與篩選':'Find and Filter','比較與挑選清單':'Compare and Pick','紫卡與買賣排行':'Rivens and Rankings','整理畫面':'Customize','設定與回報':'Settings and Reports','每一頁在做什麼':'What Each Page Does'});
 
 /* i 泡泡：圖示在標題左邊，泡泡固定從同一個位置、同樣寬度跳出來。電腦版滑鼠移上去顯示，手機版點一下顯示、點其他地方關掉 */
 const ib=$('#pinfo'),bub=$('#ibub');let ibT,tabHint='';
@@ -1273,20 +1273,20 @@ function ibShow(on){clearTimeout(ibT);if(on===!bub.hidden)return;if(on)ibFill();
  ib.onclick=e=>{ibShow(tch||!e.detail?bub.hidden:true);tch=false};   /* 觸控和鍵盤：點一下開、再點一下關 */
  document.addEventListener('pointerdown',e=>{if(!bub.hidden&&!e.target.closest('#ibub,#pinfo'))ibShow(false)})}
 
-/* ---------- 使用指南：第一頁一定是基本操作 (電腦版、手機版內容不同)，詳細功能放後面 ---------- */
+/* ---------- 使用指南：第一頁一定是基本操作 (電腦版、手機版內容不同)，詳細功能放後面。每列 [標題, 內容, 英文標題, 英文內容, 選填 d 或 m]，d 只在電腦版、m 只在手機版出現 ---------- */
 const GD_I='<span class="ii">i</span>';
 const GUIDE=[
  {t:'基本操作',mock:true,
-  d:[['左邊','點畫面最左邊的金色按鈕，頁面選單會滑出來，點頁名就直接跳過去。點選單上的圖釘，選單就會一直顯示。','Left edge','Click the gold button at the far left. The page menu slides out; click a name to jump there. Click the pin to keep the menu open.'],
-   ['右邊','點畫面最右邊的金色按鈕，打開「設定」：語言、字體大小、還原隱藏的項目。這裡也有圖釘，點了就會一直顯示。','Right edge','Click the gold button at the far right for Settings: language, text size and hidden items. It has a pin too, to keep it open.'],
+  d:[['左邊','點畫面最左邊的金色按鈕，頁面選單會滑出來，點頁名就直接跳過去。點選單上的圖釘，選單就會一直顯示；沒有釘住時，滑鼠移開或按 Esc 就會收起來。','Left edge','Click the gold button at the far left. The page menu slides out; click a name to jump there. Click the pin to keep it open; otherwise it closes when you move away or press Esc.'],
+   ['右邊','點畫面最右邊的金色按鈕，打開「設定」：語言、字體大小、顏色、還原隱藏的項目、備份，最下面可以回報問題。這裡也有圖釘。','Right edge','Click the gold button at the far right for Settings: language, text size, colors, hidden items, backup, and a report form at the bottom. It has a pin too.'],
    ['下方中間','點畫面下緣中間的藍色按鈕，到下一頁。最後一頁的下一頁是封面。','Bottom middle','Click the blue button at the bottom to go to the next page. After the last page comes the cover.'],
    ['上方中間','點畫面上緣中間的藍色按鈕，回上一頁。','Top middle','Click the blue button at the top to go to the previous page.'],
-   ['分頁按鈕','有些頁面上方有一排按鈕，點了會換成另一張表。表格用滾輪捲動，也可以按方向鍵：上下捲一整頁，左右平滑捲動。','Tabs','Some pages have a row of buttons at the top that switch tables. Scroll with the mouse wheel or the arrow keys: up and down move a whole page, left and right glide sideways.'],
+   ['分頁按鈕','有些頁面上方有一排按鈕，點了會換成另一張表。按鈕太多放不下時，滑鼠停在上面，按住 Shift 轉滾輪。表格用滾輪捲動，也可以按方向鍵：上下捲一整頁，左右平滑捲動。','Tabs','Some pages have a row of buttons at the top that switch tables. If they do not fit, hold Shift and turn the wheel over them. Scroll tables with the wheel or the arrow keys: up and down move a whole page, left and right glide sideways.'],
    ['i','滑鼠移到標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Point at the i left of the title to see how to read the page and which column buyers and sellers need.']],
   m:[['頁面','點「頁面」按鈕打開選單，點頁名就直接跳過去。','Pages','Tap Pages to open the menu, then tap a page name.'],
    ['上一頁、下一頁','點這兩個按鈕，一頁一頁切換。最後一頁的下一頁是封面。','Previous, Next','Tap these two buttons to move page by page. After the last page comes the cover.'],
-   ['設定','改語言、字體大小，還原隱藏的項目。','Settings','Language, text size and hidden items.'],
-   ['左右滑、上下滑','上方一排分頁按鈕可以左右滑，點了換一張表；表格本身上下滑。','Swipe','Swipe the row of tabs sideways and tap one to switch tables. Swipe the table up and down.'],
+   ['設定','改語言、字體大小、顏色，還原隱藏的項目、備份，最下面可以回報問題。','Settings','Language, text size, colors, hidden items, backup, and a report form at the bottom.'],
+   ['左右滑、上下滑','上方一排分頁按鈕可以左右滑，點了換一張表。同一頁有好幾張表時，一次顯示一張，點表格上方的表名切換。表格上下滑，欄位多的也可以左右滑。','Swipe','Swipe the row of tabs sideways and tap one to switch tables. Pages with several tables show one at a time; tap a table name above it to switch. Swipe tables up and down, and wide ones sideways.'],
    ['選項','篩選和其他按鈕收在「選項」裡，點一下展開。','Options','Filters and extra buttons are folded under Options. Tap to open it.'],
    ['i','點標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Tap the i left of the title to see how to read the page and which column buyers and sellers need.']],
   f:['手機橫拿時，下方的四個按鈕會移到右側。右上角的按鈕可以切換手機版和電腦版。','點左上角的放大鏡，隨時回到封面。右上角的按鈕可以切換手機版和電腦版。','In landscape the four bottom buttons move to the right side. The button at the top right switches between mobile and desktop.','Click the magnifier at the top left to return to the cover at any time. The button at the top right switches between desktop and mobile.']},
@@ -1294,10 +1294,14 @@ const GUIDE=[
   d:[['最低賣','賣家開的最低價。你是買家，想馬上買到就付這個價格。','Low Ask','The lowest price a seller asks. To buy right now, you pay this.'],
    ['最高買','買家出的最高價。你是賣家，想馬上賣掉就是拿這個價格。','Top Bid','The highest price a buyer offers. To sell right now, you get this.'],
    ['願意等的話','買家：掛一張比「最高買」高一點的買單。賣家：掛一張比「最低賣」低一點的賣單。兩個價格差越多，等越划算。','If you can wait','Buyers: post a buy order slightly above the Top Bid. Sellers: list slightly below the Low Ask. The wider the gap, the more waiting pays.'],
-   ['掛買單總數、掛賣單總數','買單多，東西好賣；賣單多，可以慢慢比價。買單是 0，價格再高也賣不掉。','Buy Orders, Sell Orders','Many buy orders: easy to sell. Many sell orders: easy to compare prices. With 0 buy orders nothing sells, whatever the price.'],
+   ['掛買單總數、掛賣單總數','買單多，東西好賣；賣單多，可以慢慢比價。買單是 0，代表現在沒有人收，只能掛賣單等。','Buy Orders, Sell Orders','Many buy orders: easy to sell. Many sell orders: easy to compare prices. 0 buy orders means nobody is buying now, so you can only list it and wait.'],
    ['週、日','週價是近 7 天的加權中位數，越近的日子影響越大，算式在下一頁；日價是最新一次抓到的。日價低於週價適合買，高於週價適合賣。','Weekly, Daily','Weekly is a weighted median of the last 7 days where recent days count more (formula on the next page); Daily is the latest crawl. Daily below weekly favors buying, above favors selling.'],
-   ['0等、滿等','0等是沒升級，滿等是升到最高。遺物的滿等是光輝，塑像的滿等是鑲滿星。','Rank 0, Max Rank','Rank 0 is not upgraded, Max Rank is fully upgraded. For relics max means Radiant; for sculptures, all stars filled.']],
-  f:['網站顯示的是掛單價，不是成交價（紫卡行情除外）。交易前請到 warframe.market 再確認一次。',0,'Prices are listings, not completed trades (except Riven Prices). Check warframe.market before you trade.']},
+   ['0等、滿等','0等是沒升級，滿等是升到最高。遺物的滿等是光輝，塑像的滿等是鑲滿星。標題旁的菱形，空心是 0等，實心是滿等。','Rank 0, Max Rank','Rank 0 is not upgraded, Max Rank is fully upgraded. For relics max means Radiant; for sculptures, all stars filled. The diamond next to a heading is hollow for rank 0 and solid for max rank.'],
+   ['排行用的價格','大多數排行用「最高買」計算，也就是換到之後馬上賣給收購的人能拿到的錢。排在前面也要看買單數：買單很少的，賣掉一兩個價格就掉了。','Prices used in rankings','Most rankings use the Top Bid: what you get by selling right away to a buyer. Check Buy Orders too. With only a few, the price drops after one or two sales.'],
+   ['期望值','開一次、打一次或抽一次，平均能賣到多少白金。機率不固定或查不到的項目只列買賣價，沒有期望值。','Expected value','The average platinum from one opening, run, kill or pull. Items without a fixed or known chance only show prices.'],
+   ['看起來很誇張的價格','只有一兩個人掛單時，價格可能是亂開的。掛單越少，數字越不準；日價又比週價更容易受影響。','Prices that look extreme','With only one or two orders, the price may be made up. The fewer the orders, the less reliable the number, and daily prices are affected more than weekly ones.'],
+   ['最新資料','上方列的時間，是最近一次抓資料從開始到結束的時間，每天更新兩次。「紫卡行情」顯示的是官方資料的那一週，「紫卡詞條」是統計的日期。','Latest data','The time in the top bar is when the latest crawl started and finished. It runs twice a day. Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted.']],
+  f:['網站顯示的是掛單價，不是成交價（紫卡行情除外），而且只算抓資料當下在遊戲中的玩家。交易前請到 warframe.market 再確認一次。',0,'Prices are listings, not completed trades (except Riven Prices), and only count players who were in game at that moment. Check warframe.market before you trade.']},
  {t:'週價怎麼算',calc:true,
   d:[['同一天抓了好幾次','那一天的權重平分給每一次。例如今天抓到兩次，每次各算 0.5，不會因為抓得多就比較重。','Several crawls in one day','They share that day\'s weight equally. Two crawls today count 0.5 each, so a day never weighs more just because it was crawled more often.'],
    ['沒有人掛單的時候','價格顯示 0 代表沒人掛單，不是賣 0 白金，所以不列入計算。如果這 7 天多數日子都沒人掛單，週價直接顯示 0。','When nobody has an order','A price of 0 means no orders, not 0 platinum, so it is left out. If most of the 7 days had no orders, the weekly price simply shows 0.'],
@@ -1305,22 +1309,59 @@ const GUIDE=[
    ['哪些有加權，哪些沒有','所有頁面的週價、週價差，還有交易機會榜的「近7天中位數」都用這個權重。掛買單總數、掛賣單總數沒有加權：先取每天的中位數，再取這幾天的中位數，每天一樣重。紫卡行情用官方公布的成交中位數，也沒有加權。','What is weighted','Weekly prices and spreads on every page use these weights, and so does “7-day median” on the Trade Opportunities page. Buy Orders and Sell Orders do not: they take the median of each day, then the median of those days, every day equal. Riven Prices use the official trade medians, also unweighted.']],
   f:['為什麼是 3 天：用 2026 年 12 月的 57 次資料，比較 11 種算法誰最能猜中之後 1～7 天的掛單價。這個算法比每天一樣重的中位數，平均誤差少約 5%。表格標題寫的「上週中位數」就是這個週價。',0,'Why 3 days: using 57 crawls from December 2026, 11 methods were compared on how well they predicted listing prices over the next 1–7 days. This one had about 5% less error on average than a median with equal days. Table headers that say “Last Week Median” mean this weekly price.']},
  {t:'找商品與篩選',
-  d:[['搜尋','輸入商品名，繁體、簡體、英文都可以。','Search','Type an item name in Chinese or English.'],
-   ['最少買單、最少賣單','只留下掛單夠多的商品，可以濾掉沒人買的東西。手機版在「選項」裡。','Min Buy / Sell Orders','Keep only items with enough orders. On mobile it is under Options.'],
-   ['週、日按鈕','選擇要看週價、日價，或兩個都看。','Weekly / Daily buttons','Show weekly prices, daily prices or both.'],
-   ['比較按鈕','在週、日旁邊。按亮後直接在原本的表格標出和上週的差別：漲跌、名次、新增（增）和掉出（減）的商品。','Compare button','Next to Weekly and Daily. It marks what changed since last week in the same table: price moves, places, new and dropped items.'],
-   ['排序','點欄位標題排序，再點一次反過來。','Sort','Click a column header to sort; click again to reverse.'],
-   ['點商品名','開啟 warframe.market 的商品頁。點買價或賣價，會直接開在買單或賣單。','Click an item','Opens its warframe.market page. Clicking a bid or ask opens that side of the orders.'],
-   ['搜尋標籤','在「商品總覽」頁。可以加很多個標籤或入手方式，點表格裡的小方框也會加進去；點搜尋列裡的條件會切換成排除。','Search tags','On the All Items page. Add several tags or sources, or click the small boxes in the table. Click a condition in the bar to exclude it instead.'],
-   ['最低期望值','有期望值的表可以填一個數字，低於它的就不顯示。','Min Expected Value','On tables with expected value, hide rows below the number you enter.']]},
+  d:[['搜尋','輸入商品名的一部分就可以，繁體、簡體、英文都找得到。按 Esc 清空，換頁也會自動清空。','Search','Type part of an item name in English or Chinese. Esc clears it, and so does changing pages.','d'],
+   ['搜尋','輸入商品名的一部分就可以，繁體、簡體、英文都找得到。換頁會自動清空。','Search','Type part of an item name in English or Chinese. It clears when you change pages.','m'],
+   ['最少買單、最少賣單','只留下掛單夠多的商品，可以濾掉沒人買的東西。每一頁共用，會一直記住。手機版在「選項」裡。','Min Buy / Sell Orders','Keep only items with enough orders. It applies to every page and is remembered. On mobile it is under Options.'],
+   ['週、日按鈕','選擇要看週價、日價，或兩個都看，每一頁共用。關掉其中一個，用那種價格的分頁也會一起收起來。','Weekly / Daily buttons','Show weekly prices, daily prices or both, on every page. Turning one off also hides the tabs that use it.'],
+   ['來源選單','有些表格的標題旁可以選來源，例如只看某個集團或某種儲藏箱。來源很多的頁面可以直接打字找。','Source menu','Some tables let you pick a source next to the title, such as one syndicate or container. Where there are many, type to find one.'],
+   ['最低值、最低期望值','填一個數字，低於它的就不顯示。有填「最低期望值」時，沒有期望值的商品也不顯示。每張表分開記。','Min Value, Min Expected Value','Hide rows below the number you enter. Min Expected Value also hides items that have no expected value. Each table keeps its own number.'],
+   ['新商品的天數','「新商品」預設列出 7 天內第一次有人掛單的商品，改大就能看更早的。','Days on New Items','New Items lists items first listed within the last 7 days. Raise the number to see older ones.'],
+   ['排序','點欄位標題排序，再點反過來，點第三次恢復原本的順序。','Sort','Click a column header to sort, again to reverse, and a third time to restore the original order.'],
+   ['點商品名','開啟 warframe.market 的商品頁。點買價或賣價，會直接開在買單或賣單。滑鼠移上去，旁邊會出現小箭頭。名稱太長被截短時，滑鼠停在上面會顯示全名。','Click an item','Opens its warframe.market page. Clicking a bid or ask opens that side of the orders. A small arrow appears when you point at a link. Point at a shortened name to see all of it.','d'],
+   ['點商品名','開啟 warframe.market 的商品頁。點買價或賣價，會直接開在買單或賣單。','Tap an item','Opens its warframe.market page. Tapping a bid or ask opens that side of the orders.','m'],
+   ['搜尋標籤','在「商品總覽」的「全部商品的入手方式」。輸入標籤或入手方式再選，可以加很多個；點表格裡的小方框也會加進去，「+2」這種數字點開是其餘的。','Search tags','On All Items, under "Sources of all items". Type a tag or source and choose it; add as many as you like. Clicking the small boxes in the table adds them too. A number like +2 opens the rest.'],
+   ['排除、全部符合、任一符合','點搜尋列裡的條件，會在包含和排除之間切換；輸入時前面加 - 也是排除。旁邊可以選要全部符合，還是符合一個就列出。例如輸入 mod rare -primary 再按 Enter。','Exclude, Match all, Match any','Click a condition in the bar to switch between include and exclude, or type - in front. Next to it, choose whether items must meet all conditions or any one. Example: type mod rare -primary and press Enter.'],
+   ['找不到商品或分頁時','依序檢查：搜尋框、最少買單和最少賣單、最低值、週和日有沒有關掉、「小頁面」有沒有取消勾選、「設定」裡的已隱藏項目。','Something missing?','Check in this order: the search box, Min Buy / Sell Orders, Min Value, whether Weekly or Daily is off, unticked Sub-pages, and Hidden Items in Settings.']]},
+ {t:'比較與挑選清單',
+  d:[['「比較」按鈕','在週、日旁邊。按亮後，直接在原本的表格標出和上週的差別，再按一次關掉。「紫卡行情」的比較分開記，一開始就是打開的。','Compare button','Next to Weekly and Daily. It marks what changed since last week in the same table; press again to turn it off. Riven Prices has its own switch, which starts on.'],
+   ['▲▼ 小數字','數字旁邊的是比上週多或少了多少；排行裡名次旁邊的，是上升或下降幾名。','Small ▲▼ figures','Next to a number: how much it rose or fell since last week. Next to a place in a ranking: how many places it moved.'],
+   ['增、減','增是這週新出現的，減是上週有、這週掉出去的，減的那幾列寫的是現在的價格。點表格上方的「增」或「減」，只看那幾項。','New, Out','New means it was not there last week. Out means it was there last week but dropped out; those rows show current prices. Click New or Out above the table to see only those.'],
+   ['挑選模式','「本週重點」、「Prime重生」、「午夜電波」、「虛空商人」四頁可以挑商品。切到「挑選模式」，勾選想追蹤的；勾選會一直保留在這台裝置。','Pick Items','On This Week\'s Highlights, Prime Resurgence, Nightwave and Baro Ki\'Teer. Switch to Pick Items and tick what you want to follow. Your ticks are kept on this device.'],
+   ['本週清單、本期清單','只看你勾選的商品，價格會跟著更新。「午夜電波」和「虛空商人」會算出全部換下來要花多少。','Your list','Shows only what you ticked, with prices that keep updating. Nightwave and Baro Ki\'Teer also add up the total cost.'],
+   ['貼上名單','把一串商品名貼進去，一次全部勾選。商品名要和網站上的完全一樣，用換行或逗號分開；找不到的會列出來。','Paste List','Paste a list of item names to tick them all at once. Names must match the site exactly, separated by line breaks or commas. Any that are not found are shown.'],
+   ['清空','換一週或換一期時，按「清空本週」或「清空本期」重新挑。','Clear','When a new week or rotation starts, press Clear and pick again.'],
+   ['作者清單','「本週重點」是作者這週挑的商品，你還沒勾選時會先顯示這份。「午夜電波」列的是這週換得到的商品，不是推薦。旁邊的選單可以選過去幾週，價格一律是現在的。','Author\'s picks','On This Week\'s Highlights, what the author chose this week, shown first until you tick something yourself. On Nightwave it lists what is on offer this week, not recommendations. The menu next to it opens past weeks; prices are always current.'],
+   ['本週沒有…','「兌換」和「概覽」上方出現「本週沒有」時，代表那種獎勵這週拿不到，相關的商品不列入每小時排行。','This week: no …','When this appears at the top of Exchange or Overview, that reward is not available this week, so its items are left out of the per-hour rankings.']]},
+ {t:'紫卡與買賣排行',
+  d:[['紫卡行情：比較週數','選擇和幾週前比，可以按數字，也可以自己填。每個分頁的漲跌都會跟著改。','Riven Prices: weeks','Choose how many weeks back to compare, with the buttons or your own number. Every tab follows it.'],
+   ['紫卡行情：類型和門檻','可以只看一種武器類型。「已洗漲價」和「已洗跌價」可以填漲跌至少幾 %、已洗價至少多少，濾掉便宜又亂跳的。「各類開出價」把同類武器放在一起，估計一張未開的紫卡開出來值多少。','Riven Prices: type and limits','Show one weapon type. On Rolled: Rising and Rolled: Falling, set the minimum change in % and minimum rolled price to remove cheap, jumpy ones. By Weapon Type groups weapons to estimate what a veiled riven is worth once opened.'],
+   ['紫卡詞條','只列出掛單至少 1000 張的武器，找不到就把「最少掛單」調低。正面、負面詞條各顯示幾項也可以改。','Riven Stats','Only weapons with at least 1000 listings are shown; lower Min listings if yours is missing. You can also change how many positive and negative stats appear.'],
+   ['紫卡連結','點武器名，開啟市場上那把武器的紫卡，便宜的排前面。在「紫卡詞條」點詞條，會再加上那個詞條當條件。','Riven links','Click a weapon to open its riven listings, cheapest first. On Riven Stats, click a stat to search with that stat as well.'],
+   ['類別、最少價格','「週/日價差比較」和「交易機會榜」上方可以選商品類別，再選來源。「基準價 ≥」和「價格 ≥」用來濾掉太便宜的商品，預設是 5。','Category and price','On Weekly/Daily Spread and Trade Opportunities, choose an item category and then a source. Base price ≥ and Price ≥ remove very cheap items; both start at 5.'],
+   ['週/日價差比較','「指標」選要看買單還是賣單；「區間(天)」選和幾天前比；「基準」選那一天的價格，或那幾天的中位數，用中位數比較不會被一天的怪價格影響。','Weekly/Daily Spread','Metric chooses bids or asks. Window sets how many days back. Baseline is either the price on that day or the median of those days; the median is less affected by one odd day.'],
+   ['交易機會榜：共用選項','「資料基準」選最新一筆，或近 7 天的中位數，後者比較穩。「價格區間位置」和「穩定度榜」改成選看幾天。','Trade Opportunities: options','Data basis is the latest crawl or the 7-day median, which is steadier. Price Range Position and Stability let you choose the number of days instead.'],
+   ['升級利潤榜','只用一個 0等 的價格和滿等的價格相減，沒有扣掉升級的成本。MOD 要花內融核心和現金；賦能要用很多個相同的才能升滿（多數要 21 個），實際利潤會少很多，甚至賠錢。','Upgrade Profit','This is simply the max rank price minus one rank 0 copy. Upgrade costs are not deducted. Mods need endo and credits. Arcanes need many copies to reach max rank (usually 21), so the real profit is much lower or even a loss.'],
+   ['轉手利潤榜','要先掛買單買到，再掛賣單賣掉，兩邊都成交才賺得到。價差很大通常是因為很少人交易。','Flip Profit','You must buy with a buy order and then sell with a sell order; you only earn if both go through. A very wide spread often means few people trade it.'],
+   ['只列前 100 名','這兩頁的每張表只列前 100 名，標題旁的數字是符合條件的總數。用搜尋或類別就能找到後面的商品。','Top 100 only','Each table on these two pages lists the top 100; the number next to the title is how many items qualify. Use the search box or a category to find the rest.'],
+   ['快照紀錄','標題旁的選單可以選任何一次抓到的資料。這裡是原始掛單，沒有整理過。','Snapshots','Use the menu next to the title to open any past crawl. These are raw orders with no cleanup.']]},
  {t:'整理畫面',
-  d:[['隱藏商品','點那一列最左邊的「×」。','Hide an item','Click the × at the left end of its row.'],
-   ['隱藏欄位','點表格標題旁的「欄位」，取消勾選不想看的。','Hide columns','Click Columns next to the table title and untick what you do not need.'],
+  d:[['隱藏商品','點那一列最左邊的「×」。有些頁面在價格變動後，那項商品可能會再出現，再點一次就好。有勾選框的頁面不能隱藏，用挑選清單代替。','Hide an item','Click the × at the left end of its row. On some pages an item may come back after its price changes; just hide it again. Pages with tick boxes have no ×; use your list there instead.'],
+   ['隱藏欄位','點表格標題旁的「欄位」，取消勾選不想看的。名稱欄固定顯示。','Hide columns','Click Columns next to the table title and untick what you do not need. The name column always stays.'],
    ['隱藏頁面','點頁面選單上的「×」。','Hide pages','Click × in the page menu.'],
    ['隱藏小頁面','點上方列的「小頁面」，取消勾選不想看的分頁或表格，再勾回來就會出現。每一頁都在同一個位置。','Hide sub-pages','Click Sub-pages in the top bar and untick the tabs or tables you do not need. Tick them again to bring them back. It is in the same place on every page.'],
-   ['調整順序','電腦版可以直接拖曳頁名和分頁，頁面只能在同一類裡換位置。','Reorder','On desktop, drag page names and tabs. Pages move only within their group.'],
-   ['還原','隱藏的商品在「設定」還原；頁面在頁面選單最下面還原；小頁面在「小頁面」還原。','Restore','Restore hidden items in Settings, pages at the bottom of the page menu, and sub-pages under Sub-pages.'],
-   ['備份','設定只存在這台裝置。「設定」可以匯出，再到別的裝置匯入。','Backup','Settings stay on this device. Export them in Settings and import them elsewhere.']]},
+   ['調整順序','直接拖曳頁名和分頁按鈕。頁面只能在同一類裡換位置。','Reorder','Drag page names and tab buttons. Pages move only within their group.','d'],
+   ['還原','商品在「設定」還原，可以一項一項還原，或按「全部還原」。頁面和頁面順序在頁面選單最下面還原；小頁面在「小頁面」選單裡還原，可以只還原這一頁或每一頁。','Restore','Restore items in Settings, one by one or with Restore All. Pages and their order are restored at the bottom of the page menu; sub-pages in the Sub-pages menu, for this page or every page.'],
+   ['圖釘','釘住左右選單後，表格會自動讓出位置。字體放大又兩邊都釘住時會很擠，建議只釘一邊。','Pins','Tables make room for a pinned menu. With large text and both sides pinned it gets cramped, so pin only one.','d']]},
+ {t:'設定與回報',
+  d:[['語言、字體大小','可以切換繁體中文、簡體中文、英文，字體可以放大或縮小。市場連結也會跟著語言切換。','Language, text size','Traditional Chinese, Simplified Chinese or English, with larger or smaller text. Market links follow the language.'],
+   ['漲跌顏色','選紅漲綠跌或綠漲紅跌。勾選「切換語言時跟著改」，中文會用紅漲、英文用綠漲。','Rise / fall colors','Choose red up or green up. With the box ticked, the colors change with the language: red up in Chinese, green up in English.'],
+   ['詞條顏色（紫卡）','「紫卡詞條」的正面和負面詞條，有三種配色可以選。','Riven stat colors','Three color pairs for positive and negative stats on Riven Stats.'],
+   ['滑鼠圖示','可以換成不同的圖案，背光的強弱用下面的滑桿調整。','Mouse cursor','Choose a different cursor. The slider below sets its glow.','d'],
+   ['備份','所有設定只存在這台裝置的這個瀏覽器。按「匯出備份」存成檔案，到別的裝置按「匯入備份」。包含隱藏的項目、頁面順序、挑選清單、篩選和顏色；語言、字體大小、「滑鼠圖示」和圖釘要重新設定。','Backup','Settings live only in this browser on this device. Use Export Backup to save a file and Import Backup on another device. It covers hidden items, page order, your lists, filters and colors. Language, text size, cursor and pins must be set again.'],
+   ['回報問題與建議','在「設定」最下面，不用登入。選好種類，寫下是哪一頁、發生什麼事，再按「送出回報」。會一併附上網站版本、資料時間和瀏覽器版本，請不要填個人資料。','Report a problem or idea','At the bottom of Settings, no sign-in needed. Choose a type, say which page and what happened, then press Send report. The site version, data time and browser version are included. Please leave out personal details.'],
+   ['想附圖片','用回報表單下面的連結開啟 Google 表單，需要登入 Google。已經寫好的內容會一起帶過去。','Adding a picture','Use the link under the form to open the Google Form, which needs a Google sign-in. What you already wrote is carried over.'],
+   ['畫面和這裡寫的不一樣','你開的可能是舊版，按 Ctrl+F5 重新整理（Mac 是 Cmd+Shift+R）。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. Press Ctrl+F5 to reload (Cmd+Shift+R on a Mac). The version is near the bottom of Settings; a higher number after the r is newer.','d'],
+   ['畫面和這裡寫的不一樣','你開的可能是舊版，重新整理網頁就會更新。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. Reload the page to update it. The version is near the bottom of Settings; a higher number after the r is newer.','m']]},
  {t:'每一頁在做什麼',pages:true}
 ];
 /* 左上角的放大鏡：回到封面 */
@@ -1343,13 +1384,13 @@ function gdCalc(){const z=(t,e)=>esc(tx([t,e])),pr=[20,22,20,25,30,30,30,30],w=p
 <li>${z(`權重全部加起來是 ${f2(sum)}，一半是 ${f2(sum/2)}。`,`All the weights add up to ${f2(sum)}; half of that is ${f2(sum/2)}.`)}</li>
 <li>${z('從最低價開始累加權重，第一個超過一半的價格就是週價（剛好等於一半時，取它和下一個價格的平均）：','Add up the weights from the lowest price. The first price to pass half is the weekly price (if it lands exactly on half, average it with the next price):')} ${st}</li></ol>
 <p>${z(`這個例子的週價是 ${ans}。如果每天一樣重，中位數會是 ${median(pr)}，還停在幾天前的高價；加權後比較快跟上最近的降價。`,`The weekly price here is ${ans}. With equal days the median would be ${median(pr)}, still stuck at the older, higher price; weighting follows the recent drop sooner.`)}</p></div>`}
-function gdDraw(){const m=isMb(),g=GUIDE[gdI],e=S.lang==='e',z=s=>esc(conv(s,S.lang)),rows=m&&g.m||g.d||[];
+function gdDraw(){const m=isMb(),g=GUIDE[gdI],e=S.lang==='e',z0=s=>conv(s,S.lang),z=s=>esc(z0(s)),rows=(m&&g.m||g.d||[]).filter(r=>!r[4]||r[4]===(m?'m':'d'));
   let h='';if(g.mock)h+=gdMock(m);   /* 手機橫拿時按鈕在右側，CSS 會藏起這張直拿的示意圖 */
   if(g.pages)h+='<div class="gp">'+CATS.slice(1).map(c=>{const ps=c[1].map(id=>PAGES.find(p=>p.id===id)).filter(p=>p&&INFO[p.id]);return ps.length?`<h4>${z(c[0])}</h4>`+ps.map(p=>`<button data-p="${p.id}"><b>${z(p.name)}</b><span>${esc(tx(INFO[p.id].see))}</span></button>`).join(''):''}).join('')+'</div>';
   if(g.calc)h+=gdCalc();
-  if(!g.pages)h+='<dl class="'+(g.mock?'g0':'')+'">'+rows.map(r=>`<div><dt>${r[0]==='i'?GD_I:esc(tx([r[0],r[2]]))}</dt><dd>${esc(tx([r[1],r[3]]))}</dd></div>`).join('')+'</dl>';
+  if(!g.pages)h+='<dl class="'+(g.mock?'g0':'')+'">'+rows.map(r=>`<div><dt>${r[0]==='i'?GD_I:esc(e?r[2]:z0(r[0]))}</dt><dd>${esc(tx([r[1],r[3]]))}</dd></div>`).join('')+'</dl>';
   if(g.f)h+=`<p class="gf">${esc(tx(m||!g.f[1]?[g.f[0],g.f[2]]:[g.f[1],g.f[3]]))}</p>`;
-  gd.innerHTML=`<div class="gbx" role="dialog" aria-modal="true" aria-label="${z('使用指南')}"><div class="gh1"><span>${z('使用指南')}</span><button class="gx" aria-label="${z('關閉')}">×</button></div><div class="gtb">${GUIDE.map((x,i)=>`<button data-i="${i}" class="${i===gdI?'on':''}">${i+1}. ${z(x.t)}</button>`).join('')}</div><div class="gc">${h}</div><div class="gft"><button data-i="${gdI-1}" ${gdI?'':'disabled'}>${z('上一步')}</button><i>${gdI+1} / ${GUIDE.length}</i><button class="gn" data-i="${gdI+1}">${z(gdI<GUIDE.length-1?'下一步':'開始使用')}</button></div></div>`;
+  gd.innerHTML=`<div class="gbx" role="dialog" aria-modal="true" aria-label="${z('使用指南')}"><div class="gh1"><span>${z('使用指南')}</span><button class="gx" aria-label="${z('關閉')}">×</button></div><div class="gtb${e?' en':''}">${GUIDE.map((x,i)=>`<button data-i="${i}" class="${i===gdI?'on':''}">${i+1}. ${z(x.t)}</button>`).join('')}</div><div class="gc">${h}</div><div class="gft"><button data-i="${gdI-1}" ${gdI?'':'disabled'}>${z('上一步')}</button><i>${gdI+1} / ${GUIDE.length}</i><button class="gn" data-i="${gdI+1}">${z(gdI<GUIDE.length-1?'下一步':'開始使用')}</button></div></div>`;
   gd.querySelector('.gx').onclick=gdClose;
   gd.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>=GUIDE.length){gdClose();return}gdI=i;gdDraw()});
   gd.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const id=b.dataset.p;gdClose();if(S.page!==id)fadeTo(()=>{S.page=id;query='';$('#q').value='';save();render()})});
