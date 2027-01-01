@@ -45,18 +45,18 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 /* 左側分頁選單：滑鼠移到左緣自動展開 */
 #nav{position:absolute;left:0;top:0;bottom:0;width:24px;z-index:60;display:flex;overflow:hidden;opacity:0;transition:width .22s ease,opacity .2s ease;
  background:linear-gradient(90deg,#0d1822,#0a121a);border-right:2px solid var(--gold2);box-shadow:4px 0 18px rgba(0,0,0,.5)}
-#nav:hover{width:340px;opacity:1}
+html:not(.mb) #nav:not(.open){pointer-events:none}html.pnl:not(.mb) #nav{pointer-events:auto!important}#nav.open{width:340px;opacity:1}
 #nav.drag{opacity:1}
-#rzone{position:absolute;right:0;top:0;bottom:0;width:24px;z-index:29}
-/* 四個方向的箭頭按鈕：有底色和外框，貼在畫面邊緣的空白處 (左右金色、上下藍色)，不蓋住內容；滑鼠移上去變大變亮。左右選單滑出來時會蓋住它們。重拍畫面 (.rp .rt) 時不顯示 */
-.eh{position:absolute;top:50%;box-sizing:border-box;width:22px;height:104px;margin-top:-52px;padding:0 3px;fill:none;stroke:#ffe3a0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(180deg,#6a5120,#3d2e10);border:1px solid var(--gold);transition:width .15s ease,background .15s ease;pointer-events:none}
+#rzone{position:absolute;right:0;top:50%;width:22px;height:104px;margin-top:-52px;z-index:29}
+/* 四個方向的箭頭按鈕：有底色和外框，貼在畫面邊緣的空白處 (左右金色、上下藍色)，不蓋住內容；點了才動作，滑鼠靠近邊緣不會彈出任何東西，移上去只變亮、不變大。左右選單滑出來時會蓋住它們。重拍畫面 (.rp .rt) 時不顯示 */
+.eh{position:absolute;top:50%;box-sizing:border-box;width:22px;height:104px;margin-top:-52px;padding:0 3px;fill:none;stroke:#ffe3a0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(180deg,#6a5120,#3d2e10);border:1px solid var(--gold);transition:filter .15s ease;cursor:pointer;outline:none}
 #lhint{left:0;z-index:28;border-left:0;border-radius:0 7px 7px 0}#rzone .eh{right:0;border-right:0;border-radius:7px 0 0 7px}#rzone{cursor:pointer}
-#nav:hover+#lhint,#rzone:hover .eh{width:30px;background:linear-gradient(180deg,#8f6d2a,#5a4417)}
+.eh:hover,.eh:focus-visible{filter:brightness(1.4)}
 .rp #lhint,.rt #lhint,.mb #lhint{display:none}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none;width:150px;height:14px;margin-left:-75px;opacity:1;transform:none;pointer-events:auto;background:linear-gradient(180deg,#1f6070,#123844);border:1px solid var(--cyan);transition:height .15s ease,background .15s ease}
+html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none;width:150px;height:14px;margin-left:-75px;opacity:1;transform:none;pointer-events:auto;background:linear-gradient(180deg,#1f6070,#123844);border:1px solid var(--cyan);transition:filter .15s ease}
 html:not(.rp):not(.rt) #prevbtn{top:0;border-top:0;border-radius:0 0 7px 7px}html:not(.rp):not(.rt) #nextbtn{bottom:0;height:18px;border-bottom:0;border-radius:7px 7px 0 0}
 html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn) svg{width:24px;height:10px;stroke:#d9f8ff;stroke-width:5;filter:none;animation:none}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):hover{height:30px;background:linear-gradient(180deg,#2c8296,#1b5262)}html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):hover svg{width:36px;height:18px;stroke-width:4}
+html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):hover{filter:brightness(1.4)}
 .vm #rzone,.vm #side{display:none!important}
 /* 釘選左右面板：html.pnl / html.pnr (pins() 設定)。--pl、--pr 是中央要讓出的寬度，上方列、表格、上下箭頭都跟著縮 */
 html.pnl{--pl:340px}html.pnr{--pr:440px}
@@ -270,7 +270,7 @@ html:not(.mb) #hctl button{white-space:nowrap;flex:none}html:not(.mb) .tight{gap
 html:not(.mb) .tighter :is(.srcl,.lbl:last-child:not(:first-child)){display:none}html:not(.mb) .tighter input.n{width:44px!important}
 /* 控制列：每個選項 (標題＋它的按鈕或格子) 之間都有一條直線隔開；手機版一個選項一列，不需要 */
 /* 還是放不下：標題縮短加…，控制列改成可以左右捲 */
-html:not(.mb) .bt.tightest>span:first-child{flex:0 1 auto;min-width:70px;overflow:hidden;text-overflow:ellipsis}html:not(.mb) .bt.tightest :is(button,select){padding:0 5px!important;font-size:12.5px!important}html:not(.mb) .bt.tightest .vs{display:none}html:not(.mb) #hctl.tightest{overflow-x:auto}html:not(.mb) #bar.tightest #q{flex-basis:90px;min-width:70px}html:not(.mb) #bar.tightest #gbtns~:not(.vs,.sp){margin-left:-5px}html:not(.mb) #bar.scr{overflow-x:auto;overflow-y:hidden;}html:not(.mb) #bar.scr::before{display:none}html:not(.mb) #bar.scr>*{flex-shrink:0}@media (pointer:fine){html:not(.mb) #bar.scr #mtog{position:sticky;right:0;z-index:2;clip-path:none;box-shadow:-12px 0 10px #0e1822,26px 0 0 #0e1822}}html:is(.pnl,.pnr) #bar.tightest #ldt{flex:none;max-width:158px;white-space:normal;font-size:13px;line-height:1.25}html:is(.pnl,.pnr) #bar.tightest{gap:7px!important;padding:0 14px}html:is(.pnl,.pnr) #bar.tightest>.vs{margin:0}html:is(.pnl,.pnr) #bar.tightest #logo{margin-right:0!important}html:is(.pnl,.pnr) #bar.tightest>.fg{gap:6px}html:is(.pnl,.pnr) #bar.tightest #gbtns{gap:5px!important}html:is(.pnl,.pnr) #bar.tightest #hint:empty{display:none!important}html:is(.pnl,.pnr) #bar.tightest #mtog{flex:none;margin-left:auto}html:is(.pnl,.pnr) #bar.tightest #scrollbtn{flex:none;margin-left:auto}html:is(.pnl,.pnr) #bar.tightest #scrollbtn~#mtog{margin-left:0}html.pnl:not(.au) #bar.tightest #scrollbtn~#mtog,html.pnr:not(.au) #bar.tightest #scrollbtn~#mtog{margin-left:auto}
+html:not(.mb) .bt.tightest>span:first-child{flex:0 1 auto;min-width:70px;overflow:hidden;text-overflow:ellipsis}html:not(.mb) .bt.tightest :is(button,select){padding:0 5px!important;font-size:12.5px!important}html:not(.mb) .bt.tightest .vs{display:none}html:not(.mb) #hctl.tightest{overflow-x:auto}html:not(.mb) #bar.tightest #q{flex-basis:90px;min-width:70px}html:not(.mb) #bar.tightest #gbtns~:not(.vs,.sp){margin-left:-5px}html:not(.mb) #bar.scr{overflow-x:auto;overflow-y:hidden;}html:not(.mb) #bar.scr::before{display:none}html:not(.mb) #bar.scr>*{flex-shrink:0}@media (pointer:fine){html:not(.mb) #bar.scr #mtog{position:sticky;right:0;z-index:2;clip-path:none;box-shadow:-12px 0 10px #0e1822,26px 0 0 #0e1822}html:not(.mb) #bar.scr #spg{position:sticky;right:calc(var(--mtw,60px) + 7px);z-index:3;clip-path:none;box-shadow:-12px 0 10px #0e1822,7px 0 0 #0e1822}}html:is(.pnl,.pnr) #bar.tightest #ldt{flex:none;max-width:158px;white-space:normal;font-size:13px;line-height:1.25}html:is(.pnl,.pnr) #bar.tightest{gap:7px!important;padding:0 14px}html:is(.pnl,.pnr) #bar.tightest>.vs{margin:0}html:is(.pnl,.pnr) #bar.tightest #logo{margin-right:0!important}html:is(.pnl,.pnr) #bar.tightest>.fg{gap:6px}html:is(.pnl,.pnr) #bar.tightest #gbtns{gap:5px!important}html:is(.pnl,.pnr) #bar.tightest #hint:empty{display:none!important}html:is(.pnl,.pnr) #bar.tightest #mtog{flex:none;margin-left:auto}html:is(.pnl,.pnr) #bar.tightest #scrollbtn{flex:none;margin-left:auto}html:is(.pnl,.pnr) #bar.tightest #scrollbtn~#mtog{margin-left:0}html.pnl:not(.au) #bar.tightest #scrollbtn~#mtog,html.pnr:not(.au) #bar.tightest #scrollbtn~#mtog{margin-left:auto}
 :root{--sep:#4a6275}.vs{flex:none;width:1px;height:24px;margin:0 4px;background:var(--sep)}.mb .vs{display:none}
 html:not(.mb) #bar>.fg{display:inline-flex;align-items:center;gap:10px}html:not(.mb) #bar>.fg:has([style*=none]){display:none}
 #bar>.vs{margin:0 3px}html:not(.mb) #cur{min-width:0;max-width:none;flex:none;text-align:center;text-indent:.06em}html:not(.mb) #gbtns:empty{display:none!important}html:not(.mb) #bar.tight{gap:12px!important}html:not(.mb) #bar.tight>.vs{margin:0 3px}html:not(.mb) #bar.tighter .condn{max-width:150px;overflow:hidden;text-overflow:ellipsis}
@@ -422,7 +422,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 <div id="stage">
  <div id="mhead"></div>
  <div id="nav"><div class="grip"></div><div class="inner"><div class="hd"><span data-t="頁面">頁面</span><button class="pin" id="pinL" type="button"><svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg></button></div><div id="navlist" style="display:flex;flex-direction:column;gap:2px"></div><div class="nrs" id="nrs"></div><div class="nrs" id="nro" style="margin-top:4px;padding-top:0"></div><div id="vmode" class="seg"><button data-v="view" data-t="檢視模式">檢視模式</button><button data-v="video" data-t="影片模式">影片模式</button></div></div></div>
- <svg id="lhint" class="eh" viewBox="0 0 20 32"><polyline points="4,3 16,16 4,29"/></svg>
+ <svg id="lhint" class="eh" role="button" tabindex="0" aria-label="頁面" viewBox="0 0 20 32"><polyline points="4,3 16,16 4,29"/></svg>
  <div id="bar" class="bev">
   <img id="logo" role="button" tabindex="0" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:30px;width:auto;flex:none;margin-right:6px"><button id="pinfo" aria-expanded="false" aria-controls="ibub"><span class="ii">i</span></button><span id="cur"></span>
   <span id="gbtns" style="display:flex;gap:8px"></span>
@@ -431,7 +431,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
   <span class="fg"><span class="lbl" id="l2" data-t="最少賣單">最少賣單</span><input id="mins" class="n" type="number" min="0" value="0"></span>
   <span class="lbl" id="ldt" style="color:var(--cyan)"></span>
   <span class="sp" id="hint"></span>
-  <button id="spg" class="cpk" type="button"></button><button id="mopt"></button><button id="scrollbtn">▶ 滾動</button><button id="spdbtn">×1</button><button id="mtog"></button>
+  <button id="mopt"></button><button id="scrollbtn">▶ 滾動</button><button id="spdbtn">×1</button><button id="spg" class="cpk" type="button"></button><button id="mtog"></button>
   <button id="sidebtn">隱藏項目 (0)</button>
  </div>
  <div id="content"></div>
@@ -440,7 +440,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
  <div id="guide" hidden></div>
  <button id="prevbtn" aria-label="上一頁"><svg viewBox="0 0 32 20"><polyline points="3,16 16,4 29,16"/></svg></button>
  <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
- <div id="rzone"><svg class="eh" viewBox="0 0 20 32"><polyline points="16,3 4,16 16,29"/></svg></div>
+ <div id="rzone"><svg class="eh" role="button" tabindex="0" aria-label="設定" viewBox="0 0 20 32"><polyline points="16,3 4,16 16,29"/></svg></div>
  <div id="mshade"></div>
  <div id="side">
   <div class="hd"><span data-t="設定" style="flex:1">設定</span><button class="pin" id="pinR" type="button"><svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg></button><button id="sideclose" class="hx" style="width:28px">×</button></div>
@@ -492,13 +492,13 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r79';
+const VER='2027-01-01 r80';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
 const isMb=()=>!window.__rp&&(mbS!=null?mbS==='1':matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600);
 /* 手機直拿：標題和切換鈕放在固定不動的最上面一列；電腦版和手機橫拿 (高度很矮) 放回上方列 */
-function mbMove(m,ls){const h=$('#mhead'),c=$('#cur'),t=$('#mtog');if(m&&!ls){if(c.parentNode!==h)h.append($('#pinfo'),c,t)}else if(c.parentNode===h){$('#logo').after($('#pinfo'),c);$('#spdbtn').after(t)}}
+function mbMove(m,ls){const h=$('#mhead'),c=$('#cur'),t=$('#mtog');if(m&&!ls){if(c.parentNode!==h)h.append($('#pinfo'),c,t)}else if(c.parentNode===h){$('#logo').after($('#pinfo'),c);$('#spg').after(t)}}
 function hintFit(){const h=document.getElementById('hint');if(!h)return;h.style.display='';if(h.textContent&&h.clientWidth<120)h.style.display='none'}
 function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const R=document.documentElement,mb=isMb(),ls=mb&&innerWidth>innerHeight&&innerHeight<=520,W=innerWidth-(ls?72:0),HH=innerHeight-(mb&&!ls?56:0);R.classList.toggle('mb',mb);mbMove(mb,ls);
   const s=mb?Z:Math.min(innerWidth/1920,innerHeight/1080)*Z;R.style.setProperty('--ds',s/Z);R.style.setProperty('--mh','56px');R.style.setProperty('--mw','72px');
@@ -690,7 +690,7 @@ const navHid=()=>(S.navHide||[]).concat(isAu()&&S.vmode==='video'?['snap']:[]);
 /* 左右面板釘選：手機版、影片模式、重拍畫面時不套用；和字體大小一樣看螢幕而定，不放進備份 */
 function pins(){const R=document.documentElement,ok=!isMb()&&!R.classList.contains('rt')&&!(isAu()&&S.vmode==='video');
   [['pinL','pnl'],['pinR','pnr']].forEach(([k,c])=>{const on=!!S[k],b=$('#'+k),t=conv(on?'取消釘選':'釘選',S.lang);R.classList.toggle(c,ok&&on);b.setAttribute('aria-pressed',on);b.title=t;b.setAttribute('aria-label',t)})}
-['pinL','pinR'].forEach(k=>$('#'+k).onclick=()=>{S[k]=!S[k];save();keepPos(render)});
+['pinL','pinR'].forEach(k=>$('#'+k).onclick=()=>{S[k]=!S[k];if(!S[k])$(k==='pinL'?'#nav':'#side').classList.add('open');save();keepPos(render)});
 function applyVmode(){document.documentElement.classList.toggle('au',isAu());document.getElementById('stage').classList.toggle('vm',isAu()&&S.vmode==='video');document.querySelectorAll('#vmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.vmode==='video'?'video':'view')));pins()}
 document.querySelectorAll('#vmode button').forEach(b=>b.onclick=()=>{S.vmode=b.dataset.v;save();applyVmode();buildNav();if(S.pinL||S.pinR)keepPos(render);else sepBars()});
 let navDrag='';
@@ -765,12 +765,12 @@ function curW(){const c=$('#cur');if(isMb()){c.style.width='';curK='';return}if(
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{curK='';curW()});
 function barSep(){document.querySelectorAll('#bar>.vs').forEach(e=>e.remove());curW();if(isMb())return;
   const fg=document.querySelectorAll('#bar>.fg');[$('#cur'),$('#gbtns'),$('#q'),fg[0],$('#ldt')].forEach(e=>{if(!e.offsetWidth||!e.childNodes.length&&e.id!=='q')return;const v=document.createElement('i');v.className='vs';e.before(v)})}
-function sepBars(){barSep();document.querySelectorAll('#content .vs').forEach(e=>e.remove());if(isMb())return;
+function sepBars(){barSep();$('#bar').style.setProperty('--mtw',$('#mtog').offsetWidth+'px');document.querySelectorAll('#content .vs').forEach(e=>e.remove());if(isMb())return;
   document.querySelectorAll('#content :is(.blocks:not(.row),#hpanes) .bt').forEach(t=>{let pw=false;[...t.children].slice(1).forEach(e=>{const first=e.matches('.pw')&&!pw;if(first)pw=true;
     if(first||e.matches('.fns,.lbl:not(.srcl),.cmpc,.cpk,.spk,.rvc,span.n,select:not(.pw+select)')){if(getComputedStyle(e).display==='none')return;const v=document.createElement('i');v.className='vs';e.before(v)}})});
   /* 放不下時 (英文、放大字體) 先縮小間距和按鈕，不讓標題被擠掉或按鈕折行 */
   document.querySelectorAll('#bar,#content .blocks:not(.row) .bt,#hctl').forEach(t=>{const sx=t.scrollLeft;t.classList.remove('tight','tighter','tightest','scr');const f=t.firstElementChild,bad=()=>t.scrollWidth>t.clientWidth+1||(f&&f.tagName==='SPAN'&&f.scrollWidth>f.clientWidth+1)||[...t.querySelectorAll('button')].some(b=>b.scrollHeight>b.clientHeight+2);
-    if(bad())t.classList.add('tight');if(bad())t.classList.add('tighter');if(bad())t.classList.add('tightest');if(t.id==='bar'&&t.scrollWidth>t.clientWidth+1){t.classList.add('scr');t.scrollLeft=sx}});
+    if(bad())t.classList.add('tight');if(bad())t.classList.add('tighter');if(bad())t.classList.add('tightest');if(t.id==='bar'&&t.scrollWidth>t.clientWidth+1){t.classList.add('scr');t.style.setProperty('--mtw',$('#mtog').offsetWidth+'px');t.scrollLeft=sx}});
   if(S.pinL||S.pinR)document.querySelectorAll('#content .bt').forEach(t=>{t.classList.remove('wrp');if(t.scrollWidth>t.clientWidth+1){t.classList.remove('tighter','tightest');t.classList.add('wrp')}})}
 /* 上方列縮到最小還是放不下 (英文、放大字體)：可以左右捲動，滑鼠停在上面轉滾輪就行 */
 $('#bar').addEventListener('wheel',e=>{const b=$('#bar');if(!b.classList.contains('scr')||e.ctrlKey)return;b.scrollLeft+=(e.deltaY||e.deltaX)*(e.deltaMode===1?40:1);e.preventDefault()},{passive:false});
@@ -820,10 +820,15 @@ function setZoom(d){Z=Math.round(Math.min(1.4,Math.max(.8,Z+d))*10)/10;S.zoom=Z;
 function zlabel(){$('#zv').textContent=Math.round(Z*100)+'%';$('#zm').title=conv('字體縮小',S.lang);$('#zp').title=conv('字體放大',S.lang);$('#zm').disabled=Z<=.8;$('#zp').disabled=Z>=1.4}
 $('#zm').onclick=()=>setZoom(-.1);$('#zp').onclick=()=>setZoom(.1);
 $('#sidebtn').onclick=()=>$('#side').classList.toggle('open');
-{const rz=$('#rzone'),sd=$('#side');let rt;
- const openS=()=>{clearTimeout(rt);sd.classList.add('open')},closeS=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!$('#rpf').contains(document.activeElement))sd.classList.remove('open')},250)};   /* 正在寫回報時，滑鼠移開也不收起 */
- $('#rpf').addEventListener('focusout',()=>setTimeout(()=>{if(!isMb()&&!sd.matches(':hover')&&!rz.matches(':hover'))closeS()}));
- rz.onmouseenter=openS;rz.onmouseleave=closeS;sd.onmouseenter=()=>clearTimeout(rt);sd.onmouseleave=()=>{if(!isMb())closeS()}}
+/* 左右面板：點邊緣的按鈕才打開；滑鼠離開面板、點別的地方或按 Esc 就收起 */
+{const wire=(btn,pn,busy)=>{let tm;const stop=()=>clearTimeout(tm),shut=()=>{stop();pn.classList.remove('open')},later=()=>{stop();tm=setTimeout(()=>{if(!isMb()&&!busy())shut()},250)};
+  const tog=()=>{stop();pn.classList.toggle('open')};btn.onclick=tog;btn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}};
+  pn.addEventListener('mouseenter',stop);pn.addEventListener('mouseleave',()=>{if(!isMb())later()});
+  document.addEventListener('pointerdown',e=>{if(!isMb()&&pn.classList.contains('open')&&!pn.contains(e.target)&&!btn.contains(e.target))shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!isMb())shut()});return later};
+ const sd=$('#side'),wr=()=>$('#rpf').contains(document.activeElement);   /* 正在寫回報時，滑鼠移開也不收起 */
+ wire($('#lhint'),$('#nav'),()=>false);const later=wire($('#rzone .eh'),sd,wr);
+ $('#rpf').addEventListener('focusout',()=>setTimeout(()=>{if(!isMb()&&!sd.matches(':hover'))later()}))}
 $('#sideclose').onclick=()=>isMb()?mbOpen():$('#side').classList.remove('open');
 const GLD={gl:75,gt:75,gd:75,gc:75};
 function applyGlow(){S.glow=Object.assign({},GLD,S.glow||{});const r=document.documentElement.style;
@@ -1272,8 +1277,8 @@ function ibShow(on){clearTimeout(ibT);if(on===!bub.hidden)return;if(on)ibFill();
 const GD_I='<span class="ii">i</span>';
 const GUIDE=[
  {t:'基本操作',mock:true,
-  d:[['左邊','滑鼠移到畫面最左邊，頁面選單會滑出來，點頁名就直接跳過去。點選單上的圖釘，選單就會一直顯示。','Left edge','Move the mouse to the far left. The page menu slides out; click a name to jump there. Click the pin to keep the menu open.'],
-   ['右邊','滑鼠移到畫面最右邊，打開「設定」：語言、字體大小、還原隱藏的項目。這裡也有圖釘，點了就會一直顯示。','Right edge','Move the mouse to the far right for Settings: language, text size and hidden items. It has a pin too, to keep it open.'],
+  d:[['左邊','點畫面最左邊的金色按鈕，頁面選單會滑出來，點頁名就直接跳過去。點選單上的圖釘，選單就會一直顯示。','Left edge','Click the gold button at the far left. The page menu slides out; click a name to jump there. Click the pin to keep the menu open.'],
+   ['右邊','點畫面最右邊的金色按鈕，打開「設定」：語言、字體大小、還原隱藏的項目。這裡也有圖釘，點了就會一直顯示。','Right edge','Click the gold button at the far right for Settings: language, text size and hidden items. It has a pin too, to keep it open.'],
    ['下方中間','點畫面下緣中間的藍色按鈕，到下一頁。最後一頁的下一頁是封面。','Bottom middle','Click the blue button at the bottom to go to the next page. After the last page comes the cover.'],
    ['上方中間','點畫面上緣中間的藍色按鈕，回上一頁。','Top middle','Click the blue button at the top to go to the previous page.'],
    ['分頁按鈕','有些頁面上方有一排按鈕，點了會換成另一張表。表格用滾輪捲動，也可以按方向鍵：上下捲一整頁，左右平滑捲動。','Tabs','Some pages have a row of buttons at the top that switch tables. Scroll with the mouse wheel or the arrow keys: up and down move a whole page, left and right glide sideways.'],
