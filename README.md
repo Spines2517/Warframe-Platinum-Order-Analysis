@@ -200,7 +200,7 @@ Items with no buy or sell orders, or too little data after just being listed, sh
 No. They are stored in your own browser and reset on another computer or after clearing data. Use the backup in Settings to move them; "Settings and backup" above lists what it covers.
 
 **Something looks different from this page?**
-You may have an old version open. Press Ctrl+F5 to reload (Cmd+Shift+R on a Mac). The version is near the bottom of Settings; a higher number after the r is newer.
+You may have an old version open. When a new version is out, a notice appears; press Update to switch to it, or reload the page yourself. The version is near the bottom of Settings; a higher number after the r is newer.
 
 ### How the project works
 
@@ -437,7 +437,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 不會，設定只存在你自己的瀏覽器，換電腦或清除資料就會回到預設。可以用「設定」裡的備份搬移，包含哪些內容請看上面的「設定與備份」。
 
 **畫面和這裡寫的不一樣？**
-你開的可能是舊版，按 Ctrl+F5 重新整理（Mac 是 Cmd+Shift+R）。版本號在「設定」下方，r 後面的數字越大越新。
+你開的可能是舊版。網站有新版時會跳出提示，按「更新」就會換成新版，也可以自己重新整理網頁。版本號在「設定」下方，r 後面的數字越大越新。
 
 ### 專案如何運作
 
@@ -674,7 +674,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 不会，设定只存在你自己的浏览器，换电脑或清除资料就会回到默认。可以用「设定」里的备份搬移，包含哪些内容请看上面的「设定与备份」。
 
 **画面和这里写的不一样？**
-你开的可能是旧版，按 Ctrl+F5 重新整理（Mac 是 Cmd+Shift+R）。版本号在「设定」下方，r 后面的数字越大越新。
+你开的可能是旧版。网站有新版时会跳出提示，按「更新」就会换成新版，也可以自己重新整理网页。版本号在「设定」下方，r 后面的数字越大越新。
 
 ### 专案如何运作
 

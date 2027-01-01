@@ -13,7 +13,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>html{background:#05080c}a{color:#52d6ea}</style>
 <!-- 語言入口：帶著語言轉到上一層的網站，網站本體只有 site/index.html 一份 -->
-<script>{const q=new URLSearchParams(location.search);q.set('lang','zh-hant');location.replace('../?'+q+location.hash)}</script>
+<script>{const q=new URLSearchParams(location.search);q.set('lang','zh-hant');
+/* 按重新整理時，瀏覽器只會更新這一小頁，網站本體和資料仍可能是暫存的舊版，所以先更新它們再轉過去 (最多等 5 秒) */
+const u='../?'+q;let d=0;const go=()=>{if(!d++)location.replace(u+location.hash)},n=performance.getEntriesByType('navigation')[0];
+if(n&&n.type==='reload'){setTimeout(go,5000);Promise.all([u,'../data.js','../history.js'].map(f=>fetch(f,{cache:'no-cache'}).then(r=>r.blob()).catch(()=>0))).then(go)}else go()}</script>
 </head>
 <body><noscript><a href="../?lang=zh-hant">打開網站</a></noscript></body>
 </html>
