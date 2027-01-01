@@ -204,20 +204,7 @@ You may have an old version open. Press Ctrl+F5 to reload (Cmd+Shift+R on a Mac)
 
 ### How the project works
 
-```mermaid
-flowchart TD
-  T["GitHub Actions<br/>runs twice a day"] --> A["WFM_Searcher.py<br/>all buy and sell orders on warframe.market"]
-  T --> B["WFM_Rivens.py<br/>official weekly riven trades"]
-  W["GitHub Actions<br/>one round a week"] --> C["WFM_RivenStats.py<br/>stats on riven listings"]
-  A --> S[("data/snapshots/")]
-  B --> R[("data/riven/")]
-  C --> R
-  M[("manual/<br/>hand-kept tables")] --> X
-  S --> X["scripts/build_site.py"]
-  R --> X
-  X --> O["site/<br/>data.js, history.js, prev.js, snaps/"]
-  O --> G["GitHub Pages<br/>live site"]
-```
+![How the project works](docs/img/flow-en.png)
 
 - `data.js` is the current data, `history.js` the price history, `prev.js` last week's data (for Compare), and `snaps/` every past crawl for the Snapshots page. Each new snapshot is committed back to the repository automatically.
 - Folders: `data/snapshots/` holds the raw snapshots; `legacy/` holds historical prices exported from the spreadsheet before 2026-12-07; `manual/` holds hand-maintained lookup tables (item sources, standing, endo conversion, exchange, language table, all CSV and editable right on GitHub); `scripts/` holds build and check scripts.
@@ -454,20 +441,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 ### 專案如何運作
 
-```mermaid
-flowchart TD
-  T["GitHub Actions<br/>每天兩次自動執行"] --> A["WFM_Searcher.py<br/>抓 warframe.market 全部買賣掛單"]
-  T --> B["WFM_Rivens.py<br/>官方每週紫卡成交"]
-  W["GitHub Actions<br/>每週統計一輪"] --> C["WFM_RivenStats.py<br/>紫卡掛單的詞條比例"]
-  A --> S[("data/snapshots/")]
-  B --> R[("data/riven/")]
-  C --> R
-  M[("manual/<br/>人工維護的對照表")] --> X
-  S --> X["scripts/build_site.py"]
-  R --> X
-  X --> O["site/<br/>data.js、history.js、prev.js、snaps/"]
-  O --> G["GitHub Pages<br/>線上網站"]
-```
+![專案運作流程圖](docs/img/flow-tc.png)
 
 - `data.js` 是目前的資料，`history.js` 是歷史價格，`prev.js` 是上週的資料（給「比較」用），`snaps/` 是快照紀錄頁讀的每一次原始掛單。新的快照會自動提交回倉庫。
 - 資料夾：`data/snapshots/` 是原始快照；`legacy/` 是 2026-12-07 以前從試算表匯出的歷史價格；`manual/` 是需要人工維護的對照表（商品入手方式、聲望、豆卡換算、兌換、語言對照等，皆為 CSV，可直接在 GitHub 網頁上編輯）；`scripts/` 是建置與檢查腳本。
@@ -704,20 +678,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ### 专案如何运作
 
-```mermaid
-flowchart TD
-  T["GitHub Actions<br/>每天两次自动执行"] --> A["WFM_Searcher.py<br/>抓 warframe.market 全部买卖挂单"]
-  T --> B["WFM_Rivens.py<br/>官方每周紫卡成交"]
-  W["GitHub Actions<br/>每周统计一轮"] --> C["WFM_RivenStats.py<br/>紫卡挂单的词条比例"]
-  A --> S[("data/snapshots/")]
-  B --> R[("data/riven/")]
-  C --> R
-  M[("manual/<br/>人工维护的对照表")] --> X
-  S --> X["scripts/build_site.py"]
-  R --> X
-  X --> O["site/<br/>data.js、history.js、prev.js、snaps/"]
-  O --> G["GitHub Pages<br/>线上网站"]
-```
+![专案运作流程图](docs/img/flow-sc.png)
 
 - `data.js` 是目前的资料，`history.js` 是历史价格，`prev.js` 是上周的资料（给「比较」用），`snaps/` 是快照纪录页读的每一次原始挂单。新的快照会自动提交回仓库。
 - 资料夹：`data/snapshots/` 是原始快照；`legacy/` 是 2026-12-07 以前从试算表汇出的历史价格；`manual/` 是需要人工维护的对照表（商品入手方式、声望、豆卡换算、兑换、语言对照等，皆为 CSV，可直接在 GitHub 网页上编辑）；`scripts/` 是建置与检查脚本。
