@@ -26,6 +26,12 @@ html.gup{--up:#4fd18b;--down:#ff6b6b}
 .ibg{margin-top:14px;height:36px;font-size:16px}
 #gdbtn{display:inline-flex;align-items:center;gap:14px;height:64px;padding:0 38px;font-size:28px;font-weight:700;letter-spacing:.1em;color:#0b141c;background:var(--gold);border-color:var(--gold)}#gdbtn .ii{width:34px;height:34px;font-size:22px;border-color:#0b141c;color:#0b141c}#gdbtn:hover{background:#ecd08a;color:#0b141c}
 html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){display:none!important}   /* 重拍畫面時不顯示 */
+/* 有新版時的提示：電腦版右下角，手機版在底部按鈕上方 */
+#upbox{position:absolute;right:calc(44px + var(--pr,0px));bottom:26px;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 22px;background:#122130;border:1px solid var(--cyan);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.65);font-size:20px;color:#eaf3f8}#upbox[hidden]{display:none}
+#upgo{height:42px;padding:0 24px;font-size:19px;font-weight:700;color:#0b141c;background:var(--gold);border-color:var(--gold)}#upgo:hover{background:#ecd08a;color:#0b141c}#upgo:disabled{opacity:.6;cursor:default}
+#upx{width:36px;height:42px;padding:0;border:0;background:none;clip-path:none;display:flex;align-items:center;justify-content:center;color:var(--dim)}#upx:hover{color:#fff}#upx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.mb #upbox{left:10px;right:10px;bottom:10px;gap:8px;padding:8px 6px 8px 14px;font-size:16px}.mb #uptx{flex:1;min-width:0}.mb #upgo{flex:none;height:44px;padding:0 18px;font-size:16px}.mb #upx{flex:none;width:44px;height:44px}
+.vm #upbox,html.rp #upbox,html.rt #upbox{display:none!important}   /* 影片模式與重拍畫面不顯示 */
 .vm #gdbtn{display:none}   /* 影片模式不顯示使用指南 */
 #logo{cursor:pointer}#logo:hover{filter:brightness(1.25)}#logo:focus:not(:focus-visible){outline:none}
 #guide{position:absolute;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}
@@ -479,6 +485,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
  <div id="spop" class="pop cpp" hidden></div>
  <div id="ibub" hidden></div>
  <div id="guide" hidden></div>
+ <div id="upbox" role="status" hidden><span id="uptx"></span><button id="upgo" type="button"></button><button id="upx" type="button"><svg viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14"/></svg></button></div>
  <button id="prevbtn" aria-label="上一頁"><svg viewBox="0 0 32 20"><polyline points="3,16 16,4 29,16"/></svg></button>
  <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
  <div id="rzone"><svg class="eh" role="button" tabindex="0" aria-label="設定" viewBox="0 0 20 32"><polyline points="16,3 4,16 16,29"/></svg></div>
@@ -533,7 +540,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r89';
+const VER='2027-01-01 r90';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -579,7 +586,7 @@ const LU={t:'zh-hant/',s:'zh-hans/',e:'en/'},ROOT=location.protocol.startsWith('
 {const q=new URLSearchParams(location.search).get('lang');const l={'zh-hant':'t','zh-hans':'s',en:'e'}[(q||'').toLowerCase()];
   if(l&&l!==S.lang){if(S.cmLink!==false&&S.cm)S.cm=l==='e'?'g':'r';S.lang=l;save()}}
 function langUrl(){document.title=S.lang==='e'?'Warframe Platinum Order Analysis':conv('Warframe 掛單白金分析',S.lang);
-  if(window.__rp||!ROOT)return;const q=new URLSearchParams(location.search);q.delete('lang');const t=q.toString();
+  if(window.__rp||!ROOT)return;const q=new URLSearchParams(location.search);q.delete('lang');q.delete('r');const t=q.toString();   /* r：按「更新」時帶的版本號，用完就拿掉 */
   try{history.replaceState(null,'',ROOT+LU[S.lang]+(t?'?'+t:'')+location.hash)}catch(e){}}
 const PUB_URL='https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/new/main/manual/picks';
 function pubPicks(pid,names){const d=new Date(),w=startDate(),iso=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
@@ -623,7 +630,7 @@ const UIEN={'其他':'Other','內容':'Details','回報問題與建議':'Report 
 '商品明細':'Item Details','來源':'Source','週(上週中位數)':'Weekly (Last Week Median)','日(最新一天)':'Daily (Latest)','平原資源價格':'Plains Resource Prices','需兌換數':'Cost to Exchange','週 價格/兌換數':'Weekly Price/Exchange','週 價格/每小時':'Weekly Price/Hour','日 價格/兌換數':'Daily Price/Exchange','日 價格/每小時':'Daily Price/Hour','兌換物資源效率':'Exchange Resource Efficiency','兌換物':'Currency','一輪平均可獲得':'Avg per Run','一小時可打幾輪':'Runs per Hour','一小時平均獲得':'Avg per Hour','備註':'Notes','價格/兌換':'Price/Exchange','價格/每小時':'Price per Hour','抽取機率':'Drop Chance','抽取':'Drop','週 期望值p':'Weekly Expected p','日 期望值p':'Daily Expected p','各來源期望值':'Expected Value by Source','週 期望值(0等)':'Weekly Expected (R0)','週 期望值(滿等)':'Weekly Expected (Max)','日 期望值(0等)':'Daily Expected (R0)','日 期望值(滿等)':'Daily Expected (Max)','價格/每兌換 排行':'Price/Exchange Ranking',
 '週 價格/兌換數 排行':'Weekly Price/Exchange Ranking','週 價格/每小時 排行':'Weekly Price/Hour Ranking','日 價格/兌換數 排行':'Daily Price/Exchange Ranking','週 價格/每兌換 排行':'Weekly Price/Exchange Ranking','日 價格/每兌換 排行':'Daily Price/Exchange Ranking','週 平原資源價格':'Weekly Plains Resource Prices','日 平原資源價格':'Daily Plains Resource Prices','週 聲望 · 0等':'Weekly Standing · Rank 0','週 聲望 · 滿等':'Weekly Standing · Max Rank','週 平原資源相關':'Weekly Plains Resources','週 兌換':'Weekly Exchange','日 價格/每小時 排行':'Daily Price/Hour Ranking',
 '全部來源':'All Sources','輸入文字找入手方式':'Type to find a source','找不到含有這些字的入手方式':'No source contains this text','清除':'Clear','欄位':'Columns','顯示全部欄位':'Show all columns','選擇要顯示哪些欄位':'Choose which columns to show','全部入手方式':'All sources','作者清單':"Author's picks",'作者過去的清單':"Author's past picks",'發布清單':'Publish picks','最新資料':'Latest data','點擊排序':'Click to sort','沒有符合的項目':'No matching items','請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目':'Adjust search, min orders, or restore hidden rows','字體縮小':'Smaller text','字體放大':'Larger text','午夜電波':'Nightwave','電波幣':'Creds','杜卡德金幣':'Orokin Ducats','花費(電波幣)':'Cost (Creds)','花費(杜卡德金幣)':'Cost (Orokin Ducats)','白金/每電波幣(0等)':'Plat per Cred (R0)','白金/每電波幣(滿等)':'Plat per Cred (Max)','白金/每杜卡德金幣(0等)':'Plat per Ducat (R0)','白金/每杜卡德金幣(滿等)':'Plat per Ducat (Max)','挑選模式':'Pick Items','還沒有勾選商品':'No items ticked yet','切到「挑選模式」，勾選想追蹤的商品':'Switch to "Pick Items" and tick what you want to follow','檢視模式':'View Mode','影片模式':'Video Mode','還原預設頁面順序':'Reset page order','小頁面':'Sub-pages','選擇要顯示哪些小頁面':'Choose which sub-pages to show','按鈕':'Buttons','此頁還原預設':'Reset this page','每一頁都還原預設':'Reset every page','貼上名單':'Paste List','可用換行、逗號、句號、頓號、分號分隔（中英文符號皆可），商品名要和網站上的名稱一致。':'Separate names with new lines, commas, periods or semicolons. Names must match the site.','套用並顯示清單':'Apply and show list','關閉':'Close','已勾選 ':'Selected ',' 項':' items','附贈無法單獨交易，已略過：':'Bundled (not tradable alone), skipped: ','找不到（請確認名稱）：':'Not found (check names): ','新商品':'New Items','入庫、出庫核桃與 Prime 戰甲、武器；挑出本期要看的，買單多的才好賣':'Vaulted relics and Prime Warframes / weapons; pick the ones to watch this rotation, items with many buy orders sell easier','首次出現':'First Seen','第一筆資料距今不超過所設天數的商品（預設 7 天），剛上架或剛有人掛單，價格還不穩定':'Items whose first data is within the set number of days (default 7); prices are not stable yet','本週清單':"This Week's List",'清空本週':'Clear','本週重點':"This Week's Highlights",'挑出這週要講的商品，切到「本週清單」就只顯示你挑的，依挑選順序排列':'Pick the items to cover this week; switch to the list to show only those, in the order you picked','本期清單':'This Rotation','清空本期':'Clear','附贈，無法單獨交易':'Bundled, not tradable alone','搜尋':'Search','最少買單':'Min Buy Orders','最少賣單':'Min Sell Orders','週':'Weekly','日':'Daily','滾動':'Auto-scroll','隱藏項目':'Hidden','收合':'Collapse','展開':'Expand','隱藏此列':'Hide row','已隱藏項目':'Hidden Items','全部還原':'Restore All','匯出備份':'Export Backup','匯入備份':'Import Backup','還原':'Restore','目前沒有隱藏的項目':'No hidden items','分頁選單':'Pages','掛單白金分析':'Platinum Order Analysis','起始日(週一)':'Start (Monday)','改回本週':'This Week',
-'賣單 0等':'Sell · Rank 0','賣單 滿等':'Sell · Max Rank','買單 0等':'Buy · Rank 0','買單 滿等':'Buy · Max Rank','指標':'Metric','區間(天)':'Window (days)','基準':'Baseline','N天前':'N days ago','前N天中位數':'Median of prior N days','基準價 ≥':'Base price ≥','基準價':'Base','今日價':'Today','漲跌':'Change','漲跌幅':'Change %','走勢':'Trend','漲幅排行':'Top Gainers','跌幅排行':'Top Losers','尚未載入歷史資料':'History data not loaded','請先用 build_history.py 由歷史分頁的 CSV 產生 history.js，放在 index.html 同一資料夾後重新整理。':'Run build_history.py on the history CSVs to create history.js, put it next to index.html, then refresh.',
+'網站有新版':'A new version is available','更新':'Update','正在更新…':'Updating…','回報還沒送出，請先送出再更新':'Your report is not sent yet. Send it first, then update.','暫時拿不到新版，請稍後再試':'Could not load the new version. Please try again later.','賣單 0等':'Sell · Rank 0','賣單 滿等':'Sell · Max Rank','買單 0等':'Buy · Rank 0','買單 滿等':'Buy · Max Rank','指標':'Metric','區間(天)':'Window (days)','基準':'Baseline','N天前':'N days ago','前N天中位數':'Median of prior N days','基準價 ≥':'Base price ≥','基準價':'Base','今日價':'Today','漲跌':'Change','漲跌幅':'Change %','走勢':'Trend','漲幅排行':'Top Gainers','跌幅排行':'Top Losers','尚未載入歷史資料':'History data not loaded','請先用 build_history.py 由歷史分頁的 CSV 產生 history.js，放在 index.html 同一資料夾後重新整理。':'Run build_history.py on the history CSVs to create history.js, put it next to index.html, then refresh.',
 '升級利潤榜':'Upgrade Profit','供需失衡榜':'Supply/Demand Imbalance','轉手利潤榜':'Flip Profit','價格區間位置':'Price Range Position','穩定度榜':'Stability','資料基準':'Data basis','最新一筆':'Latest','近7天中位數':'7-day median','賣出對象':'Sell to','最高買單(可立即成交)':'Highest bid (instant)','最低賣單(需掛單等)':'Lowest ask (must list)','等級':'Rank','價格 ≥':'Price ≥','賦能已算進升滿要的份數；內融核心、現金等其他成本沒有算':'Copies needed to max arcanes are included; endo, credits and other costs are not','0等最低賣':'Rank 0 Low Ask','升滿成本':'Cost to Max','滿等最高買':'Max Top Bid','滿等最低賣':'Max Low Ask','利潤':'Profit','利潤率':'Profit %','利潤金額排行':'By Profit','利潤率排行':'By Profit %','買單數':'Buy Orders','賣單數':'Sell Orders','買/賣比':'Buy/Sell','最高買價':'Top Bid','最低賣價':'Low Ask','買單多賣單少 (好賣)':'More Buyers (Easy to Sell)','賣單多買單少 (難賣)':'More Sellers (Hard to Sell)','價差':'Spread','價差%':'Spread %','價差金額排行':'By Spread','價差百分比排行':'By Spread %','現價':'Price','區間低':'Low','區間高':'High','位置':'Position','接近區間低點 (買進時機)':'Near Low (Buy Timing)','接近區間高點 (賣出時機)':'Near High (Sell Timing)','平均價':'Avg','標準差':'Std Dev','波動率':'Volatility','最低':'Min','最高':'Max','最穩定 (波動率低)':'Most Stable','最劇烈 (波動率高)':'Most Volatile'
 };
 /* ---------- 繁簡英 ---------- */
@@ -870,7 +877,7 @@ applyCm();
 function applyAc(){const a=S.ac||'g',c=document.documentElement.classList;c.toggle('acr',a==='r');c.toggle('acc',a==='c');document.querySelectorAll('#acsel button').forEach(b=>b.classList.toggle('on',b.dataset.c===a))}
 document.querySelectorAll('#acsel button').forEach(b=>b.onclick=()=>{S.ac=b.dataset.c;save();applyAc()});
 langUrl();
-document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{if(S.cmLink!==false&&S.lang!==b.dataset.l)S.cm=cmOf(b.dataset.l);S.lang=b.dataset.l;applyCm();save();langUrl();render();if(typeof mcApply==='function')mcApply()});
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{if(S.cmLink!==false&&S.lang!==b.dataset.l)S.cm=cmOf(b.dataset.l);S.lang=b.dataset.l;applyCm();save();langUrl();upUi();render();if(typeof mcApply==='function')mcApply()});
 $('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();rerun()};
 $('#minb').value=S.minB;$('#mins').value=S.minS;
 $('#minb').oninput=e=>{S.minB=Math.max(0,+e.target.value||0);save();rerun()};
@@ -1075,6 +1082,28 @@ const REPORT={img:{url:'https://docs.google.com/forms/d/e/1FAIpQLSdJFTggAJsPWciX
   anon:{url:'https://docs.google.com/forms/d/e/1FAIpQLSelgWxHjWslhgjchDx1_QIQ8oyeNHXFTKZUVJEd-8YhRJ2pXg/',f:{kind:'entry.1689699132',item:'entry.231033712',page:'entry.609944241',text:'entry.486481398',exp:'entry.2072837100',info:'entry.1262154827'}},kind:{data:'商品資料有誤',bug:'網站操作問題',idea:'功能建議'}};   /* 其他 = 表單的「其他」選項 */
 const rpOpen=()=>!REPORT.anon.url;   /* 按鈕要開 Google 表單，還是直接送出 */
 const rpPairs=(F,r)=>Object.entries(F.f).filter(([k,n])=>n&&r[k]).flatMap(([k,n])=>k==='kind'&&!REPORT.kind[r.kind]?[[n,'__other_option__'],[n+'.other_option_response','其他']]:[[n,k==='kind'?REPORT.kind[r.kind]:r[k]]]);
+/* ---------- 有新版時跳出提示。重抓網站本體比對 VER，不另外做版本檔，所以看到提示時新版一定已經拿得到。
+   cache:'no-cache' 會略過瀏覽器留著的舊檔 (GitHub Pages 讓瀏覽器留 10 分鐘)，沒有更新時伺服器只回 304，不會重新下載。
+   不自動重新整理：使用者可能正在看或填寫。直接開檔案 (file://)、重拍畫面時不檢查 */
+var upN=0,upNo=0,upAt=0,upMsg='';   /* upN 線上的版本、upNo 按過 × 的版本 */
+const verN=s=>+((/ r(\d+)$/.exec(s||'')||[])[1]||0);
+const upUrl=n=>{const q=new URLSearchParams(location.search);q.set('lang',LU[S.lang].slice(0,-1));if(n)q.set('r',n);return ROOT+'?'+q};
+const upGet=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text()});
+const upVer=h=>verN((/\bVER='([^']+)'/.exec(h)||[])[1]);
+function upUi(){const b=$('#upbox'),z=s=>conv(s,S.lang);b.hidden=!(upN>verN(VER)&&upN>upNo);
+  $('#uptx').textContent=z(upMsg||'網站有新版');$('#upgo').textContent=z('更新');$('#upx').setAttribute('aria-label',z('關閉'))}
+function upCheck(){if(!ROOT||window.__rp||document.hidden||$('#upgo').disabled||/\br[pt]\b/.test(document.documentElement.className))return;upAt=Date.now();
+  upGet(upUrl()).then(h=>{const n=upVer(h);if(n>upN){upN=n;upMsg='';upUi()}}).catch(()=>{})}
+$('#upx').onclick=()=>{upNo=upN;upUi()};
+$('#upgo').onclick=async()=>{const say=(m,off)=>{upMsg=m;$('#upgo').disabled=!!off;upUi()};
+  if(rpEd)return say('回報還沒送出，請先送出再更新');
+  say('正在更新…',true);
+  /* 先把資料檔和新網頁都換成最新的，確定拿到新版才換頁；換頁的網址帶版本號，不會又開到舊頁 */
+  try{const a=await Promise.all([upGet(upUrl(upN)),upGet(ROOT+'data.js'),upGet(ROOT+'history.js').catch(()=>''),window.WFM_PREV?upGet(ROOT+'prev.js').catch(()=>''):'']);
+    if(upVer(a[0])<=verN(VER))throw Error('old');save();location.replace(upUrl(upN)+location.hash)}
+  catch(e){say('暫時拿不到新版，請稍後再試')}};
+upUi();setTimeout(upCheck,3000);setInterval(upCheck,6e5);   /* 開啟後檢查一次，之後每 10 分鐘一次 */
+document.addEventListener('visibilitychange',()=>{if(Date.now()-upAt>12e4)upCheck()});   /* 切回這個分頁時也檢查，間隔至少 2 分鐘 */
 let rpK='data',rpEd=false,rpBusy=false;
 const rpTxt={data:'網站現在顯示什麼',bug:'發生了什麼',idea:'想要什麼功能',other:'內容'};
 const rpInfo=()=>['版本 '+VER,'資料 '+(H&&H.last?span(H.last,(D.snapEnd||{})[H.last])+' (UTC+8)':'-'),isMb()?'手機版':'電腦版',{t:'繁',s:'简',e:'EN'}[S.lang],innerWidth+'×'+innerHeight,navigator.userAgent].join('｜');
@@ -1416,8 +1445,7 @@ const GUIDE=[
    ['備份','所有設定只存在這台裝置的這個瀏覽器，換裝置要用備份檔。包含隱藏的項目、頁面順序、挑選清單、篩選和顏色；語言、字體大小、「滑鼠圖示」和圖釘要重新設定。','Backup','Settings live only in this browser on this device, so use a backup file to move them. It covers hidden items, page order, your lists, filters and colors. Language, text size, cursor and pins must be set again.'],
    ['回報問題與建議','在「設定」最下面，不用登入。會一併附上網站版本、資料時間和瀏覽器版本，請不要填個人資料。','Report a problem or idea','At the bottom of Settings, no sign-in needed. The site version, data time and browser version are included. Please leave out personal details.'],
    ['想附圖片','連結在回報表單下面。已經寫好的內容會一起帶過去。','Adding a picture','The link is under the form. What you already wrote is carried over.'],
-   ['畫面和這裡寫的不一樣','你開的可能是舊版，按 Ctrl+F5 重新整理（Mac 是 Cmd+Shift+R）。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. Press Ctrl+F5 to reload (Cmd+Shift+R on a Mac). The version is near the bottom of Settings; a higher number after the r is newer.','d'],
-   ['畫面和這裡寫的不一樣','你開的可能是舊版，重新整理網頁就會更新。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. Reload the page to update it. The version is near the bottom of Settings; a higher number after the r is newer.','m']]},
+   ['畫面和這裡寫的不一樣','你開的可能是舊版。網站有新版時會跳出提示，按「更新」就會換成新版，也可以自己重新整理網頁。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. When a new version is out, a notice appears; press Update to switch to it, or reload the page yourself. The version is near the bottom of Settings; a higher number after the r is newer.']]},
  {t:'每一頁在做什麼',hero:'goal',pages:true}
 ];
 /* 左上角的放大鏡：回到封面 */
@@ -1522,7 +1550,7 @@ const GV=(()=>{
   '備份':()=>row(cap(T('這台裝置','This device'),b(U('匯出備份'))),ar,s('file','.json'),ar,cap(T('另一台裝置','Another device'),b(U('匯入備份')))),
   '回報問題與建議':()=>row(num(1,b(U('網站操作問題'),'on')),num(2,inp(T('哪一頁、發生什麼…','Which page, what happened…'))),num(3,b(U('送出回報'),'gold'))),
   '想附圖片':()=>row(s('lnk',T('Google 表單連結','Google Form link'))+pt(),ar,T('登入 Google','Google sign-in'),ar,s('img','<svg viewBox="0 0 30 22"><path d="M2 2H28V20H2ZM4 18L11 10L16 15L20 11L26 18"/><circle cx="21" cy="7" r="2"/></svg>')),
-  '畫面和這裡寫的不一樣':()=>row(box('r84'),isMb()?b(cF):s('key','Ctrl')+'+'+s('key','F5'),ar,box(hl(VER.split(' ')[1])))
+  '畫面和這裡寫的不一樣':()=>row(box(row(s('n','!'),U('網站有新版'),b(U('更新'),'on')+pt())),ar,box(hl(VER.split(' ')[1])))
   };
   /* 各頁最上面的大圖 */
   const H={
