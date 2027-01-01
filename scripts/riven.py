@@ -14,7 +14,8 @@ def _types(root, names, label):
     """{武器: 類型}、用到的類型 (照固定順序)、不認得的類型；沒有資料時網頁不顯示類型選單"""
     try: raw = json.load(open(os.path.join(root, 'data', 'riven', 'types.json'), encoding='utf-8'))
     except FileNotFoundError: return {}, [], []
-    raw = {s: next((x for x in v if x), '') for s, v in raw.items()} if all(isinstance(v, list) for v in raw.values()) else {}
+    # 以官方成交檔為準 (例如 Bronco 是手槍紫卡)；夥伴武器官方寫成步槍、近戰等，改看市場的分組，才對得上「夥伴武器裂罅」
+    raw = {s: 'sentinel' if v[1] == 'sentinel' else next((x for x in v if x), '') for s, v in raw.items()}
     tr = {k: t for k, t, _, _ in TYPES} | {'companion weapon': '夥伴武器', 'sentinel': '夥伴武器'}
     got = {label[n[2].lower()]: tr[raw[s]] for s, n in names.items() if raw.get(s) in tr}
     return got, [t for _, t, _, _ in TYPES if t in got.values()], sorted({v for v in raw.values() if v not in tr} | {'(沒有類型) ' + n[0] for s, n in names.items() if s not in raw})
