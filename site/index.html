@@ -58,7 +58,7 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .gv-pt{width:1.15em;height:1.4em;margin:.5em -.3em -.7em -.55em;fill:#fff;stroke:#05080c;stroke-width:1.6;vertical-align:middle;position:relative;z-index:1}.gv-tap{display:inline-block;flex:none;width:1.1em;height:1.1em;margin:0 -.2em 0 -.5em;border:2px solid #fff;border-radius:50%;background:rgba(82,214,234,.55);vertical-align:middle;position:relative;z-index:1}
 .gv-box,.gv-menu{border:1px solid var(--line);background:#101f2c;padding:.45em .7em;text-align:left}.gv-box b{color:var(--gold)}.gv-box b.gv-iv{color:#fff}.gv-box.in{background:#04080c;border-color:var(--gold2)}.gv-menu{padding:.2em 0;border-color:var(--gold2)}.gv-menu>div{padding:.16em .8em;white-space:nowrap}.gv-menu>.on{background:#24425a;color:#fff}.gv-menu>.t{color:var(--gold);border-bottom:1px solid var(--line)}.gv-li{white-space:nowrap}
 .gv-pin svg{width:1em;height:1em;fill:none;stroke:var(--gold);stroke-width:2;vertical-align:-.15em;margin-left:.5em}
-.gv-edge{display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:4em;border:1px solid var(--gold);background:linear-gradient(180deg,#6a5120,#3d2e10);color:#ffe3a0;font-weight:700}.gv-edge.c{width:3.4em;height:1.2em;border-color:var(--cyan);background:linear-gradient(180deg,#1f6070,#123844);color:#d9f8ff}
+.gv-edge{display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:4em;border:1px solid var(--gold);background:linear-gradient(180deg,#6a5120,#3d2e10);color:#ffe3a0;font-weight:700}.gv-edge.c{width:3.4em;height:1.2em;border-color:var(--cyan);background:linear-gradient(180deg,#1f6070,#123844);color:#d9f8ff}.gv-edge.pl{border-color:transparent;background:none;color:var(--gold)}.gv-edge.c.pl{color:var(--cyan)}
 .gv-ic{flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.gv-b .gv-ic{margin:0 .3em}.gv-lg{height:2.6em}.gv-dv{display:block;position:relative;width:5.6em;height:3.4em;border:2px solid #8fb0c5;border-radius:.3em;background:repeating-linear-gradient(180deg,#1b2b39 0 .4em,#0a121a .4em .8em)}.gv-dv.m{width:2.3em;height:4em}.gv-dv.l{width:4.4em;height:2.5em}.gv-dv i{position:absolute;left:0;right:0;bottom:0;height:.8em;background:var(--gold)}.gv-dv.l i{left:auto;top:0;height:auto;width:.8em}.gv-key{display:inline-block;padding:.15em .6em;border:1px solid #6b8496;border-bottom-width:3px;border-radius:4px;background:#1b2b39}.gv-ln{display:block;width:7em;height:.6em;background:#2c4052}.gv-fade{opacity:.45}
 .gv-ck{display:inline-block;width:1em;height:1em;margin:0 .15em;border:1px solid #6b8496;vertical-align:-.12em;position:relative}.gv-ck.on{background:var(--gold);border-color:var(--gold)}.gv-ck.on::after{content:'';position:absolute;left:.32em;top:.08em;width:.28em;height:.58em;border:solid #0b141c;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .gv-x{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin:0 .3em;border:1px solid #3b5266;color:var(--dim);font-style:normal;line-height:1}
@@ -100,10 +100,21 @@ html:not(.mb) #nav:not(.open){pointer-events:none}html.pnl:not(.mb) #nav{pointer
 #lhint{left:0;z-index:28;border-left:0;border-radius:0 7px 7px 0}#rzone .eh{right:0;border-right:0;border-radius:7px 0 0 7px}#rzone{cursor:pointer}
 .eh:hover,.eh:focus-visible{filter:brightness(1.4)}
 .rp #lhint,.rt #lhint,.mb #lhint{display:none}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none;width:150px;height:14px;margin-left:-75px;opacity:1;transform:none;pointer-events:auto;background:linear-gradient(180deg,#1f6070,#123844);border:1px solid var(--cyan);transition:filter .15s ease}
-html:not(.rp):not(.rt) #prevbtn{top:0;border-top:0;border-radius:0 0 7px 7px}html:not(.rp):not(.rt) #nextbtn{bottom:0;height:18px;border-bottom:0;border-radius:7px 7px 0 0}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn) svg{width:24px;height:10px;stroke:#d9f8ff;stroke-width:5;filter:none;animation:none}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):hover{filter:brightness(1.4)}
+html:not(.rp):not(.rt):not(.es) :is(#prevbtn,#nextbtn){clip-path:none;width:150px;height:14px;margin-left:-75px;opacity:1;transform:none;pointer-events:auto;background:linear-gradient(180deg,#1f6070,#123844);border:1px solid var(--cyan);transition:filter .15s ease}
+html:not(.rp):not(.rt):not(.es) #prevbtn{top:0;border-top:0;border-radius:0 0 7px 7px}html:not(.rp):not(.rt):not(.es) #nextbtn{bottom:0;height:18px;border-bottom:0;border-radius:7px 7px 0 0}
+html:not(.rp):not(.rt):not(.es) :is(#prevbtn,#nextbtn) svg{width:24px;height:10px;stroke:#d9f8ff;stroke-width:5;filter:none;animation:none}
+html:not(.rp):not(.rt):not(.es) :is(#prevbtn,#nextbtn):hover{filter:brightness(1.4)}
+/* 「感應式」(html.es，applyEdge() 設定)：r79 以前的樣子，沒有底色的小箭頭；左右一靠近邊緣就打開，上下靠近時變大。按鈕式的規則在上面 */
+html.es:not(.mb) #nav:not(.open){pointer-events:auto}html.es:not(.mb):not(.rp):not(.rt) #nav:hover{width:340px;opacity:1}
+html.es #rzone{top:0;bottom:0;width:24px;height:auto;margin-top:0;cursor:default}
+html.es .eh{width:20px;height:32px;margin-top:-16px;padding:0;box-sizing:content-box;background:none;border:0;border-radius:0!important;stroke:var(--gold);stroke-width:3.5;opacity:.85;transform:scale(.7);transition:transform .2s ease,opacity .2s ease;pointer-events:none}
+html.es #lhint{left:2px;transform-origin:0 50%}html.es #rzone .eh{right:2px;transform-origin:100% 50%}
+html.es #nav:hover+#lhint,html.es #rzone:hover .eh,html.es .eh:focus-visible{transform:none;opacity:1;filter:none}
+html.es:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none}html.es:not(.rp):not(.rt) :is(#prevbtn,#nextbtn) svg{transition:transform .28s ease}
+html.es:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):not(.show){opacity:.85;pointer-events:none}html.es:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):not(.show) svg{transform:scale(.62);pointer-events:auto}
+html.es:not(.rp):not(.rt) #prevbtn:not(.show){transform:translateY(-17px)}html.es:not(.rp):not(.rt) #nextbtn:not(.show){transform:translateY(24px)}
+html.es :is(#prevbtn,#nextbtn)::after{content:'';position:absolute;left:0;right:0;height:16px}html.es #prevbtn::after{top:-6px}html.es #nextbtn::after{bottom:-15px}   /* 點在小箭頭原本的位置 (畫面最邊緣) 也算 */
+.mb .egs{display:none}
 .vm #rzone,.vm #side{display:none!important}
 /* 釘選左右面板：html.pnl / html.pnr (pins() 設定)。--pl、--pr 是中央要讓出的寬度，上方列、表格、上下箭頭都跟著縮 */
 html.pnl{--pl:340px}html.pnr{--pr:440px}
@@ -511,6 +522,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
   <div class="mcs"><div class="gh" data-t="漲跌顏色">漲跌顏色</div><div id="cmsel" style="display:flex;gap:8px"><button data-c="r" data-t="紅漲綠跌">紅漲綠跌</button><button data-c="g" data-t="綠漲紅跌">綠漲紅跌</button></div>
    <label style="display:flex;align-items:center;gap:8px;margin:8px 0 6px;cursor:pointer"><input type="checkbox" id="cmlink" style="flex:none;width:18px;height:18px;margin:0;accent-color:var(--gold)"><span data-t="切換語言時跟著改（中文紅漲、英文綠漲）">切換語言時跟著改（中文紅漲、英文綠漲）</span></label></div>
   <div class="mcs"><div class="gh" data-t="詞條顏色（紫卡）">詞條顏色（紫卡）</div><div id="acsel" style="display:flex;gap:8px"><button data-c="g" data-t="綠正紅負">綠正紅負</button><button data-c="r" data-t="紅正綠負">紅正綠負</button><button data-c="c" data-t="青正紫負">青正紫負</button></div></div>
+  <div class="mcs egs"><div class="gh" data-t="四邊箭頭">四邊箭頭</div><div id="egsel" style="display:flex;gap:8px"><button data-c="b" data-t="按鈕式">按鈕式</button><button data-c="s" data-t="感應式">感應式</button></div><div id="egnote" style="margin-top:6px;font-size:13px;line-height:1.5;color:var(--dim)"></div></div>
   <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div><div class="gl" style="padding:8px 0 0;border:0">
    <label><span data-t="滑鼠">滑鼠</span><input type="range" min="0" max="200" step="5" data-g="gc"><output></output></label>
    </div></div>
@@ -549,7 +561,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r94';
+const VER='2027-01-01 r95';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -711,7 +723,7 @@ function keepPos(fn){
   document.addEventListener('change',e=>{at=!isMb()&&document.activeElement===e.target?q().indexOf(e.target):-1},true);
   document.addEventListener('change',e=>{if(at<0||e.target.isConnected)return;const n=q()[at];if(n&&n.tagName===e.target.tagName){n.focus({preventScroll:true});if(n.select)n.select()}})}
 const rerun=()=>S.page==='hist'?renderHist():S.page==='opp'?renderOpp():renderBlocks();
-function applyStatic(){mbLabel();applyAc();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();ldtSet()}
+function applyStatic(){mbLabel();applyAc();applyEdge();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();ldtSet()}
 /* 抓一輪要半小時左右：顯示「開始～抓完」；紫卡行情顯示官方那一週的日期，紫卡詞條顯示統計日期與已抓到幾把。舊快照沒有抓完時間，只顯示開始 */
 function span(a,z){a=a.slice(0,16);if(!z)return a;z=z.slice(0,16);return a+'～'+(z.slice(0,10)===a.slice(0,10)?z.slice(11):z.slice(5))}
 /* 抓取時間存的是台灣時間。中文顯示 UTC+8，英文換算成 UTC，都標上時區 */
@@ -724,7 +736,7 @@ const NAMES={snap:'快照紀錄',intro:'封面',hl:'本週重點',new:'新商品
 D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
 Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色':'Hook color','自訂顏色':'Custom color','吸色（點選畫面上的任何顏色）':'Eyedropper (pick any color on screen)','此瀏覽器不支援吸色，請改用色盤':'Eyedropper is not supported in this browser; use the color picker','青藍':'Cyan','金':'Gold','白':'White','橘':'Orange','紅':'Red','綠':'Green','紫':'Purple','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','商品總覽':'All Items','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
 ['兌換','午夜電波','儲藏箱','任務獎勵','敵人掉落','一般敵人','特殊敵人','掉落機率%','掉落','掉落敵人','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','任務獎勵':'Mission Rewards','敵人掉落':'Enemy Drops','一般敵人':'Regular Enemies','特殊敵人':'Special Enemies','掉落機率%':'Drop Chance %','掉落':'Drop','掉落敵人':'Enemy','交易機會榜':'Opportunities'}[k]});
-Object.entries({'字體大小':'Text size','選項':'Options','收起':'Close','最近沒有新商品，按「選項」把天數調大就能看更早的':'No new items recently. Tap Options and increase the days to see older ones','未洗':'Unrolled','已洗':'Rolled','最近沒有新商品，把上方的天數調大就能看更早的':'No new items recently. Increase the days above to see older ones','漲跌顏色':'Rise / fall colors','詞條顏色（紫卡）':'Riven stat colors','綠正紅負':'Green + / red −','紅正綠負':'Red + / green −','青正紫負':'Teal + / purple −','紅漲綠跌':'Red up, green down','綠漲紅跌':'Green up, red down','切換語言時跟著改（中文紅漲、英文綠漲）':'Change with language (Chinese red up, English green up)',
+Object.entries({'四邊箭頭':'Edge arrows','按鈕式':'Buttons','感應式':'Hover','有底色的按鈕，點一下才打開選單':'Solid buttons. Menus open when you click.','沒有底色的小箭頭，滑鼠移到左右邊緣就打開選單':'Small plain arrows. Menus open when the mouse reaches the left or right edge.','字體大小':'Text size','選項':'Options','收起':'Close','最近沒有新商品，按「選項」把天數調大就能看更早的':'No new items recently. Tap Options and increase the days to see older ones','未洗':'Unrolled','已洗':'Rolled','最近沒有新商品，把上方的天數調大就能看更早的':'No new items recently. Increase the days above to see older ones','漲跌顏色':'Rise / fall colors','詞條顏色（紫卡）':'Riven stat colors','綠正紅負':'Green + / red −','紅正綠負':'Red + / green −','青正紫負':'Teal + / purple −','紅漲綠跌':'Red up, green down','綠漲紅跌':'Green up, red down','切換語言時跟著改（中文紅漲、英文綠漲）':'Change with language (Chinese red up, English green up)',
  '資料來源':'Source','Warframe 官方成交資料':'Official Warframe trade data','紫卡行情':'Riven Prices','紫卡詞條':'Riven Stats','各武器詞條占比':'Stat Share','掛單數':'Listings','統計日':'Counted on','正面詞條':'Positive stats','負面詞條':'Negative stats','最少掛單':'Min listings','全部':'All','找不到的武器可能掛單較少，把「最少掛單」調低再看':'A missing weapon may have fewer listings. Lower Min listings to see it','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All','熱門武器':'Popular Weapons','已洗漲價':'Rolled: Rising','已洗跌價':'Rolled: Falling','熱度上升':'Gaining Popularity',
  '武器':'Weapon','熱門':'Popularity','排名':'Rank','未洗（官方成交中位數）':'Unrolled (official trade median)','已洗（官方成交中位數）':'Rolled (official trade median)','本週':'This week','上週':'Last week','漲跌':'Change',
  '比較週數':'Compare weeks','比較區間跨過 2026/10/22 取消傾向的改版，漲跌含改版影響':'Spans the 2026/10/22 update that removed disposition, which also moved prices',
@@ -885,6 +897,9 @@ applyCm();
 /* 紫卡詞條的正面、負面底色：和漲跌顏色無關，也不跟語言變 */
 function applyAc(){const a=S.ac||'g',c=document.documentElement.classList;c.toggle('acr',a==='r');c.toggle('acc',a==='c');document.querySelectorAll('#acsel button').forEach(b=>b.classList.toggle('on',b.dataset.c===a))}
 document.querySelectorAll('#acsel button').forEach(b=>b.onclick=()=>{S.ac=b.dataset.c;save();applyAc()});
+/* 四邊箭頭：預設按鈕式 (r80)；感應式是 r79 以前的樣子。只影響電腦版 */
+function applyEdge(){const a=S.edge==='s'?'s':'b';document.documentElement.classList.toggle('es',a==='s');document.querySelectorAll('#egsel button').forEach(b=>b.classList.toggle('on',b.dataset.c===a));$('#egnote').textContent=conv(a==='s'?'沒有底色的小箭頭，滑鼠移到左右邊緣就打開選單':'有底色的按鈕，點一下才打開選單',S.lang)}
+document.querySelectorAll('#egsel button').forEach(b=>b.onclick=()=>{S.edge=b.dataset.c;save();applyEdge()});
 langUrl();
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{if(S.cmLink!==false&&S.lang!==b.dataset.l)S.cm=cmOf(b.dataset.l);S.lang=b.dataset.l;applyCm();save();langUrl();upUi();render();if(typeof mcApply==='function')mcApply()});
 $('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();rerun()};
@@ -895,14 +910,15 @@ function setZoom(d){Z=Math.round(Math.min(1.4,Math.max(.8,Z+d))*10)/10;S.zoom=Z;
 function zlabel(){$('#zv').textContent=Math.round(Z*100)+'%';$('#zm').title=conv('字體縮小',S.lang);$('#zp').title=conv('字體放大',S.lang);$('#zm').disabled=Z<=.8;$('#zp').disabled=Z>=1.4}
 $('#zm').onclick=()=>setZoom(-.1);$('#zp').onclick=()=>setZoom(.1);
 $('#sidebtn').onclick=()=>$('#side').classList.toggle('open');
-/* 左右面板：點邊緣的按鈕才打開；滑鼠離開面板、點別的地方或按 Esc 就收起 */
+/* 左右面板：點邊緣的按鈕才打開 (感應式：滑鼠到邊緣就打開，左邊由 CSS 的 #nav:hover 負責)；滑鼠離開面板、點別的地方或按 Esc 就收起 */
 {const wire=(btn,pn,busy)=>{let tm;const stop=()=>clearTimeout(tm),shut=()=>{stop();pn.classList.remove('open')},later=()=>{stop();tm=setTimeout(()=>{if(!isMb()&&!busy())shut()},250)};
   const tog=()=>{stop();pn.classList.toggle('open')};btn.onclick=tog;btn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}};
   pn.addEventListener('mouseenter',stop);pn.addEventListener('mouseleave',()=>{if(!isMb())later()});
   document.addEventListener('pointerdown',e=>{if(!isMb()&&pn.classList.contains('open')&&!pn.contains(e.target)&&!btn.contains(e.target))shut()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!isMb())shut()});return later};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!isMb())shut()});return {later,stop}};
  const sd=$('#side'),wr=()=>$('#rpf').contains(document.activeElement);   /* 正在寫回報時，滑鼠移開也不收起 */
- wire($('#lhint'),$('#nav'),()=>false);const later=wire($('#rzone .eh'),sd,wr);
+ wire($('#lhint'),$('#nav'),()=>false);const {later,stop}=wire($('#rzone .eh'),sd,wr),rz=$('#rzone'),es=()=>document.documentElement.classList.contains('es')&&!isMb();
+ rz.onmouseenter=()=>{if(es()){stop();sd.classList.add('open')}};rz.onmouseleave=()=>{if(es())later()};
  $('#rpf').addEventListener('focusout',()=>setTimeout(()=>{if(!isMb()&&!sd.matches(':hover'))later()}))}
 $('#sideclose').onclick=()=>isMb()?mbOpen():$('#side').classList.remove('open');
 const GLD={gl:75,gt:75,gd:75,gc:75};
@@ -1148,7 +1164,7 @@ $('#rpf').onsubmit=e=>{e.preventDefault();if(rpBusy)return;
   const tm=setTimeout(()=>end(false),15000);fm.submit();fr.onload=()=>{let blank=false;try{blank=fr.contentWindow.location.href==='about:blank'}catch(x){}if(!blank)end(true)}};
 $('#rall').onclick=()=>{S.hidden={};save();renderSide();keepPos(rerun)};
 /* 備份：隱藏的項目、隱藏的頁面／小頁面、頁面順序、挑選的名單、最少買賣單／最低值、週日開關、封面設定、分析頁設定 */
-const BK_KEYS=['hidden','navHide','navOrder','blkHide','blkOrder','pk','minB','minS','minV','newDays','groups','cvc','cvr','hist','opp','colHide','rv','cm','cmLink','ac','cmp'];
+const BK_KEYS=['hidden','navHide','navOrder','blkHide','blkOrder','pk','minB','minS','minV','newDays','groups','cvc','cvr','hist','opp','colHide','rv','cm','cmLink','ac','cmp','edge'];
 $('#exp').onclick=()=>{const o={v:2,saved:new Date().toISOString()};BK_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});
   const d=new Date(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
   a.download='wfm_backup_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';a.click()};
@@ -1453,8 +1469,9 @@ const GUIDE=[
   d:[['語言、字體大小','市場連結也會跟著語言切換。','Language, text size','Market links follow the language too.'],
    ['漲跌顏色','勾選「切換語言時跟著改」，中文會用紅漲、英文用綠漲。','Rise / fall colors','With the box ticked, the colors change with the language: red up in Chinese, green up in English.'],
    ['詞條顏色（紫卡）','「紫卡詞條」的正面和負面詞條，有三種配色可以選。','Riven stat colors','Three color pairs for positive and negative stats on Riven Stats.'],
+   ['四邊箭頭','「按鈕式」有底色，點一下才打開選單；「感應式」是沒有底色的小箭頭，滑鼠移到左右邊緣，選單就會自己滑出來。上下箭頭兩種都是點了才換頁。','Edge arrows','Buttons are solid, and menus open when you click. Hover uses small plain arrows, and menus slide out when the mouse reaches the left or right edge. The top and bottom arrows change pages on click in both.','d'],
    ['滑鼠圖示','可以換成不同的圖案，背光的強弱用下面的滑桿調整。','Mouse cursor','Choose a different cursor. The slider below sets its glow.','d'],
-   ['備份','所有設定只存在這台裝置的這個瀏覽器，換裝置要用備份檔。包含隱藏的項目、頁面順序、挑選清單、篩選和顏色；語言、字體大小、「滑鼠圖示」和圖釘要重新設定。','Backup','Settings live only in this browser on this device, so use a backup file to move them. It covers hidden items, page order, your lists, filters and colors. Language, text size, cursor and pins must be set again.'],
+   ['備份','所有設定只存在這台裝置的這個瀏覽器，換裝置要用備份檔。包含隱藏的項目、頁面順序、挑選清單、篩選、顏色和箭頭樣式；語言、字體大小、「滑鼠圖示」和圖釘要重新設定。','Backup','Settings live only in this browser on this device, so use a backup file to move them. It covers hidden items, page order, your lists, filters, colors and arrow style. Language, text size, cursor and pins must be set again.'],
    ['回報問題與建議','在「設定」最下面，不用登入。會一併附上網站版本、資料時間和瀏覽器版本，請不要填個人資料。','Report a problem or idea','At the bottom of Settings, no sign-in needed. The site version, data time and browser version are included. Please leave out personal details.'],
    ['想附圖片','連結在回報表單下面。已經寫好的內容會一起帶過去。','Adding a picture','The link is under the form. What you already wrote is carried over.'],
    ['畫面和這裡寫的不一樣','你開的可能是舊版。網站有新版時會跳出提示，按「更新」就會換成新版，也可以自己重新整理網頁。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. When a new version is out, a notice appears; press Update to switch to it, or reload the page yourself. The version is near the bottom of Settings; a higher number after the r is newer.']]},
@@ -1559,6 +1576,7 @@ const GV=(()=>{
   '語言、字體大小':()=>col(row(b('繁',S.lang==='t'?'on':''),b('简',S.lang==='s'?'on':''),b('EN',S.lang==='e'?'on':'')),row(b('A−'),dim('100%'),b('A+'))),
   '漲跌顏色':()=>row(cap(b(T('紅漲綠跌','Red up, green down'),'on'),box('<span class="gv-cr">▲5</span>　<span class="gv-cg">▼5</span>')),cap(b(T('綠漲紅跌','Green up, red down')),box('<span class="gv-cg">▲5</span>　<span class="gv-cr">▼5</span>'))),
   '詞條顏色（紫卡）':()=>row(...[['cg','cr'],['cr','cg'],['cc','cv']].map(c=>box(`<span class="gv-${c[0]}">＋ ${T('正面','Positive')}</span><br><span class="gv-${c[1]}">－ ${T('負面','Negative')}</span>`))),
+  '四邊箭頭':()=>d('row gv-wide',cap(b(U('按鈕式'),'on'),row(s('edge',cR)+pt(),s('edge c',cD)))+cap(b(U('感應式')),row(s('edge pl',cR)+pt(),s('edge c pl',cD)))),
   '滑鼠圖示':()=>col(row(...['原生','箭頭','準星','放大鏡'].map((x,i)=>b(([...document.querySelectorAll('#side button')].find(e=>e.textContent.trim()===conv(x,S.lang))||{innerHTML:U(x)}).innerHTML,'cu'+(i===2?' on':'')))),d('sl','<i></i>')),
   '備份':()=>row(cap(T('這台裝置','This device'),b(U('匯出備份'))),ar,s('file','.json'),ar,cap(T('另一台裝置','Another device'),b(U('匯入備份')))),
   '回報問題與建議':()=>row(num(1,b(U('網站操作問題'),'on')),num(2,inp(T('哪一頁、發生什麼…','Which page, what happened…'))),num(3,b(U('送出回報'),'gold'))),
