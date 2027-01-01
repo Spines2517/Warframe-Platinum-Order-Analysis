@@ -7,23 +7,24 @@
 
 ## English
 
-Every 12 hours it fetches all tradable items' buy and sell orders from [warframe.market](https://warframe.market) and turns them into a website you can open in your browser, to help you decide "what is worth farming this week and what sells best".
+Twice a day it fetches all tradable items' buy and sell orders from [warframe.market](https://warframe.market) and turns them into a website you can open in your browser, to help you decide "what is worth farming this week and what sells best".
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
 ### 🚀 [Open the live site](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
-![Cover](docs/img/cover-en-v2.jpg)
-![Syndicate Standing page](docs/img/page-en-v2.jpg)
+![Cover](docs/img/cover-en-v3.jpg)
+![Syndicate Standing page](docs/img/page-en-v3.jpg)
 
 **Features**
 
-- Auto-updated every 12 hours (8 AM and 8 PM Taiwan time); nothing to download or install.
-- Buy orders, sell orders and spread in one view, with both rank 0 and max rank prices.
-- Calculations built for farming: standing per plat, mod / endo conversion, storage container expected value, exchange profit per hour.
-- Traditional / Simplified Chinese and English, and items can be searched in any of them.
-- Reorderable pages and sub-pages and a pickable "This Week" list.
-- Data comes only from warframe.market's public API, fetched below the official rate limit, and includes cross-platform (crossplay) orders.
+- Updated automatically twice a day (starting around 9 AM and 9 PM Taiwan time); nothing to download or install.
+- Buy orders, sell orders and spread in one view, with both rank 0 and max rank prices. Press Compare to see what changed since last week.
+- Calculations built for farming: standing per plat, mod / endo conversion, expected value of containers and mission rewards, exchange profit per hour.
+- Rivens: official weekly trade medians, plus how often each stat appears on listings for every weapon.
+- Traditional Chinese, Simplified Chinese and English; items can be searched in any of them. Separate layouts for desktop and mobile.
+- Pick the items you want to follow, reorder pages, and hide items and columns you do not need.
+- Data comes from warframe.market's public API, fetched below the official rate limit, and includes cross-platform (crossplay) orders. Riven trade prices come from the weekly data published by Digital Extremes.
 
 > Author: Howard Lin / 小刺 Spines
 
@@ -53,39 +54,91 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 
 #### Basic controls
 
-<details><summary>Controls table (click to open)</summary>
+New here? Press **User Guide** on the cover: 9 pages that explain everything on the site. The numbers in this picture match the table below.
 
-| Feature | How to use |
+![Basic controls](docs/img/controls-en.jpg)
+
+| No. | Where | How to use |
+|:-:|---|---|
+| 1 | **Page menu** | Click the gold button at the far left, then a page name. Click the pin to keep it open; otherwise it closes when you move away or press Esc. |
+| 2 | **Settings** | Click the gold button at the far right: language, text size, colors, hidden items, backup and a report form. It has a pin too. |
+| 3, 4 | **Previous, next page** | Click the blue buttons. Hidden pages are skipped, and after the last page comes the cover. |
+| 5 | **Magnifier** | Returns to the cover. |
+| 6 | **i** | Point at it to see how to read the page and which column buyers and sellers need. |
+| 7 | **Weekly, Daily** | Show weekly prices, daily prices or both, on every page. Turning one off also hides the tabs that use it. |
+| 8 | **Compare** | Marks what changed since last week in the same table; press again to turn it off. |
+| 9 | **Search** | Type part of an item name in English or Chinese. Esc or changing pages clears it. |
+| 10 | **Min Buy / Sell Orders** | Keep only items with enough orders. It applies to every page and is remembered. |
+| 11 | **Sub-pages** | Untick the tabs or tables you do not need; tick them again to bring them back. |
+| 12 | **Mobile / Desktop** | Switches the layout, at the top right of every page. |
+| 13 | **Tabs** | Switch tables; drag them to reorder. If they do not fit, hold Shift and turn the wheel over them. |
+| 14 | **Source menu** | Show one source, such as a single syndicate or container. Only some tables have it. |
+| 15 | **Columns** | Untick the columns you do not need. The name column always stays. Each table remembers its own choice. |
+| 16 | **Column headers** | Click to sort, again to reverse, and a third time to restore the original order. |
+| 17 | **×** | Hides this item. Restore it in Settings. |
+| 18 | **Item name** | Opens the item on warframe.market in the site's language. Clicking a bid or ask opens that side of the orders. |
+
+Scroll tables with the wheel or the arrow keys: up and down move a whole page, left and right glide sideways.
+
+<details><summary>Reading the prices (click to open)</summary>
+
+| Name | Meaning |
 |---|---|
-| **Change page** | Move the mouse to the **far left** of the screen (small gold arrow) and the menu slides out; click a page name. |
-| **Next / previous page** | Small blue arrows sit at the **bottom centre** (next page, skipping hidden pages; on the last page it returns to the cover) and the **top centre** (previous page; on the cover it goes to the last page). They grow when the mouse gets there; click to turn the page. |
-| **Search** | The search box at the top accepts Traditional, Simplified or English item names. |
-| **Min buy / min sell orders** | Show only items with at least this many buy / sell orders, to filter out things nobody buys or sells. |
-| **Min Expected Value** | The number box next to the title of tables with expected values (Stashes, Mission Rewards, Enemy Drops, arcane packs). Rows whose four expected values are all below it are hidden, as are rows with no expected value; 0 shows everything. Each table remembers its own number. |
-| **Week / Day** | Switch between the "last week's median" and "latest day" prices. The weekly price is a median of the past 7 days in which newer days count more (the weight halves every 3 days). Weekly prices are steadier; daily prices follow short-term moves. On pages with tabs (Standing, Mod/Endo, Exchange) the matching week / day tabs are shown; by default only week is shown, and lighting both shows all. |
-| **Sort** | Click a column header to sort; click again to reverse. |
-| **Language** | Move the mouse to the **right edge** (small gold arrow) to open Settings, then pick **繁 / 简 / EN**. In the mobile version, tap Settings. Item links also open warframe.market in that language. |
-| **Font size** | Also in Settings: **A− / A+**, 80% to 140%. |
-| **Mobile / desktop version** | One button switches between them, on every page: at the top right in both versions. Phones start in the mobile version; your choice is remembered on that device. In the mobile version, the page menu, previous, next and settings buttons always stay on screen. The page itself does not scroll, only the tabs and the table do; filters and pick lists are under Options, and pages with several tables show one at a time. To avoid sideways scrolling, the spread, trade opportunity and riven pages show key columns only; switch to desktop for all of them. |
-| **Open an item on warframe.market** | Click an item name. On rankings based on buy or sell orders, and on buy or sell prices in tables, the link opens that side of the orders. On both riven pages, a weapon name opens its riven search (cheapest first); on Riven Stats, clicking a stat adds that positive or negative stat to the search. |
-| **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. On the price-change and Trade Opportunities pages, a hidden item disappears from every ranking on that page. |
-| **Hide columns** | Click "Columns" next to a table title and untick what you do not want to see; "Show all columns" brings everything back. The name column always stays. Weekly and daily columns with the same name are hidden together. Each table remembers its own choice; the four per-weapon Riven Prices tabs share one, and so do the two tables shown side by side on Weekly/Daily Spread and Trade Opportunities. In the overview, tables with several lists hide a whole list. On mobile, open "Options" first. Tables with only one value column have no such button. |
-| **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the mouse-cursor picker, and backup export / import. |
-| **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). For relics, rank 0 = Intact and max rank = Radiant; for Ayatan sculptures, rank 0 = no stars and max rank = all stars socketed. Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
+| **Low Ask** | The lowest price a seller asks. To buy right now, you pay this. |
+| **Top Bid** | The highest price a buyer offers. To sell right now, you get this. Most rankings use it. |
+| **Buy Orders, Sell Orders** | The more buy orders, the easier to sell. 0 buy orders means nobody is buying now, so you can only list it and wait. |
+| **Weekly** | A weighted median of the last 7 days. Recent days count more; the weight halves every 3 days back. Headers that say "Last Week Median" mean this price. |
+| **Daily** | The latest crawl. It reacts faster but is affected more by a few odd orders. |
+| **Rank 0, Max Rank** | Not upgraded, and fully upgraded. For relics max means Radiant; for Ayatan sculptures, all stars filled. The diamond next to a heading is hollow for rank 0 and solid for max rank. |
+| **Expected value** | The average platinum from one opening, run, kill or pull. Items without a fixed or known chance only show prices. |
+| **Latest data** | When the latest crawl started and finished. Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted. |
 
 </details>
 
+<details><summary>Filters and Compare (click to open)</summary>
 
-#### Page order, sub-pages and modes
+| Feature | How to use |
+|---|---|
+| **Min Value** | Hides rows below the number you enter. Each table keeps its own number. |
+| **Min Expected Value** | On Storage Containers, Mission Rewards, Enemy Drops and Vosfor. Hides rows whose rank 0 and max rank expected values are all below it, and rows with no expected value; 0 shows everything. |
+| **Days on New Items** | Lists items first listed within the last 7 days. Raise the number to see older ones. |
+| **Search tags** | On All Items. Add as many tags or sources as you like; clicking the small boxes in the table adds them too. Click a condition to switch between include and exclude, and choose Match all or Match any. Example: type `mod rare -primary` and press Enter. |
+| **Small ▲▼ figures** | Shown by Compare. Next to a number: how much it rose or fell since last week. In a ranking, "#6 ▲4" means 6th place, up 4 places. |
+| **New, Out** | New means it was not there last week. Out means it dropped out; those rows show current prices. Click New or Out above the table to see only those. |
+| **Compare on Riven Prices** | Starts switched on, and you choose how many weeks back to compare. |
 
-- **Reorder pages**: **drag** page names in the left menu. The order is saved in your browser.
-- **Page groups**: the menu is grouped into This week / Farming / Exchange / Rivens / Trading / Lookup. Pages can only be dragged within their own group.
-- **Hide a page**: the "×" on the right of a menu entry. "Show all pages" at the bottom restores them at once. The mobile version has the "×" too; for tabs it is on the tab you are viewing.
-- **Sub-pages**: the tabs at the top of a page (e.g. each Standing ranking), the blocks on Overview, the tabs on Trade Opportunities, and the gainers / losers on the price-change page can all be **dragged to reorder**, and show an "×" on hover to hide them. The buttons at the top of pick pages (This Week, Nightwave, Baro) can be hidden too. Once something is hidden, "Show all sub-pages of this page" appears at the bottom of the menu.
-- **Reset everything**: "↺ Reset all pages and sub-pages" at the bottom of the menu restores page order and all hidden pages and sub-pages (your hidden rows, checklists and language are untouched).
-- **Mouse cursor**: pick one of six site-styled cursors in the right panel. It replaces your native cursor on the page only, and its glow follows the "Cursor" slider.
+Weekly/Daily Spread is already a comparison, and Riven Stats and Snapshots have no last week to compare with, so these three pages have no Compare button.
 
-> All of these settings live in **your own browser**; they return to default on another computer or after clearing browser data.
+**Something missing?** Check in this order: the search box, Min Buy / Sell Orders, Min Value, whether Weekly or Daily is off, unticked Sub-pages, and Hidden Items in Settings.
+
+</details>
+
+#### Mobile version
+
+Phones start in the mobile version; after that, the site remembers the layout you choose.
+
+- Four buttons always stay at the bottom: Pages, Previous, Next and Settings. In landscape they move to the right side.
+- Filters and extra buttons are under Options. Swipe the row of tabs sideways and the tables up and down.
+- Pages with several tables show one at a time; tap a table name above it to switch.
+- Weekly/Daily Spread, Trade Opportunities and both riven pages show key columns only. Switch to desktop for all of them.
+
+#### Customizing the view
+
+| What | How | How to restore |
+|---|---|---|
+| **Hide an item** | Click the × at the left end of its row. Pages with tick boxes use your list instead. | One by one in Settings, or Restore All |
+| **Hide columns** | Click Columns next to the table title | "Show all columns" in the same menu |
+| **Hide pages** | Click × in the page menu | Bottom of the page menu |
+| **Hide sub-pages** | Click Sub-pages ▾ in the top bar | The same menu, for this page or every page |
+| **Reorder** | On desktop, drag page names and tabs; pages move only within their group | Pages: bottom of the page menu. Tabs: Sub-pages ▾ |
+
+#### Settings and backup
+
+- **Rise / fall colors**: red up or green up. They can follow the language (red up in Chinese, green up in English).
+- **Riven stat colors**: three color pairs for positive and negative stats.
+- **Mouse cursor**: choose a different cursor and set its glow with the slider. It only applies to this page.
+- **Backup**: settings live only in this browser on this device. Use Export Backup and Import Backup to move them. The file covers hidden items, page order, your lists, filters and colors. Language, text size, cursor, pins and the mobile / desktop choice must be set again.
+- **Report a Problem or Idea**: at the bottom of Settings, no sign-in needed. The site version, data time and browser version are included. To add a picture, use the link under the form to open the Google Form (needs a Google sign-in).
 
 ---
 
@@ -95,9 +148,9 @@ Every page has a circled **i** left of its title. Point at it (or tap it on mobi
 
 | Page | Purpose and how to read it |
 |---|---|
-| **Cover** | Shows this week's date range, the disclaimer and credit. The **User Guide** button opens a guide: basic operation first, then reading prices, filters, customizing and what each page does. |
-| **This Week's Highlights** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. "Author's picks" shows what the author picked for the week's video; past weeks can be selected from the menu next to it (also on Prime Resurgence, Nightwave and Baro Ki'Teer). |
-| **New Items** | Items whose first data point is **no more than a week old** (just listed or just got orders); prices are usually unsettled. |
+| **Cover** | Shows this week's date range, the disclaimer and credit. The **User Guide** button opens the full instructions. |
+| **This Week's Highlights** | Lists **all items**. Use Pick Items to tick what you want to follow, then switch to This Week's List to see only your picks, in the order you ticked them. "Author's picks" shows what the author chose this week, and appears first until you tick something yourself; the menu next to it opens past weeks. |
+| **New Items** | Items first listed within the last 7 days; you can change the number of days. Few listings and moving prices, so treat the numbers as rough. |
 | **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
 | **All Items** | First see how many items each source has, then look up how a single item is obtained, and compare buy / sell orders and spread to judge how well it sells. Type any text to find the sources containing it and pick one; use "Columns" to temporarily hide columns. "Search tags" takes several tags or sources and can exclude them too; click a small box in the table to add it. |
 | **Syndicate Standing** | Standing items for each syndicate. "Standing per Plat" = standing spent to get 1 platinum, **smaller is better**. Has rank 0 / max rank rankings and the best item per source. |
@@ -105,19 +158,21 @@ Every page has a circled **i** left of its title. Point at it (or tap it on mobi
 | **Plains Resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
 | **Storage Containers** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
 | **Mission Rewards** | Rewards from missions, rotations, bounties and Invasions: official drop chance (blank where it is not fixed, such as bounties), buy / sell prices and expected value per reward (excluding endo, credits and relics). |
-| **Riven Prices** | Official weekly riven trade medians (published by Digital Extremes), unrolled and rolled, compared with 1 to N weeks ago (default 4); tabs for popular, rising, falling and gaining popularity, plus By Weapon Type: what all rivens of a type (rifle, melee, pistol...) sell for, veiled, unrolled and rolled. Each weapon has a small trend line; filter by weapon type and set your own change and rolled-price limits for the rising and falling tabs. |
-| **Riven Stats** | For each weapon, the share of riven listings on warframe.market carrying each stat, counted once a week. Positive (green cells) and negative (red cells) stats are counted apart; the colours can be changed in Settings; choose how many to show (default 5 each). Only weapons with at least 1,000 listings are shown by default; lower "Min listings" to see more. A plain count, not a rating. |
+| **Enemy Drops** | Regular enemies and special ones (bosses and so on): drop chance per kill, which enemy drops it, buy / sell prices and expected value. When several enemies drop the same item, the one with the highest chance is listed; unknown chances are blank. |
+| **Riven Prices** | Official weekly medians of completed riven **trades** (published by Digital Extremes), unrolled and rolled, compared with 1 to N weeks ago (default 4). Tabs for popular, rising, falling and gaining popularity, plus By Weapon Type, which groups weapons to estimate what a veiled riven is worth once opened. Each weapon has a small trend line; filter by weapon type and set your own change and rolled-price limits for the rising and falling tabs. Click a weapon to open its riven listings, cheapest first. |
+| **Riven Stats** | For each weapon, the share of riven listings on warframe.market carrying each stat, counted once a week. Positive and negative stats are counted apart, and you choose how many to show (default 5 each). Only weapons with at least 1,000 listings are shown; lower Min listings if yours is missing. Click a stat to search with that stat as well. A plain count, not a rating. |
 | **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
-| **Vosfor Packs** | Expected value of Vosfor packs and platinum value per exchange. |
-| **Nightwave** | Nightwave credits items. Use Pick mode to estimate the total cost of "what to buy this season"; columns include "plat per credit". Ticks are saved in your browser; click "Clear" when the rotation changes. |
-| **Baro Ki'Teer** | Baro Ki'Teer's items; columns include "plat per ducat" and "Last brought" (date of the latest visit with that item and days since; TennoCon specials not counted; from the author's lists and the [Warframe Wiki](https://wiki.warframe.com/w/Baro_Ki%27Teer)). Tick items to estimate total cost. Ticks are saved in your browser; click "Clear" when the rotation changes. |
-| **Weekly/Daily Spread** | Compares today with N days ago (or the median of the previous N days) to find big movers, with small trend charts. |
-| **Trade Opportunities** | Advanced: upgrade-profit, supply-demand imbalance, flip-profit, price-range position and stability rankings. For reference only; **re-check buy / sell orders before you trade**. |
+| **Vosfor** | Expected value of Vosfor packs and platinum value per exchange. |
+| **Prime Resurgence** | Prime warframes, weapons and relics, as sets and parts. Tick what you want in Pick Items, then switch to This Rotation to see only those. |
+| **Nightwave** | Items bought with Nightwave creds; the higher the plat per cred, the better. Tick what you want to see the total cost, and press Clear when the rotation changes. Author's picks here list what is on offer this week, not recommendations. |
+| **Baro Ki'Teer** | Baro Ki'Teer's items; the higher the plat per ducat, the better. "Last brought" is the date of the latest visit with that item and the days since; TennoCon specials are not counted. Data comes from the author's lists and the [Warframe Wiki](https://wiki.warframe.com/w/Baro_Ki%27Teer). Tick items to see the total cost, and press Clear when the rotation changes. |
+| **Weekly/Daily Spread** | Compares today with N days ago (or the median of those days) to find big movers, with small trend charts. Choose an item category, bids or asks, the number of days and a minimum base price. Each table lists the top 100. |
+| **Trade Opportunities** | Upgrade Profit, Supply/Demand Imbalance, Flip Profit, Price Range Position and Stability rankings. Choose an item category, the data basis and a minimum price; each table lists the top 100. For reference only; **re-check buy / sell orders before you trade**. |
 | **Snapshots** | Every item from each crawl, exactly as listed at that moment. Opens on the latest; pick an earlier one from the list: no medians, no cleanup. Extreme joke prices are included; 0 means no orders. |
 
 #### How to use "Paste List"
 
-On This Week's Highlights, Nightwave or Baro Ki'Teer, click "Paste List" and paste item names:
+On This Week's Highlights, Prime Resurgence, Nightwave or Baro Ki'Teer, switch to Pick Items, click "Paste List" and paste item names:
 
 - Separators: **new lines, commas, periods, enumeration commas, semicolons**, in Chinese or English punctuation.
 - Names must match the site's names; Traditional, Simplified and English names are all recognised.
@@ -129,29 +184,41 @@ On This Week's Highlights, Nightwave or Baro Ki'Teer, click "Paste List" and pas
 ### FAQ
 
 **Why do prices differ from the game?**
-The site shows an **order snapshot** fetched every 12 hours; weekly prices are last week's median, not live trade prices. For actual trading, check the game and warframe.market.
+The site shows **listing prices** fetched twice a day, not completed trades (except Riven Prices), and only counts players who were in game at that moment. Weekly prices are a weighted median of the last 7 days in which recent days count more. For actual trading, check the game and warframe.market.
+
+**Why do some prices look extreme?**
+With only one or two orders, the price may be made up. The fewer the orders, the less reliable the number, so check Buy Orders and Sell Orders too. Snapshots shows raw orders with no cleanup, so you will see this most there.
 
 **Why does an item have no source, or an odd name?**
-Sources and multilingual names live in hand-maintained tables (`manual/`), and new items may not be filled in yet. Please report it with an Issue template, or edit the table on GitHub and submit the change.
+Sources and multilingual names live in hand-maintained tables (`manual/`), and new items may not be filled in yet. Please report it with the form at the bottom of Settings or an Issue template, or edit the table on GitHub and submit the change.
 
 **Why do some items have no price?**
-Items with no buy or sell orders, or too little data after just being listed, show blank or 0. Use "min buy / min sell orders" to filter them out.
+Items with no buy or sell orders, or too little data after just being listed, show blank or 0. A 0 means no orders, not a price of 0 platinum. Use Min Buy Orders and Min Sell Orders to filter them out.
 
 **Do my settings follow me?**
-Page order, hidden items, ticked lists, language and cursor are stored in your own browser, so they reset on another computer or after clearing data. Use backup export / import in the right panel to move them.
+No. They are stored in your own browser and reset on another computer or after clearing data. Use the backup in Settings to move them; "Settings and backup" above lists what it covers.
+
+**Something looks different from this page?**
+You may have an old version open. Press Ctrl+F5 to reload (Cmd+Shift+R on a Mac). The version is near the bottom of Settings; a higher number after the r is newer.
 
 ### How the project works
 
-```
-GitHub Actions (runs automatically every 12 hours)
- ├─ WFM_Searcher.py        fetch orders for all tradable items on warframe.market, save as data/snapshots/*.json.gz
- ├─ WFM_Rivens.py          official weekly riven trade medians → data/riven/
- ├─ WFM_RivenStats.py      how often each stat appears on riven listings, once a week → data/riven/stats.json
- ├─ scripts/build_site.py  snapshots + hand-kept tables in manual/ → site/data.js, site/history.js
- ├─ Deploy to GitHub Pages the live site updates automatically
- └─ Commit the new snapshot back to the repository
+```mermaid
+flowchart TD
+  T["GitHub Actions<br/>runs twice a day"] --> A["WFM_Searcher.py<br/>all buy and sell orders on warframe.market"]
+  T --> B["WFM_Rivens.py<br/>official weekly riven trades"]
+  W["GitHub Actions<br/>one round a week"] --> C["WFM_RivenStats.py<br/>stats on riven listings"]
+  A --> S[("data/snapshots/")]
+  B --> R[("data/riven/")]
+  C --> R
+  M[("manual/<br/>hand-kept tables")] --> X
+  S --> X["scripts/build_site.py"]
+  R --> X
+  X --> O["site/<br/>data.js, history.js, prev.js, snaps/"]
+  O --> G["GitHub Pages<br/>live site"]
 ```
 
+- `data.js` is the current data, `history.js` the price history, `prev.js` last week's data (for Compare), and `snaps/` every past crawl for the Snapshots page. Each new snapshot is committed back to the repository automatically.
 - Folders: `data/snapshots/` holds the raw snapshots; `legacy/` holds historical prices exported from the spreadsheet before 2026-12-07; `manual/` holds hand-maintained lookup tables (item sources, standing, endo conversion, exchange, language table, all CSV and editable right on GitHub); `scripts/` holds build and check scripts.
 - Item names and source names always follow `manual/lang_table.csv` and `manual/src_names.csv`; nothing is auto-translated at build time. New items missing from the tables are listed in `待處理清單.txt`.
 - For the format of the hand-kept tables, the routine after big game updates and building on your own computer, see **[docs/usage.md](docs/usage.md)**.
@@ -163,6 +230,7 @@ GitHub Actions (runs automatically every 12 hours)
 - [x] Keep a snapshot every run to track price movement and history.
 - [x] Generate the website directly, with no Google Sheets dependency (2026/12).
 - [x] Website: multi-page market analysis, Traditional / Simplified / English switching, custom page order and hiding.
+- [x] Mobile version, riven pages, week-on-week Compare, user guide and report form.
 - [x] Public URL through GitHub Pages.
 - [ ] Keep filling in sources and language entries for new items.
 - [ ] Improve pages and calculations based on feedback.
@@ -172,7 +240,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ### Contributing
 
-- **Report a problem**: open an **Issue** and pick a template (wrong item data, bug, feature request).
+- **Report a problem or idea**: the quickest way is the form at the bottom of Settings on the site, with no sign-in. With a GitHub account you can also open an **Issue** and pick a template (wrong item data, bug, feature request).
 - **Fix the tables**: the CSVs in `manual/` can be edited right on GitHub; submit a Pull Request. Item and source names must follow `manual/lang_table.csv` and `manual/src_names.csv`; please don't translate them yourself.
 - **Security issues**: see [SECURITY.md](SECURITY.md) and report privately.
 
@@ -188,23 +256,24 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 ## 繁體中文
 
-每 12 小時自動抓取 [warframe.market](https://warframe.market) 所有可交易商品的買賣掛單，整理成可以直接在瀏覽器查看的網站，幫你判斷「這週什麼最值得刷、什麼最好賣」。
+每天兩次自動抓取 [warframe.market](https://warframe.market) 所有可交易商品的買賣掛單，整理成可以直接在瀏覽器查看的網站，幫你判斷「這週什麼最值得刷、什麼最好賣」。
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
 ### 🚀 [打開線上網站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
-![封面](docs/img/cover-tc-v2.jpg)
-![集團聲望頁面](docs/img/page-tc-v2.jpg)
+![封面](docs/img/cover-tc-v3.jpg)
+![集團聲望頁面](docs/img/page-tc-v3.jpg)
 
 **特色**
 
-- 每 12 小時自動更新（台灣時間早上 8 點、晚上 8 點），不用下載或安裝。
-- 買單、賣單、價差一次看，並提供 0 等／滿等兩種價格。
-- 針對刷取玩法的換算：每白金聲望、豆卡（endo）換算、儲藏箱期望值、兌換每小時收益。
-- 繁體／簡體／英文切換，商品可用任一語言搜尋。
-- 可自訂頁面與小頁面順序、挑選「本週重點」。
-- 資料只來自 warframe.market 公開 API，抓取頻率低於官方上限，並包含可跨平台交易的掛單。
+- 每天自動更新兩次（台灣時間約早上 9 點、晚上 9 點開始），不用下載或安裝。
+- 買單、賣單、價差一次看，並提供 0 等／滿等兩種價格；按「比較」就能看出和上週的差別。
+- 針對刷取玩法的換算：每白金聲望、豆卡（endo）換算、儲藏箱與任務獎勵期望值、兌換每小時收益。
+- 紫卡：官方每週成交中位數，以及各武器掛單上的詞條比例。
+- 繁體／簡體／英文切換，商品可用任一語言搜尋；電腦和手機各有適合的版面。
+- 可挑選想追蹤的商品，也可以自訂頁面順序、隱藏不看的商品和欄位。
+- 資料來自 warframe.market 公開 API，抓取頻率低於官方上限，包含可跨平台交易的掛單；紫卡成交價來自 Digital Extremes 每週公布的資料。
 
 > 作者：Howard Lin ／ 小刺 Spines
 
@@ -234,41 +303,91 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 #### 基本操作
 
-<details><summary>基本操作表（點開）</summary>
+第一次使用，可以先按封面的「**使用指南**」，共 9 頁，網站上的操作都有說明。下圖的編號對應下面的表。
 
-| 功能 | 怎麼用 |
+![基本操作圖解](docs/img/controls-tc.jpg)
+
+| 編號 | 位置 | 怎麼用 |
+|:-:|---|---|
+| 1 | **頁面選單** | 點最左邊的金色按鈕滑出，點頁名切換。點圖釘會一直顯示；沒釘住時，滑鼠移開或按 Esc 就收起來。 |
+| 2 | **設定** | 點最右邊的金色按鈕滑出：語言、字體大小、顏色、還原隱藏的商品、備份、回報問題。也可以用圖釘釘住。 |
+| 3、4 | **上一頁、下一頁** | 點藍色按鈕，會略過已隱藏的頁面。最後一頁的下一頁是封面。 |
+| 5 | **放大鏡** | 回到封面。 |
+| 6 | **i** | 滑鼠移上去，說明這一頁怎麼看、買家和賣家該看哪一欄。 |
+| 7 | **週、日** | 看週價、日價，或兩個都看，每一頁共用。關掉其中一個，用那種價格的分頁也會收起來。 |
+| 8 | **比較** | 在原本的表格標出和上週的差別，再按一次關掉。 |
+| 9 | **搜尋** | 輸入商品名的一部分，繁體、簡體、英文都可以。按 Esc 或換頁會清空。 |
+| 10 | **最少買單、最少賣單** | 只留下掛單夠多的商品，濾掉沒人買的東西。每一頁共用，會一直記住。 |
+| 11 | **小頁面** | 取消勾選不想看的分頁或表格，勾回來就出現。 |
+| 12 | **手機版／電腦版** | 切換版面，每一頁都在右上角。 |
+| 13 | **分頁按鈕** | 換成另一張表，可以拖曳調整順序。放不下時，滑鼠停在上面按住 Shift 轉滾輪。 |
+| 14 | **來源選單** | 只看某個集團、儲藏箱等來源，有些表格才有。 |
+| 15 | **欄位** | 取消勾選不想看的欄位。名稱欄固定顯示，每張表分開記。 |
+| 16 | **欄位標題** | 點了排序，再點反過來，點第三次恢復原本的順序。 |
+| 17 | **×** | 隱藏這項商品，到「設定」可以還原。 |
+| 18 | **商品名** | 開啟 warframe.market 的商品頁，語言跟著網站切換。點買價或賣價，會直接開在買單或賣單。 |
+
+表格用滾輪捲動，也可以按方向鍵：上下捲一整頁，左右平滑捲動。
+
+<details><summary>怎麼看懂價格（點開）</summary>
+
+| 名稱 | 意思 |
 |---|---|
-| **換頁** | 點畫面**最左邊**的金色按鈕，選單會滑出來，點頁名切換。 |
-| **下一頁／上一頁** | 畫面**正下方中間**有藍色按鈕，點一下到下一頁（略過已隱藏的頁面，最後一頁會回到封面）；**正上方中間**的按鈕回上一頁（封面會到最後一頁）。 |
-| **搜尋** | 上方搜尋框，可以輸入繁體、簡體或英文商品名。 |
-| **最少買單／最少賣單** | 只顯示買單數、賣單數達到門檻的商品，用來濾掉沒人買、賣不掉的東西。 |
-| **最低期望值** | 有期望值的表（儲藏箱、任務獎勵、敵人掉落、虛空塵）標題旁的數字框。週、日的 0 等和滿等四項都低於這個數字的列不顯示，沒有期望值的列也不顯示；設 0 就全部顯示。每張表分開記。 |
-| **週／日** | 切換顯示「上週中位數」和「最新一天」的價格。週價是近 7 天的中位數，越近期的價格份量越重（每往前 3 天減半）。週價較穩，日價反應短期行情。有分頁的頁面（集團聲望、豆卡、兌換）會依此顯示對應的週／日分頁，預設只顯示週；兩個都按亮就全部顯示。 |
-| **比較** | 在週、日旁邊，按亮後直接在原本的表格標出和上週的差別：數字左邊的小字是漲跌，排行會寫名次與升降（「#6 ▲4」是第 6 名，比上週進步 4 名），並標出新進榜（「增」）和掉出（「減」）的商品；「減」的列寫的是現在的數字，沒有人掛單就是 0。表格標題列的「增」「減」可以只看那幾項。紫卡行情也有這個按鈕，預設開著，和幾週前比可以自己選，價格寫漲跌幅、排名寫升降幾名。週/日價差比較本來就在比較，所以沒有這個按鈕；紫卡詞條和快照紀錄沒有上週可比。 |
-| **排序** | 點欄位標題排序，再點一次反向。 |
-| **語言** | 點畫面**最右邊**的金色按鈕，在「設定」裡切換 **繁／简／EN**；手機版按下方的「設定」。商品連結也會開對應語言的 warframe.market。 |
-| **字體大小** | 同樣在「設定」，**A−／A+**，80% 到 140%。 |
-| **手機版／電腦版** | 每一頁都有同一個切換按鈕：在畫面右上角，兩種版本都一樣。手機第一次開會自動用手機版，之後記住你選的（只記在這台裝置）。手機版的頁面選單、上一頁、下一頁、設定都固定在畫面上，不會隱藏；整個畫面不會滑動，只有分頁列和表格可以滑，篩選和清單按「選項」展開，有好幾張表的頁面一次看一張；為了不用左右滑，價差比較、交易機會榜和紫卡兩頁只列重點欄位，要看全部欄位請切到電腦版。 |
-| **打開 warframe.market 商品頁** | 點商品名。只看買單或賣單的排行，以及表格裡的買價、賣價，會直接開在那一邊的掛單。紫卡兩頁點武器名會開該武器的紫卡搜尋（便宜的排前面）；紫卡詞條頁點詞條，會再加上那個正面或負面詞條當條件。 |
-| **隱藏商品列** | 滑鼠移到表格某一列最左邊，會出現「×」，點了就隱藏該列。在價差比較和交易機會榜隱藏的商品，該頁所有排行都不會再列。 |
-| **隱藏欄位** | 按表格標題旁的「欄位」，取消勾選不想看的欄；按「顯示全部欄位」就全部恢復。名稱欄固定顯示，週、日的同名欄位會一起隱藏。每張表分開記；紫卡行情依武器列的四個分頁共用一份設定，價差比較和交易機會榜左右兩張表也共用。概覽裡並排好幾組清單的表，是整組隱藏。手機版先按「選項」。只有一欄數字的表沒有這個按鈕。 |
-| **設定面板** | 點畫面**最右邊**的金色按鈕，面板滑出，最上面是語言和字體大小，接著列出所有隱藏的項目，可逐筆還原，下方有滑鼠圖示選擇與備份匯出／匯入。 |
-| **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。遺物的 0 等是完整、滿等是光輝；阿耶檀識塑像的 0 等是不鑲星、滿等是全部鑲滿。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
+| **最低賣** | 賣家開的最低價。想馬上買到，就付這個價格。 |
+| **最高買** | 買家出的最高價。想馬上賣掉，就是拿這個價格。大多數排行用它計算。 |
+| **掛買單總數、掛賣單總數** | 買單越多越好賣。買單是 0，代表現在沒有人收，只能掛賣單等。 |
+| **週價** | 近 7 天的加權中位數，越近的日子影響越大，每往前 3 天減半。表格標題寫的「上週中位數」就是它。 |
+| **日價** | 最新一次抓到的價格。反應快，但比週價容易受少數掛單影響。 |
+| **0等、滿等** | 沒升級和升到最高的價格。遺物的滿等是光輝，阿耶檀識塑像的滿等是鑲滿星。標題旁的菱形，空心是 0等，實心是滿等。 |
+| **期望值** | 開一次、打一次或抽一次，平均能賣到多少白金。機率不固定或查不到的只列買賣價。 |
+| **最新資料** | 最近一次抓資料從開始到結束的時間。紫卡行情顯示官方資料的那一週，紫卡詞條顯示統計的日期。 |
 
 </details>
 
+<details><summary>篩選與比較（點開）</summary>
 
-#### 頁面順序、小頁面與模式
+| 功能 | 怎麼用 |
+|---|---|
+| **最低值** | 低於這個數字的不顯示，每張表分開記。 |
+| **最低期望值** | 儲藏箱、任務獎勵、敵人掉落、虛空塵的表可用。0等、滿等的期望值都低於它的不顯示，沒有期望值的也不顯示；0 就是全部顯示。 |
+| **新商品的天數** | 預設列出 7 天內第一次有人掛單的商品，改大就能看更早的。 |
+| **搜尋標籤** | 在「商品總覽」。可以加很多個標籤或入手方式，點表格裡的小方框也會加進去；點條件可以切換包含或排除，還能選「全部符合」或「任一符合」。例如輸入 `mod rare -primary` 再按 Enter。 |
+| **▲▼ 小數字** | 按「比較」後出現。數字旁邊的是比上週多或少了多少；排行裡「#6 ▲4」是第 6 名，比上週進步 4 名。 |
+| **增、減** | 增是這週新出現的，減是上週有、這週掉出去的，寫的是現在的價格。點表格上方的「增」或「減」，只看那幾項。 |
+| **紫卡行情的比較** | 一開始就是打開的，可以自己選和幾週前比。 |
 
-- **頁面分類**：選單依「本週／刷取／兌換／紫卡／倒賣／查詢」分組。
-- **調整頁面順序**：在左邊選單裡直接**拖曳**頁名即可，順序會記在你的瀏覽器裡。拖曳只能在同一類裡換位置。
-- **隱藏頁面**：選單項目右邊的「×」。最下方的「顯示全部頁面」可以一次復原。手機版也有「×」。
-- **小頁面**：頁面上方的分頁（例如集團聲望的各個排行）、概覽的各個區塊、交易機會榜的分頁、價差比較的漲幅／跌幅榜，都可以**拖曳換位置**。要隱藏或復原，點上方列右側的「小頁面 ▾」（每一頁都在同一個位置），取消勾選就隱藏，勾回來就出現。挑選頁（本週重點、午夜電波、虛空商人）的按鈕也在這裡隱藏。
-- **還原預設**：頁面的順序和隱藏在選單最下方還原；小頁面的順序和隱藏在「小頁面 ▾」裡，可以選「此頁還原預設」或「每一頁都還原預設」（不會動你的隱藏列、勾選清單與語言設定）。
+週/日價差比較本來就在比較，紫卡詞條和快照紀錄沒有上週可比，所以這三頁沒有「比較」按鈕。
 
-- **滑鼠圖示**：右側面板可選 6 款網站風格的滑鼠，只在網頁內取代原生滑鼠，背光跟「滑鼠」滑桿連動。
+**找不到商品或分頁時**，依序檢查：搜尋框、最少買單和最少賣單、最低值、週和日有沒有關掉、「小頁面」有沒有取消勾選、「設定」裡的已隱藏項目。
 
-> 以上設定都存在**你自己的瀏覽器**，不同電腦或清除瀏覽器資料後會回到預設。
+</details>
+
+#### 手機版
+
+手機第一次打開會自動用手機版，之後記住你選的版面。
+
+- 下方固定有「頁面、上一頁、下一頁、設定」四個按鈕；手機橫拿時移到右側。
+- 篩選和其他按鈕收在「選項」裡。上方的分頁按鈕可以左右滑，表格上下滑。
+- 同一頁有好幾張表時，一次顯示一張，點表格上方的表名切換。
+- 週/日價差比較、交易機會榜和紫卡兩頁只列重點欄位，要看全部請切到電腦版。
+
+#### 整理畫面
+
+| 想做什麼 | 怎麼做 | 怎麼還原 |
+|---|---|---|
+| **隱藏商品** | 點那一列最左邊的「×」。有勾選框的頁面改用挑選清單。 | 「設定」裡一項一項還原，或按「全部還原」 |
+| **隱藏欄位** | 點表格標題旁的「欄位」 | 同一個選單的「顯示全部欄位」 |
+| **隱藏頁面** | 點頁面選單上的「×」 | 頁面選單最下面 |
+| **隱藏小頁面** | 點上方列的「小頁面 ▾」 | 同一個選單，可以只還原這一頁或每一頁 |
+| **調整順序** | 電腦版直接拖曳頁名和分頁按鈕；頁面只能在同一類裡換位置 | 頁面在選單最下面，分頁在「小頁面 ▾」 |
+
+#### 設定與備份
+
+- **漲跌顏色**：紅漲綠跌或綠漲紅跌，可以跟著語言自動切換（中文紅漲、英文綠漲）。
+- **詞條顏色（紫卡）**：正面、負面詞條有三種配色。
+- **滑鼠圖示**：換成不同圖案，滑桿調整背光，只在這個網頁裡有效。
+- **備份**：設定只存在這台裝置的這個瀏覽器。用「匯出備份」和「匯入備份」搬到別的裝置，包含隱藏的項目、頁面順序、挑選清單、篩選和顏色；語言、字體大小、滑鼠圖示、圖釘和手機版／電腦版要重新設定。
+- **回報問題與建議**：在「設定」最下面，不用登入就能送出，會附上網站版本、資料時間和瀏覽器版本。想附圖片，用表單下面的連結開啟 Google 表單（需要登入 Google）。
 
 ---
 
@@ -278,10 +397,10 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 | 頁面 | 用途與看法 |
 |---|---|
-| **封面** | 顯示本週日期範圍，以及免責聲明與署名。中間的「**使用指南**」按鈕會打開說明，第一頁是基本操作，後面是看懂價格、週價的算式、篩選、整理畫面和各頁用途。電腦版在任何一頁點左上角的放大鏡，都會回到封面。 |
-| **本週重點** | 列出**全部商品**，用「挑選模式」勾選這週想講／想追蹤的商品，再切到「本週清單」只看你挑的，並依你勾選的順序排列。可用「貼上名單」一次貼上一長串商品名（見下）。勾選會保存在瀏覽器。「作者清單」可看作者這週影片選了哪些商品，旁邊的選單可切換到過去幾週（Prime重生、午夜電波、虛空商人也有）。 |
-| **新商品** | 第一筆資料距今**不超過一週**的商品（剛上架或剛有人掛單），價格通常還不穩定。 |
-| **Prime重生** | 入庫、出庫核桃與 Prime 戰甲、武器（含一套與各部件），欄位同新商品，可用「挑選模式」勾出本期要看的，切到「本期清單」只看你挑的。位置在虛空塵與午夜電波之間。 |
+| **封面** | 顯示本週日期範圍，以及免責聲明與署名。「**使用指南**」按鈕會打開完整的操作說明。 |
+| **本週重點** | 列出**全部商品**。用「挑選模式」勾選想追蹤的，再切到「本週清單」只看你挑的，依勾選的順序排列。「作者清單」是作者這週選的商品，你還沒勾選時會先顯示這份；旁邊的選單可以看過去幾週。 |
+| **新商品** | 7 天內第一次有人掛單的商品，天數可以自己改。掛單少、價格還在變，數字先當參考。 |
+| **Prime重生** | Prime 戰甲、武器和核桃，包含一套與各部件。用「挑選模式」勾出想看的，切到「本期清單」只看那些。 |
 | **概覽** | 把聲望、平原資源、豆卡、兌換、虛空塵等最重要的排行並排放在一頁，一頁看完。 |
 | **商品總覽** | 先看每種入手方式有多少商品，再查單一商品怎麼取得，對照買賣單數與價差判斷好不好賣。輸入文字就能找到含有該字的入手方式再點選，並可用「欄位」暫時隱藏不看的欄。「搜尋標籤」可以加多個標籤或入手方式，也可以排除；點表格裡的小方框就會加進去。 |
 | **集團聲望** | 各集團聲望商品。「每白金/聲望」＝換到 1 白金要花多少聲望，**越小越划算**。有 0 等／滿等排行與各入手方式最佳項。 |
@@ -290,19 +409,19 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **儲藏箱** | 各儲藏箱的抽取機率、買賣價與期望值。期望值＝開一次平均能賣到的白金。 |
 | **任務獎勵** | 各種任務、輪次、賞金與入侵的獎勵：官方掉落機率（賞金等機率不固定的留空）、買賣價與期望值。期望值＝拿到一次該輪獎勵平均能賣到的白金，未計入核心、信用點與遺物。 |
 | **敵人掉落** | 分成一般敵人與特殊敵人（頭目等）：打倒一隻的掉落機率、掉落的敵人、買賣價與期望值。同一商品有多種敵人會掉時列出機率最高的那種，查不到機率的留空。 |
-| **紫卡行情** | 官方每週公布的紫卡成交中位數，分未洗與已洗，和 1～N 週前比（預設 4 週）；分頁有熱門武器、已洗漲價、已洗跌價、熱度上升，以及「各類開出價」：把同一類（步槍、近戰、手槍等）所有武器合在一起，看未開、未洗和已洗的紫卡大概值多少。每把武器有走勢小圖；可依武器類型篩選，漲跌榜的漲跌幅與已洗價門檻可以自己調。 |
-| **紫卡詞條** | 每把武器在市場網站的紫卡掛單上，各種詞條出現的比例，每週統計一次；正面（綠底）、負面（紅底）分開算，顏色可在「設定」改，各自選要顯示幾項（預設 5）。預設只列掛單數至少 1000 的武器，「最少掛單」可以調低。只是統計，不代表好壞。 |
+| **紫卡行情** | 官方每週公布的紫卡**成交**中位數，分未洗與已洗，和 1～N 週前比（預設 4 週）。分頁有熱門武器、已洗漲價、已洗跌價、熱度上升，以及「各類開出價」：把同類武器放在一起，估計一張未開的紫卡開出來值多少。每把武器有走勢小圖；可以依武器類型篩選，漲跌榜的漲跌幅與已洗價門檻可以自己調。點武器名會開啟市場上那把武器的紫卡，便宜的排前面。 |
+| **紫卡詞條** | 每把武器在 warframe.market 的紫卡掛單上，各種詞條出現的比例，每週統計一次；正面、負面分開算，各顯示幾項可以改（預設 5）。只列掛單至少 1000 張的武器，找不到就把「最少掛單」調低。點詞條，會開啟加上那個詞條條件的搜尋。只是統計，不代表好壞。 |
 | **兌換** | 各種兌換商品的「價格/兌換」與「價格/每小時」排行，越高越賺；有週與日兩種基準。 |
 | **虛空塵** | 賦能組合包（Vosfor Packs）的期望值與每兌換數的白金價值。 |
-| **午夜電波** | 電波幣商品。可用挑選模式算出「這一期要換的東西」的預估總花費，欄位含「白金/每電波幣」。勾選會保存在瀏覽器，換期時按「清空本期」。 |
-| **虛空商人** | Baro Ki'Teer 的商品，欄位含「白金/每杜卡德金幣」與「上次帶來」（最近一次帶來的日期與距今天數，不含 TennoCon 特別場；資料來自作者清單與 [Warframe WIKI](https://wiki.warframe.com/w/Baro_Ki%27Teer)），可勾選並預估總花費。勾選會保存在瀏覽器，換期時按「清空本期」。 |
-| **週/日價差比較** | 比較今天與 N 天前（或前 N 天中位數）的價格，找漲跌特別大的商品，並附走勢小圖。 |
-| **交易機會榜** | 進階：升級利潤榜、供需失衡榜、轉手利潤榜、價格區間位置、穩定度榜。數字僅供參考，**下單前請再核對買賣單數**。 |
+| **午夜電波** | 用電波幣換的商品，「白金/每電波幣」越高越划算。勾選想換的，會算出總花費；換期時按「清空本期」。「作者清單」列的是這週換得到的商品，不是推薦。 |
+| **虛空商人** | Baro Ki'Teer 的商品，「白金/杜卡德」越高越划算。「上次帶來」是最近一次帶來的日期與距今天數，不含 TennoCon 特別場；資料來自作者清單與 [Warframe WIKI](https://wiki.warframe.com/w/Baro_Ki%27Teer)。勾選後會算出總花費，換期時按「清空本期」。 |
+| **週/日價差比較** | 比較今天與 N 天前（或那幾天的中位數）的價格，找漲跌特別大的商品，並附走勢小圖。可以選商品類別、買單或賣單、區間天數和最低基準價。每張表只列前 100 名。 |
+| **交易機會榜** | 升級利潤榜、供需失衡榜、轉手利潤榜、價格區間位置、穩定度榜。可以選商品類別、資料基準和最低價格，每張表只列前 100 名。數字僅供參考，**下單前請再核對買賣單數**。 |
 | **快照紀錄** | 每一次抓到的全部商品，直接列出當時的掛單。預設是最新一次，可以從清單選更早的紀錄；沒有取中位數也沒有整理，所以會看到亂掛的極端價格；0 代表沒有掛單。 |
 
 #### 「貼上名單」怎麼用
 
-在本週重點、Prime重生、午夜電波、虛空商人點「貼上名單」，把商品名貼進去：
+在本週重點、Prime重生、午夜電波、虛空商人的「挑選模式」點「貼上名單」，把商品名貼進去：
 
 - 分隔方式：**換行、逗號、句號、頓號、分號**都可以，中英文符號皆可。
 - 商品名要和網站上的名稱一致，繁體、簡體、英文名都認得。
@@ -314,29 +433,41 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 ### 常見問題
 
 **價格為什麼和遊戲內不一樣？**
-網站顯示的是每 12 小時抓一次的**掛單快照**，週價是上週的中位數，不是即時成交價。實際交易請以遊戲內與 warframe.market 為準。
+網站顯示的是每天抓兩次的**掛單價**，不是成交價（紫卡行情除外），而且只算抓資料當下在遊戲中的玩家。週價是近 7 天的加權中位數，越近的日子影響越大。實際交易請以遊戲內與 warframe.market 為準。
+
+**為什麼有些價格高得很誇張？**
+只有一兩個人掛單時，價格可能是亂開的。掛單越少，數字越不準，請一起看掛買單總數和掛賣單總數。快照紀錄是沒有整理過的原始掛單，最容易看到這種價格。
 
 **某個商品為什麼沒有入手方式或名稱怪怪的？**
-入手方式與多語言名稱是人工維護的對照表（`manual/`），新商品可能還沒補上。歡迎用 Issue 範本回報，或直接在 GitHub 上編輯對照表送出修改。
+入手方式與多語言名稱是人工維護的對照表（`manual/`），新商品可能還沒補上。歡迎用網站「設定」最下面的表單或 Issue 範本回報，或直接在 GitHub 上編輯對照表送出修改。
 
 **為什麼有些商品沒有價格？**
-沒有買單或賣單、或剛上架資料太少的商品，會顯示空白或 0。可以用「最少買單／最少賣單」把這類商品濾掉。
+沒有買單或賣單、或剛上架資料太少的商品，會顯示空白或 0。0 代表沒有人掛單，不是賣 0 白金。可以用「最少買單」和「最少賣單」濾掉。
 
 **設定會跟著我走嗎？**
-頁面順序、隱藏項目、勾選清單、語言和滑鼠圖示都存在你自己的瀏覽器，換電腦或清除資料就會回到預設。可以用右側面板的備份匯出／匯入搬移。備份內容：隱藏的項目、隱藏的欄位、隱藏的頁面與小頁面、頁面順序、勾選的名單、最少買賣單與最低值、週日開關、封面設定（不含語言和滑鼠圖示）。
+不會，設定只存在你自己的瀏覽器，換電腦或清除資料就會回到預設。可以用「設定」裡的備份搬移，包含哪些內容請看上面的「設定與備份」。
+
+**畫面和這裡寫的不一樣？**
+你開的可能是舊版，按 Ctrl+F5 重新整理（Mac 是 Cmd+Shift+R）。版本號在「設定」下方，r 後面的數字越大越新。
 
 ### 專案如何運作
 
-```
-GitHub Actions（每 12 小時自動執行）
- ├─ WFM_Searcher.py        抓 warframe.market 所有可交易商品的掛單，存成 data/snapshots/*.json.gz
- ├─ WFM_Rivens.py          官方每週公布的紫卡成交 → data/riven/
- ├─ WFM_RivenStats.py      每週統計一次紫卡掛單的詞條占比 → data/riven/stats.json
- ├─ scripts/build_site.py  快照 + manual/ 的手動表 → site/data.js、site/history.js
- ├─ 發布到 GitHub Pages     線上網站自動更新
- └─ 把新快照提交回倉庫
+```mermaid
+flowchart TD
+  T["GitHub Actions<br/>每天兩次自動執行"] --> A["WFM_Searcher.py<br/>抓 warframe.market 全部買賣掛單"]
+  T --> B["WFM_Rivens.py<br/>官方每週紫卡成交"]
+  W["GitHub Actions<br/>每週統計一輪"] --> C["WFM_RivenStats.py<br/>紫卡掛單的詞條比例"]
+  A --> S[("data/snapshots/")]
+  B --> R[("data/riven/")]
+  C --> R
+  M[("manual/<br/>人工維護的對照表")] --> X
+  S --> X["scripts/build_site.py"]
+  R --> X
+  X --> O["site/<br/>data.js、history.js、prev.js、snaps/"]
+  O --> G["GitHub Pages<br/>線上網站"]
 ```
 
+- `data.js` 是目前的資料，`history.js` 是歷史價格，`prev.js` 是上週的資料（給「比較」用），`snaps/` 是快照紀錄頁讀的每一次原始掛單。新的快照會自動提交回倉庫。
 - 資料夾：`data/snapshots/` 是原始快照；`legacy/` 是 2026-12-07 以前從試算表匯出的歷史價格；`manual/` 是需要人工維護的對照表（商品入手方式、聲望、豆卡換算、兌換、語言對照等，皆為 CSV，可直接在 GitHub 網頁上編輯）；`scripts/` 是建置與檢查腳本。
 - 商品名稱、入手方式名稱一律依 `manual/lang_table.csv` 與 `manual/src_names.csv`，建置時不自動翻譯。表上沒有的新商品會列在 `待處理清單.txt`。
 - 手動維護表的格式、遊戲大更新後的固定流程、在自己電腦上建置，請看 **[docs/usage.md](docs/usage.md)**。
@@ -348,6 +479,7 @@ GitHub Actions（每 12 小時自動執行）
 - [x] 每次抓取都留下快照，追蹤價格浮動與歷史。
 - [x] 不依賴 Google 試算表，直接產生網站（2026/12）。
 - [x] 網站：多頁面行情分析、繁／簡／英切換、可自訂頁面順序與隱藏。
+- [x] 手機版、紫卡頁面、和上週比較、使用指南與回報表單。
 - [x] 透過 GitHub Pages 提供公開網址。
 - [ ] 持續補齊新商品的入手方式與語言對照。
 - [ ] 依使用者回饋改進頁面與計算方式。
@@ -357,7 +489,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ### 如何貢獻
 
-- **回報錯誤**：到 **Issues** 選範本（商品資料有誤、程式錯誤、功能建議）。
+- **回報錯誤或建議**：最快的是網站「設定」最下面的表單，不用登入。有 GitHub 帳號也可以到 **Issues** 選範本（商品資料有誤、程式錯誤、功能建議）。
 - **補對照表**：`manual/` 裡的 CSV 可以直接在 GitHub 網頁編輯，改完送出 Pull Request。商品與入手方式名稱請依 `manual/lang_table.csv`、`manual/src_names.csv`，不要自行翻譯。
 - **安全性問題**：請見 [SECURITY.md](SECURITY.md)，請私下回報。
 
@@ -373,23 +505,24 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ## 简体中文
 
-每 12 小时自动抓取 [warframe.market](https://warframe.market) 所有可交易商品的买卖挂单，整理成可以直接在浏览器查看的网站，帮你判断「这周什么最值得刷、什么最好卖」。
+每天两次自动抓取 [warframe.market](https://warframe.market) 所有可交易商品的买卖挂单，整理成可以直接在浏览器查看的网站，帮你判断「这周什么最值得刷、什么最好卖」。
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
 ### 🚀 [打开线上网站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
 
-![封面](docs/img/cover-sc-v2.jpg)
-![集团声望页面](docs/img/page-sc-v2.jpg)
+![封面](docs/img/cover-sc-v3.jpg)
+![集团声望页面](docs/img/page-sc-v3.jpg)
 
 **特色**
 
-- 每 12 小时自动更新（台湾时间早上 8 点、晚上 8 点），不用下载或安装。
-- 买单、卖单、价差一次看，并提供 0 等／满等两种价格。
-- 针对刷取玩法的换算：每白金声望、豆卡（endo）换算、储藏箱期望值、兑换每小时收益。
-- 繁体／简体／英文切换，商品可用任一语言搜寻。
-- 可自订页面与小页面顺序、挑选「本周重点」。
-- 资料只来自 warframe.market 公开 API，抓取频率低于官方上限，并包含可跨平台交易的挂单。
+- 每天自动更新两次（台湾时间约早上 9 点、晚上 9 点开始），不用下载或安装。
+- 买单、卖单、价差一次看，并提供 0 等／满等两种价格；按「比较」就能看出和上周的差别。
+- 针对刷取玩法的换算：每白金声望、豆卡（endo）换算、储藏箱与任务奖励期望值、兑换每小时收益。
+- 紫卡：官方每周成交中位数，以及各武器挂单上的词条比例。
+- 繁体／简体／英文切换，商品可用任一语言搜寻；电脑和手机各有适合的版面。
+- 可挑选想追踪的商品，也可以自订页面顺序、隐藏不看的商品和栏位。
+- 资料来自 warframe.market 公开 API，抓取频率低于官方上限，包含可跨平台交易的挂单；紫卡成交价来自 Digital Extremes 每周公布的资料。
 
 > 作者：Howard Lin ／ 小刺 Spines
 
@@ -419,41 +552,91 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 #### 基本操作
 
-<details><summary>基本操作表（点开）</summary>
+第一次使用，可以先按封面的「**使用指南**」，共 9 页，网站上的操作都有说明。下图的编号对应下面的表。
 
-| 功能 | 怎么用 |
+![基本操作图解](docs/img/controls-sc.jpg)
+
+| 编号 | 位置 | 怎么用 |
+|:-:|---|---|
+| 1 | **页面选单** | 点最左边的金色按钮滑出，点页名切换。点图钉会一直显示；没钉住时，鼠标移开或按 Esc 就收起来。 |
+| 2 | **设定** | 点最右边的金色按钮滑出：语言、字体大小、颜色、还原隐藏的商品、备份、回报问题。也可以用图钉钉住。 |
+| 3、4 | **上一页、下一页** | 点蓝色按钮，会略过已隐藏的页面。最后一页的下一页是封面。 |
+| 5 | **放大镜** | 回到封面。 |
+| 6 | **i** | 鼠标移上去，说明这一页怎么看、买家和卖家该看哪一栏。 |
+| 7 | **周、日** | 看周价、日价，或两个都看，每一页共用。关掉其中一个，用那种价格的分页也会收起来。 |
+| 8 | **比较** | 在原本的表格标出和上周的差别，再按一次关掉。 |
+| 9 | **搜寻** | 输入商品名的一部分，繁体、简体、英文都可以。按 Esc 或换页会清空。 |
+| 10 | **最少买单、最少卖单** | 只留下挂单够多的商品，滤掉没人买的东西。每一页共用，会一直记住。 |
+| 11 | **小页面** | 取消勾选不想看的分页或表格，勾回来就出现。 |
+| 12 | **手机版／电脑版** | 切换版面，每一页都在右上角。 |
+| 13 | **分页按钮** | 换成另一张表，可以拖曳调整顺序。放不下时，鼠标停在上面按住 Shift 转滚轮。 |
+| 14 | **来源选单** | 只看某个集团、储藏箱等来源，有些表格才有。 |
+| 15 | **栏位** | 取消勾选不想看的栏位。名称栏固定显示，每张表分开记。 |
+| 16 | **栏位标题** | 点了排序，再点反过来，点第三次恢复原本的顺序。 |
+| 17 | **×** | 隐藏这项商品，到「设定」可以还原。 |
+| 18 | **商品名** | 开启 warframe.market 的商品页，语言跟着网站切换。点买价或卖价，会直接开在买单或卖单。 |
+
+表格用滚轮卷动，也可以按方向键：上下卷一整页，左右平滑卷动。
+
+<details><summary>怎么看懂价格（点开）</summary>
+
+| 名称 | 意思 |
 |---|---|
-| **换页** | 点画面**最左边**的金色按钮，选单会滑出来，点页名切换。 |
-| **下一页／上一页** | 画面**正下方中间**有蓝色按钮，点一下到下一页（略过已隐藏的页面，最后一页会回到封面）；**正上方中间**的按钮回上一页（封面会到最后一页）。 |
-| **搜寻** | 上方搜寻框，可以输入繁体、简体或英文商品名。 |
-| **最少买单／最少卖单** | 只显示买单数、卖单数达到门槛的商品，用来滤掉没人买、卖不掉的东西。 |
-| **最低期望值** | 有期望值的表（储藏箱、任务奖励、敌人掉落、虚空尘）标题旁的数字框。周、日的 0 级和满级四项都低于这个数字的列不显示，没有期望值的列也不显示；设 0 就全部显示。每张表分开记。 |
-| **周／日** | 切换显示「上周中位数」和「最新一天」的价格。周价是近 7 天的中位数，越近期的价格份量越重（每往前 3 天减半）。周价较稳，日价反应短期行情。有分页的页面（集团声望、豆卡、兑换）会依此显示对应的周／日分页，预设只显示周；两个都按亮就全部显示。 |
-| **比较** | 在周、日旁边，按亮后直接在原本的表格标出和上周的差别：数字左边的小字是涨跌，排行会写名次与升降（「#6 ▲4」是第 6 名，比上周进步 4 名），并标出新进榜（「增」）和掉出（「减」）的商品；「减」的列写的是现在的数字，没有人挂单就是 0。表格标题列的「增」「减」可以只看那几项。紫卡行情也有这个按钮，默认开着，和几周前比可以自己选，价格写涨跌幅、排名写升降几名。周/日价差比较本来就在比较，所以没有这个按钮；紫卡词条和快照记录没有上周可比。 |
-| **排序** | 点栏位标题排序，再点一次反向。 |
-| **语言** | 点画面**最右边**的金色按钮，在「设定」里切换 **繁／简／EN**；手机版按下方的「设定」。商品链接也会开对应语言的 warframe.market。 |
-| **字体大小** | 同样在「设定」，**A−／A+**，80% 到 140%。 |
-| **手机版／电脑版** | 每一页都有同一个切换按钮：在画面右上角，两种版本都一样。手机第一次开会自动用手机版，之后记住你选的（只记在这台装置）。手机版的页面选单、上一页、下一页、设定都固定在画面上，不会隐藏；整个画面不会滑动，只有分页列和表格可以滑，筛选和清单按「选项」展开，有好几张表的页面一次看一张；为了不用左右滑，价差比较、交易机会榜和紫卡两页只列重点栏位，要看全部栏位请切到电脑版。 |
-| **打开 warframe.market 商品页** | 点商品名。只看买单或卖单的排行，以及表格里的买价、卖价，会直接开在那一边的挂单。紫卡两页点武器名会打开该武器的紫卡搜索（便宜的排前面）；紫卡词条页点词条，会再加上那个正面或负面词条当条件。 |
-| **隐藏商品列** | 滑鼠移到表格某一列最左边，会出现「×」，点了就隐藏该列。在价差比较和交易机会榜隐藏的商品，该页所有排行都不会再列。 |
-| **隐藏栏位** | 按表格标题旁的「栏位」，取消勾选不想看的栏；按「显示全部栏位」就全部恢复。名称栏固定显示，周、日的同名栏位会一起隐藏。每张表分开记；紫卡行情依武器列的四个分页共用一份设定，价差比较和交易机会榜左右两张表也共用。概览里并排好几组清单的表，是整组隐藏。手机版先按「选项」。只有一栏数字的表没有这个按钮。 |
-| **设定面板** | 点画面**最右边**的金色按钮，面板滑出，最上面是语言和字体大小，接着列出所有隐藏的项目，可逐笔还原，下方有滑鼠图示选择与备份汇出／汇入。 |
-| **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。遗物的 0 等是完整、满等是光辉；阿耶檀识塑像的 0 等是不镶星、满等是全部镶满。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |
+| **最低卖** | 卖家开的最低价。想马上买到，就付这个价格。 |
+| **最高买** | 买家出的最高价。想马上卖掉，就是拿这个价格。大多数排行用它计算。 |
+| **挂买单总数、挂卖单总数** | 买单越多越好卖。买单是 0，代表现在没有人收，只能挂卖单等。 |
+| **周价** | 近 7 天的加权中位数，越近的日子影响越大，每往前 3 天减半。表格标题写的「上周中位数」就是它。 |
+| **日价** | 最新一次抓到的价格。反应快，但比周价容易受少数挂单影响。 |
+| **0等、满等** | 没升级和升到最高的价格。遗物的满等是光辉，阿耶檀识塑像的满等是镶满星。标题旁的菱形，空心是 0等，实心是满等。 |
+| **期望值** | 开一次、打一次或抽一次，平均能卖到多少白金。机率不固定或查不到的只列买卖价。 |
+| **最新资料** | 最近一次抓资料从开始到结束的时间。紫卡行情显示官方资料的那一周，紫卡词条显示统计的日期。 |
 
 </details>
 
+<details><summary>筛选与比较（点开）</summary>
 
-#### 页面顺序、小页面与模式
+| 功能 | 怎么用 |
+|---|---|
+| **最低值** | 低于这个数字的不显示，每张表分开记。 |
+| **最低期望值** | 储藏箱、任务奖励、敌人掉落、荧尘的表可用。0等、满等的期望值都低于它的不显示，没有期望值的也不显示；0 就是全部显示。 |
+| **新商品的天数** | 默认列出 7 天内第一次有人挂单的商品，改大就能看更早的。 |
+| **搜寻标签** | 在「商品总览」。可以加很多个标签或入手方式，点表格里的小方框也会加进去；点条件可以切换包含或排除，还能选「全部符合」或「任一符合」。例如输入 `mod rare -primary` 再按 Enter。 |
+| **▲▼ 小数字** | 按「比较」后出现。数字旁边的是比上周多或少了多少；排行里「#6 ▲4」是第 6 名，比上周进步 4 名。 |
+| **增、减** | 增是这周新出现的，减是上周有、这周掉出去的，写的是现在的价格。点表格上方的「增」或「减」，只看那几项。 |
+| **紫卡行情的比较** | 一开始就是打开的，可以自己选和几周前比。 |
 
-- **页面分类**：选单依「本周／刷取／兑换／紫卡／倒卖／查询」分组。
-- **调整页面顺序**：在左边选单里直接**拖曳**页名即可，顺序会记在你的浏览器里。拖曳只能在同一类里换位置。
-- **隐藏页面**：选单项目右边的「×」。最下方的「显示全部页面」可以一次复原。手机版也有「×」。
-- **小页面**：页面上方的分页（例如集团声望的各个排行）、概览的各个区块、交易机会榜的分页、价差比较的涨幅／跌幅榜，都可以**拖曳换位置**。要隐藏或复原，点上方列右侧的「小页面 ▾」（每一页都在同一个位置），取消勾选就隐藏，勾回来就出现。挑选页（本周重点、午夜电波、虚空商人）的按钮也在这里隐藏。
-- **还原预设**：页面的顺序和隐藏在选单最下方还原；小页面的顺序和隐藏在「小页面 ▾」里，可以选「此页还原预设」或「每一页都还原预设」（不会动你的隐藏列、勾选清单与语言设定）。
+周/日价差比较本来就在比较，紫卡词条和快照纪录没有上周可比，所以这三页没有「比较」按钮。
 
-- **滑鼠图示**：右侧面板可选 6 款网站风格的滑鼠，只在网页内取代原生滑鼠，背光跟「滑鼠」滑杆连动。
+**找不到商品或分页时**，依序检查：搜寻框、最少买单和最少卖单、最低值、周和日有没有关掉、「小页面」有没有取消勾选、「设定」里的已隐藏项目。
 
-> 以上设定都存在**你自己的浏览器**，不同电脑或清除浏览器资料后会回到预设。
+</details>
+
+#### 手机版
+
+手机第一次打开会自动用手机版，之后记住你选的版面。
+
+- 下方固定有「页面、上一页、下一页、设定」四个按钮；手机横拿时移到右侧。
+- 筛选和其他按钮收在「选项」里。上方的分页按钮可以左右滑，表格上下滑。
+- 同一页有好几张表时，一次显示一张，点表格上方的表名切换。
+- 周/日价差比较、交易机会榜和紫卡两页只列重点栏位，要看全部请切到电脑版。
+
+#### 整理画面
+
+| 想做什么 | 怎么做 | 怎么还原 |
+|---|---|---|
+| **隐藏商品** | 点那一列最左边的「×」。有勾选框的页面改用挑选清单。 | 「设定」里一项一项还原，或按「全部还原」 |
+| **隐藏栏位** | 点表格标题旁的「栏位」 | 同一个选单的「显示全部栏位」 |
+| **隐藏页面** | 点页面选单上的「×」 | 页面选单最下面 |
+| **隐藏小页面** | 点上方列的「小页面 ▾」 | 同一个选单，可以只还原这一页或每一页 |
+| **调整顺序** | 电脑版直接拖曳页名和分页按钮；页面只能在同一类里换位置 | 页面在选单最下面，分页在「小页面 ▾」 |
+
+#### 设定与备份
+
+- **涨跌颜色**：红涨绿跌或绿涨红跌，可以跟着语言自动切换（中文红涨、英文绿涨）。
+- **词条颜色（紫卡）**：正面、负面词条有三种配色。
+- **滑鼠图示**：换成不同图案，滑杆调整背光，只在这个网页里有效。
+- **备份**：设定只存在这台装置的这个浏览器。用「汇出备份」和「汇入备份」搬到别的装置，包含隐藏的项目、页面顺序、挑选清单、筛选和颜色；语言、字体大小、滑鼠图示、图钉和手机版／电脑版要重新设定。
+- **回报问题与建议**：在「设定」最下面，不用登入就能送出，会附上网站版本、资料时间和浏览器版本。想附图片，用表单下面的链接开启 Google 表单（需要登入 Google）。
 
 ---
 
@@ -463,10 +646,10 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 | 页面 | 用途与看法 |
 |---|---|
-| **封面** | 显示本周日期范围，以及免责声明与署名。中间的「**使用指南**」按钮会打开说明，第一页是基本操作，后面是看懂价格、周价的算式、筛选、整理画面和各页用途。电脑版在任何一页点左上角的放大镜，都会回到封面。 |
-| **本周重点** | 列出**全部商品**，用「挑选模式」勾选这周想讲／想追踪的商品，再切到「本周清单」只看你挑的，并依你勾选的顺序排列。可用「贴上名单」一次贴上一长串商品名（见下）。勾选会保存在浏览器。「作者清单」可看作者这周影片选了哪些商品，旁边的选单可切换到过去几周（Prime重生、午夜电波、虚空商人也有）。 |
-| **新商品** | 第一笔资料距今**不超过一周**的商品（刚上架或刚有人挂单），价格通常还不稳定。 |
-| **Prime重生** | 入库、出库核桃与 Prime 战甲、武器（含一套与各部件），栏位同新商品，可用「挑选模式」勾出本期要看的，切到「本期清单」只看你挑的。位置在荧尘与午夜电波之间。 |
+| **封面** | 显示本周日期范围，以及免责声明与署名。「**使用指南**」按钮会打开完整的操作说明。 |
+| **本周重点** | 列出**全部商品**。用「挑选模式」勾选想追踪的，再切到「本周清单」只看你挑的，依勾选的顺序排列。「作者清单」是作者这周选的商品，你还没勾选时会先显示这份；旁边的选单可以看过去几周。 |
+| **新商品** | 7 天内第一次有人挂单的商品，天数可以自己改。挂单少、价格还在变，数字先当参考。 |
+| **Prime重生** | Prime 战甲、武器和核桃，包含一套与各部件。用「挑选模式」勾出想看的，切到「本期清单」只看那些。 |
 | **概览** | 把声望、平原资源、豆卡、兑换、荧尘等最重要的排行并排放在一页，一页看完。 |
 | **商品总览** | 先看每种入手方式有多少商品，再查单一商品怎么取得，对照买卖单数与价差判断好不好卖。输入文字就能找到含有该字的入手方式再点选，并可用「栏位」暂时隐藏不看的栏。「搜寻标签」可以加多个标签或入手方式，也可以排除；点表格里的小方框就会加进去。 |
 | **集团声望** | 各集团声望商品。「每白金/声望」＝换到 1 白金要花多少声望，**越小越划算**。有 0 等／满等排行与各入手方式最佳项。 |
@@ -474,19 +657,20 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **平原资源** | 各平原（地球、金星、火卫二）的挖矿与捕鱼、渡域捕鱼，以及保育活动等资源行情。价格高且买单多的，才卖得掉。 |
 | **储藏箱** | 各储藏箱的抽取机率、买卖价与期望值。期望值＝开一次平均能卖到的白金。 |
 | **任务奖励** | 各种任务、轮次、赏金与入侵的奖励：官方掉落机率（赏金等机率不固定的留空）、买卖价与期望值。期望值＝拿到一次该轮奖励平均能卖到的白金，未计入核心、信用点与遗物。 |
-| **紫卡行情** | 官方每周公布的紫卡成交中位数，分未洗与已洗，和 1～N 周前比（默认 4 周）；分页有热门武器、已洗涨价、已洗跌价、热度上升，以及「各类开出价」：把同一类（步枪、近战、手枪等）所有武器合在一起，看未开、未洗和已洗的紫卡大概值多少。每把武器有走势小图；可依武器类型筛选，涨跌榜的涨跌幅与已洗价门槛可以自己调。 |
-| **紫卡词条** | 每把武器在市场网站的紫卡挂单上，各种词条出现的比例，每周统计一次；正面（绿底）、负面（红底）分开算，颜色可在「设定」改，各自选要显示几项（默认 5）。默认只列挂单数至少 1000 的武器，「最少挂单」可以调低。只是统计，不代表好坏。 |
+| **敌人掉落** | 分成一般敌人与特殊敌人（头目等）：打倒一只的掉落机率、掉落的敌人、买卖价与期望值。同一商品有多种敌人会掉时列出机率最高的那种，查不到机率的留空。 |
+| **紫卡行情** | 官方每周公布的紫卡**成交**中位数，分未洗与已洗，和 1～N 周前比（默认 4 周）。分页有热门武器、已洗涨价、已洗跌价、热度上升，以及「各类开出价」：把同类武器放在一起，估计一张未开的紫卡开出来值多少。每把武器有走势小图；可以依武器类型筛选，涨跌榜的涨跌幅与已洗价门槛可以自己调。点武器名会开启市场上那把武器的紫卡，便宜的排前面。 |
+| **紫卡词条** | 每把武器在 warframe.market 的紫卡挂单上，各种词条出现的比例，每周统计一次；正面、负面分开算，各显示几项可以改（默认 5）。只列挂单至少 1000 张的武器，找不到就把「最少挂单」调低。点词条，会开启加上那个词条条件的搜寻。只是统计，不代表好坏。 |
 | **兑换** | 各种兑换商品的「价格/兑换」与「价格/每小时」排行，越高越赚；有周与日两种基准。 |
 | **荧尘** | 赋能组合包（Vosfor Packs）的期望值与每兑换数的白金价值。 |
-| **午夜电波** | 电波币商品。可用挑选模式算出「这一期要换的东西」的预估总花费，栏位含「白金/每电波币」。勾选会保存在浏览器，换期时按「清空本期」。 |
-| **虚空商人** | Baro Ki'Teer 的商品，栏位含「白金/每杜卡德金币」与「上次带来」（最近一次带来的日期与距今天数，不含 TennoCon 特别场；资料来自作者清单与 [Warframe WIKI](https://wiki.warframe.com/w/Baro_Ki%27Teer)），可勾选并预估总花费。勾选会保存在浏览器，换期时按「清空本期」。 |
-| **周/日价差比较** | 比较今天与 N 天前（或前 N 天中位数）的价格，找涨跌特别大的商品，并附走势小图。 |
-| **交易机会榜** | 进阶：升级利润榜、供需失衡榜、转手利润榜、价格区间位置、稳定度榜。数字仅供参考，**下单前请再核对买卖单数**。 |
-| **快照纪录** | 每一次抓到的全部商品，直接列出当时的挂单。预设是最新一次，可以从清单选更早的纪录；没有取中位数也没有整理，所以会看到乱挂的极端价格；0 代表没有挂单。 |
+| **午夜电波** | 用电波币换的商品，「白金/每电波币」越高越划算。勾选想换的，会算出总花费；换期时按「清空本期」。「作者清单」列的是这周换得到的商品，不是推荐。 |
+| **虚空商人** | Baro Ki'Teer 的商品，「白金/杜卡德」越高越划算。「上次带来」是最近一次带来的日期与距今天数，不含 TennoCon 特别场；资料来自作者清单与 [Warframe WIKI](https://wiki.warframe.com/w/Baro_Ki%27Teer)。勾选后会算出总花费，换期时按「清空本期」。 |
+| **周/日价差比较** | 比较今天与 N 天前（或那几天的中位数）的价格，找涨跌特别大的商品，并附走势小图。可以选商品类别、买单或卖单、区间天数和最低基准价。每张表只列前 100 名。 |
+| **交易机会榜** | 升级利润榜、供需失衡榜、转手利润榜、价格区间位置、稳定度榜。可以选商品类别、资料基准和最低价格，每张表只列前 100 名。数字仅供参考，**下单前请再核对买卖单数**。 |
+| **快照纪录** | 每一次抓到的全部商品，直接列出当时的挂单。默认是最新一次，可以从清单选更早的纪录；没有取中位数也没有整理，所以会看到乱挂的极端价格；0 代表没有挂单。 |
 
 #### 「贴上名单」怎么用
 
-在本周重点、Prime重生、午夜电波、虚空商人点「贴上名单」，把商品名贴进去：
+在本周重点、Prime重生、午夜电波、虚空商人的「挑选模式」点「贴上名单」，把商品名贴进去：
 
 - 分隔方式：**换行、逗号、句号、顿号、分号**都可以，中英文符号皆可。
 - 商品名要和网站上的名称一致，繁体、简体、英文名都认得。
@@ -498,31 +682,43 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 ### 常见问题
 
 **价格为什么和游戏内不一样？**
-网站显示的是每 12 小时抓一次的**挂单快照**，周价是上周的中位数，不是即时成交价。实际交易请以游戏内与 warframe.market 为准。
+网站显示的是每天抓两次的**挂单价**，不是成交价（紫卡行情除外），而且只算抓资料当下在游戏中的玩家。周价是近 7 天的加权中位数，越近的日子影响越大。实际交易请以游戏内与 warframe.market 为准。
+
+**为什么有些价格高得很夸张？**
+只有一两个人挂单时，价格可能是乱开的。挂单越少，数字越不准，请一起看挂买单总数和挂卖单总数。快照纪录是没有整理过的原始挂单，最容易看到这种价格。
 
 **某个商品为什么没有入手方式或名称怪怪的？**
-入手方式与多语言名称是人工维护的对照表（`manual/`），新商品可能还没补上。欢迎用 Issue 范本回报，或直接在 GitHub 上编辑对照表送出修改。
+入手方式与多语言名称是人工维护的对照表（`manual/`），新商品可能还没补上。欢迎用网站「设定」最下面的表单或 Issue 范本回报，或直接在 GitHub 上编辑对照表送出修改。
 
 **为什么有些商品没有价格？**
-没有买单或卖单、或刚上架资料太少的商品，会显示空白或 0。可以用「最少买单／最少卖单」把这类商品滤掉。
+没有买单或卖单、或刚上架资料太少的商品，会显示空白或 0。0 代表没有人挂单，不是卖 0 白金。可以用「最少买单」和「最少卖单」滤掉。
 
-**设定会跟著我走吗？**
-页面顺序、隐藏项目、勾选清单、语言和滑鼠图示都存在你自己的浏览器，换电脑或清除资料就会回到预设。可以用右侧面板的备份汇出／汇入搬移。备份内容：隐藏的项目、隐藏的栏位、隐藏的页面与小页面、页面顺序、勾选的名单、最少买卖单与最低值、周日开关、封面设定（不含语言和鼠标图标）。
+**设定会跟着我走吗？**
+不会，设定只存在你自己的浏览器，换电脑或清除资料就会回到默认。可以用「设定」里的备份搬移，包含哪些内容请看上面的「设定与备份」。
+
+**画面和这里写的不一样？**
+你开的可能是旧版，按 Ctrl+F5 重新整理（Mac 是 Cmd+Shift+R）。版本号在「设定」下方，r 后面的数字越大越新。
 
 ### 专案如何运作
 
-```
-GitHub Actions（每 12 小时自动执行）
- ├─ WFM_Searcher.py        抓 warframe.market 所有可交易商品的挂单，存成 data/snapshots/*.json.gz
- ├─ WFM_Rivens.py          官方每周公布的紫卡成交 → data/riven/
- ├─ WFM_RivenStats.py      每周统计一次紫卡挂单的词条占比 → data/riven/stats.json
- ├─ scripts/build_site.py  快照 + manual/ 的手动表 → site/data.js、site/history.js
- ├─ 发布到 GitHub Pages     线上网站自动更新
- └─ 把新快照提交回仓库
+```mermaid
+flowchart TD
+  T["GitHub Actions<br/>每天两次自动执行"] --> A["WFM_Searcher.py<br/>抓 warframe.market 全部买卖挂单"]
+  T --> B["WFM_Rivens.py<br/>官方每周紫卡成交"]
+  W["GitHub Actions<br/>每周统计一轮"] --> C["WFM_RivenStats.py<br/>紫卡挂单的词条比例"]
+  A --> S[("data/snapshots/")]
+  B --> R[("data/riven/")]
+  C --> R
+  M[("manual/<br/>人工维护的对照表")] --> X
+  S --> X["scripts/build_site.py"]
+  R --> X
+  X --> O["site/<br/>data.js、history.js、prev.js、snaps/"]
+  O --> G["GitHub Pages<br/>线上网站"]
 ```
 
+- `data.js` 是目前的资料，`history.js` 是历史价格，`prev.js` 是上周的资料（给「比较」用），`snaps/` 是快照纪录页读的每一次原始挂单。新的快照会自动提交回仓库。
 - 资料夹：`data/snapshots/` 是原始快照；`legacy/` 是 2026-12-07 以前从试算表汇出的历史价格；`manual/` 是需要人工维护的对照表（商品入手方式、声望、豆卡换算、兑换、语言对照等，皆为 CSV，可直接在 GitHub 网页上编辑）；`scripts/` 是建置与检查脚本。
-- 商品名称、入手方式名称一律依 `manual/lang_table.csv` 与 `manual/src_names.csv`，建置时不自动翻译。表上没有的新商品会列在 `待处理清单.txt`。
+- 商品名称、入手方式名称一律依 `manual/lang_table.csv` 与 `manual/src_names.csv`，建置时不自动翻译。表上没有的新商品会列在 `待處理清單.txt`。
 - 手动维护表的格式、游戏大更新后的固定流程、在自己电脑上建置，请看 **[docs/usage.md](docs/usage.md)**。
 
 ### 开发进度
@@ -532,6 +728,7 @@ GitHub Actions（每 12 小时自动执行）
 - [x] 每次抓取都留下快照，追踪价格浮动与历史。
 - [x] 不依赖 Google 试算表，直接产生网站（2026/12）。
 - [x] 网站：多页面行情分析、繁／简／英切换、可自订页面顺序与隐藏。
+- [x] 手机版、紫卡页面、和上周比较、使用指南与回报表单。
 - [x] 透过 GitHub Pages 提供公开网址。
 - [ ] 持续补齐新商品的入手方式与语言对照。
 - [ ] 依使用者回馈改进页面与计算方式。
@@ -541,7 +738,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ### 如何贡献
 
-- **回报错误**：到 **Issues** 选范本（商品资料有误、程式错误、功能建议）。
+- **回报错误或建议**：最快的是网站「设定」最下面的表单，不用登入。有 GitHub 帐号也可以到 **Issues** 选范本（商品资料有误、程式错误、功能建议）。
 - **补对照表**：`manual/` 里的 CSV 可以直接在 GitHub 网页编辑，改完送出 Pull Request。商品与入手方式名称请依 `manual/lang_table.csv`、`manual/src_names.csv`，不要自行翻译。
 - **安全性问题**：请见 [SECURITY.md](SECURITY.md)，请私下回报。
 
