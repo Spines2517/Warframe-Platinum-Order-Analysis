@@ -137,7 +137,7 @@ Phones start in the mobile version; after that, the site remembers the layout yo
 - **Language**: each language has its own address ([English](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/en/), [繁體中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hant/), [简体中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hans/)). Switching language changes the address, so a link you share opens in the same language.
 - **Rise / fall colors**: red up or green up. They can follow the language (red up in Chinese, green up in English).
 - **Riven stat colors**: three color pairs for positive and negative stats.
-- **Edge arrows** (desktop): Buttons are solid and open a menu when you click. Hover uses small plain arrows, and menus slide out when the mouse reaches the left or right edge.
+- **Edge arrows** (desktop): Buttons are solid and open a menu when you click. Hover uses small plain arrows, and menus slide out when the mouse reaches the left or right edge. Hidden hover keeps the arrows invisible until the mouse reaches an edge (only offered on devices with a mouse).
 - **Mouse cursor**: choose a different cursor and set its glow with the slider. It only applies to this page.
 - **Backup**: settings live only in this browser on this device. Use Export Backup and Import Backup to move them. The file covers hidden items, page order, your lists, filters, colors and arrow style. Language, text size, cursor, pins and the mobile / desktop choice must be set again.
 - **Report a Problem or Idea**: at the bottom of Settings, no sign-in needed. The site version, data time and browser version are included. To add a picture, use the link under the form to open the Google Form (needs a Google sign-in).
@@ -375,7 +375,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 - **語言**：每種語言有自己的網址（[繁體中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hant/)、[简体中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hans/)、[English](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/en/)）。切換語言時網址會跟著變，分享出去對方看到的就是同一種語言。
 - **漲跌顏色**：紅漲綠跌或綠漲紅跌，可以跟著語言自動切換（中文紅漲、英文綠漲）。
 - **詞條顏色（紫卡）**：正面、負面詞條有三種配色。
-- **四邊箭頭**（電腦版）：「按鈕式」有底色，點一下才打開選單；「感應式」是沒有底色的小箭頭，滑鼠移到左右邊緣，選單就會自己滑出來。
+- **四邊箭頭**（電腦版）：「按鈕式」有底色，點一下才打開選單；「感應式」是沒有底色的小箭頭，滑鼠移到左右邊緣，選單就會自己滑出來；「隱藏感應式」連箭頭都看不見，滑鼠移到邊緣才出現，只有用滑鼠的裝置可以選。
 - **滑鼠圖示**：換成不同圖案，滑桿調整背光，只在這個網頁裡有效。
 - **備份**：設定只存在這台裝置的這個瀏覽器。用「匯出備份」和「匯入備份」搬到別的裝置，包含隱藏的項目、頁面順序、挑選清單、篩選、顏色和箭頭樣式；語言、字體大小、滑鼠圖示、圖釘和手機版／電腦版要重新設定。
 - **回報問題與建議**：在「設定」最下面，不用登入就能送出，會附上網站版本、資料時間和瀏覽器版本。想附圖片，用表單下面的連結開啟 Google 表單（需要登入 Google）。
@@ -613,7 +613,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 - **语言**：每种语言有自己的网址（[简体中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hans/)、[繁體中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hant/)、[English](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/en/)）。切换语言时网址会跟着变，分享出去对方看到的就是同一种语言。
 - **涨跌颜色**：红涨绿跌或绿涨红跌，可以跟着语言自动切换（中文红涨、英文绿涨）。
 - **词条颜色（紫卡）**：正面、负面词条有三种配色。
-- **四边箭头**（电脑版）：「按钮式」有底色，点一下才打开选单；「感应式」是没有底色的小箭头，滑鼠移到左右边缘，选单就会自己滑出来。
+- **四边箭头**（电脑版）：「按钮式」有底色，点一下才打开选单；「感应式」是没有底色的小箭头，滑鼠移到左右边缘，选单就会自己滑出来；「隐藏感应式」连箭头都看不见，滑鼠移到边缘才出现，只有用滑鼠的装置可以选。
 - **滑鼠图示**：换成不同图案，滑杆调整背光，只在这个网页里有效。
 - **备份**：设定只存在这台装置的这个浏览器。用「汇出备份」和「汇入备份」搬到别的装置，包含隐藏的项目、页面顺序、挑选清单、筛选、颜色和箭头样式；语言、字体大小、滑鼠图示、图钉和手机版／电脑版要重新设定。
 - **回报问题与建议**：在「设定」最下面，不用登入就能送出，会附上网站版本、资料时间和浏览器版本。想附图片，用表单下面的链接开启 Google 表单（需要登入 Google）。
