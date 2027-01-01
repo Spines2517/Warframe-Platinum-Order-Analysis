@@ -34,8 +34,8 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .gc dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}.gc dt{font-weight:700;color:var(--gold);font-size:22px;min-height:34px}.gc dd{color:#e6edf2}.gf{margin-top:20px;color:var(--dim);font-size:18px}
 .gft{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-top:1px solid var(--line)}.gft button{height:44px;min-width:130px;font-size:18px}.gft i{font-style:normal;color:var(--dim)}.gft button:disabled{opacity:.3}.gft .gn{color:#0b141c;background:var(--gold);font-weight:700}
 .gm{position:relative;width:900px;height:306px;margin:0 auto 20px;border:2px solid #3b5266;border-radius:8px;background:#0a121a;font-size:20px}
-.ga{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.ga svg{width:24px;height:30px;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ga.gu svg,.ga.gd svg{stroke:var(--cyan);width:30px;height:24px}
-.gl{left:10px;top:50%;transform:translateY(-50%);color:var(--gold)}.gr{right:10px;top:50%;transform:translateY(-50%);flex-direction:row-reverse;color:var(--gold)}.gu,.gd{left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;color:var(--cyan)}.gu{top:6px}.gd{bottom:6px;flex-direction:column-reverse}
+.gk{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.gk svg{width:24px;height:30px;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.gk.gk-u svg,.gk.gk-d svg{stroke:var(--cyan);width:30px;height:24px}
+.gk-l{left:10px;top:50%;transform:translateY(-50%);color:var(--gold)}.gk-r{right:10px;top:50%;transform:translateY(-50%);flex-direction:row-reverse;color:var(--gold)}.gk-u,.gk-d{left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;color:var(--cyan)}.gk-u{top:6px}.gk-d{bottom:6px;flex-direction:column-reverse}
 .gmt{position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:10px}.gmt u{width:130px;height:14px;background:#2c4052;border-radius:3px}.gmt em{margin-left:auto;font-style:normal;font-size:16px;color:var(--gold);border:1px solid var(--gold2);padding:2px 10px}
 .gmb{position:absolute;left:190px;right:190px;top:84px;bottom:76px;display:flex;flex-direction:column;justify-content:space-between}.gmb u{height:12px;background:#1b2b39;border-radius:3px}
 .gp h4{color:var(--cyan);font-size:20px;margin:18px 0 8px}.gp h4:first-child{margin-top:0}.gp button{display:flex;gap:20px;width:100%;height:auto;padding:10px 14px;margin-bottom:6px;text-align:left;clip-path:none;border-color:var(--line);font-size:18px;line-height:1.5}.gp b{flex:0 0 210px;color:var(--gold)}.gp span{color:#d8e2ea}
@@ -420,7 +420,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r59';
+const VER='2027-01-01 r60';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1109,7 +1109,7 @@ const GUIDE=[
 const gd=$('#guide');let gdI=0;
 function gdOpen(i){ibShow(false);mbOpen();$('#nav').classList.remove('open');gdI=i;gd.hidden=false;gdDraw();gd.querySelector('.gx').focus({preventScroll:true})}
 function gdClose(){if(gd.hidden)return;gd.hidden=true;const b=$('#gdbtn');if(b)b.focus({preventScroll:true})}
-function gdMock(m){const z=s=>esc(conv(s,S.lang)),ar={l:'5,4 15,14 5,24',r:'15,4 5,14 15,24',u:'2,15 12,5 22,15',d:'2,5 12,15 22,5'},a=(k,t)=>`<div class="ga g${k}"><svg viewBox="0 0 ${k==='l'||k==='r'?'20 28':'24 20'}"><polyline points="${ar[k]}"/></svg><span>${z(t)}</span></div>`;
+function gdMock(m){const z=s=>esc(conv(s,S.lang)),ar={l:'5,4 15,14 5,24',r:'15,4 5,14 15,24',u:'2,15 12,5 22,15',d:'2,5 12,15 22,5'},a=(k,t)=>`<div class="gk gk-${k}"><svg viewBox="0 0 ${k==='l'||k==='r'?'20 28':'24 20'}"><polyline points="${ar[k]}"/></svg><span>${z(t)}</span></div>`;
   if(!m)return `<div class="gm">${a('l','頁面')}${a('r','其他設定')}${a('u','上一頁')}${a('d','下一頁')}<div class="gmt">${GD_I}<u></u><em>${z('手機版')}</em></div><div class="gmb"><u></u><u></u><u></u><u></u><u></u></div></div>`;
   return `<div class="gm gmm"><div class="gmt">${GD_I}<u></u><em>${z('電腦版')}</em></div><div class="gmb"><u></u><u></u></div><div class="gmn">${['mnav','mprev','mnext','mside'].map(k=>`<div>${$('#'+k+' svg').outerHTML}<span>${esc($('#'+k+' span').textContent)}</span></div>`).join('')}</div></div>`}
 function gdDraw(){const m=isMb(),g=GUIDE[gdI],e=S.lang==='e',z=s=>esc(conv(s,S.lang)),rows=m&&g.m||g.d||[];
