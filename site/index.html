@@ -1045,7 +1045,7 @@ const INFO={
   sell:['「最高買」特別高時也一樣，先點商品名到市場確認那張買單還在，再決定價格。','The same goes for a very high Top Bid. Click the item and check that the order still exists before you set your price.']}
 };
 /* 長句的簡體：先換成大陸慣用的詞，再逐字轉換 */
-const SW=[['滑鼠','鼠标'],['選單','菜单'],['螢幕','屏幕'],['虛空塵','荧尘'],['搜尋','搜索'],['資料','数据'],['預設','默认']];
+const SW=[['滑鼠','鼠标'],['那一列','那一行'],['選單','菜单'],['螢幕','屏幕'],['虛空塵','荧尘'],['搜尋','搜索'],['資料','数据'],['預設','默认']];
 const tx=a=>S.lang==='e'?a[1]:S.lang==='s'?conv(SW.reduce((s,[x,y])=>s.split(x).join(y),a[0]),'s'):a[0];
 Object.assign(UIEN,{'使用指南':'User Guide','這一頁怎麼看':'How to read this page','怎麼看':'How to read it','買家看這裡':'If you are buying','賣家看這裡':'If you are selling','目前的分頁':'Current tab','完整使用指南':'Full user guide','關閉':'Close','上一步':'Back','下一步':'Next','開始使用':'Start','基本操作':'Basics','看懂價格':'Reading Prices','找商品與篩選':'Find and Filter','整理畫面':'Customize','每一頁在做什麼':'What Each Page Does'});
 
