@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <!-- 本站本來就是深色：請瀏覽器的強制夜間模式 (Edge、Chrome) 不要再改顏色 -->
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="dark">
 <title>Warframe 掛單白金分析</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:#05080c;overflow:hidden;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#d8e2ea}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:radial-gradient(ellipse at 50% 0%,#14222e 0%,#0a1118 55%,#06090d 100%);overflow:hidden}
-:root{color-scheme:only light;--gold:#d4b46a;--gold2:#8f7637;--cyan:#52d6ea;--line:#2a3b49;--grid:#223445;--dim:#a3b7c7;--up:#ff6b6b;--down:#4fd18b}
+:root{color-scheme:dark;--gold:#d4b46a;--gold2:#8f7637;--cyan:#52d6ea;--line:#2a3b49;--grid:#223445;--dim:#a3b7c7;--up:#ff6b6b;--down:#4fd18b}
 html.gup{--up:#4fd18b;--down:#ff6b6b}
 .bev{position:relative;background:linear-gradient(180deg,#101c27,#0b141c);border:1px solid var(--line);
  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
@@ -114,7 +114,7 @@ html.es:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none}html.es:not(.rp)
 html.es:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):not(.show){opacity:.85;pointer-events:none}html.es:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):not(.show) svg{transform:scale(.62);pointer-events:auto}
 html.es:not(.rp):not(.rt) #prevbtn:not(.show){transform:translateY(-17px)}html.es:not(.rp):not(.rt) #nextbtn:not(.show){transform:translateY(24px)}
 html.es :is(#prevbtn,#nextbtn)::after{content:'';position:absolute;left:0;right:0;height:16px}html.es #prevbtn::after{top:-6px}html.es #nextbtn::after{bottom:-15px}   /* 點在小箭頭原本的位置 (畫面最邊緣) 也算 */
-.mb .egs{display:none}
+.mb :is(.egs,.mcu){display:none}
 /* 「隱藏感應式」(html.es 再加 html.esh)：同感應式，平常完全看不見，滑鼠移到邊緣才出現。沒有滑鼠的裝置不提供 (applyEdge) */
 html.esh #nav:not(:hover)+#lhint:not(:focus-visible),html.esh #rzone:not(:hover) .eh:not(:focus-visible){opacity:0}html.esh:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):not(.show):not(:focus-visible){opacity:0}
 html:not(.hov) #egsel [data-c=h]{display:none}
@@ -242,42 +242,39 @@ html:not(.mb) .blocks:not(.row) .bt .sgm button{height:28px!important}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#2f4556 #0a1118}}
 .tw.auto::-webkit-scrollbar-thumb{background:transparent}.tw.auto tbody{will-change:transform}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:17px;font-variant-numeric:tabular-nums}
-table.nar{max-width:680px;margin:0 auto;font-size:19px}table.nar td{padding:8px 12px}table.nar th{font-size:17px}
-th,td{border-right:1px solid var(--grid)}
-th:last-child,td:last-child{border-right:0}
-th.gs,td.gs{border-left:2px solid #4a6275}
-th{position:sticky;top:0;background:#142230;color:var(--gold);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--gold2);white-space:nowrap;cursor:pointer;z-index:2;font-size:16px;box-shadow:0 -1px 0 #142230}
+table.nar{max-width:680px;margin:0 auto;font-size:19px}table.nar td{padding:8px 12px 9px}table.nar th{font-size:17px}
+th{position:sticky;top:0;background:#142230;color:var(--gold);font-weight:600;padding:8px 10px 10px;white-space:nowrap;cursor:pointer;z-index:2;font-size:16px}
 th.l{text-align:left}th.r{text-align:right}
 th[data-i]:hover{color:#fff;background:#1a2d3e}
 .sa{opacity:.4;font-size:12px;margin-left:4px;display:inline-block;width:12px;text-align:center}.sa.on{opacity:1}
 td.stk,th.stk{position:sticky;z-index:1}th.stk{z-index:4}
 tr td.stk{background:#0d1721}tr:nth-child(even) td.stk{background:#101b26}tr:hover td.stk{background:#12303d}
-td.stk.s2,th.stk.s2{border-right:2px solid #4a6275}
-thead tr+tr th{box-shadow:none}
-th.g.e{background:#142230;border-bottom:0;border-right:1px solid var(--grid);box-shadow:0 -1px 0 #142230}
-th.g{top:0;font-size:15px;color:var(--cyan);cursor:default;border-bottom:1px solid var(--line);background:#0f1b27;text-align:center;box-shadow:0 -1px 0 #0f1b27}
-td{padding:6px 10px;border-bottom:1px solid #223445;white-space:nowrap}
+th.g.e{background:#142230}
+th.g{top:0;font-size:15px;color:var(--cyan);cursor:default;background:#0f1b27;text-align:center;padding-bottom:9px}
+td{padding:6px 10px 7px;white-space:nowrap}
 td.cap{max-width:340px;overflow:hidden;text-overflow:ellipsis}
 td.t{text-align:left;color:#e6edf2}
 td.r{text-align:right}
 /* 概覽：同一列有多個商品名時，各組之間留出明顯間隔並交替底色 */
 .mn{table-layout:fixed}
-.mn th.stk:first-child,.mn td.x0{padding:0;border-right:0}
-.mn td.nmc,.mn th.nmc{border-right:1px solid var(--grid)}
-table.tl th:nth-child(2),table.tl td:nth-child(2){border-right:2px solid #4a6275}
-td.gl,th.gl,th.g:not(.e){border-right:0!important}.mn td.t .hx{width:20px;height:20px;font-size:12px;margin-right:7px;vertical-align:middle}
-.mn th.gs,.mn td.gs{border-left:8px solid #05090e}
-.mn th.g.gs:nth-child(2){border-left:0}
-.mn :is(th,td).gs.sb{border-left:7px double #7d9bb3}.mn th.g.gp,.row th.g.gp{font-size:16px;border-bottom:3px solid #4a6275}
+.mn th.stk:first-child,.mn td.x0{padding:0}
+.mn td.t .hx{width:20px;height:20px;font-size:12px;margin-right:7px;vertical-align:middle}
+.mn :is(th,td).gs{padding-left:17px}.mb .mn :is(th,td).gs{padding-left:13px!important}
+.mn th.g.gp,.row th.g.gp{font-size:16px;padding-bottom:11px}
 /* 子分類同一個底色，靠雙線和菱形 (空心 0等、實心滿等) 區別 */
 .rkp{height:12px;width:12px;margin-right:7px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.5}.rkp.f{fill:currentColor}
-/* 有粗直線的格子：底線改畫在格子裡面，粗直線才不會在每一列的交界被切一個斜角 */
-:is(td,th):is(.gs,.s2),.mb :is(td,th).mk,table.tl :is(td,th):nth-child(2){border-bottom:0!important;box-shadow:inset 0 -1px 0 #223445}
-th:is(.gs,.s2),.mb th.mk,table.tl th:nth-child(2){box-shadow:inset 0 -2px 0 var(--gold2),0 -1px 0 #142230;padding-bottom:10px}
-thead tr+tr th:is(.gs,.s2,.mk):not(.g){box-shadow:inset 0 -2px 0 var(--gold2)}
-th.g:is(.gs,.s2,.mk){box-shadow:inset 0 -1px 0 var(--line),0 -1px 0 #0f1b27;padding-bottom:9px}th.g.gp.gs{box-shadow:inset 0 -3px 0 #4a6275,0 -1px 0 #0f1b27;padding-bottom:11px}th.g.e:is(.gs,.s2,.mk){box-shadow:0 -1px 0 #142230}
-thead tr+tr th.g{box-shadow:none}thead tr+tr th.g:is(.gs,.s2,.mk):not(.e){box-shadow:inset 0 -1px 0 var(--line)}
-td:is(.gs,.s2),table.tl td:nth-child(2){padding-bottom:7px}table.nar td:is(.gs,.s2){padding-bottom:9px}.row td:is(.gs,.s2){padding-bottom:6px}
+/* 表格所有的線都用內側陰影畫，不用 border：手機 Edge 的夜間模式會把 border 改成別的顏色，陰影不會，兩種混用就會有亮有暗；
+   而且直線畫在橫線上面，交界不會有缺口。各格只要設粗細和顏色：--wr 右、--wl 左、--wb 下、--dbl 雙線、--tpx 標題上緣補縫 */
+th,td{--wr:1px;--kr:var(--grid);--wl:0px;--kl:#4a6275;--wb:1px;--kb:#223445;--dbl:0 0 transparent;--tpx:0 0 transparent;border:0;
+ box-shadow:var(--dbl),inset calc(0px - var(--wr)) 0 var(--kr),inset var(--wl) 0 var(--kl),inset 0 calc(0px - var(--wb)) var(--kb),var(--tpx)}
+th{--wb:2px;--kb:var(--gold2);--tpx:0 -1px #142230}
+th:last-child,td:last-child{--wr:0px}:is(th,td).gs{--wl:2px}
+th.g{--wb:1px;--kb:var(--line);--tpx:0 -1px #0f1b27}th.g.e{--wb:0px;--tpx:0 -1px #142230}thead tr+tr th{--tpx:0 0 transparent!important}
+:is(th,td).stk.s2,th.g.e.s2,table.tl :is(th,td):nth-child(2){--wr:2px;--kr:#4a6275}
+.mn th.stk:first-child,.mn td.x0,:is(th,td).gl,th.g:not(.e){--wr:0px!important}
+table.mn :is(th,td).nmc{--wr:1px;--kr:var(--grid)}.mn :is(th,td).gs{--wl:8px;--kl:#05090e}.mn th.g.gs:nth-child(2){--wl:0px}
+.mn :is(th,td).gs.sb{--wl:0px;--dbl:inset 2px 0 #7d9bb3,inset 5px 0 #0b141d,inset 7px 0 #7d9bb3}
+.mn th.g.gp,.row th.g.gp{--wb:3px;--kb:#4a6275}
 td.x{width:34px;padding:2px;text-align:center}
 td.x input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);cursor:pointer;vertical-align:middle}
 td.x input[disabled]{opacity:.3;cursor:not-allowed}
@@ -305,7 +302,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,.04)}
 tr:hover td{background:rgba(82,214,234,.09)}
 .hx{width:24px;height:24px;padding:0;border:1px solid #3a4c5a;font-size:14px;color:#6f8394;clip-path:none}
 .hx:hover{color:#ff8a7a;border-color:#ff8a7a}
-.row .blk{font-size:16px}.row th{white-space:normal;padding:6px 5px;font-size:14px}.row td{padding:5px 6px;font-size:16px}.row td.t{white-space:normal}.row .bt{padding:8px 12px 6px;font-size:16px}.row .tw{padding:0 0 8px;margin:0 4px}
+.row .blk{font-size:16px}.row th{white-space:normal;padding:6px 5px 8px;font-size:14px}.row td{padding:5px 6px 6px;font-size:16px}.row td.t{white-space:normal}.row .bt{padding:8px 12px 6px;font-size:16px}.row .tw{padding:0 0 8px;margin:0 4px}
 /* 開場頁 */
 #intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 #intro .ib{display:flex;flex-direction:column;align-items:center;gap:34px;transform-origin:center center}
@@ -427,7 +424,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .ibx{display:none}.mb .ibx{display:block;position:sticky;top:0;float:right;width:36px;height:36px;margin:-6px -8px 0 6px;padding:0;border:0;background:#122130;clip-path:none;font-size:22px}
 @media (orientation:landscape) and (max-height:520px){.mb .gh1{padding:2px 8px 0 14px;font-size:16px}.mb .gx{height:34px}.mb .gtb{padding-bottom:5px}.mb .gtb button{height:30px}.mb .gft{padding:4px 14px}.mb .gft button{height:34px}.mb .gc{padding:8px 14px;font-size:14px;line-height:1.45}}
 .mb #prevbtn,.mb #nextbtn,.mb #rzone,.mb #sidebtn,.mb #logo,.mb #hint,.mb #scrollbtn,.mb #spdbtn,.mb #nav .grip,.mb #hctl .sep{display:none!important}
-.mb #bar{position:static;flex:none;height:auto;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;clip-path:none}.mb .bev{clip-path:none}.mb .bev::before{display:none}
+.mb #bar{position:static;flex:none;height:auto;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;clip-path:none}.mb .bev{clip-path:none}/* 外框和表格的線同一種畫法，夜間模式下顏色才一致 */.mb :is(#bar,.blk).bev{border:0;padding:1px;box-shadow:inset 0 0 0 1px var(--line)}.mb #bar.bev{padding:9px 11px}.mb .blk>.bt{border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}.mb .bev::before{display:none}
 .mb #cur{flex:1 1 auto;max-width:none;font-size:18px;min-width:0}
 .mb #cur{order:-3}.mb #gbtns{order:-2}.mb #q{order:-1}.mb #mopt{order:0}.mb #bar>.fg{order:3}.mb.mo #bar::after{content:'';order:2;flex:1 1 100%;height:0;margin-top:-6px}.mb #ldt{order:9;flex:1 1 100%;font-size:12px;overflow:hidden;text-overflow:ellipsis}
 .mb #q{flex:1 1 0;min-width:56px;width:auto;height:36px;padding:0 10px}.mb #bar>.fg{flex:1 1 40%}.mb #bar>.fg:has([style*=none]){display:none}.mb #bar>.fg .n{flex:1;width:auto;min-width:0}.mb #bar .sp{display:none}
@@ -445,7 +442,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb .cpp{position:fixed;left:6px!important;right:6px;top:auto!important;bottom:calc(66px + env(safe-area-inset-bottom));max-height:58vh!important;z-index:45}.mb .cpp label{min-height:34px;white-space:normal}   /* 欄位選單：表格變矮時也不會被切掉 */
 .mb .rvc{display:flex!important;flex-wrap:wrap;flex:1 1 100%;gap:6px;margin:0!important}.mb .rvl{gap:6px;line-height:1.55}.mb td.rva{white-space:nowrap;vertical-align:top;font-size:13px}.mb .rvl span:first-child{white-space:normal}
 /* 重點欄位要一次看完的表：欄位縮窄、不用左右滑 */
-.mb .fit table{width:100%}.mb .fit .sa,.mb .fit td.x,.mb .fit th.stk:first-child,.mb .fit tr:first-child th.e:first-child{display:none}.mb .fit td,.mb .fit th{padding:7px 4px!important;font-size:13px}.mb .fit th{white-space:normal!important;font-size:12px;word-break:keep-all}.mb .fit td.mk,.mb .fit th.mk,.mb .fit table.tl td:nth-child(2),.mb .fit table.tl th:nth-child(2){min-width:0;max-width:none}
+.mb .fit table{width:100%}.mb .fit .sa,.mb .fit td.x,.mb .fit th.stk:first-child,.mb .fit tr:first-child th.e:first-child{display:none}.mb .fit td,.mb .fit th{padding:7px 4px 8px!important;font-size:13px}.mb .fit th{white-space:normal!important;font-size:12px;word-break:keep-all}.mb .fit td.mk,.mb .fit th.mk,.mb .fit table.tl td:nth-child(2),.mb .fit table.tl th:nth-child(2){min-width:0;max-width:none}
 .mb .fit.at table{table-layout:fixed}.mb .fit.at td.mk,.mb .fit.at th.mk{width:23%}.mb th.g{white-space:normal}
 /* 選項：一項一列，標題同寬、按鈕平均分滿 */
 .mb #hctl>.fg,.mb .rvc>.fg{flex:1 1 100%}.mb #content .blocks .bt::after{content:'';order:-1;flex:1 1 100%;height:0;margin-top:-6px}.mb #hctl .lbl,.mb .rvc .fg>.lbl,.mb .blk .bt>.lbl:not(.srcl){flex:0 0 72px;margin:0!important;font-size:13px!important;white-space:normal;line-height:1.2}
@@ -455,7 +452,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb .blk .bt>span:first-child{flex:1 1 auto;order:-3}.mb .blk .bt>.n:not(input){order:-2;margin-right:0!important;font-size:13px!important}.mb .blk .bt>input.n{flex:1 1 calc(100% - 90px);width:auto!important;height:38px!important}.mb .blk .bt>select,.mb .blk .bt>.spk{flex:1 1 100%;height:38px}.mb .bt>.pw{flex:1 1 100%;min-width:0}.mb .sgm button,.mb .fns button{flex:1 1 auto;min-width:0;height:36px;padding:0 6px;font-size:14px}.mb .fns{order:2}.mb .sgm button{white-space:normal;line-height:1.1}.mb .bt>.pw:has(select){flex-basis:100%;order:1}.mb .bt>.pw:has(select) .chip{width:auto!important;flex:1}.mb .bt>.pw select{flex:2;height:38px}.mb .bt>.pw .chip{width:100%;height:auto;min-height:38px;padding:2px 4px;white-space:normal;line-height:1.2;font-size:13px}.mb .srcl{flex:1 1 100%}
 .mb .srcl{margin-left:0;padding-left:0;font-size:12px;white-space:normal}
 .mb .tw{flex:1 1 0;min-height:0;margin:0;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-.mb table,.mb .row .blk,.mb .row td{font-size:14px}.mb table.nar{font-size:15px}.mb th,.mb table.nar th,.mb .row th{font-size:12.5px;padding:7px 6px}.mb th.g{font-size:12px}.mb td,.mb .row td,.mb table.nar td{padding:7px 6px}
+.mb table,.mb .row .blk,.mb .row td{font-size:14px}.mb table.nar{font-size:15px}.mb th,.mb table.nar th,.mb .row th{font-size:12.5px;padding:7px 6px 9px}.mb th.g{font-size:12px;padding-bottom:8px}.mb .row th.g{padding-bottom:8px}.mb :is(.mn,.row) th.g.gp{padding-bottom:10px}.mb td,.mb .row td,.mb table.nar td{padding:7px 6px 8px}
 #mbset #lang,#mbset #zoom{display:flex;gap:8px;margin-bottom:12px}#mbset #lang button,#mbset #zoom button{flex:1}#mbset #zv{align-self:center}.mb #mbset #lang button,.mb #mbset #zoom button{height:44px;font-size:16px}.mb #gbtns button{height:36px;padding:0 11px;font-size:14px}.mb #gbtns:empty{display:none!important}
 .mb #bar .lbl:not(#ldt){font-size:12px}.mb #bar{column-gap:6px}
 /* 手機很窄：往右滑時只固定商品名那一欄 */
@@ -464,9 +461,8 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb table.tl td:nth-child(2),.mb table.tl th:nth-child(2){position:sticky;left:0;z-index:1;min-width:120px;max-width:44vw;white-space:normal;background:#0d1721}.mb table.tl th:nth-child(2){z-index:4;background:#142230}
 .mb table td.x{width:30px;padding:2px}.mb table.mn td.x0{padding:0}
 /* 固定的那一欄自己帶右邊的粗線，滑動時線才會跟著固定；其他欄用一般細線 */
-.mb :is(td,th).mk{border-right:2px solid #4a6275!important}.mb .mk+.gs{border-left:0}.mb :is(td,th).s2:not(.mk,.gl,.mn *){border-right:1px solid var(--grid)}
+.mb :is(td,th).s2:not(.mk,.mn *){--wr:1px;--kr:var(--grid)}.mb :is(td,th).mk{--wr:2px!important;--kr:#4a6275!important}.mb .mk+.gs{--wl:0px}
 .mb .mn :is(td,th).nmc{position:sticky;left:0!important;z-index:1;white-space:normal;overflow-wrap:anywhere;background:#0d1721}.mb .mn tr:nth-child(even) td.nmc{background:#101b26}.mb .mn th.nmc{z-index:4;background:#142230}
-.mb table th:is(.gs,.s2,.mk),.mb table.tl th:nth-child(2){padding-bottom:9px}.mb table th.g:is(.gs,.s2,.mk){padding-bottom:8px}.mb table th.g.gp.gs{padding-bottom:10px}.mb table td:is(.gs,.s2,.mk),.mb table.tl td:nth-child(2){padding-bottom:8px}.mb .fit td:is(.gs,.mk),.mb .fit table.tl td:nth-child(2){padding-bottom:8px!important}.mb .fit th:is(.gs,.mk),.mb .fit table.tl th:nth-child(2){padding-bottom:9px!important}
 .mb #hctl{height:auto;overflow:visible;flex:none;flex-wrap:wrap;gap:6px;padding:8px;margin-bottom:6px}
 .mb #nav{width:min(300px,82vw);opacity:1;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}.mb #nav.open{transform:none;visibility:visible}
 .mb #nav .inner{width:100%;padding:0 10px 12px}.mb .ni{padding:4px 2px 4px 12px;min-height:44px;font-size:17px}.mb .ni span{flex:1;min-width:0;white-space:normal;line-height:1.25}.mb .ni .nx{flex:none;opacity:.6;min-width:44px;height:40px;line-height:38px;text-align:center;font-size:20px}
@@ -476,7 +472,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb #intro .ib{gap:22px;width:92vw}.mb #intro .ib>img{height:110px!important}.mb #intro .t1{font-size:15px;letter-spacing:.3em;text-align:center}.mb #intro .t2{font-size:clamp(30px,9.5vw,60px);letter-spacing:.06em;text-align:center}
 .mb #intro .rng{font-size:clamp(18px,5.6vw,40px);min-width:0;padding:12px 16px;letter-spacing:.02em;white-space:nowrap}.mb #intro .disc{width:100%;font-size:12px}.mb #intro .line{width:80vw}.mb #intro .ed{flex-wrap:wrap;justify-content:center}
 @media (max-height:600px){.mb.mo #hctl~*{display:none!important}}   /* 矮螢幕展開選項時先只看選項，收起後才看表 */
-@media (max-width:360px){.mb .fit td,.mb .fit th{padding:7px 2px!important}.mb #gbtns{gap:5px!important}.mb #gbtns button,.mb #mopt{padding:0 8px}}
+@media (max-width:360px){.mb .fit td,.mb .fit th{padding:7px 2px 8px!important}.mb #gbtns{gap:5px!important}.mb #gbtns button,.mb #mopt{padding:0 8px}}
 @media (orientation:landscape) and (max-height:520px){
  .mb #mbar{left:auto;top:0;width:var(--mw);height:auto;flex-direction:column;border-top:0;border-left:1px solid var(--gold2);padding-bottom:0}
  .mb #mbar button{height:auto;border-right:0;border-bottom:1px solid var(--line)}
@@ -526,7 +522,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
    <label style="display:flex;align-items:center;gap:8px;margin:8px 0 6px;cursor:pointer"><input type="checkbox" id="cmlink" style="flex:none;width:18px;height:18px;margin:0;accent-color:var(--gold)"><span data-t="切換語言時跟著改（中文紅漲、英文綠漲）">切換語言時跟著改（中文紅漲、英文綠漲）</span></label></div>
   <div class="mcs"><div class="gh" data-t="詞條顏色（紫卡）">詞條顏色（紫卡）</div><div id="acsel" style="display:flex;gap:8px"><button data-c="g" data-t="綠正紅負">綠正紅負</button><button data-c="r" data-t="紅正綠負">紅正綠負</button><button data-c="c" data-t="青正紫負">青正紫負</button></div></div>
   <div class="mcs egs"><div class="gh" data-t="四邊箭頭">四邊箭頭</div><div id="egsel" style="display:flex;gap:8px"><button data-c="b" data-t="按鈕式">按鈕式</button><button data-c="s" data-t="感應式">感應式</button><button data-c="h" data-t="隱藏感應式">隱藏感應式</button></div><div id="egnote" style="margin-top:6px;font-size:13px;line-height:1.5;color:var(--dim)"></div></div>
-  <div class="mcs"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div><div class="gl" style="padding:8px 0 0;border:0">
+  <div class="mcs mcu"><div class="gh" data-t="滑鼠圖示">滑鼠圖示</div><div id="mcsel"></div><div class="gl" style="padding:8px 0 0;border:0">
    <label><span data-t="滑鼠">滑鼠</span><input type="range" min="0" max="200" step="5" data-g="gc"><output></output></label>
    </div></div>
   <div class="gl cv auo"><div class="gh" data-t="影片封面">影片封面</div>
@@ -564,7 +560,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r96';
+const VER='2027-01-01 r97';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
