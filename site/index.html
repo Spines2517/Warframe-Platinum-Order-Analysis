@@ -48,15 +48,15 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 #nav:hover{width:340px;opacity:1}
 #nav.drag{opacity:1}
 #rzone{position:absolute;right:0;top:0;bottom:0;width:24px;z-index:29}
-/* 四個方向的提示箭頭：平常小小的在畫面邊緣 (左右金色、上下藍色)，滑鼠移過去變大；左右選單滑出來時會蓋住它們。重拍畫面 (.rp .rt) 時不顯示小箭頭 */
-.eh{position:absolute;top:50%;width:20px;height:32px;margin-top:-16px;fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85;transform:scale(.7);transition:transform .2s ease,opacity .2s ease;pointer-events:none}
-#lhint{left:2px;z-index:28;transform-origin:0 50%}#rzone .eh{right:2px;transform-origin:100% 50%}
-#nav:hover+#lhint,#rzone:hover .eh{transform:none;opacity:1}
+/* 四個方向的箭頭按鈕：有底色和外框，貼在畫面邊緣的空白處 (左右金色、上下藍色)，不蓋住內容；滑鼠移上去變大變亮。左右選單滑出來時會蓋住它們。重拍畫面 (.rp .rt) 時不顯示 */
+.eh{position:absolute;top:50%;box-sizing:border-box;width:22px;height:104px;margin-top:-52px;padding:0 3px;fill:none;stroke:#ffe3a0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(180deg,#6a5120,#3d2e10);border:1px solid var(--gold);transition:width .15s ease,background .15s ease;pointer-events:none}
+#lhint{left:0;z-index:28;border-left:0;border-radius:0 7px 7px 0}#rzone .eh{right:0;border-right:0;border-radius:7px 0 0 7px}#rzone{cursor:pointer}
+#nav:hover+#lhint,#rzone:hover .eh{width:30px;background:linear-gradient(180deg,#8f6d2a,#5a4417)}
 .rp #lhint,.rt #lhint,.mb #lhint{display:none}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn) svg{transition:transform .28s ease}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):not(.show){opacity:.85}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):not(.show) svg{transform:scale(.62);pointer-events:auto}
-html:not(.rp):not(.rt) #prevbtn:not(.show){transform:translateY(-17px)}html:not(.rp):not(.rt) #nextbtn:not(.show){transform:translateY(24px)}
+html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none;width:150px;height:14px;margin-left:-75px;opacity:1;transform:none;pointer-events:auto;background:linear-gradient(180deg,#1f6070,#123844);border:1px solid var(--cyan);transition:height .15s ease,background .15s ease}
+html:not(.rp):not(.rt) #prevbtn{top:0;border-top:0;border-radius:0 0 7px 7px}html:not(.rp):not(.rt) #nextbtn{bottom:0;height:18px;border-bottom:0;border-radius:7px 7px 0 0}
+html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn) svg{width:24px;height:10px;stroke:#d9f8ff;stroke-width:5;filter:none;animation:none}
+html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):hover{height:30px;background:linear-gradient(180deg,#2c8296,#1b5262)}html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn):hover svg{width:36px;height:18px;stroke-width:4}
 .vm #rzone,.vm #side{display:none!important}
 /* 釘選左右面板：html.pnl / html.pnr (pins() 設定)。--pl、--pr 是中央要讓出的寬度，上方列、表格、上下箭頭都跟著縮 */
 html.pnl{--pl:340px}html.pnr{--pr:440px}
@@ -91,7 +91,7 @@ html:not(.au) #vmode,html:not(.au) #scrollbtn,html:not(.au) #spdbtn,html:not(.au
 #stage:not(.vm) #gbtns .cond+.condn{display:none}   /* 作者模式已經有勾選框，不用再寫一次；影片模式藏起勾選框時才顯示文字 */
 #gbtns .condn{align-self:center;color:var(--gold);font-size:16px;white-space:nowrap}
 html:not(.au) #rall{grid-column:1/-1}
-.vm .blk .bx,.vm .chip .cx,.vm .pw .pwx,.vm .ni .nx{display:none!important}
+.vm .ni .nx,.vm #spg,.rp #spg,.rt #spg{display:none!important}
 #vmode{margin:14px 14px 4px;border:1px solid var(--line);align-self:flex-start}
 #vmode button{height:32px;font-size:14px;min-width:0;padding:0 14px;white-space:nowrap}
 #vmode button.on{background:rgba(82,214,234,.18);color:#fff}
@@ -143,15 +143,16 @@ html.mc,html.mc *{cursor:none!important}
 #prevbtn:hover{background:transparent;border:0;opacity:1}
 #prevbtn svg{width:32px;height:20px;fill:none;stroke:var(--cyan);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(6,9,13,.9))}
 #prevbtn:hover svg{animation:pvbob 1s ease-in-out infinite}
-html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none}#prevbtn::after,#nextbtn::after{content:'';position:absolute;left:0;right:0;height:16px}#prevbtn::after{top:-6px}#nextbtn::after{bottom:-15px}   /* 點在小箭頭原本的位置 (畫面最邊緣) 也算 */
 @keyframes pvbob{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
 @keyframes nxbob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 #content.fo{opacity:0;transition:opacity .22s ease}
 .ni.dover{outline:1px dashed var(--cyan)}.ni.dragging{opacity:.4}
-.pw{position:relative;display:inline-flex}.pw .pwx{position:absolute;top:-7px;right:-3px;background:none;border:0;color:var(--dim);font-size:16px;line-height:1;padding:2px 3px;cursor:pointer;opacity:0;transition:opacity .15s;z-index:1}.pw:hover .pwx{opacity:.4}.pw .pwx:hover{opacity:.95;color:#fff}
+.pw{position:relative;display:inline-flex}
+/* 切換鈕：連成一條、共用外框，亮的那格是目前的畫面。功能鍵 (.fn)：圓角、灰底、有圖示，按了會做一件事，不換畫面 */
+.sgm{flex:none;border:1px solid var(--gold2);background:#08111a;padding:2px;gap:2px}.sgm button{clip-path:none;border:0;background:none;color:#9fb2c1;white-space:nowrap;padding:0 14px}.sgm button:hover{color:#fff;background:#14232f}.sgm button.on{background:linear-gradient(180deg,#8f6d2a,#5a4417);color:#fff}
+html:not(.mb) .blocks:not(.row) .bt .sgm button{height:28px!important}
+.fns{flex:none;gap:8px}button.fn{clip-path:none;border:1px solid #3b5266;border-radius:16px;background:#1a2733;color:#b9c8d3;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;white-space:nowrap}button.fn:hover:not(:disabled){border-color:#8fa3b3;background:#243543;color:#fff}button.fn:disabled{opacity:.4;cursor:default}button.fn svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .chip.dover,.blk.dover,.lp.dover{outline:1px dashed var(--cyan)}
-.chip .cx{margin-left:8px;color:var(--dim);font-size:15px;opacity:0;transition:opacity .15s}.chip:hover .cx{opacity:.35}.chip .cx:hover{opacity:.95;color:#fff}
-.bt .bx{margin-left:auto;background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer;padding:0 4px;opacity:0;transition:opacity .15s}.bt:hover .bx{opacity:.35}.bt .bx:hover{opacity:.95;color:#fff}
 .chips{display:flex;gap:10px;height:40px;margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
 .chips::-webkit-scrollbar{display:none}
 .chips>*{flex:none}
@@ -171,6 +172,7 @@ html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none}#prevbtn::after,#ne
 .bt .cpk{height:32px;font-size:15px;flex:none;white-space:nowrap}.bt .cpk.act{border-color:var(--cyan);color:var(--cyan)}.row .bt .cpk{height:26px;padding:0 8px;font-size:14px}
 .pop{position:absolute;z-index:30;background:#142230;border:1px solid var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:16px}.pop[hidden]{display:none}
 .spl{width:420px;max-height:min(460px,70%);overflow:auto}.spl .opt{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;cursor:pointer}.spl .opt.on,.spl .opt:hover{background:#1f3a4d;color:#fff}.spl small{color:var(--dim)}.spl .none{padding:10px 12px;color:var(--dim)}
+#spg{flex:none;white-space:nowrap}#spg.act{border-color:var(--cyan);color:var(--cyan)}#spop{z-index:45}#spop .gh{margin:4px 0 0}#spop .chip{flex:none;text-align:center;padding:5px 12px}.mb #spg{order:10;margin-left:auto;height:34px;padding:0 10px;font-size:14px}.mb #bar:not(.nq) #ldt{flex:1 1 50%;min-width:0}@media (orientation:portrait){.mb:not(.mo) #bar:not(.nq)::after{content:'';order:2;flex:1 1 100%;height:0;margin-top:-6px}}
 .cpp{overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px}.cpp input{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--gold);cursor:pointer}.cpp label{display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
 .bt select.wksel{height:36px;margin-left:6px;margin-right:14px}
 .tw{flex:1;overflow:auto;scrollbar-gutter:stable;padding:0 0 10px;margin:0 10px}
@@ -263,7 +265,7 @@ tr:hover td{background:rgba(82,214,234,.09)}
 #hctl select{min-width:120px;max-width:190px;height:34px;font-size:15px;padding:0 8px}
 #hctl .sep{width:1px;height:26px;background:var(--sep);margin:0 8px;flex:none}
 /* 可輸入的格子和旁邊的按鈕、選單一樣高、字一樣大，看得出是同一組；只用直角外框區分「可以打字」 */
-html:not(.mb) .blocks:not(.row) .bt :is(button:not(.bx):not(.spx):not(.pwx),select,input){height:32px!important;font-size:15px}html:not(.mb) #hctl :is(button,select,input){height:36px;font-size:16px}html:not(.mb) #stage:not(.vm) :is(.bt,#hctl,#bar) input.n{clip-path:none;color:#fff;background:#08111a}html:not(.mb) .pop :is(button,input){height:auto!important}
+html:not(.mb) .blocks:not(.row) .bt :is(button:not(.spx),select,input){height:32px!important;font-size:15px}html:not(.mb) #hctl :is(button,select,input){height:36px;font-size:16px}html:not(.mb) #stage:not(.vm) :is(.bt,#hctl,#bar) input.n{clip-path:none;color:#fff;background:#08111a}html:not(.mb) .pop :is(button,input){height:auto!important}
 html:not(.mb) #hctl button{white-space:nowrap;flex:none}html:not(.mb) .tight{gap:7px!important;letter-spacing:0}html:not(.mb) .tight :is(button,select){padding:0 8px!important;font-size:14px!important;min-width:0;white-space:nowrap}html:not(.mb) .tight .vs,html:not(.mb) #hctl.tight .sep{margin:0 1px}html:not(.mb) .tight .rvc{margin-left:0!important}html:not(.mb) .tight .rvc .chip{margin-left:0}html:not(.mb) .tight .rvc>.fg+.fg::before{margin:0 3px 0 5px}html:not(.mb) .tight>span:first-child{flex:none}html:not(.mb) .tight .srcl{padding-left:6px}
 html:not(.mb) .tighter :is(.srcl,.lbl:last-child:not(:first-child)){display:none}html:not(.mb) .tighter input.n{width:44px!important}
 /* 控制列：每個選項 (標題＋它的按鈕或格子) 之間都有一條直線隔開；手機版一個選項一列，不需要 */
@@ -359,7 +361,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb .gc dl.g0>div{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start}.mb .gc dl.g0 dt{font-size:15px;line-height:1.4}
 .ibx{display:none}.mb .ibx{display:block;position:sticky;top:0;float:right;width:36px;height:36px;margin:-6px -8px 0 6px;padding:0;border:0;background:#122130;clip-path:none;font-size:22px}
 @media (orientation:landscape) and (max-height:520px){.mb .gmm{display:none}.mb .gc dl{grid-template-columns:1fr 1fr;gap:10px 20px}.mb .gh1{padding:2px 8px 0 14px;font-size:16px}.mb .gx{height:34px}.mb .gtb{padding-bottom:5px}.mb .gtb button{height:30px}.mb .gft{padding:4px 14px}.mb .gft button{height:34px}.mb .gc{padding:8px 14px;font-size:14px;line-height:1.45}}
-.mb #prevbtn,.mb #nextbtn,.mb #rzone,.mb #sidebtn,.mb #logo,.mb #hint,.mb #scrollbtn,.mb #spdbtn,.mb .chip:not(.on) .cx,.mb #nav .grip,.mb #hctl .sep{display:none!important}
+.mb #prevbtn,.mb #nextbtn,.mb #rzone,.mb #sidebtn,.mb #logo,.mb #hint,.mb #scrollbtn,.mb #spdbtn,.mb #nav .grip,.mb #hctl .sep{display:none!important}
 .mb #bar{position:static;flex:none;height:auto;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;clip-path:none}.mb .bev{clip-path:none}.mb .bev::before{display:none}
 .mb #cur{flex:1 1 auto;max-width:none;font-size:18px;min-width:0}
 .mb #cur{order:-3}.mb #gbtns{order:-2}.mb #q{order:-1}.mb #mopt{order:0}.mb #bar>.fg{order:3}.mb.mo #bar::after{content:'';order:2;flex:1 1 100%;height:0;margin-top:-6px}.mb #ldt{order:9;flex:1 1 100%;font-size:12px;overflow:hidden;text-overflow:ellipsis}
@@ -385,7 +387,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb .fc{display:flex;flex:1 1 0;min-width:0;gap:6px}.mb .fc>*{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:38px;margin:0!important;padding:2px 4px!important;font-size:13px!important;line-height:1.2;white-space:normal!important;text-align:center;word-break:keep-all;overflow-wrap:anywhere}.mb .fc>select{text-align:left;padding-left:8px!important}.mb .fc>input{font-size:16px!important}
 .mb #hctl>.lbl{flex:1 1 100%;color:var(--dim)}.mb #hctl>.sp{display:none}
 /* 表格標題列：第一行是名稱與筆數，接著的控制項每列填滿 */
-.mb .blk .bt>span:first-child{flex:1 1 auto;order:-3}.mb .blk .bt>.n:not(input){order:-2;margin-right:0!important;font-size:13px!important}.mb .blk .bt>input.n{flex:1 1 calc(100% - 90px);width:auto!important;height:38px!important}.mb .blk .bt>select,.mb .blk .bt>.spk{flex:1 1 100%;height:38px}.mb .bt>.pw{flex:1 1 30%}.mb .bt>.pw:has(select){flex-basis:100%;order:1}.mb .bt>.pw:has(select) .chip{width:auto!important;flex:1}.mb .bt>.pw select{flex:2;height:38px}.mb .bt>.pw .chip{width:100%;height:auto;min-height:38px;padding:2px 4px;white-space:normal;line-height:1.2;font-size:13px}.mb .srcl{flex:1 1 100%}
+.mb .blk .bt>span:first-child{flex:1 1 auto;order:-3}.mb .blk .bt>.n:not(input){order:-2;margin-right:0!important;font-size:13px!important}.mb .blk .bt>input.n{flex:1 1 calc(100% - 90px);width:auto!important;height:38px!important}.mb .blk .bt>select,.mb .blk .bt>.spk{flex:1 1 100%;height:38px}.mb .bt>.pw{flex:1 1 100%;min-width:0}.mb .sgm button,.mb .fns button{flex:1 1 auto;min-width:0;height:36px;padding:0 6px;font-size:14px}.mb .fns{order:2}.mb .sgm button{white-space:normal;line-height:1.1}.mb .bt>.pw:has(select){flex-basis:100%;order:1}.mb .bt>.pw:has(select) .chip{width:auto!important;flex:1}.mb .bt>.pw select{flex:2;height:38px}.mb .bt>.pw .chip{width:100%;height:auto;min-height:38px;padding:2px 4px;white-space:normal;line-height:1.2;font-size:13px}.mb .srcl{flex:1 1 100%}
 .mb .srcl{margin-left:0;padding-left:0;font-size:12px;white-space:normal}
 .mb .tw{flex:1 1 0;min-height:0;margin:0 2px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .mb table,.mb .row .blk,.mb .row td{font-size:14px}.mb table.nar{font-size:15px}.mb th,.mb table.nar th,.mb .row th{font-size:12.5px;padding:7px 6px}.mb th.g{font-size:12px}.mb td,.mb .row td{padding:7px 6px}
@@ -398,7 +400,6 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb td.x{width:30px}.mb #hctl{height:auto;overflow:visible;flex:none;flex-wrap:wrap;gap:6px;padding:8px;margin-bottom:6px}
 .mb #nav{width:min(300px,82vw);opacity:1;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}.mb #nav.open{transform:none;visibility:visible}
 .mb #nav .inner{width:100%;padding:0 10px 12px}.mb .ni{padding:4px 2px 4px 12px;min-height:44px;font-size:17px}.mb .ni span{flex:1;min-width:0;white-space:normal;line-height:1.25}.mb .ni .nx{flex:none;opacity:.6;min-width:44px;height:40px;line-height:38px;text-align:center;font-size:20px}
-.mb .chip.on .cx{opacity:.75;margin:-8px -10px -8px 2px;padding:8px 10px;font-size:18px}.mb .bt .bx{opacity:.7;min-width:36px;height:32px}
 .mb .tl .hx{display:none}
 .mb #side,.mb .vm #side{display:flex!important;top:0;bottom:0;width:min(420px,92vw);visibility:hidden;transform:translateX(102%);z-index:60}.mb #side.open{transform:none;visibility:visible}
 .mb #mshade{position:absolute;inset:0;z-index:55;background:rgba(0,0,0,.55)}#mshade{display:none}.mb #mshade.on{display:block}
@@ -420,7 +421,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 <body>
 <div id="stage">
  <div id="mhead"></div>
- <div id="nav"><div class="grip"></div><div class="inner"><div class="hd"><span data-t="頁面">頁面</span><button class="pin" id="pinL" type="button"><svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg></button></div><div id="navlist" style="display:flex;flex-direction:column;gap:2px"></div><div class="nrs" id="nrs"></div><div class="nrs" id="nrb" style="margin-top:4px;padding-top:0"></div><div class="nrs" id="nro" style="margin-top:4px;padding-top:0"></div><div class="nrs" id="nra" style="margin-top:10px;padding-top:0;color:#8fa3b3"></div><div id="vmode" class="seg"><button data-v="view" data-t="檢視模式">檢視模式</button><button data-v="video" data-t="影片模式">影片模式</button></div></div></div>
+ <div id="nav"><div class="grip"></div><div class="inner"><div class="hd"><span data-t="頁面">頁面</span><button class="pin" id="pinL" type="button"><svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg></button></div><div id="navlist" style="display:flex;flex-direction:column;gap:2px"></div><div class="nrs" id="nrs"></div><div class="nrs" id="nro" style="margin-top:4px;padding-top:0"></div><div id="vmode" class="seg"><button data-v="view" data-t="檢視模式">檢視模式</button><button data-v="video" data-t="影片模式">影片模式</button></div></div></div>
  <svg id="lhint" class="eh" viewBox="0 0 20 32"><polyline points="4,3 16,16 4,29"/></svg>
  <div id="bar" class="bev">
   <img id="logo" role="button" tabindex="0" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:30px;width:auto;flex:none;margin-right:6px"><button id="pinfo" aria-expanded="false" aria-controls="ibub"><span class="ii">i</span></button><span id="cur"></span>
@@ -430,10 +431,11 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
   <span class="fg"><span class="lbl" id="l2" data-t="最少賣單">最少賣單</span><input id="mins" class="n" type="number" min="0" value="0"></span>
   <span class="lbl" id="ldt" style="color:var(--cyan)"></span>
   <span class="sp" id="hint"></span>
-  <button id="mopt"></button><button id="scrollbtn">▶ 滾動</button><button id="spdbtn">×1</button><button id="mtog"></button>
+  <button id="spg" class="cpk" type="button"></button><button id="mopt"></button><button id="scrollbtn">▶ 滾動</button><button id="spdbtn">×1</button><button id="mtog"></button>
   <button id="sidebtn">隱藏項目 (0)</button>
  </div>
  <div id="content"></div>
+ <div id="spop" class="pop cpp" hidden></div>
  <div id="ibub" hidden></div>
  <div id="guide" hidden></div>
  <button id="prevbtn" aria-label="上一頁"><svg viewBox="0 0 32 20"><polyline points="3,16 16,4 29,16"/></svg></button>
@@ -490,7 +492,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r78';
+const VER='2027-01-01 r79';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -550,7 +552,7 @@ function condUi(gb){
     if(isAu()){const x=document.createElement('button');x.className='pubw cond'+(on?' on':'');x.textContent=(on?'☑ ':'☐ ')+conv(c.id,S.lang);
       x.onclick=()=>{if(!S.cond||S.cond.v!==COND.v)S.cond={v:COND.v,on:{}};S.cond.on[c.id]=!on;save();applyCond();render()};gb.appendChild(x)}
     if(!on){const n=document.createElement('span');n.className='condn';n.textContent=conv('本週沒有',S.lang)+(S.lang==='e'?' ':'')+conv(c.id,S.lang);n.title=conv('相關兌換不列入每小時收益',S.lang);gb.appendChild(n)}});
-  if(S.author&&condDirty()){const x=document.createElement('button');x.className='pubw';x.textContent=conv('發布設定',S.lang);x.onclick=()=>pubPicks('cond',COND.list.map(c=>c.id+'='+(condOn(c)?'有':'沒有')));gb.appendChild(x)}
+  if(S.author&&condDirty()){const x=document.createElement('button');x.className='pubw fn';x.textContent=conv('發布設定',S.lang);x.onclick=()=>pubPicks('cond',COND.list.map(c=>c.id+'='+(condOn(c)?'有':'沒有')));gb.appendChild(x)}
 }
 applyCond();
 const pkSave=p=>{if(p.pick&&p.pick.keep){S.pk=S.pk||{};S.pk[p.id]=PK[p.id].sel;save()}};
@@ -564,7 +566,7 @@ const UIEN={'其他':'Other','內容':'Details','回報問題與建議':'Report 
 '每日 平均核心/白金 · 買':'Daily Avg Endo/Plat · Buy','每日 平均核心/白金 · 賣':'Daily Avg Endo/Plat · Sell','每週 平均核心/白金 · 買':'Weekly Avg Endo/Plat · Buy','每週 平均核心/白金 · 賣':'Weekly Avg Endo/Plat · Sell','滿等最高價':'Max Rank Highest','0等最高價':'Rank 0 Highest','滿等最低價':'Max Rank Lowest','0等最低價':'Rank 0 Lowest','核心/白金':'Endo/Plat','每日(僅十等)':'Daily (Rank 10 only)','每週(僅十等)':'Weekly (Rank 10 only)','最高買價(滿等)':'Highest Bid (Max)','最低賣價(滿等)':'Lowest Ask (Max)','每白金換豆子':'Endo per Plat','每白金投入豆子':'Endo Spent per Plat','核心換算表(可兌換/需投入)':'Endo Conversion Table','可兌換核心':'Endo Gained',
 '商品明細':'Item Details','來源':'Source','週(上週中位數)':'Weekly (Last Week Median)','日(最新一天)':'Daily (Latest)','平原資源價格':'Plains Resource Prices','需兌換數':'Cost to Exchange','週 價格/兌換數':'Weekly Price/Exchange','週 價格/每小時':'Weekly Price/Hour','日 價格/兌換數':'Daily Price/Exchange','日 價格/每小時':'Daily Price/Hour','兌換物資源效率':'Exchange Resource Efficiency','兌換物':'Currency','一輪平均可獲得':'Avg per Run','一小時可打幾輪':'Runs per Hour','一小時平均獲得':'Avg per Hour','備註':'Notes','價格/兌換':'Price/Exchange','價格/每小時':'Price per Hour','抽取機率':'Drop Chance','抽取':'Drop','週 期望值p':'Weekly Expected p','日 期望值p':'Daily Expected p','各來源期望值':'Expected Value by Source','週 期望值(0等)':'Weekly Expected (R0)','週 期望值(滿等)':'Weekly Expected (Max)','日 期望值(0等)':'Daily Expected (R0)','日 期望值(滿等)':'Daily Expected (Max)','價格/每兌換 排行':'Price/Exchange Ranking',
 '週 價格/兌換數 排行':'Weekly Price/Exchange Ranking','週 價格/每小時 排行':'Weekly Price/Hour Ranking','日 價格/兌換數 排行':'Daily Price/Exchange Ranking','週 價格/每兌換 排行':'Weekly Price/Exchange Ranking','日 價格/每兌換 排行':'Daily Price/Exchange Ranking','週 平原資源價格':'Weekly Plains Resource Prices','日 平原資源價格':'Daily Plains Resource Prices','週 聲望 · 0等':'Weekly Standing · Rank 0','週 聲望 · 滿等':'Weekly Standing · Max Rank','週 平原資源相關':'Weekly Plains Resources','週 兌換':'Weekly Exchange','日 價格/每小時 排行':'Daily Price/Hour Ranking',
-'全部來源':'All Sources','輸入文字找入手方式':'Type to find a source','找不到含有這些字的入手方式':'No source contains this text','清除':'Clear','欄位':'Columns','顯示全部欄位':'Show all columns','選擇要顯示哪些欄位':'Choose which columns to show','全部入手方式':'All sources','作者清單':"Author's picks",'作者過去的清單':"Author's past picks",'發布清單':'Publish picks','最新資料':'Latest data','點擊排序':'Click to sort','沒有符合的項目':'No matching items','請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目':'Adjust search, min orders, or restore hidden rows','字體縮小':'Smaller text','字體放大':'Larger text','午夜電波':'Nightwave','電波幣':'Creds','杜卡德金幣':'Orokin Ducats','花費(電波幣)':'Cost (Creds)','花費(杜卡德金幣)':'Cost (Orokin Ducats)','白金/每電波幣(0等)':'Plat per Cred (R0)','白金/每電波幣(滿等)':'Plat per Cred (Max)','白金/每杜卡德金幣(0等)':'Plat per Ducat (R0)','白金/每杜卡德金幣(滿等)':'Plat per Ducat (Max)','挑選模式':'Pick Items','全部頁面與小頁面還原預設':'Reset all pages and sub-pages','檢視模式':'View Mode','影片模式':'Video Mode','還原預設頁面順序':'Reset page order','顯示此頁全部小頁面':'Show all sub-pages','隱藏此小頁面':'Hide this sub-page','貼上名單':'Paste List','可用換行、逗號、句號、頓號、分號分隔（中英文符號皆可），商品名要和網站上的名稱一致。':'Separate names with new lines, commas, periods or semicolons. Names must match the site.','套用並顯示清單':'Apply and show list','關閉':'Close','已勾選 ':'Selected ',' 項':' items','附贈無法單獨交易，已略過：':'Bundled (not tradable alone), skipped: ','找不到（請確認名稱）：':'Not found (check names): ','新商品':'New Items','入庫、出庫核桃與 Prime 戰甲、武器；挑出本期要看的，買單多的才好賣':'Vaulted relics and Prime Warframes / weapons; pick the ones to watch this rotation, items with many buy orders sell easier','首次出現':'First Seen','第一筆資料距今不超過所設天數的商品（預設 7 天），剛上架或剛有人掛單，價格還不穩定':'Items whose first data is within the set number of days (default 7); prices are not stable yet','本週清單':"This Week's List",'清空本週':'Clear','本週重點':"This Week's Highlights",'挑出這週要講的商品，切到「本週清單」就只顯示你挑的，依挑選順序排列':'Pick the items to cover this week; switch to the list to show only those, in the order you picked','本期清單':'This Rotation','清空本期':'Clear','附贈，無法單獨交易':'Bundled, not tradable alone','搜尋':'Search','最少買單':'Min Buy Orders','最少賣單':'Min Sell Orders','週':'Weekly','日':'Daily','滾動':'Auto-scroll','隱藏項目':'Hidden','收合':'Collapse','展開':'Expand','隱藏此列':'Hide row','已隱藏項目':'Hidden Items','全部還原':'Restore All','匯出備份':'Export Backup','匯入備份':'Import Backup','還原':'Restore','目前沒有隱藏的項目':'No hidden items','分頁選單':'Pages','掛單白金分析':'Platinum Order Analysis','起始日(週一)':'Start (Monday)','改回本週':'This Week',
+'全部來源':'All Sources','輸入文字找入手方式':'Type to find a source','找不到含有這些字的入手方式':'No source contains this text','清除':'Clear','欄位':'Columns','顯示全部欄位':'Show all columns','選擇要顯示哪些欄位':'Choose which columns to show','全部入手方式':'All sources','作者清單':"Author's picks",'作者過去的清單':"Author's past picks",'發布清單':'Publish picks','最新資料':'Latest data','點擊排序':'Click to sort','沒有符合的項目':'No matching items','請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目':'Adjust search, min orders, or restore hidden rows','字體縮小':'Smaller text','字體放大':'Larger text','午夜電波':'Nightwave','電波幣':'Creds','杜卡德金幣':'Orokin Ducats','花費(電波幣)':'Cost (Creds)','花費(杜卡德金幣)':'Cost (Orokin Ducats)','白金/每電波幣(0等)':'Plat per Cred (R0)','白金/每電波幣(滿等)':'Plat per Cred (Max)','白金/每杜卡德金幣(0等)':'Plat per Ducat (R0)','白金/每杜卡德金幣(滿等)':'Plat per Ducat (Max)','挑選模式':'Pick Items','檢視模式':'View Mode','影片模式':'Video Mode','還原預設頁面順序':'Reset page order','小頁面':'Sub-pages','選擇要顯示哪些小頁面':'Choose which sub-pages to show','按鈕':'Buttons','此頁還原預設':'Reset this page','每一頁都還原預設':'Reset every page','貼上名單':'Paste List','可用換行、逗號、句號、頓號、分號分隔（中英文符號皆可），商品名要和網站上的名稱一致。':'Separate names with new lines, commas, periods or semicolons. Names must match the site.','套用並顯示清單':'Apply and show list','關閉':'Close','已勾選 ':'Selected ',' 項':' items','附贈無法單獨交易，已略過：':'Bundled (not tradable alone), skipped: ','找不到（請確認名稱）：':'Not found (check names): ','新商品':'New Items','入庫、出庫核桃與 Prime 戰甲、武器；挑出本期要看的，買單多的才好賣':'Vaulted relics and Prime Warframes / weapons; pick the ones to watch this rotation, items with many buy orders sell easier','首次出現':'First Seen','第一筆資料距今不超過所設天數的商品（預設 7 天），剛上架或剛有人掛單，價格還不穩定':'Items whose first data is within the set number of days (default 7); prices are not stable yet','本週清單':"This Week's List",'清空本週':'Clear','本週重點':"This Week's Highlights",'挑出這週要講的商品，切到「本週清單」就只顯示你挑的，依挑選順序排列':'Pick the items to cover this week; switch to the list to show only those, in the order you picked','本期清單':'This Rotation','清空本期':'Clear','附贈，無法單獨交易':'Bundled, not tradable alone','搜尋':'Search','最少買單':'Min Buy Orders','最少賣單':'Min Sell Orders','週':'Weekly','日':'Daily','滾動':'Auto-scroll','隱藏項目':'Hidden','收合':'Collapse','展開':'Expand','隱藏此列':'Hide row','已隱藏項目':'Hidden Items','全部還原':'Restore All','匯出備份':'Export Backup','匯入備份':'Import Backup','還原':'Restore','目前沒有隱藏的項目':'No hidden items','分頁選單':'Pages','掛單白金分析':'Platinum Order Analysis','起始日(週一)':'Start (Monday)','改回本週':'This Week',
 '賣單 0等':'Sell · Rank 0','賣單 滿等':'Sell · Max Rank','買單 0等':'Buy · Rank 0','買單 滿等':'Buy · Max Rank','指標':'Metric','區間(天)':'Window (days)','基準':'Baseline','N天前':'N days ago','前N天中位數':'Median of prior N days','基準價 ≥':'Base price ≥','基準價':'Base','今日價':'Today','漲跌':'Change','漲跌幅':'Change %','走勢':'Trend','漲幅排行':'Top Gainers','跌幅排行':'Top Losers','尚未載入歷史資料':'History data not loaded','請先用 build_history.py 由歷史分頁的 CSV 產生 history.js，放在 index.html 同一資料夾後重新整理。':'Run build_history.py on the history CSVs to create history.js, put it next to index.html, then refresh.',
 '升級利潤榜':'Upgrade Profit','供需失衡榜':'Supply/Demand Imbalance','轉手利潤榜':'Flip Profit','價格區間位置':'Price Range Position','穩定度榜':'Stability','資料基準':'Data basis','最新一筆':'Latest','近7天中位數':'7-day median','賣出對象':'Sell to','最高買單(可立即成交)':'Highest bid (instant)','最低賣單(需掛單等)':'Lowest ask (must list)','等級':'Rank','價格 ≥':'Price ≥','未計入升級所需的內融核心與信用點':'Endo and credits for upgrading not included','0等最低賣':'Rank 0 Low Ask','滿等最高買':'Max Top Bid','滿等最低賣':'Max Low Ask','利潤':'Profit','利潤率':'Profit %','利潤金額排行':'By Profit','利潤率排行':'By Profit %','買單數':'Buy Orders','賣單數':'Sell Orders','買/賣比':'Buy/Sell','最高買價':'Top Bid','最低賣價':'Low Ask','買單多賣單少 (好賣)':'More Buyers (Easy to Sell)','賣單多買單少 (難賣)':'More Sellers (Hard to Sell)','價差':'Spread','價差%':'Spread %','價差金額排行':'By Spread','價差百分比排行':'By Spread %','現價':'Price','區間低':'Low','區間高':'High','位置':'Position','接近區間低點 (買進時機)':'Near Low (Buy Timing)','接近區間高點 (賣出時機)':'Near High (Sell Timing)','平均價':'Avg','標準差':'Std Dev','波動率':'Volatility','最低':'Min','最高':'Max','最穩定 (波動率低)':'Most Stable','最劇烈 (波動率高)':'Most Volatile'
 };
@@ -675,12 +677,8 @@ function vb(p,all){let bl=p.blocks.slice();const o=(S.blkOrder||{})[p.id];
   if(Array.isArray(o)){const ix=b=>{const k=o.indexOf(b.id);return k<0?1000+p.blocks.indexOf(b):k};bl.sort((a,c)=>ix(a)-ix(c))}
   if(all)return bl;const hd=(S.blkHide||{})[p.id]||[];const v=bl.filter(b=>!hd.includes(b.id)&&(!b.g||S.groups[b.g]));return v.length?v:bl.slice(0,1)}
 function blkMove(p,from,to){S.blkOrder=S.blkOrder||{};S.blkOrder[p.id]=moveIn(vb(p,true).map(b=>b.id),from,to);save()}
-function blkHide(p,id){S.blkHide=S.blkHide||{};const a=S.blkHide[p.id]=S.blkHide[p.id]||[];if(vb(p).length<=1||a.includes(id))return;a.push(id);save()}
 applyNavOrder();
 const hidList=k=>((S.blkHide||{})[k]||[]);
-const hidAdd=(k,id)=>{S.blkHide=S.blkHide||{};const a=S.blkHide[k]=S.blkHide[k]||[];if(!a.includes(id)){a.push(id);save()}};
-const hidCount=()=>[S.page,S.page+'.pk'].reduce((n,k)=>n+hidList(k).length,0);
-function xBtn(cls,fn){const x=document.createElement('button');x.className=cls;x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();fn()};return x}
 function dragWire(el,handle,k,id,after){handle.draggable=true;handle.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',id);ev.dataTransfer.effectAllowed='move'};
   el.ondragover=ev=>{ev.preventDefault();el.classList.add('dover')};el.ondragleave=()=>el.classList.remove('dover');
   el.ondrop=ev=>{ev.preventDefault();el.classList.remove('dover');const f=ev.dataTransfer.getData('text/plain');if(f&&f!==id){S.blkOrder=S.blkOrder||{};const cur=(S.blkOrder[k]||[]);S.blkOrder[k]=moveIn(cur.includes(f)&&cur.includes(id)?cur:after.order,f,id);save();after.redraw()}}}
@@ -720,13 +718,29 @@ function buildNav(){
   r.onclick=()=>{S.navHide=[];save();buildNav()};
   const ro=$('#nro');ro.style.display=Array.isArray(S.navOrder)&&S.navOrder.length?'':'none';ro.textContent=conv('還原預設頁面順序',S.lang);
   ro.onclick=()=>{S.navOrder=null;save();location.reload()};
-  const rb=$('#nrb'),hb=hidCount();rb.style.display=hb?'':'none';rb.textContent=conv('顯示此頁全部小頁面',S.lang)+' ('+hb+')';
-  const ra=$('#nra'),dirty=(Array.isArray(S.navOrder)&&S.navOrder.length)||(S.navHide||[]).length||Object.values(S.blkOrder||{}).some(a=>a&&a.length)||Object.values(S.blkHide||{}).some(a=>a&&a.length);
-  ra.style.display=dirty?'':'none';ra.textContent='↺ '+conv('全部頁面與小頁面還原預設',S.lang);
-  ra.onclick=()=>{S.navOrder=null;S.navHide=[];S.blkOrder={};S.blkHide={};S.tab={};save();location.reload()};
-  rb.onclick=()=>{S.blkHide=S.blkHide||{};S.blkHide[S.page]=[];S.blkHide[S.page+'.pk']=[];save();render()};
-  applyVmode();updNext();
+  applyVmode();updNext();spgUi();
 }
+/* 小頁面（分頁、並排的表、挑選名單的按鈕）的隱藏和還原：每一頁都在上方列同一個位置的「小頁面」選單，勾選就顯示 */
+function spgUi(){const b=$('#spg'),pop=$('#spop'),pg=S.page;
+  const p=pg==='hist'?{id:pg,blocks:[{id:'up',title:'漲幅排行'},{id:'dn',title:'跌幅排行'}]}:pg==='opp'?{id:pg,blocks:OPP.map(([id,n])=>({id,title:n}))}:D.pages.find(x=>x.id===pg);
+  const bl=p?vb(p,true).filter(x=>!x.g||S.groups[x.g]):[],pk=p&&p.pick?[['mode','挑選模式'],['list',p.pick.list||'本期清單'],['clear',p.pick.clear||'清空本期'],['paste','貼上名單']].concat(p.pick.author?[['auth','作者清單']]:[],p.pick.pub&&S.author?[['pub','發布清單']]:[]):[];
+  const has=bl.length>1||pk.length>0;b.style.display=has?'':'none';if(!has){if(colOpen==='*spg')colOpen='';pop.hidden=true;return}
+  const K=pg+'.pk',h1=hidList(pg),h2=hidList(K),n1=bl.filter(x=>!h1.includes(x.id)).length,n2=pk.filter(x=>!h2.includes(x[0])).length,all=(bl.length>1?bl.length:0)+pk.length,n=(bl.length>1?n1:0)+n2;
+  b.textContent=conv('小頁面',S.lang)+(n<all?' ('+n+'/'+all+')':'')+' ▾';b.classList.toggle('act',n<all);b.title=conv('選擇要顯示哪些小頁面',S.lang);
+  pop.innerHTML='';const go=()=>{save();keepPos(render)};
+  const add=(k,id,txt,on,lock)=>{const lb=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=on;i.disabled=lock;
+    i.onchange=()=>{S.blkHide=S.blkHide||{};const a=hidList(k).filter(z=>z!==id);S.blkHide[k]=i.checked?a:a.concat(id);go()};lb.append(i,document.createTextNode(txt));pop.appendChild(lb)};
+  if(bl.length>1)bl.forEach(x=>{const on=!h1.includes(x.id);add(pg,x.id,L(x.title,p),on,on&&n1<=1)});
+  if(pk.length){if(bl.length>1){const g=document.createElement('div');g.className='gh';g.textContent=conv('按鈕',S.lang);pop.appendChild(g)}pk.forEach(x=>add(K,x[0],conv(x[1],S.lang),!h2.includes(x[0]),false))}
+  const btn=(t,off,fn)=>{const x=document.createElement('button');x.type='button';x.className='chip fn';x.textContent=conv(t,S.lang);x.disabled=off;x.onclick=fn;pop.appendChild(x)},any=o=>Object.values(o||{}).some(a=>a&&a.length);
+  const mine=[pg,K].some(k=>hidList(k).length||((S.blkOrder||{})[k]||[]).length);
+  btn('此頁還原預設',!mine,()=>{[S.blkHide,S.blkOrder].forEach(o=>{if(o){delete o[pg];delete o[K]}});go()});
+  btn('每一頁都還原預設',!any(S.blkHide)&&!any(S.blkOrder),()=>{S.blkHide={};S.blkOrder={};S.tab={};go()});
+  pop.hidden=colOpen!=='*spg';if(!pop.hidden)requestAnimationFrame(spgPlace)}
+/* 選單右緣對齊按鈕右緣；放不下時往內縮 */
+function spgPlace(){const b=$('#spg'),pop=$('#spop'),st=$('#stage'),q=st.getBoundingClientRect(),z=q.width/st.offsetWidth||1,r=b.getBoundingClientRect(),y=(r.bottom-q.top)/z+6;
+  pop.style.top=y+'px';pop.style.maxHeight=Math.max(120,st.offsetHeight-y-(isMb()?70:24))+'px';pop.style.left=Math.max(6,Math.min((r.right-q.left)/z-pop.offsetWidth,st.offsetWidth-pop.offsetWidth-6))+'px'}
+$('#spg').onclick=()=>{const o=$('#spop').hidden;document.querySelectorAll('.cpp').forEach(x=>x.hidden=true);colOpen=o?'*spg':'';$('#spop').hidden=!o;if(o)spgPlace()};
 /* 每頁正下方的「下一頁」箭頭：跳到選單中沒被隱藏的下一頁；已是最後一頁就回到封面 */
 function nextPage(){const hid=navHid();const vis=PAGES.filter(p=>!hid.includes(p.id));const i=vis.findIndex(p=>p.id===S.page);return i<0?null:i<vis.length-1?vis[i+1]:S.page==='intro'?null:PAGES.find(p=>p.id==='intro')||null}
 /* 分頁列太長溢出時：不顯示捲軸，按住 Shift 再滾滑鼠滾輪左右移動 */
@@ -753,7 +767,7 @@ function barSep(){document.querySelectorAll('#bar>.vs').forEach(e=>e.remove());c
   const fg=document.querySelectorAll('#bar>.fg');[$('#cur'),$('#gbtns'),$('#q'),fg[0],$('#ldt')].forEach(e=>{if(!e.offsetWidth||!e.childNodes.length&&e.id!=='q')return;const v=document.createElement('i');v.className='vs';e.before(v)})}
 function sepBars(){barSep();document.querySelectorAll('#content .vs').forEach(e=>e.remove());if(isMb())return;
   document.querySelectorAll('#content :is(.blocks:not(.row),#hpanes) .bt').forEach(t=>{let pw=false;[...t.children].slice(1).forEach(e=>{const first=e.matches('.pw')&&!pw;if(first)pw=true;
-    if(first||e.matches('.lbl:not(.srcl),.cmpc,.cpk,.spk,.rvc,span.n,select:not(.pw+select)')){if(getComputedStyle(e).display==='none')return;const v=document.createElement('i');v.className='vs';e.before(v)}})});
+    if(first||e.matches('.fns,.lbl:not(.srcl),.cmpc,.cpk,.spk,.rvc,span.n,select:not(.pw+select)')){if(getComputedStyle(e).display==='none')return;const v=document.createElement('i');v.className='vs';e.before(v)}})});
   /* 放不下時 (英文、放大字體) 先縮小間距和按鈕，不讓標題被擠掉或按鈕折行 */
   document.querySelectorAll('#bar,#content .blocks:not(.row) .bt,#hctl').forEach(t=>{const sx=t.scrollLeft;t.classList.remove('tight','tighter','tightest','scr');const f=t.firstElementChild,bad=()=>t.scrollWidth>t.clientWidth+1||(f&&f.tagName==='SPAN'&&f.scrollWidth>f.clientWidth+1)||[...t.querySelectorAll('button')].some(b=>b.scrollHeight>b.clientHeight+2);
     if(bad())t.classList.add('tight');if(bad())t.classList.add('tighter');if(bad())t.classList.add('tightest');if(t.id==='bar'&&t.scrollWidth>t.clientWidth+1){t.classList.add('scr');t.scrollLeft=sx}});
@@ -1260,8 +1274,8 @@ const GUIDE=[
  {t:'基本操作',mock:true,
   d:[['左邊','滑鼠移到畫面最左邊，頁面選單會滑出來，點頁名就直接跳過去。點選單上的圖釘，選單就會一直顯示。','Left edge','Move the mouse to the far left. The page menu slides out; click a name to jump there. Click the pin to keep the menu open.'],
    ['右邊','滑鼠移到畫面最右邊，打開「設定」：語言、字體大小、還原隱藏的項目。這裡也有圖釘，點了就會一直顯示。','Right edge','Move the mouse to the far right for Settings: language, text size and hidden items. It has a pin too, to keep it open.'],
-   ['下方中間','點畫面下緣中間的箭頭，到下一頁。最後一頁的下一頁是封面。','Bottom middle','Click the arrow at the bottom to go to the next page. After the last page comes the cover.'],
-   ['上方中間','點畫面上緣中間的箭頭，回上一頁。','Top middle','Click the arrow at the top to go to the previous page.'],
+   ['下方中間','點畫面下緣中間的藍色按鈕，到下一頁。最後一頁的下一頁是封面。','Bottom middle','Click the blue button at the bottom to go to the next page. After the last page comes the cover.'],
+   ['上方中間','點畫面上緣中間的藍色按鈕，回上一頁。','Top middle','Click the blue button at the top to go to the previous page.'],
    ['分頁按鈕','有些頁面上方有一排按鈕，點了會換成另一張表。表格用滾輪捲動，也可以按方向鍵：上下捲一整頁，左右平滑捲動。','Tabs','Some pages have a row of buttons at the top that switch tables. Scroll with the mouse wheel or the arrow keys: up and down move a whole page, left and right glide sideways.'],
    ['i','滑鼠移到標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Point at the i left of the title to see how to read the page and which column buyers and sellers need.']],
   m:[['頁面','點「頁面」按鈕打開選單，點頁名就直接跳過去。','Pages','Tap Pages to open the menu, then tap a page name.'],
@@ -1297,9 +1311,10 @@ const GUIDE=[
  {t:'整理畫面',
   d:[['隱藏商品','點那一列最左邊的「×」。','Hide an item','Click the × at the left end of its row.'],
    ['隱藏欄位','點表格標題旁的「欄位」，取消勾選不想看的。','Hide columns','Click Columns next to the table title and untick what you do not need.'],
-   ['隱藏頁面和分頁','點頁面選單或分頁按鈕上的「×」。','Hide pages and tabs','Click × in the page menu or on a tab.'],
+   ['隱藏頁面','點頁面選單上的「×」。','Hide pages','Click × in the page menu.'],
+   ['隱藏小頁面','點上方列的「小頁面」，取消勾選不想看的分頁或表格，再勾回來就會出現。每一頁都在同一個位置。','Hide sub-pages','Click Sub-pages in the top bar and untick the tabs or tables you do not need. Tick them again to bring them back. It is in the same place on every page.'],
    ['調整順序','電腦版可以直接拖曳頁名和分頁，頁面只能在同一類裡換位置。','Reorder','On desktop, drag page names and tabs. Pages move only within their group.'],
-   ['還原','隱藏的商品在「設定」還原；頁面和分頁在頁面選單最下面還原。','Restore','Restore hidden items in Settings; restore pages and tabs at the bottom of the page menu.'],
+   ['還原','隱藏的商品在「設定」還原；頁面在頁面選單最下面還原；小頁面在「小頁面」還原。','Restore','Restore hidden items in Settings, pages at the bottom of the page menu, and sub-pages under Sub-pages.'],
    ['備份','設定只存在這台裝置。「設定」可以匯出，再到別的裝置匯入。','Backup','Settings stay on this device. Export them in Settings and import them elsewhere.']]},
  {t:'每一頁在做什麼',pages:true}
 ];
@@ -1444,7 +1459,6 @@ function render(){
       c.draggable=true;c.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',b.id);ev.dataTransfer.effectAllowed='move'};
       c.ondragover=ev=>{ev.preventDefault();c.classList.add('dover')};c.ondragleave=()=>c.classList.remove('dover');
       c.ondrop=ev=>{ev.preventDefault();const f=ev.dataTransfer.getData('text/plain');if(f&&f!==b.id){blkMove(p,f,b.id);render()}};
-      if(vbl.length>1){const x=document.createElement('span');x.className='cx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(p,b.id);if(S.tab[p.id]===b.id)S.tab[p.id]=null;render()};c.appendChild(x)}
       chips.appendChild(c)});
     setTabHint(p.id+'.'+cur);
     content.appendChild(chips);
@@ -1486,8 +1500,7 @@ function renderBlocks(){
     if(p.layout==='row'){const t=el.querySelector('.bt');if(t){t.draggable=true;t.style.cursor='grab';
       t.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',b.id);ev.dataTransfer.effectAllowed='move'};
       el.ondragover=ev=>{ev.preventDefault();el.classList.add('dover')};el.ondragleave=()=>el.classList.remove('dover');
-      el.ondrop=ev=>{ev.preventDefault();const f=ev.dataTransfer.getData('text/plain');if(f&&f!==b.id){blkMove(p,f,b.id);renderBlocks()}};
-      if(vb(p).length>1){const x=document.createElement('button');x.className='bx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(p,b.id);buildNav();renderBlocks()};t.appendChild(x)}}}
+      el.ondrop=ev=>{ev.preventDefault();const f=ev.dataTransfer.getData('text/plain');if(f&&f!==b.id){blkMove(p,f,b.id);renderBlocks()}};}}
     wrap.appendChild(el);
   });
   if(p.layout==='row')fitRow(wrap);
@@ -1591,7 +1604,7 @@ function srcBar(p,b,el,apply){
   const cnt={s:{},t:{}};b.rows.forEach(r=>{r[0].split(b.multi).forEach(v=>cnt.s[v]=(cnt.s[v]||0)+1);(r[2]||'').split(' · ').forEach(v=>{if(v)cnt.t[v]=(cnt.t[v]||0)+1})});
   const nm=s=>s.toLowerCase().replace(/_/g,' ').trim(),all=['t','s'].flatMap(k=>Object.keys(cnt[k]).sort((x,y)=>cnt[k][y]-cnt[k][x]).map(v=>({k,v,n:cnt[k][v],h:[v,conv(v,'s'),conv(v,'e')].map(nm)})));
   const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=conv(x,S.lang);return e};
-  const bar=mk('div','sqb'),box=mk('div','sqf'),inp=mk('input'),sel=mk('select'),clr=mk('button','chip','清除條件'),list=mk('div','pop spl sql');
+  const bar=mk('div','sqb'),box=mk('div','sqf'),inp=mk('input'),sel=mk('select'),clr=mk('button','chip fn','清除條件'),list=mk('div','pop spl sql');
   inp.type='text';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('aria-label',conv('搜尋標籤',S.lang));
   ['全部符合','任一符合'].forEach((x,i)=>{const o=mk('option','',x);o.value=i;sel.appendChild(o)});sel.title=conv('要同時符合所有條件，還是符合其中一個就列出；排除的一律不列',S.lang);
   clr.type='button';list.hidden=true;box.appendChild(inp);bar.append(mk('b','','搜尋標籤'),box,sel,clr);
@@ -1790,20 +1803,19 @@ function blockEl(p,b){
   let sum=null;
   if(p.pick){
     const pk0=pkGet(p),nEl=t.querySelector('.n');
-    const PKK=p.id+'.pk',PKI={};
-    const mk=(txt,fn,pid)=>{const x=document.createElement('button');x.className='chip';x.textContent=txt;x.onclick=fn;const w=document.createElement('span');w.className='pw';w.appendChild(x);x._w=w;
-      const id=pid||['mode','list','clear','paste'][Object.keys(PKI).length];PKI[id]=x;
-      w.appendChild(xBtn('pwx',()=>{hidAdd(PKK,id);w.style.display='none';buildNav()}));
-      if(hidList(PKK).includes(id))w.style.display='none';t.insertBefore(w,nEl);return x};
+    /* 左邊一組是切換鈕 (挑選模式｜本週清單｜作者清單，一次一個)，右邊是功能鍵 (清空、貼上、發布)，兩種樣式不同 */
+    const PKK=p.id+'.pk',sgm=document.createElement('span'),fns=document.createElement('span');sgm.className='pw sgm';sgm.setAttribute('role','group');fns.className='pw fns';t.insertBefore(sgm,nEl);t.insertBefore(fns,nEl);
+    const mk=(id,fn,ic)=>{const x=document.createElement('button');x.type='button';x.onclick=fn;if(ic){x.className='fn';x.innerHTML='<svg viewBox="0 0 24 24">'+ic+'</svg><span></span>'}
+      if(!hidList(PKK).includes(id))(ic?fns:sgm).appendChild(x);return x},put=(x,v)=>{x.lastChild.textContent=v},sw=(x,m)=>{const on=pk0.mode===m;x.className=on?'on':'';x.setAttribute('aria-pressed',on)};
     const srt=()=>{const rc=allC.find(c=>c.l.startsWith('白金/每')&&c.l.endsWith('(0等)'));if(p.pick.order)delete sortState[key];else if(rc)sortState[key]={i:rc.i,d:-1}};
-    const b1=mk('',()=>{pk0.mode='pick';ctl()}),b2=mk('',()=>{pk0.mode='list';srt();ctl()}),b3=mk('',()=>{pk0.sel={};pkSave(p);ctl()});
-    const b4=mk('',()=>openPaste());
-    const au=p.pick.author,b5=au?mk('',()=>{pk0.mode='auth';srt();ctl()},'auth'):null;
+    const b1=mk('mode',()=>{pk0.mode='pick';ctl()}),b2=mk('list',()=>{pk0.mode='list';srt();ctl()}),b3=mk('clear',()=>{pk0.sel={};pkSave(p);ctl()},'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>');
+    const b4=mk('paste',()=>openPaste(),'<path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8.5 12h7M8.5 16h7"/>');
+    const au=p.pick.author,b5=au?mk('auth',()=>{pk0.mode='auth';srt();ctl()}):null;
     let wkSel=null;
     if(au&&au.length>1){wkSel=document.createElement('select');wkSel.className='wksel';wkSel.title=conv('作者過去的清單',S.lang);
       au.forEach((a,i)=>{const o=document.createElement('option');o.value=i;o.textContent=wkText(a.week)+' ('+a.names.length+')';wkSel.appendChild(o)});
-      wkSel.onchange=()=>{pkWeek(p,+wkSel.value);pk0.mode='auth';srt();ctl()};b5._w.appendChild(wkSel)}
-    const b6=p.pick.pub&&S.author?mk('',()=>pubPicks(p.id,Object.keys(pk0.sel).sort((a,c)=>pk0.sel[a]-pk0.sel[c])),'pub'):null;if(b6)b6._w.classList.add('pubw');
+      wkSel.onchange=()=>{pkWeek(p,+wkSel.value);pk0.mode='auth';srt();ctl()};if(b5.parentNode){const w=document.createElement('span');w.className='pw wkw';w.appendChild(wkSel);t.insertBefore(w,fns)}}
+    const b6=p.pick.pub&&S.author?mk('pub',()=>pubPicks(p.id,Object.keys(pk0.sel).sort((a,c)=>pk0.sel[a]-pk0.sel[c])),'<path d="M12 16V4M7 8.5L12 3.5l5 5M4 15v5h16v-5"/>'):null;if(b6)b6.classList.add('pubw');[sgm,fns].forEach(w=>{if(!w.firstChild)w.remove()});
     const norm=s=>String(s).toLowerCase().replace(/\s+/g,' ').trim();
     function openPaste(){
       const old=document.getElementById('pastebox');if(old)old.remove();
@@ -1834,10 +1846,10 @@ function blockEl(p,b){
         msg.textContent=conv('已勾選 ',S.lang)+hit.length+conv(' 項',S.lang)+(noTrade.length?'\n'+conv('附贈無法單獨交易，已略過：',S.lang)+noTrade.join('、'):'')+(miss.length?'\n'+conv('找不到（請確認名稱）：',S.lang)+miss.join('、'):'');
         if(!miss.length&&!noTrade.length)setTimeout(()=>w.remove(),900)}}
     sum=document.createElement('span');sum.className='n';sum.style.cssText='margin-right:14px;font-size:18px;color:var(--gold);letter-spacing:.04em';t.insertBefore(sum,nEl);
-    var ctl=()=>{const n=Object.keys(pk0.sel).length;b1.textContent=conv('挑選模式',S.lang);b2.textContent=conv(p.pick.list||'本期清單',S.lang)+' ('+n+')';b3.textContent=conv(p.pick.clear||'清空本期',S.lang);b4.textContent=conv('貼上名單',S.lang);
-      if(b5){const a=au[pk0.wk];b5.textContent=conv('作者清單',S.lang)+(wkSel?'':' '+wkText(a.week)+' ('+a.names.length+')');b5.className='chip'+(pk0.mode==='auth'?' on':'');if(wkSel)wkSel.value=pk0.wk}
-      if(b6){b6.textContent=conv('發布清單',S.lang);b6.disabled=!n}
-      b1.className='chip'+(pk0.mode==='pick'?' on':'');b2.className='chip'+(pk0.mode==='list'?' on':'');keepPos(draw)};
+    var ctl=()=>{const n=Object.keys(pk0.sel).length;b1.textContent=conv('挑選模式',S.lang);b2.textContent=conv(p.pick.list||'本期清單',S.lang)+' ('+n+')';put(b3,conv(p.pick.clear||'清空本期',S.lang));b3.disabled=!n;put(b4,conv('貼上名單',S.lang));
+      if(b5){const a=au[pk0.wk];b5.textContent=conv('作者清單',S.lang)+(wkSel?'':(isMb()?'':' '+wkText(a.week))+' ('+a.names.length+')');sw(b5,'auth');if(wkSel)wkSel.value=pk0.wk}
+      if(b6){put(b6,conv('發布清單',S.lang));b6.disabled=!n}
+      sw(b1,'pick');sw(b2,'list');keepPos(draw)};
   }
   /* 欄寬：文字欄的最小寬度看整份資料最長的字，不看目前列出的列 */
   /* 入手方式頁：這一欄是入手方式 (s) 還是標籤 (t)，每一項都能點 */
@@ -2174,8 +2186,7 @@ function renderHist(){
   const pH={id:'hist',blocks:[{id:'up'},{id:'dn'}]},vH=vb(pH);
   const mkH={up:()=>mk('漲幅排行',rows.filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct),true),dn:()=>mk('跌幅排行',rows.filter(x=>x.pct<0).sort((a,b)=>a.pct-b.pct),false)};
   vH.forEach(({id})=>{const el=mkH[id]();const t=el.querySelector('.bt');el.classList.add('lp');
-    if(t){t.style.cursor='grab';dragWire(el,t,'hist',id,{order:vb(pH,true).map(x=>x.id),redraw:renderHist});
-      if(vH.length>1)t.appendChild(xBtn('bx',()=>{blkHide(pH,id);buildNav();renderHist()}))}
+    if(t){t.style.cursor='grab';dragWire(el,t,'hist',id,{order:vb(pH,true).map(x=>x.id),redraw:renderHist})}
     wrap.appendChild(el)});
   mbAfter();
 }
@@ -2191,7 +2202,6 @@ function renderOpp(){
   if(!vO.some(b=>b.id===o.tab))o.tab=vO[0].id;
   vO.forEach(({id,title:n})=>{const b=document.createElement('button');b.className='chip'+(id===o.tab?' on':'');b.appendChild(document.createTextNode(zh(n)));b.onclick=()=>{o.tab=id;save();renderOpp()};
     dragWire(b,b,'opp',id,{order:vb(pO,true).map(x=>x.id),redraw:renderOpp});
-    if(vO.length>1)b.appendChild((()=>{const x=document.createElement('span');x.className='cx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(pO,id);buildNav();renderOpp()};return x})());
     chips.appendChild(b)});
   setTabHint('opp.'+o.tab);
   content.appendChild(chips);
