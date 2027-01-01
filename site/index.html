@@ -581,7 +581,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r103';
+const VER='2027-01-01 r104';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1371,7 +1371,7 @@ const INFO={
  baro:{see:['虛空商人賣的商品。「白金/杜卡德」越高越划算；「上次帶來」是最近一次賣這個東西的日期。','Items sold by Baro Ki\'Teer. Plat per Ducat: higher is better. Last brought is the last date he sold the item.'],
   buy:['虛空商人這次沒帶來的，只能跟玩家買，看「最低賣」。如果他正在賣，先算金幣夠不夠，自己換通常比較省白金。','If Baro does not have it this time, buy from players at the Low Ask. If he does, getting it with your own ducats usually saves platinum.'],
   sell:['挑「白金/杜卡德」高、「掛買單總數」多的換來賣。「上次帶來」隔很久的先看「最高買」，確認真的有人收。','Pick items with high Plat per Ducat and plenty of Buy Orders. For items not brought in a long time, check the Top Bid to be sure someone is buying.']},
- riven:{see:['官方每週公布的真實成交價（中位數），不是掛單價。「未洗」是剛開出來的，「已洗」是重洗過的成品。','Real trade prices (medians) published weekly by DE, not listings. Unrolled = just opened; Rolled = rerolled.'],
+ riven:{see:['官方每週一公布的前一週真實成交價（中位數），不是掛單價，也不是即時價格，僅供參考。表格裡的「本週」就是最新公布的那一週。「未洗」是剛開出來的，「已洗」是重洗過的成品。','Real trade prices (medians) for the previous week, published by DE every Monday. They are not listings or live prices; for reference only. This week in the table means the latest published week. Unrolled = just opened; Rolled = rerolled.'],
   buy:['想自己洗，看「未洗」；想買現成的，看「已洗」。點武器名會開市場、便宜的排前面，掛單價明顯高於這裡的數字就可以議價或再等。','Want to roll it yourself: check Unrolled. Want a finished one: check Rolled. Click a weapon to open its market listings, cheapest first. If they are far above the price here, negotiate or wait.'],
   sell:['用這裡的價格當起點，詞條好再往上加。「熱門」越高越容易賣掉。還沒開的紫卡，到「各類開出價」比較「未開」和「未洗」，再決定要直接賣還是開掉。','Start from the price here and go higher for good stats. Higher Popularity sells faster. For a veiled riven, compare Veiled and Unrolled in By Weapon Type before deciding to sell or open it.']},
  rvattr:{see:['目前掛在市場上的紫卡，每種詞條出現在幾 % 的掛單上。這是市場掛單統計，不代表推薦詞條，也不是價格。','How often each stat appears on rivens listed on the market. These are market listing counts, not stat recommendations or prices.'],
@@ -1473,7 +1473,7 @@ const GUIDE=[
    ['作者清單','「本週重點」是作者這週挑的商品，你還沒勾選時會先顯示這份。「午夜電波」列的是這週換得到的商品，不是推薦。','Author\'s picks','On This Week\'s Highlights, what the author chose this week, shown first until you tick something yourself. On Nightwave it lists what is on offer this week, not recommendations.'],
    ['本週沒有…','「兌換」和「概覽」上方出現這行字，代表那種獎勵這週拿不到。','This week: no …','When this appears at the top of Exchange or Overview, that reward is not available this week.']]},
  {t:'紫卡與買賣排行',
-  d:[['紫卡行情：比較週數','選擇和幾週前比，也可以自己填數字。每個分頁的漲跌都會跟著改。','Riven Prices: weeks','Choose how many weeks back to compare, or type your own number. Every tab follows it.'],
+  d:[['紫卡行情：比較週數','資料是官方每週一公布的前一週成交價，僅供參考，不是即時價格。選擇和幾週前比，也可以自己填數字。每個分頁的漲跌都會跟著改。','Riven Prices: weeks','The data is official trade prices for the previous week, published every Monday; for reference only, not live prices. Choose how many weeks back to compare, or type your own number. Every tab follows it.'],
    ['紫卡行情：類型和門檻','可以只看一種武器類型。「已洗漲價」和「已洗跌價」可以填漲跌至少幾 %、已洗價至少多少，濾掉便宜又亂跳的。「各類開出價」把同類武器放在一起，估計一張未開的紫卡開出來值多少。','Riven Prices: type and limits','Show one weapon type. On Rolled: Rising and Rolled: Falling, set the minimum change in % and minimum rolled price to remove cheap, jumpy ones. By Weapon Type groups weapons to estimate what a veiled riven is worth once opened.'],
    ['紫卡詞條','這是市場掛單統計，不代表推薦詞條。只列出掛單至少 1000 張的武器，找不到就把「最少掛單」調低。正面、負面詞條各顯示幾項也可以改。','Riven Stats','These are market listing counts, not stat recommendations. Only weapons with at least 1000 listings are shown; lower Min listings if yours is missing. You can also change how many positive and negative stats appear.'],
    ['紫卡連結','點武器名或詞條，直接開啟市場的搜尋結果。','Riven links','Click a weapon or a stat to open the market search.'],
@@ -2124,6 +2124,11 @@ function rvAttr(b){
   b.cols=[{l:'武器',num:false,dec:0},{l:'掛單數',num:true,dec:0,grp:''},...g(np,'正面詞條'),...g(nn,'負面詞條'),{l:'統計日',num:false,dec:0,grp:'',ago:true}];
   const f=(a,n,c)=>Array.from({length:n},(_,i)=>a[i]?[RV.attrs[a[i][0]],Math.round(a[i][1]/c*100)]:null);
   b.rows=RV.share.map(([w,c,t,p,q])=>[w,c,...f(p,np,c),...f(q,nn,c),t])}
+/* 紫卡兩頁表格上方的常駐說明。紫卡詞條是掛單統計；紫卡行情是官方成交價，寫明是哪一週。網站還沒更新到最新一週時也要說得對，所以不寫「上一週」，寫「每週一公布的前一週」加日期 */
+function rvNote(k){if(k==='attr')return conv('市場掛單統計，不代表推薦詞條',S.lang);
+  const w=rvWeek(RV.weeks[RV.weeks.length-1]),e=S.lang==='e',tw=isMb()?'':e?'. "This week" in the table means that week':'。表格的「本週」指的就是這一週';   /* 手機版放不下最後一句，i 說明裡有 */
+  if(k==='cat'){const d=w.slice(0,5)+w.slice(-5);return e?`Median of the last 4 weeks of official trades (through ${d}), updated every Monday. For reference only, not live prices`:conv(`近 4 週的官方成交中位數（到 ${d}），每週一更新，僅供參考，不是即時價格`,S.lang)}
+  return e?`Official trade prices for the previous week (${w}), published every Monday. For reference only, not live prices${tw}`:conv(`官方每週一公布的前一週成交價（${w}），僅供參考，不是即時價格${tw}`,S.lang)}
 function rvFill(b){b.rv==='attr'?rvAttr(b):b.rv==='cat'?rvCat(b):rvTrend(b);b._bi=b._si=-1;delete b.ord}
 /* 週數或項數改變時欄位數也會變，原本點的排序欄位不再對得上，一併清掉 */
 function rvCtl(b,t,nEl){
@@ -2194,7 +2199,7 @@ function blockEl(p,b){
 
   if(b.multi)sq=srcBar(p,b,el,()=>{draw();tw.scrollTop=0});
   if(p.id==='src')tkClick(p,b,el,()=>{sq.sync();draw();tw.scrollTop=0});
-  if(b.rv==='attr'){const x=document.createElement('div');x.className='rvnote';x.textContent=conv('市場掛單統計，不代表推薦詞條',S.lang);el.appendChild(x)}   /* 常駐說明：只放紫卡詞條。紫卡行情是官方成交價，不能寫成掛單統計 */
+  if(b.rv){const x=document.createElement('div');x.className='rvnote';x.innerHTML=rvNote(b.rv).replace(/（?\d{4}-[\d～-]+[），]*/g,'<span style="white-space:nowrap">$&</span>');el.appendChild(x)}
   const tw=document.createElement('div');tw.className='tw'+(b.rv?' fit'+(b.rv==='attr'?' at':''):'');el.appendChild(tw);
   let sum=null;
   if(p.pick){

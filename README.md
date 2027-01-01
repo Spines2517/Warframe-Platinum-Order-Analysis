@@ -164,7 +164,7 @@ Every page has a circled **i** left of its title. Point at it (or tap it on mobi
 | **Storage Containers** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
 | **Mission Rewards** | Rewards from missions, rotations, bounties and Invasions: official drop chance (blank where it is not fixed, such as bounties), buy / sell prices and expected value per reward (excluding endo, credits and relics). |
 | **Enemy Drops** | Regular enemies and special ones (bosses and so on): drop chance per kill, which enemy drops it, buy / sell prices and expected value. When several enemies drop the same item, the one with the highest chance is listed; unknown chances are blank. |
-| **Riven Prices** | Official weekly medians of completed riven **trades** (published by Digital Extremes), unrolled and rolled, compared with 1 to N weeks ago (default 4). Tabs for popular, rising, falling and gaining popularity, plus By Weapon Type, which groups weapons to estimate what a veiled riven is worth once opened. Each weapon has a small trend line; filter by weapon type and set your own change and rolled-price limits for the rising and falling tabs. Click a weapon to open its riven listings, cheapest first. |
+| **Riven Prices** | Official weekly medians of completed riven **trades** (published by Digital Extremes), unrolled and rolled, compared with 1 to N weeks ago (default 4). Tabs for popular, rising, falling and gaining popularity, plus By Weapon Type, which groups weapons to estimate what a veiled riven is worth once opened. Each weapon has a small trend line; filter by weapon type and set your own change and rolled-price limits for the rising and falling tabs. Click a weapon to open its riven listings, cheapest first. The data covers the previous week and is published every Monday; for reference only, not live prices. |
 | **Riven Stats** | For each weapon, the share of riven listings on warframe.market carrying each stat, counted once a week. Positive and negative stats are counted apart, and you choose how many to show (default 5 each). Only weapons with at least 1,000 listings are shown; lower Min listings if yours is missing. Click a stat to search with that stat as well. These are market listing counts, not stat recommendations. |
 | **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
 | **Vosfor** | Expected value of Vosfor packs and platinum value per exchange. |
@@ -406,7 +406,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **儲藏箱** | 各儲藏箱的抽取機率、買賣價與期望值。期望值＝開一次平均能賣到的白金。 |
 | **任務獎勵** | 各種任務、輪次、賞金與入侵的獎勵：官方掉落機率（賞金等機率不固定的留空）、買賣價與期望值。期望值＝拿到一次該輪獎勵平均能賣到的白金，未計入核心、信用點與遺物。 |
 | **敵人掉落** | 分成一般敵人與特殊敵人（頭目等）：打倒一隻的掉落機率、掉落的敵人、買賣價與期望值。同一商品有多種敵人會掉時列出機率最高的那種，查不到機率的留空。 |
-| **紫卡行情** | 官方每週公布的紫卡**成交**中位數，分未洗與已洗，和 1～N 週前比（預設 4 週）。分頁有熱門武器、已洗漲價、已洗跌價、熱度上升，以及「各類開出價」：把同類武器放在一起，估計一張未開的紫卡開出來值多少。每把武器有走勢小圖；可以依武器類型篩選，漲跌榜的漲跌幅與已洗價門檻可以自己調。點武器名會開啟市場上那把武器的紫卡，便宜的排前面。 |
+| **紫卡行情** | 官方每週公布的紫卡**成交**中位數，分未洗與已洗，和 1～N 週前比（預設 4 週）。分頁有熱門武器、已洗漲價、已洗跌價、熱度上升，以及「各類開出價」：把同類武器放在一起，估計一張未開的紫卡開出來值多少。每把武器有走勢小圖；可以依武器類型篩選，漲跌榜的漲跌幅與已洗價門檻可以自己調。點武器名會開啟市場上那把武器的紫卡，便宜的排前面。資料是每週一公布的前一週成交價，僅供參考，不是即時價格。 |
 | **紫卡詞條** | 每把武器在 warframe.market 的紫卡掛單上，各種詞條出現的比例，每週統計一次；正面、負面分開算，各顯示幾項可以改（預設 5）。只列掛單至少 1000 張的武器，找不到就把「最少掛單」調低。點詞條，會開啟加上那個詞條條件的搜尋。這是市場掛單統計，不代表推薦詞條。 |
 | **兌換** | 各種兌換商品的「價格/兌換」與「價格/每小時」排行，越高越賺；有週與日兩種基準。 |
 | **虛空塵** | 賦能組合包（Vosfor Packs）的期望值與每兌換數的白金價值。 |
@@ -647,7 +647,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **储藏箱** | 各储藏箱的抽取机率、买卖价与期望值。期望值＝开一次平均能卖到的白金。 |
 | **任务奖励** | 各种任务、轮次、赏金与入侵的奖励：官方掉落机率（赏金等机率不固定的留空）、买卖价与期望值。期望值＝拿到一次该轮奖励平均能卖到的白金，未计入核心、信用点与遗物。 |
 | **敌人掉落** | 分成一般敌人与特殊敌人（头目等）：打倒一只的掉落机率、掉落的敌人、买卖价与期望值。同一商品有多种敌人会掉时列出机率最高的那种，查不到机率的留空。 |
-| **紫卡行情** | 官方每周公布的紫卡**成交**中位数，分未洗与已洗，和 1～N 周前比（默认 4 周）。分页有热门武器、已洗涨价、已洗跌价、热度上升，以及「各类开出价」：把同类武器放在一起，估计一张未开的紫卡开出来值多少。每把武器有走势小图；可以依武器类型筛选，涨跌榜的涨跌幅与已洗价门槛可以自己调。点武器名会开启市场上那把武器的紫卡，便宜的排前面。 |
+| **紫卡行情** | 官方每周公布的紫卡**成交**中位数，分未洗与已洗，和 1～N 周前比（默认 4 周）。分页有热门武器、已洗涨价、已洗跌价、热度上升，以及「各类开出价」：把同类武器放在一起，估计一张未开的紫卡开出来值多少。每把武器有走势小图；可以依武器类型筛选，涨跌榜的涨跌幅与已洗价门槛可以自己调。点武器名会开启市场上那把武器的紫卡，便宜的排前面。资料是每周一公布的前一周成交价，仅供参考，不是即时价格。 |
 | **紫卡词条** | 每把武器在 warframe.market 的紫卡挂单上，各种词条出现的比例，每周统计一次；正面、负面分开算，各显示几项可以改（默认 5）。只列挂单至少 1000 张的武器，找不到就把「最少挂单」调低。点词条，会开启加上那个词条条件的搜寻。这是市场挂单统计，不代表推荐词条。 |
 | **兑换** | 各种兑换商品的「价格/兑换」与「价格/每小时」排行，越高越赚；有周与日两种基准。 |
 | **荧尘** | 赋能组合包（Vosfor Packs）的期望值与每兑换数的白金价值。 |
