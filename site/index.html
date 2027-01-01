@@ -61,7 +61,7 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .gv-box,.gv-menu{border:1px solid var(--line);background:#101f2c;padding:.45em .7em;text-align:left}.gv-box b{color:var(--gold)}.gv-box b.gv-iv{color:#fff}.gv-box.in{background:#04080c;border-color:var(--gold2)}.gv-menu{padding:.2em 0;border-color:var(--gold2)}.gv-menu>div{padding:.16em .8em;white-space:nowrap}.gv-menu>.on{background:#24425a;color:#fff}.gv-menu>.t{color:var(--gold);border-bottom:1px solid var(--line)}.gv-li{white-space:nowrap}
 .gv-pin svg{width:1em;height:1em;fill:none;stroke:var(--gold);stroke-width:2;vertical-align:-.15em;margin-left:.5em}
 .gv-edge{display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:4em;border:1px solid var(--gold);background:linear-gradient(180deg,#6a5120,#3d2e10);color:#ffe3a0;font-weight:700}.gv-edge.c{width:3.4em;height:1.2em;border-color:var(--cyan);background:linear-gradient(180deg,#1f6070,#123844);color:#d9f8ff}
-.gv-ic{flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.gv-b .gv-ic{margin:0 .3em}.gv-key{display:inline-block;padding:.15em .6em;border:1px solid #6b8496;border-bottom-width:3px;border-radius:4px;background:#1b2b39}.gv-ln{display:block;width:7em;height:.6em;background:#2c4052}.gv-fade{opacity:.45}
+.gv-ic{flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.gv-b .gv-ic{margin:0 .3em}.gv-lg{height:2.6em}.gv-dv{display:block;position:relative;width:5.6em;height:3.4em;border:2px solid #8fb0c5;border-radius:.3em;background:repeating-linear-gradient(180deg,#1b2b39 0 .4em,#0a121a .4em .8em)}.gv-dv.m{width:2.3em;height:4em}.gv-dv.l{width:4.4em;height:2.5em}.gv-dv i{position:absolute;left:0;right:0;bottom:0;height:.8em;background:var(--gold)}.gv-dv.l i{left:auto;top:0;height:auto;width:.8em}.gv-key{display:inline-block;padding:.15em .6em;border:1px solid #6b8496;border-bottom-width:3px;border-radius:4px;background:#1b2b39}.gv-ln{display:block;width:7em;height:.6em;background:#2c4052}.gv-fade{opacity:.45}
 .gv-ck{display:inline-block;width:1em;height:1em;margin:0 .15em;border:1px solid #6b8496;vertical-align:-.12em;position:relative}.gv-ck.on{background:var(--gold);border-color:var(--gold)}.gv-ck.on::after{content:'';position:absolute;left:.32em;top:.08em;width:.28em;height:.58em;border:solid #0b141c;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .gv-x{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin:0 .3em;border:1px solid #3b5266;color:var(--dim);font-style:normal;line-height:1}
 .gv-tb{display:grid;border:1px solid var(--line);background:#101f2c;max-width:100%}.gv-tb>span{padding:.28em .7em;border-top:1px solid #1c2e3d;min-width:0}.gv-tb>.h{color:var(--gold);font-weight:700;font-size:.9em;border-top:0;background:#15283a}.gv-tb>.r{text-align:right}.gv-tb>.c{text-align:center}.gv-tb .gv-b{height:auto;min-height:1.7em;white-space:normal}
@@ -540,7 +540,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r90';
+const VER='2027-01-01 r91';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1370,14 +1370,17 @@ const GUIDE=[
    ['下方中間','點畫面下緣中間的藍色按鈕，到下一頁。最後一頁的下一頁是封面。','Bottom middle','Click the blue button at the bottom to go to the next page. After the last page comes the cover.'],
    ['上方中間','點畫面上緣中間的藍色按鈕，回上一頁。','Top middle','Click the blue button at the top to go to the previous page.'],
    ['分頁按鈕','有些頁面上方有一排按鈕，點了會換成另一張表。按鈕太多放不下時，滑鼠停在上面，按住 Shift 轉滾輪。表格用滾輪捲動，也可以按方向鍵：上下捲一整頁，左右平滑捲動。','Tabs','Some pages have a row of buttons at the top that switch tables. If they do not fit, hold Shift and turn the wheel over them. Scroll tables with the wheel or the arrow keys: up and down move a whole page, left and right glide sideways.'],
-   ['i','滑鼠移到標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Point at the i left of the title to see how to read the page and which column buyers and sellers need.']],
-  m:[['頁面','點「頁面」按鈕打開選單，點頁名就直接跳過去。','Pages','Tap Pages to open the menu, then tap a page name.'],
+   ['i','滑鼠移到標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Point at the i left of the title to see how to read the page and which column buyers and sellers need.'],
+   ['左上角的放大鏡','在任何一頁點它，都會回到封面。','Magnifier, top left','Click it on any page to return to the cover.'],
+   ['手機版、電腦版','點右上角的按鈕切換，會記住你選的版本。','Mobile, Desktop','Click the button at the top right to switch. Your choice is remembered.']],
+  m:[['頁面','點「頁面」按鈕打開選單，點頁名就直接跳過去。最上面的是封面。','Pages','Tap Pages to open the menu, then tap a page name. The cover is at the top.'],
    ['上一頁、下一頁','點這兩個按鈕，一頁一頁切換。最後一頁的下一頁是封面。','Previous, Next','Tap these two buttons to move page by page. After the last page comes the cover.'],
    ['設定','改語言（網址會跟著變）、字體大小、顏色，還原隱藏的項目、備份，最下面可以回報問題。','Settings','Language (the address changes with it), text size, colors, hidden items, backup, and a report form at the bottom.'],
    ['左右滑、上下滑','上方一排分頁按鈕可以左右滑，點了換一張表。同一頁有好幾張表時，一次顯示一張，點表格上方的表名切換。表格上下滑，欄位多的也可以左右滑。','Swipe','Swipe the row of tabs sideways and tap one to switch tables. Pages with several tables show one at a time; tap a table name above it to switch. Swipe tables up and down, and wide ones sideways.'],
    ['選項','篩選和其他按鈕收在「選項」裡，點一下展開。','Options','Filters and extra buttons are folded under Options. Tap to open it.'],
-   ['i','點標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Tap the i left of the title to see how to read the page and which column buyers and sellers need.']],
-  f:['手機橫拿時，下方的四個按鈕會移到右側。右上角的按鈕可以切換手機版和電腦版。','點左上角的放大鏡，隨時回到封面。右上角的按鈕可以切換手機版和電腦版。','In landscape the four bottom buttons move to the right side. The button at the top right switches between mobile and desktop.','Click the magnifier at the top left to return to the cover at any time. The button at the top right switches between desktop and mobile.']},
+   ['i','點標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Tap the i left of the title to see how to read the page and which column buyers and sellers need.'],
+   ['手機版、電腦版','點右上角的按鈕切換，會記住你選的版本。','Mobile, Desktop','Tap the button at the top right to switch. Your choice is remembered.'],
+   ['手機橫拿時','下方的四個按鈕會移到右側。','Landscape','The four bottom buttons move to the right side.']]},
  {t:'看懂價格',hero:'ladder',
   d:[['掛買單總數、掛賣單總數','買單多，東西好賣；賣單多，可以慢慢比價。買單是 0，只能掛賣單等。','Buy Orders, Sell Orders','Many buy orders: easy to sell. Many sell orders: easy to compare prices. With 0 buy orders you can only list it and wait.'],
    ['週、日','週價是近 7 天的加權中位數，越近的日子影響越大，算式在下一頁；日價是最新一次抓到的。','Weekly, Daily','Weekly is a weighted median of the last 7 days where recent days count more (formula on the next page); Daily is the latest crawl.'],
@@ -1454,7 +1457,7 @@ const gd=$('#guide');let gdI=0;
 function gdOpen(i){ibShow(false);mbOpen();$('#nav').classList.remove('open');gdI=i;gd.hidden=false;gdDraw();gd.querySelector('.gx').focus({preventScroll:true})}
 function gdClose(){if(gd.hidden)return;gd.hidden=true;const b=$('#gdbtn');if(b)b.focus({preventScroll:true})}
 function gdMock(m){const z=s=>esc(conv(s,S.lang)),ar={l:'5,4 15,14 5,24',r:'15,4 5,14 15,24',u:'2,15 12,5 22,15',d:'2,5 12,15 22,5'},a=(k,t)=>`<div class="gk gk-${k}"><svg viewBox="0 0 ${k==='l'||k==='r'?'20 28':'24 20'}"><polyline points="${ar[k]}"/></svg><span>${z(t)}</span></div>`;
-  if(!m)return `<div class="gm">${a('l','頁面')}${a('r','設定')}${a('u','上一頁')}${a('d','下一頁')}<div class="gmt">${GD_I}<u></u><em>${z('手機版')}</em></div><div class="gmb"><u></u><u></u><u></u><u></u><u></u></div></div>`;
+  if(!m)return `<div class="gm">${a('l','頁面')}${a('r','設定')}${a('u','上一頁')}${a('d','下一頁')}<div class="gmt"><img src="${$('#logo').src}" alt="" style="height:26px">${GD_I}<u></u><em>${z('手機版')}</em></div><div class="gmb"><u></u><u></u><u></u><u></u><u></u></div></div>`;
   return `<div class="gm gmm"><div class="gmt">${GD_I}<u></u><em>${z('電腦版')}</em></div><div class="gmb"><u></u><u></u></div><div class="gmn">${['mnav','mprev','mnext','mside'].map(k=>`<div>${$('#'+k+' svg').outerHTML}<span>${esc($('#'+k+' span').textContent)}</span></div>`).join('')}</div></div>`}
 /* ---------- 指南的圖解：鑰匙是 GUIDE 每列的中文標題，值是回傳 HTML 的函式；沒有圖的列就只顯示文字。全部用 HTML/CSS 畫，按鈕名稱和畫面共用 conv，所以會跟著語言換。樣式一律 gv- 開頭，不用 <table>，才不會影響網站本身的表格 ---------- */
 const GV=(()=>{
@@ -1482,6 +1485,9 @@ const GV=(()=>{
   '上方中間':()=>row(b(U('新商品'),'on'),s('edge c',cU)+pt(),ar,b(U('本週重點'))),
   '分頁按鈕':()=>col(row(b(T('表 1','Table 1'),'on'),b(T('表 2','Table 2')),b(T('表 3','Table 3'))+pt()),row(s('key','Shift'),'+',s('key',T('滾輪','Wheel')),ar,dim(T('看後面的按鈕','see more tabs')))),
   'i':()=>row(GD_I+pt(),ar,box(`<b>${T('買家看這裡','If you are buying')}</b> ${T('「最低賣」','Low Ask')}<br><b>${T('賣家看這裡','If you are selling')}</b> ${T('「最高買」','Top Bid')}`)),
+  '左上角的放大鏡':()=>row(`<img class="gv-lg" src="${$('#logo').src}" alt="">`+pt(),ar,box(`<b>${U('封面')}</b><br>${T('Warframe 掛單白金分析','Warframe Platinum Order Analysis')}`)),
+  '手機版、電腦版':()=>row(cap(T('電腦版','Desktop'),'<span class="gv-dv"></span>'),`<span class="gv-col">${ar}${s('arl',ar)}</span>`,cap(T('手機版','Mobile'),'<span class="gv-dv m"></span>')),
+  '手機橫拿時':()=>row('<span class="gv-dv m"><i></i></span>',ar,'<span class="gv-dv l"><i></i></span>'),
   '頁面':()=>row(b(cM+U('頁面'))+pt(),ar,pg(op(U('本週重點')),op(U('概覽')+pt(),'on'),op(U('兌換')))),
   '上一頁、下一頁':()=>row(b(cU+U('上一頁')),b(U('本週重點'),'on'),b(cD+U('下一頁'))),
   '設定':()=>row(b(U('設定'))+pt(),ar,pg(op('繁 · 简 · EN'),op('A−　A+'),op(U('匯出備份')))),
