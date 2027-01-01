@@ -129,6 +129,10 @@ if old_snaps:
         for b_ in p_['blocks']:
             for x_ in b_.get('panes', [b_]):
                 prev['b'][p_['id'] + '|' + x_['id']] = {k: x_[k] for k in ('rows', 'cand') if k in x_}
+    # 上週有、最新快照已經沒有的商品：附上現在的 [週 6 欄, 日 6 欄] (買單數, 賣單數, 買0, 賣0, 買滿, 賣滿)，「減」的列要寫現況；最新快照沒有 = 沒人掛單 = 0
+    live = {cx.n((r[1] or '').strip()) for r in latest['rows']}
+    gone = {v for b_ in prev['b'].values() for r in b_['rows'] for v in r if isinstance(v, str) and v in old_cx.S.val['sell0']} - live
+    prev['cur'] = {n: [v or 0 for v in cx.weekly(n)[:6]] + [0] * 6 for n in sorted(gone)}
 with open(os.path.join(OUTD, 'prev.js'), 'w', encoding='utf-8') as f:
     f.write('window.WFM_PREV=' + json.dumps(prev, ensure_ascii=False, separators=(',', ':')) + ';')
 print('prev.js', os.path.getsize(os.path.join(OUTD, 'prev.js')) // 1024, 'KB', '| 上週資料到', prev.get('time', '無'))
