@@ -490,7 +490,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r77';
+const VER='2027-01-01 r78';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -994,7 +994,7 @@ function renderSide(){
    img = 有附圖題的正式表單，最下面的超連結就是它；anon = 沒有附圖題的表單，按鈕直接在網站送出、不用登入。anon.url 空白時按鈕也改開 img。超連結和按鈕開表單時都會帶入已寫的內容。
    網站是公開的靜態頁，這裡只能放公開的表單網址，不要放 webhook 或金鑰。f 是各題的 entry 編號，kind 的文字要和表單選項一字不差 */
 const REPORT={img:{url:'https://docs.google.com/forms/d/e/1FAIpQLSdJFTggAJsPWciXBKnkAiBanKhKy69qfMKkXm1AgLKu2CfMwg/',f:{kind:'entry.781539335',item:'entry.744988741',page:'entry.1498661129',text:'entry.2076347855',exp:'entry.1213062411',info:'entry.500046700'}},
-  anon:{url:'',f:{kind:'',item:'',page:'',text:'',exp:'',info:''}},kind:{data:'商品資料有誤',bug:'網站操作問題',idea:'功能建議'}};   /* 其他 = 表單的「其他」選項 */
+  anon:{url:'https://docs.google.com/forms/d/e/1FAIpQLSelgWxHjWslhgjchDx1_QIQ8oyeNHXFTKZUVJEd-8YhRJ2pXg/',f:{kind:'entry.1689699132',item:'entry.231033712',page:'entry.609944241',text:'entry.486481398',exp:'entry.2072837100',info:'entry.1262154827'}},kind:{data:'商品資料有誤',bug:'網站操作問題',idea:'功能建議'}};   /* 其他 = 表單的「其他」選項 */
 const rpOpen=()=>!REPORT.anon.url;   /* 按鈕要開 Google 表單，還是直接送出 */
 const rpPairs=(F,r)=>Object.entries(F.f).filter(([k,n])=>n&&r[k]).flatMap(([k,n])=>k==='kind'&&!REPORT.kind[r.kind]?[[n,'__other_option__'],[n+'.other_option_response','其他']]:[[n,k==='kind'?REPORT.kind[r.kind]:r[k]]]);
 let rpK='data',rpEd=false,rpBusy=false;
