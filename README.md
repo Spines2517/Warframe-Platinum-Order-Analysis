@@ -11,7 +11,7 @@ Twice a day it fetches all tradable items' buy and sell orders from [warframe.ma
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 🚀 [Open the live site](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
+### 🚀 [Open the live site](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/en/)
 
 ![Cover](docs/img/cover-en-v3.jpg)
 ![Syndicate Standing page](docs/img/page-en-v3.jpg)
@@ -134,6 +134,7 @@ Phones start in the mobile version; after that, the site remembers the layout yo
 
 #### Settings and backup
 
+- **Language**: each language has its own address ([English](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/en/), [繁體中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hant/), [简体中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hans/)). Switching language changes the address, so a link you share opens in the same language.
 - **Rise / fall colors**: red up or green up. They can follow the language (red up in Chinese, green up in English).
 - **Riven stat colors**: three color pairs for positive and negative stats.
 - **Mouse cursor**: choose a different cursor and set its glow with the slider. It only applies to this page.
@@ -260,7 +261,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 🚀 [打開線上網站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
+### 🚀 [打開線上網站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hant/)
 
 ![封面](docs/img/cover-tc-v3.jpg)
 ![集團聲望頁面](docs/img/page-tc-v3.jpg)
@@ -383,6 +384,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 #### 設定與備份
 
+- **語言**：每種語言有自己的網址（[繁體中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hant/)、[简体中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hans/)、[English](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/en/)）。切換語言時網址會跟著變，分享出去對方看到的就是同一種語言。
 - **漲跌顏色**：紅漲綠跌或綠漲紅跌，可以跟著語言自動切換（中文紅漲、英文綠漲）。
 - **詞條顏色（紫卡）**：正面、負面詞條有三種配色。
 - **滑鼠圖示**：換成不同圖案，滑桿調整背光，只在這個網頁裡有效。
@@ -509,7 +511,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 [![License: MIT](https://img.shields.io/github/license/Spines2517/Warframe-Platinum-Order-Analysis)](LICENSE) [![Update](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml/badge.svg)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/actions/workflows/run.yml) [![Last commit](https://img.shields.io/github/last-commit/Spines2517/Warframe-Platinum-Order-Analysis)](https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/commits/main) ![Unofficial](https://img.shields.io/badge/Warframe-unofficial%20fan%20tool-52d6ea)
 
-### 🚀 [打开线上网站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/)
+### 🚀 [打开线上网站](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hans/)
 
 ![封面](docs/img/cover-sc-v3.jpg)
 ![集团声望页面](docs/img/page-sc-v3.jpg)
@@ -632,6 +634,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 #### 设定与备份
 
+- **语言**：每种语言有自己的网址（[简体中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hans/)、[繁體中文](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/zh-hant/)、[English](https://spines2517.github.io/Warframe-Platinum-Order-Analysis/en/)）。切换语言时网址会跟着变，分享出去对方看到的就是同一种语言。
 - **涨跌颜色**：红涨绿跌或绿涨红跌，可以跟着语言自动切换（中文红涨、英文绿涨）。
 - **词条颜色（紫卡）**：正面、负面词条有三种配色。
 - **滑鼠图示**：换成不同图案，滑杆调整背光，只在这个网页里有效。

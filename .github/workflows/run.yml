@@ -6,7 +6,7 @@ on:
   workflow_dispatch:        # 允許手動觸發
   push:                     # 作者發布清單 (manual/picks/) 或改了網頁本身時，只重建並發布網站，不重抓市場資料
     branches: [main]
-    paths: ["manual/picks/**/*.txt", "site/index.html"]
+    paths: ["manual/picks/**/*.txt", "site/index.html", "site/*/index.html"]
 
 concurrency:                # 避免兩次執行同時提交快照而互相衝突
   group: ${{ github.event_name == 'push' && 'wfm-picks' || 'wfm-run' }}   # 發布清單自己一組：不用等抓資料跑完，也不會擠掉排隊中的抓資料
@@ -75,6 +75,9 @@ jobs:
           name: wfm-site
           path: |
             site/index.html
+            site/zh-hant/
+            site/zh-hans/
+            site/en/
             site/data.js
             site/history.js
             site/prev.js
@@ -88,7 +91,7 @@ jobs:
         run: |
           mkdir -p _pages
           cp site/index.html site/data.js site/prev.js _pages/
-          cp -r site/snaps _pages/
+          cp -r site/snaps site/zh-hant site/zh-hans site/en _pages/      # 各語言的入口網址
           cp site/history.js _pages/ 2>/dev/null || true
 
       - name: Upload Pages artifact
