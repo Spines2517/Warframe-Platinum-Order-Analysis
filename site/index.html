@@ -208,8 +208,8 @@ td.gl,th.gl,th.g{border-right:0!important}.mn td.t .hx{width:20px;height:20px;fo
 .mn th.gs,.mn td.gs{border-left:8px solid #05090e}
 .mn th.g.gs:nth-child(2){border-left:0}
 .mn :is(th,td).gs.sb{border-left:7px double #7d9bb3}.mn th.g.gp,.row th.g.gp{font-size:16px;border-bottom:3px solid #4a6275}
-/* 子分類同一個底色，靠雙線、標題大小和菱形 (空心 0等、實心滿等) 區別 */
-.mn th.g:not(.gp):not(.e){font-size:17px;color:#fff;letter-spacing:.06em}.mb .mn th.g:not(.gp):not(.e){font-size:14px}.rkp{height:12px;width:38px;margin-right:8px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.5}.rkp.f{fill:currentColor}
+/* 子分類同一個底色，靠雙線和菱形 (空心 0等、實心滿等) 區別 */
+.rkp{height:12px;width:12px;margin-right:7px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.5}.rkp.f{fill:currentColor}
 td.x{width:34px;padding:2px;text-align:center}
 td.x input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);cursor:pointer;vertical-align:middle}
 td.x input[disabled]{opacity:.3;cursor:not-allowed}
@@ -473,7 +473,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r73';
+const VER='2027-01-01 r74';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -627,9 +627,9 @@ function span(a,z){a=a.slice(0,16);if(!z)return a;z=z.slice(0,16);return a+'～'
 function rvWeek(m){const d=k=>new Date(Date.parse(m)+k*864e5).toISOString().slice(0,10);return d(-7)+'～'+d(-1).slice(5)}
 function ldtSet(){const r=S.page==='riven'&&RV&&RV.weeks[RV.weeks.length-1],q=S.page==='rvattr'&&RV&&RV.share&&RV.share.map(x=>x[2]).sort(),t=r?rvWeek(r):q?q[0]+(q[q.length-1]===q[0]?'':'～'+q[q.length-1].slice(5))+(RV.got<RV.total?' · '+RV.got+' / '+RV.total+(S.lang==='e'?' weapons':conv(' 把武器',S.lang)):''):H&&H.last?span(H.last,(D.snapEnd||{})[H.last]):'';$('#ldt').textContent=t?conv('最新資料',S.lang)+' '+t:''}
 /* ---------- 左側選單 ---------- */
-const NAMES={snap:'快照紀錄',intro:'封面',hl:'本週重點',new:'新商品',video:'概覽',src:'入手方式',rep:'集團聲望',endo:'豆卡',plain:'平原資源',exch:'兌換',nw:'午夜電波',baro:'虛空商人',arc:'虛空塵',prime:'Prime重生',box:'儲藏箱',round:'任務獎勵',enemy:'敵人掉落',riven:'紫卡行情',rvattr:'紫卡詞條',hist:'週/日價差比較',opp:'交易機會榜'};
+const NAMES={snap:'快照紀錄',intro:'封面',hl:'本週重點',new:'新商品',video:'概覽',src:'商品總覽',rep:'集團聲望',endo:'豆卡',plain:'平原資源',exch:'兌換',nw:'午夜電波',baro:'虛空商人',arc:'虛空塵',prime:'Prime重生',box:'儲藏箱',round:'任務獎勵',enemy:'敵人掉落',riven:'紫卡行情',rvattr:'紫卡詞條',hist:'週/日價差比較',opp:'交易機會榜'};
 D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
-Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色':'Hook color','自訂顏色':'Custom color','吸色（點選畫面上的任何顏色）':'Eyedropper (pick any color on screen)','此瀏覽器不支援吸色，請改用色盤':'Eyedropper is not supported in this browser; use the color picker','青藍':'Cyan','金':'Gold','白':'White','橘':'Orange','紅':'Red','綠':'Green','紫':'Purple','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
+Object.entries({'影片封面':'Video cover','預覽':'Preview','關鍵字顏色':'Hook color','自訂顏色':'Custom color','吸色（點選畫面上的任何顏色）':'Eyedropper (pick any color on screen)','此瀏覽器不支援吸色，請改用色盤':'Eyedropper is not supported in this browser; use the color picker','青藍':'Cyan','金':'Gold','白':'White','橘':'Orange','紅':'Red','綠':'Green','紫':'Purple','下載 16:9':'Download 16:9','下載 4:3':'Download 4:3','依目前語言與起始日產生 PNG':'PNG in the current language and start date','關鍵字（選填，會放在日期上方）':'Hook text (optional, above the date)','封面':'Cover','商品總覽':'All Items','入手方式':'Sources','集團聲望':'Syndicate Standing','豆卡':'Mods For Dissolution','平原資源':'Plains Resources','虛空商人':"Baro Ki'Teer",'虛空塵':'Vosfor','週/日價差比較':'Weekly/Daily Spread'}).forEach(([k,v])=>{UIEN[k]=v});
 ['兌換','午夜電波','儲藏箱','任務獎勵','敵人掉落','一般敵人','特殊敵人','掉落機率%','掉落','掉落敵人','交易機會榜'].forEach(k=>{if(!UIEN[k]&&!D.e_terms[k])UIEN[k]={'兌換':'Exchange','午夜電波':'Nightwave','儲藏箱':'Stashes','任務獎勵':'Mission Rewards','敵人掉落':'Enemy Drops','一般敵人':'Regular Enemies','特殊敵人':'Special Enemies','掉落機率%':'Drop Chance %','掉落':'Drop','掉落敵人':'Enemy','交易機會榜':'Opportunities'}[k]});
 Object.entries({'字體大小':'Text size','選項':'Options','收起':'Close','最近沒有新商品，按「選項」把天數調大就能看更早的':'No new items recently. Tap Options and increase the days to see older ones','未洗':'Unrolled','已洗':'Rolled','最近沒有新商品，把上方的天數調大就能看更早的':'No new items recently. Increase the days above to see older ones','漲跌顏色':'Rise / fall colors','詞條顏色（紫卡）':'Riven stat colors','綠正紅負':'Green + / red −','紅正綠負':'Red + / green −','青正紫負':'Teal + / purple −','紅漲綠跌':'Red up, green down','綠漲紅跌':'Green up, red down','切換語言時跟著改（中文紅漲、英文綠漲）':'Change with language (Chinese red up, English green up)',
  '資料來源':'Source','Warframe 官方成交資料':'Official Warframe trade data','紫卡行情':'Riven Prices','紫卡詞條':'Riven Stats','各武器詞條占比':'Stat Share','掛單數':'Listings','統計日':'Counted on','正面詞條':'Positive stats','負面詞條':'Negative stats','最少掛單':'Min listings','全部':'All','找不到的武器可能掛單較少，把「最少掛單」調低再看':'A missing weapon may have fewer listings. Lower Min listings to see it','正面顯示':'Positive: show','負面顯示':'Negative: show','全部詞條':'All','熱門武器':'Popular Weapons','已洗漲價':'Rolled: Rising','已洗跌價':'Rolled: Falling','熱度上升':'Gaining Popularity',
@@ -1112,7 +1112,7 @@ const HINTS={
 const INFO={
  intro:{see:['這裡是封面，日期是本週的範圍。第一次來，先按畫面中間的「使用指南」。','This is the cover; the dates are the current week. New here? Press "User Guide" in the middle of the screen.'],
   buy:['想找便宜貨，先看「週/日價差比較」的跌幅排行；想買核心，看「豆卡」。','Looking for bargains? Start with Top Losers on Weekly/Daily Spread. Buying endo? See Mod/Endo.'],
-  sell:['想知道刷什麼最好賣，看「刷取」和「兌換」兩類的頁面；手上已經有貨，到「入手方式」搜尋它的價格。','To see what is worth farming, open the Farming and Exchange pages. Already have an item? Search for it on Sources.']},
+  sell:['想知道刷什麼最好賣，看「刷取」和「兌換」兩類的頁面；手上已經有貨，到「商品總覽」搜尋它的價格。','To see what is worth farming, open the Farming and Exchange pages. Already have an item? Search for it on All Items.']},
  hl:{see:['列出全部商品。按「挑選模式」勾選想追蹤的，再切到「本週清單」只看你挑的；「作者清單」是作者這週選的。','Lists every item. Use "Pick Items" to tick what you want to follow, then "This Week\'s List" to see only those. "Author\'s picks" shows the author\'s choices.'],
   buy:['馬上要：看「最低賣」，那就是你要付的價格。願意等：掛一張比「最高買」高一點的買單。日價比週價低，代表現在比平常便宜。','Need it now: pay the Low Ask. Can wait: post a buy order slightly above the Top Bid. Daily below weekly means it is cheaper than usual right now.'],
   sell:['馬上賣：看「最高買」，賣給那位買家。願意等：掛一張比「最低賣」低一點的賣單。「掛買單總數」越多越容易賣掉。','Sell now: take the Top Bid. Can wait: list slightly below the Low Ask. More Buy Orders means it sells faster.']},
@@ -1233,7 +1233,7 @@ const GUIDE=[
    ['比較按鈕','在週、日旁邊。按亮後直接在原本的表格標出和上週的差別：漲跌、名次、新增（增）和掉出（減）的商品。','Compare button','Next to Weekly and Daily. It marks what changed since last week in the same table: price moves, places, new and dropped items.'],
    ['排序','點欄位標題排序，再點一次反過來。','Sort','Click a column header to sort; click again to reverse.'],
    ['點商品名','開啟 warframe.market 的商品頁。點買價或賣價，會直接開在買單或賣單。','Click an item','Opens its warframe.market page. Clicking a bid or ask opens that side of the orders.'],
-   ['搜尋標籤','在「入手方式」頁。可以加很多個標籤或入手方式，點表格裡的小方框也會加進去；點搜尋列裡的條件會切換成排除。','Search tags','On the Sources page. Add several tags or sources, or click the small boxes in the table. Click a condition in the bar to exclude it instead.'],
+   ['搜尋標籤','在「商品總覽」頁。可以加很多個標籤或入手方式，點表格裡的小方框也會加進去；點搜尋列裡的條件會切換成排除。','Search tags','On the All Items page. Add several tags or sources, or click the small boxes in the table. Click a condition in the bar to exclude it instead.'],
    ['最低期望值','有期望值的表可以填一個數字，低於它的就不顯示。','Min Expected Value','On tables with expected value, hide rows below the number you enter.']]},
  {t:'整理畫面',
   d:[['隱藏商品','點那一列最左邊的「×」。','Hide an item','Click the × at the left end of its row.'],
@@ -1356,8 +1356,8 @@ function layCols(tw,sp,mx,gr){const t=tw.querySelector('table');if(!t)return;con
 const RANKB=/^(r0|r1|r0d|r1d|db|ds|wb|ws|vd|vw|pr|prd|w1|w2|d1|d2|rk|rkd)(_\d)?$/;   /* 本身就是排行的分頁 */
 /* 概覽各組的標題拆成「大標題、子分類」 */
 const GPAR={};[['最高買單價格','0等','最高買單價格(0等)'],['最高買單價格','滿等','最高買單價格(滿等)'],['期望值 價格/兌換數','週','期望值 週 價格/兌換數'],['期望值 價格/兌換數','日','期望值 日 價格/兌換數']].concat(...['每日(僅十等)','每週(僅十等)'].map(a=>['最低賣價','最高買價'].map(x=>[a,x,a+' '+x]))).forEach(([a,x,k])=>GPAR[k]=[a,x]);
-/* 0等、滿等的圖形：三個空心或實心的菱形，不用看顏色也分得出來 */
-const rkPip=t=>p0(t)?'<svg class="rkp'+(t==='滿等'?' f':'')+'" viewBox="0 0 38 12"><path d="M6 1l5 5-5 5-5-5zM19 1l5 5-5 5-5-5zM32 1l5 5-5 5-5-5z"/></svg>':'',p0=t=>t==='0等'||t==='滿等';
+/* 0等、滿等的圖形：一個空心或實心的菱形，不用看顏色也分得出來 */
+const rkPip=t=>p0(t)?'<svg class="rkp'+(t==='滿等'?' f':'')+'" viewBox="0 0 12 12"><path d="M6 1l5 5-5 5-5-5z"/></svg>':'',p0=t=>t==='0等'||t==='滿等';
 const cmpF={};   /* 每張表目前只看新進或掉出 */
 const setTabHint=k=>{tabHint=HINTS.t[k]||''};   /* 泡泡裡「目前的分頁」那一段 */
 function render(){
