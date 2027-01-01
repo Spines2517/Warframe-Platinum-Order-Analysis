@@ -7,7 +7,7 @@ import os
 
 # 武器類型的名稱取自對照表的「○○裂罅 MOD （尚未揭開）」。鍵是市場或官方檔案寫的類型
 TYPES = [('rifle', '步槍', '步枪', 'Rifle'), ('shotgun', '霰彈槍', '霰弹枪', 'Shotgun'), ('pistol', '手槍', '手枪', 'Pistol'), ('melee', '近戰', '近战', 'Melee'),
-         ('kitgun', '組合槍', '组合枪', 'Kitgun'), ('zaw', 'Zaw', 'Zaw', 'Zaw'), ('archgun', 'ARCHWING 槍械', '曲翼枪械', 'Archgun'), ('companion', '夥伴武器', '同伴武器', 'Companion Weapon')]
+         ('kitgun', '組合槍', '组合枪', 'Kitgun'), ('zaw', 'Zaw', 'Zaw', 'Zaw'), ('archgun', '空戰武器', '曲翼枪械', 'Archgun'), ('companion', '夥伴武器', '同伴武器', 'Companion Weapon')]
 
 
 def _types(root, names, label):
