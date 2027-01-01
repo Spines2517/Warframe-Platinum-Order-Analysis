@@ -342,7 +342,7 @@ html:not(.mb) #bar>.fg{display:inline-flex;align-items:center;gap:10px}html:not(
 /* 漲跌和數字同一行：數字的位置和沒開比較時一樣，同一欄的箭頭對齊在同一條直線，線的位置由這一欄最寬的一組決定 (alignDv)，離自己的數字近、離左邊那一格遠 */
 .cp{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--dim)}td:has(>.cp){position:relative}.mb .cp{font-size:11px;left:4px}.dv{display:flex;justify-content:space-between;align-items:baseline;gap:5px;margin-left:auto;white-space:nowrap}.dl{line-height:1}
 /* 欄寬由 layCols() 算好，不看目前列出哪些商品；數字欄標題太長就折行 */
-.fx{table-layout:fixed;margin-left:auto;margin-right:auto}.fx td{overflow:hidden;text-overflow:ellipsis}.fx :is(td,th).numc{padding-left:7px;padding-right:7px}.fx th.numc{white-space:nowrap;overflow:hidden;padding-left:5px;padding-right:7px}.fx th.numc .sa{margin-left:2px;width:10px}html:not(.mb) .fx tbody tr{height:36px}html:not(.mb) .fx.nar tbody tr{height:43px}html:not(.mb) .fx.mn tbody tr{height:32px}html:not(.mb) .row .mn td.t{white-space:nowrap}.fx td.x{text-overflow:clip}
+.fx{table-layout:fixed;margin-left:auto;margin-right:auto}.fx td{overflow:hidden;text-overflow:ellipsis}/* 滑鼠每換一列，瀏覽器就重排整張表的繪製內容；數字格不裁切 (字太長時 fitNum 會縮小)、表格自成一層，開「比較」時滑鼠才不會頓。不能用 will-change:transform：放大視窗後字會糊 */html:not(.mb) .fx td.numc{overflow:visible}html:not(.mb) .tw{will-change:opacity}.fx :is(td,th).numc{padding-left:7px;padding-right:7px}.fx th.numc{white-space:nowrap;overflow:hidden;padding-left:5px;padding-right:7px}.fx th.numc .sa{margin-left:2px;width:10px}html:not(.mb) .fx tbody tr{height:36px}html:not(.mb) .fx.nar tbody tr{height:43px}html:not(.mb) .fx.mn tbody tr{height:32px}html:not(.mb) .row .mn td.t{white-space:nowrap}.fx td.x{text-overflow:clip}
 .rb{display:inline-block;margin-left:9px;line-height:1.1;color:#9fb1bf;white-space:nowrap;vertical-align:middle}.rb b{font-weight:600;margin-left:4px}.rb .nw{color:var(--cyan);border:1px solid;padding:0 5px;margin-left:5px}.rb .ot{color:#f0b36a;border:1px solid;padding:0 5px;margin-left:5px}
 td.po{color:#93a6b5!important}td.po a{color:inherit}
 .mn .rb{margin-left:6px}.mn .cmpn{display:inline}.cmpc{display:inline-flex;gap:6px;flex:none}.cmph{visibility:hidden}.cmpc button:disabled{opacity:.45;cursor:default}.mb .cmph{display:none!important}/* 數字會變的按鈕和文字：先用最長的數字 (data-w) 撐好寬度，數字變了旁邊的東西也不會移動 */
@@ -560,7 +560,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r97';
+const VER='2027-01-01 r98';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
