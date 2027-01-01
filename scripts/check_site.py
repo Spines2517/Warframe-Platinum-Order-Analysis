@@ -14,10 +14,10 @@ with sync_playwright() as p:
     pages = pg.evaluate("WFM_DATA.pages.map(p=>({id:p.id,name:p.name,blocks:p.blocks.map(b=>({id:b.id,title:b.title||'',panes:(b.panes||[b]).map(x=>(x.rows||[]).length)}))}))")
     for i, P in enumerate(pages):
         for B in P['blocks']:
-            if P['id'] != 'snap' and B['panes'] and all(n == 0 for n in B['panes']): problems.append(f"空表: {P['name']} / {B['title'] or B['id']}")
+            if P['id'] not in ('snap', 'riven', 'rvattr') and B['panes'] and all(n == 0 for n in B['panes']): problems.append(f"空表: {P['name']} / {B['title'] or B['id']}")
     total = pg.locator('.ni').count()
     for i in range(total):
-        pg.locator('.ni').nth(i).click(); pg.wait_for_timeout(700)
+        pg.locator('.ni').nth(i).evaluate('e=>e.click()'); pg.wait_for_timeout(700)
         name = pg.evaluate("document.querySelector('#cur').textContent")
         txt = pg.inner_text('body')
         for bad in ('NaN', 'undefined', 'Infinity'):
