@@ -55,7 +55,7 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .gv-box,.gv-menu{border:1px solid var(--line);background:#101f2c;padding:.45em .7em;text-align:left}.gv-box b{color:var(--gold)}.gv-box b.gv-iv{color:#fff}.gv-box.in{background:#04080c;border-color:var(--gold2)}.gv-menu{padding:.2em 0;border-color:var(--gold2)}.gv-menu>div{padding:.16em .8em;white-space:nowrap}.gv-menu>.on{background:#24425a;color:#fff}.gv-menu>.t{color:var(--gold);border-bottom:1px solid var(--line)}.gv-li{white-space:nowrap}
 .gv-pin svg{width:1em;height:1em;fill:none;stroke:var(--gold);stroke-width:2;vertical-align:-.15em;margin-left:.5em}
 .gv-edge{display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:4em;border:1px solid var(--gold);background:linear-gradient(180deg,#6a5120,#3d2e10);color:#ffe3a0;font-weight:700}.gv-edge.c{width:3.4em;height:1.2em;border-color:var(--cyan);background:linear-gradient(180deg,#1f6070,#123844);color:#d9f8ff}
-.gv-key{display:inline-block;padding:.15em .6em;border:1px solid #6b8496;border-bottom-width:3px;border-radius:4px;background:#1b2b39}.gv-ln{display:block;width:7em;height:.6em;background:#2c4052}.gv-fade{opacity:.45}
+.gv-ic{flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.gv-b .gv-ic{margin:0 .3em}.gv-key{display:inline-block;padding:.15em .6em;border:1px solid #6b8496;border-bottom-width:3px;border-radius:4px;background:#1b2b39}.gv-ln{display:block;width:7em;height:.6em;background:#2c4052}.gv-fade{opacity:.45}
 .gv-ck{display:inline-block;width:1em;height:1em;margin:0 .15em;border:1px solid #6b8496;vertical-align:-.12em;position:relative}.gv-ck.on{background:var(--gold);border-color:var(--gold)}.gv-ck.on::after{content:'';position:absolute;left:.32em;top:.08em;width:.28em;height:.58em;border:solid #0b141c;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .gv-x{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin:0 .3em;border:1px solid #3b5266;color:var(--dim);font-style:normal;line-height:1}
 .gv-tb{display:grid;border:1px solid var(--line);background:#101f2c;max-width:100%}.gv-tb>span{padding:.28em .7em;border-top:1px solid #1c2e3d;min-width:0}.gv-tb>.h{color:var(--gold);font-weight:700;font-size:.9em;border-top:0;background:#15283a}.gv-tb>.r{text-align:right}.gv-tb>.c{text-align:center}.gv-tb .gv-b{height:auto;min-height:1.7em;white-space:normal}
@@ -533,7 +533,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r88';
+const VER='2027-01-01 r89';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1433,6 +1433,8 @@ const GV=(()=>{
   const U=s=>esc(conv(s,S.lang)),T=(t,e)=>esc(tx([t,e])),s=(c,h)=>`<span class="gv-${c}">${h}</span>`,d=(c,h,st)=>`<div class="gv-${c}"${st?` style="${st}"`:''}>${h}</div>`;
   const b=(h,c='')=>`<span class="gv-b ${c}">${h}</span>`,inp=(h,c='')=>`<span class="gv-in ${c}">${h}</span>`,dim=h=>s('dim',h),hl=h=>s('hl',h),good=h=>s('ok',h),bad=h=>s('no',h),up=h=>s('up','▲'+h),dn=h=>s('dn','▼'+h);
   const ar='<svg class="gv-ar" viewBox="0 0 28 16"><path d="M2 8H24M17 2L25 8L17 14"/></svg>',ad='<svg class="gv-ad" viewBox="0 0 16 22"><path d="M8 2V18M2 12L8 19L14 12"/></svg>';
+  /* 箭頭、選單、重新整理都用 SVG 畫：文字符號在每台電腦的字型裡高低不同，會飄掉 */
+  const ic=p=>`<svg class="gv-ic" viewBox="0 0 24 24"><path d="${p}"/></svg>`,cL=ic('M15 4L7 12L15 20'),cR=ic('M9 4L17 12L9 20'),cU=ic('M4 16L12 8L20 16'),cD=ic('M4 8L12 16L20 8'),cM=ic('M3 6H21M3 12H21M3 18H21'),cF=ic('M20 12A8 8 0 1 1 17 5.8M17.5 1.5V6.5H12.5');
   const pt=()=>isMb()?'<i class="gv-tap"></i>':'<svg class="gv-pt" viewBox="0 0 20 24"><path d="M3 2L17 13L10.5 14L14 21.5L11 23L7.5 15.3L3 19.5Z"/></svg>';
   const row=(...h)=>d('row',h.join('')),col=(...h)=>d('col',h.join('')),box=(h,c='')=>d('box '+c,h),cap=(t,h)=>col(dim(t),h);
   const I=(x='A')=>T('商品 '+x,'Item '+x),W=(x='A')=>T('武器 '+x,'Weapon '+x),ck=on=>`<i class="gv-ck${on?' on':''}"></i>`,xx='<i class="gv-x">×</i>';
@@ -1446,17 +1448,17 @@ const GV=(()=>{
   const filt=(l,v)=>row(dim(U(l)),inp(v)),eq=h=>s('eq',h);
   const F={
   /* 1 基本操作 */
-  '左邊':()=>row(s('edge','›'),ar,pg(op(`${U('頁面')} ${s('pin','<svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg>')}`,'t'),op(U('本週重點')),op(U('概覽')+pt(),'on'),op(U('兌換')))),
-  '右邊':()=>row(pg(op(`${U('設定')} ${s('pin','<svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg>')}`,'t'),op('繁 · 简 · EN'),op('A−　A+'),op(U('匯出備份'))),s('arl',ar),s('edge','‹')),
-  '下方中間':()=>row(b(U('本週重點'),'on'),s('edge c','⌄')+pt(),ar,b(U('新商品'))),
-  '上方中間':()=>row(b(U('新商品'),'on'),s('edge c','⌃')+pt(),ar,b(U('本週重點'))),
+  '左邊':()=>row(s('edge',cR),ar,pg(op(`${U('頁面')} ${s('pin','<svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg>')}`,'t'),op(U('本週重點')),op(U('概覽')+pt(),'on'),op(U('兌換')))),
+  '右邊':()=>row(pg(op(`${U('設定')} ${s('pin','<svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg>')}`,'t'),op('繁 · 简 · EN'),op('A−　A+'),op(U('匯出備份'))),s('arl',ar),s('edge',cL)),
+  '下方中間':()=>row(b(U('本週重點'),'on'),s('edge c',cD)+pt(),ar,b(U('新商品'))),
+  '上方中間':()=>row(b(U('新商品'),'on'),s('edge c',cU)+pt(),ar,b(U('本週重點'))),
   '分頁按鈕':()=>col(row(b(T('表 1','Table 1'),'on'),b(T('表 2','Table 2')),b(T('表 3','Table 3'))+pt()),row(s('key','Shift'),'+',s('key',T('滾輪','Wheel')),ar,dim(T('看後面的按鈕','see more tabs')))),
   'i':()=>row(GD_I+pt(),ar,box(`<b>${T('買家看這裡','If you are buying')}</b> ${T('「最低賣」','Low Ask')}<br><b>${T('賣家看這裡','If you are selling')}</b> ${T('「最高買」','Top Bid')}`)),
-  '頁面':()=>row(b('☰ '+U('頁面'))+pt(),ar,pg(op(U('本週重點')),op(U('概覽')+pt(),'on'),op(U('兌換')))),
-  '上一頁、下一頁':()=>row(b('⌃ '+U('上一頁')),b(U('本週重點'),'on'),b('⌄ '+U('下一頁'))),
+  '頁面':()=>row(b(cM+U('頁面'))+pt(),ar,pg(op(U('本週重點')),op(U('概覽')+pt(),'on'),op(U('兌換')))),
+  '上一頁、下一頁':()=>row(b(cU+U('上一頁')),b(U('本週重點'),'on'),b(cD+U('下一頁'))),
   '設定':()=>row(b(U('設定'))+pt(),ar,pg(op('繁 · 简 · EN'),op('A−　A+'),op(U('匯出備份')))),
   '左右滑、上下滑':()=>row(col(row(b(T('表 1','Table 1'),'on'),b(T('表 2','Table 2')),s('fade',b(T('表 3','Table 3')))),dim(T('↔ 左右滑','↔ Swipe sideways'))),col(`<i class="gv-ln"></i><i class="gv-ln"></i><i class="gv-ln"></i>`,dim(T('↕ 上下滑','↕ Swipe up, down')))),
-  '選項':()=>row(b(U('選項')+' ⌄')+pt(),ar,box(filt('最少買單',0)+filt('最少賣單',0))),
+  '選項':()=>row(b(U('選項')+cD)+pt(),ar,box(filt('最少買單',0)+filt('最少賣單',0))),
   /* 2 看懂價格 */
   '掛買單總數、掛賣單總數':()=>d('kv',[[ppl(7),ppl(2,'s'),good(T('好賣','Easy to sell'))],[ppl(2),ppl(7,'s'),good(T('慢慢比價','Compare prices'))],[dim('0'),ppl(4,'s'),bad(T('現在沒人收','No buyers now'))]].map(r=>`<span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>`).join('').replace(/^/,`<span class="h">${U('掛買單總數')}</span><span class="h">${U('掛賣單總數')}</span><span></span>`)),
   '週、日':()=>row(box(dim(U('週'))+' '+eq(22)),col(row(dim(U('日')),eq(18),ar,good(T('適合買','Good time to buy'))),row(dim(U('日')),eq(26),ar,good(T('適合賣','Good time to sell'))))),
@@ -1520,7 +1522,7 @@ const GV=(()=>{
   '備份':()=>row(cap(T('這台裝置','This device'),b(U('匯出備份'))),ar,s('file','.json'),ar,cap(T('另一台裝置','Another device'),b(U('匯入備份')))),
   '回報問題與建議':()=>row(num(1,b(U('網站操作問題'),'on')),num(2,inp(T('哪一頁、發生什麼…','Which page, what happened…'))),num(3,b(U('送出回報'),'gold'))),
   '想附圖片':()=>row(s('lnk',T('Google 表單連結','Google Form link'))+pt(),ar,T('登入 Google','Google sign-in'),ar,s('img','<svg viewBox="0 0 30 22"><path d="M2 2H28V20H2ZM4 18L11 10L16 15L20 11L26 18"/><circle cx="21" cy="7" r="2"/></svg>')),
-  '畫面和這裡寫的不一樣':()=>row(box('r84'),isMb()?b('⟳'):s('key','Ctrl')+'+'+s('key','F5'),ar,box(hl(VER.split(' ')[1])))
+  '畫面和這裡寫的不一樣':()=>row(box('r84'),isMb()?b(cF):s('key','Ctrl')+'+'+s('key','F5'),ar,box(hl(VER.split(' ')[1])))
   };
   /* 各頁最上面的大圖 */
   const H={
@@ -1530,7 +1532,7 @@ const GV=(()=>{
 <div class="gv-who r"><b>${T('你是賣家','You are selling')}</b><p>${T('現在就賣：拿 70','Sell now: get 70')}</p><p>${T('願意等：掛 89 的賣單，比最低賣少一點','Can wait: list at 89, just below the Low Ask')}</p></div></div>`},
   map:()=>{const m=isMb(),n=(i,h)=>`<span class="gv-mk"><i class="gv-n">${i}</i>${h}</span>`;
     const q=n(m?1:2,inp(U('搜尋'))),mn=n(3,filt('最少買單',0)),wd=n(m?2:1,row(b(U('週'),'on'),b(U('日')))),src=n(4,b(U('全部來源')+' ▾')),mv=n(5,filt('最低值',0)),sp=b(U('小頁面')+' ▾'),hd=n(6,`<b class="gv-hd">${U('價格')} ↕</b>`),nm=n(7,hl(I()));
-    return `<div class="gv-hero gv-map">${m?`<div class="gv-ba">${q}${b(U('選項')+' ⌃')}</div><div class="gv-ba">${wd}${mn}${src}${mv}</div>`:`<div class="gv-ba">${wd}${q}${mn}<em></em>${sp}</div><div class="gv-ba">${src}${b(U('欄位')+' ▾')}${mv}</div>`}<div class="gv-ba l"><b class="gv-hd">${U('商品名')}</b><em></em>${hd}</div><div class="gv-ba l">${nm}<em></em>45</div></div>`},
+    return `<div class="gv-hero gv-map">${m?`<div class="gv-ba">${q}${b(U('選項')+cU)}</div><div class="gv-ba">${wd}${mn}${src}${mv}</div>`:`<div class="gv-ba">${wd}${q}${mn}<em></em>${sp}</div><div class="gv-ba">${src}${b(U('欄位')+' ▾')}${mv}</div>`}<div class="gv-ba l"><b class="gv-hd">${U('商品名')}</b><em></em>${hd}</div><div class="gv-ba l">${nm}<em></em>45</div></div>`},
   goal:()=>`<div class="gv-hero gv-goal">${[['這週有什麼值得注意','What is worth a look this week','本週'],['該去刷什麼','What to farm','刷取'],['手上的聲望、遺物、代幣換什麼','What to trade standing, relics or tokens for','兌換'],['紫卡值多少','What a riven is worth','紫卡'],['買低賣高','Buy low, sell high','倒賣'],['查一個商品','Look up one item','查詢']].map(x=>`<div><span>${T(x[0],x[1])}</span>${ar}<b>${U(x[2])}</b></div>`).join('')}</div>`
   };
   return {f:k=>F[k]?F[k]():'',hero:k=>H[k]?H[k]():'',bars}})();
