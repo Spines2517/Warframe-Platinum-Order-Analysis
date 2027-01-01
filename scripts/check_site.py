@@ -10,6 +10,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1920, 'height': 1080})
     pg.on('pageerror', lambda e: problems.append(f'JS 錯誤: {e}'))
     pg.on('console', lambda m: m.type == 'error' and problems.append(f'console: {m.text}'))
+    pg.add_init_script("localStorage.wfm_state_v2||(localStorage.wfm_state_v2='{}')")   # 當作來過，才不會跳出第一次使用的導覽擋住截圖
     pg.goto('file://' + os.path.join(ROOT, 'site', 'index.html')); pg.wait_for_timeout(800)
     pages = pg.evaluate("WFM_DATA.pages.map(p=>({id:p.id,name:p.name,blocks:p.blocks.map(b=>({id:b.id,title:b.title||'',panes:(b.panes||[b]).map(x=>(x.rows||[]).length)}))}))")
     for i, P in enumerate(pages):

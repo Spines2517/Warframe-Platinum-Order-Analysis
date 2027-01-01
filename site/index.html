@@ -35,6 +35,16 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .mb #upbox{left:10px;right:10px;bottom:10px;gap:8px;padding:8px 6px 8px 14px;font-size:16px}.mb #uptx{flex:1;min-width:0}.mb #upgo{flex:none;height:44px;padding:0 18px;font-size:16px}.mb #upx{flex:none;width:44px;height:44px}
 .vm #upbox,html.rp #upbox,html.rt #upbox{display:none!important}   /* 影片模式與重拍畫面不顯示 */
 .vm #gdbtn{display:none}   /* 影片模式不顯示使用指南 */
+/* 第一次使用的導覽：整個畫面變暗，只留要介紹的地方亮著。放在 #stage 外面，座標直接用螢幕像素；--ts 是電腦版畫面的縮放比例 */
+#tour{position:fixed;inset:0;z-index:970;--ts:1;animation:trIn .2s ease}#tour[hidden],html:is(.rp,.rt) #tour{display:none!important}@keyframes trIn{from{opacity:0}}
+#tour>svg{position:absolute;inset:0;width:100%;height:100%}#tour .trh{fill:none;stroke:var(--gold);stroke-width:3}
+.trc{position:absolute;box-sizing:border-box;width:max(400px,calc(640px*var(--ts)));max-width:calc(100% - 20px);max-height:calc(100% - 16px);overflow-y:auto;padding:max(18px,calc(28px*var(--ts))) max(20px,calc(32px*var(--ts)));background:#0f1b27;border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.7);font-size:max(15px,calc(21px*var(--ts)));line-height:1.6;color:#e6edf2}
+.trc h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 .5em;font-size:1.3em;line-height:1.3;color:var(--gold)}.trc h3 i{flex:none;font-style:normal;font-weight:400;font-size:.7em;color:var(--dim)}.trc p{margin:0}.trc p+p{margin-top:.6em}
+/* 同一排的按鈕一定一樣寬、一樣高：等寬三欄 */
+.trl,.trf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1em}.trl button,.trf button{width:100%;min-width:0;height:2.5em;min-height:38px;padding:0 4px;font-size:.92em;white-space:nowrap}.trf button:disabled{opacity:.3;cursor:default}.trf .gn{color:#0b141c;background:var(--gold);border-color:var(--gold);font-weight:700}.trf .gn:hover{background:#ecd08a;color:#0b141c}
+.mb .trc{width:440px;padding:14px 16px;font-size:min(16px,4.4vw)}.mb :is(.trl,.trf) button{height:44px}
+html.tr.esh :is(#lhint,#rzone .eh,#prevbtn,#nextbtn){opacity:1!important}   /* 導覽介紹箭頭時，「隱藏感應式」也要看得到 */
+.gtr{height:36px;margin-left:auto;margin-right:10px;padding:0 16px;font-size:17px}.mb .gtr{height:36px;padding:0 11px;font-size:14px}
 /* 封面的「重設所有設定」和確認畫面 */
 #rsbtn{height:40px;padding:0 20px;margin-top:-18px;border-radius:20px;font-size:17px}.mb #rsbtn{height:44px;margin-top:-8px;border-radius:22px;font-size:15px}.vm #rsbtn,html:is(.rp,.rt) :is(#rsbtn,#rsbox){display:none!important}
 #rsbox{position:absolute;inset:0;z-index:960;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}#rsbox[hidden]{display:none}
@@ -568,7 +578,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r100';
+const VER='2027-01-01 r101';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -583,6 +593,8 @@ addEventListener('resize',fit);fit();
 
 /* ---------- 狀態 ---------- */
 const LS='wfm_state_v2';
+/* 第一次來：這個瀏覽器還沒有任何設定。要在第一次存檔之前判斷。瀏覽器不讓網頁存東西時當作來過，才不會每次打開都跳導覽 */
+let first=false;try{first=localStorage.getItem(LS)===null&&mbS===null;if(first){localStorage.setItem(LS,'{}');first=localStorage.getItem(LS)==='{}'}}catch(e){first=false}
 let S={page:'intro',lang:'t',hidden:{},tab:{},groups:{'週':true,'日':false},start:null,minB:0,minS:0,minV:{},
   cat:{p:'',g:''},hist:{metric:'sell0',win:7,mode:'ago',minPrice:5,top:60},opp:{tab:'up',basis:'latest',upMode:'bid',grade:'0',metric:'sell0',win:30,minPrice:5}};
 try{const o=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(S,o);S.hist=Object.assign({metric:'sell0',win:7,mode:'ago',minPrice:5,top:60},o.hist||{});S.opp=Object.assign({tab:'up',basis:'latest',upMode:'bid',grade:'0',metric:'sell0',win:30,minPrice:5},o.opp||{})}catch(e){}
@@ -1378,7 +1390,7 @@ const INFO={
 /* 長句的簡體：先換成大陸慣用的詞，再逐字轉換 */
 const SW=[['個人資料','个人信息'],['滑鼠','鼠标'],['那一列','那一行'],['選單','菜单'],['螢幕','屏幕'],['虛空塵','荧尘'],['搜尋','搜索'],['資料','数据'],['預設','默认'],['重新整理','刷新'],['裝置','设备'],['登入','登录'],['匯出','导出'],['匯入','导入'],['連結','链接'],['檔案','文件'],['著','着']];
 const tx=a=>S.lang==='e'?a[1]:S.lang==='s'?a[0].split(/(「[^」]*」)/).map(t=>conv(t[0]==='「'?t:SW.reduce((s,[x,y])=>s.split(x).join(y),t),'s')).join(''):a[0];   /* 「」裡是畫面上的按鈕名稱，要和按鈕一致，只逐字轉換 */
-Object.assign(UIEN,{'使用指南':'User Guide','重設所有設定':'Reset All Settings','已重設所有設定':'All settings reset','這一頁怎麼看':'How to read this page','怎麼看':'How to read it','買家看這裡':'If you are buying','賣家看這裡':'If you are selling','目前的分頁':'Current tab','完整使用指南':'Full user guide','關閉':'Close','上一步':'Back','下一步':'Next','開始使用':'Start','基本操作':'Basics','回到封面':'Back to cover','比較':'Compare','增':'New','減':'Out','「比較」按鈕':'The Compare button','沒有上週資料':'No data for last week','看懂價格':'Reading Prices','週價怎麼算':'Weekly Price Formula','找商品與篩選':'Find and Filter','比較與挑選清單':'Compare and Pick','紫卡與買賣排行':'Rivens and Rankings','整理畫面':'Customize','設定與回報':'Settings and Reports','每一頁在做什麼':'What Each Page Does'});
+Object.assign(UIEN,{'使用指南':'User Guide','看導覽':'Quick Tour','跳過':'Skip','重設所有設定':'Reset All Settings','已重設所有設定':'All settings reset','這一頁怎麼看':'How to read this page','怎麼看':'How to read it','買家看這裡':'If you are buying','賣家看這裡':'If you are selling','目前的分頁':'Current tab','完整使用指南':'Full user guide','關閉':'Close','上一步':'Back','下一步':'Next','開始使用':'Start','基本操作':'Basics','回到封面':'Back to cover','比較':'Compare','增':'New','減':'Out','「比較」按鈕':'The Compare button','沒有上週資料':'No data for last week','看懂價格':'Reading Prices','週價怎麼算':'Weekly Price Formula','找商品與篩選':'Find and Filter','比較與挑選清單':'Compare and Pick','紫卡與買賣排行':'Rivens and Rankings','整理畫面':'Customize','設定與回報':'Settings and Reports','每一頁在做什麼':'What Each Page Does'});
 
 /* i 泡泡：圖示在標題左邊，泡泡固定從同一個位置、同樣寬度跳出來。電腦版滑鼠移上去顯示，手機版點一下顯示、點其他地方關掉 */
 const ib=$('#pinfo'),bub=$('#ibub');let ibT,tabHint='';
@@ -1407,7 +1419,8 @@ const GUIDE=[
    ['分頁按鈕','有些頁面上方有一排按鈕，點了會換成另一張表。按鈕太多放不下時，滑鼠停在上面，按住 Shift 轉滾輪。表格用滾輪捲動，也可以按方向鍵：上下捲一整頁，左右平滑捲動。','Tabs','Some pages have a row of buttons at the top that switch tables. If they do not fit, hold Shift and turn the wheel over them. Scroll tables with the wheel or the arrow keys: up and down move a whole page, left and right glide sideways.'],
    ['i','滑鼠移到標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Point at the i left of the title to see how to read the page and which column buyers and sellers need.'],
    ['左上角的放大鏡','在任何一頁點它，都會回到封面。','Magnifier, top left','Click it on any page to return to the cover.'],
-   ['手機版、電腦版','點右上角的按鈕切換，會記住你選的版本。','Mobile, Desktop','Click the button at the top right to switch. Your choice is remembered.']],
+   ['手機版、電腦版','點右上角的按鈕切換，會記住你選的版本。','Mobile, Desktop','Click the button at the top right to switch. Your choice is remembered.'],
+   ['第一次使用的導覽','第一次打開網站時會自動出現，五步看完最常用的操作，隨時可以跳過。想再看一次，按這個視窗右上角的「看導覽」。','First-visit tour','It opens by itself on your first visit: five steps through the basics, and you can skip it at any time. To see it again, press Quick Tour at the top right of this window.']],
   m:[['頁面','點「頁面」按鈕打開選單，點頁名就直接跳過去。最上面的是封面。','Pages','Tap Pages to open the menu, then tap a page name. The cover is at the top.'],
    ['上一頁、下一頁','點這兩個按鈕，一頁一頁切換。最後一頁的下一頁是封面。','Previous, Next','Tap these two buttons to move page by page. After the last page comes the cover.'],
    ['設定','改語言（網址會跟著變）、字體大小、顏色，還原隱藏的項目、備份，最下面可以回報問題。','Settings','Language (the address changes with it), text size, colors, hidden items, backup, and a report form at the bottom.'],
@@ -1415,7 +1428,8 @@ const GUIDE=[
    ['選項','篩選和其他按鈕收在「選項」裡，點一下展開。','Options','Filters and extra buttons are folded under Options. Tap to open it.'],
    ['i','點標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Tap the i left of the title to see how to read the page and which column buyers and sellers need.'],
    ['手機版、電腦版','點右上角的按鈕切換，會記住你選的版本。','Mobile, Desktop','Tap the button at the top right to switch. Your choice is remembered.'],
-   ['手機橫拿時','下方的四個按鈕會移到右側。','Landscape','The four bottom buttons move to the right side.']]},
+   ['手機橫拿時','下方的四個按鈕會移到右側。','Landscape','The four bottom buttons move to the right side.'],
+   ['第一次使用的導覽','第一次打開網站時會自動出現，五步看完最常用的操作，隨時可以跳過。想再看一次，按這個畫面右上角的「看導覽」。','First-visit tour','It opens by itself on your first visit: five steps through the basics, and you can skip it at any time. To see it again, tap Quick Tour at the top right of this screen.']]},
  {t:'看懂價格',hero:'ladder',
   d:[['掛買單總數、掛賣單總數','買單多，東西好賣；賣單多，可以慢慢比價。買單是 0，只能掛賣單等。','Buy Orders, Sell Orders','Many buy orders: easy to sell. Many sell orders: easy to compare prices. With 0 buy orders you can only list it and wait.'],
    ['週、日','週價是近 7 天的加權中位數，越近的日子影響越大，算式在下一頁；日價是最新一次抓到的。','Weekly, Daily','Weekly is a weighted median of the last 7 days where recent days count more (formula on the next page); Daily is the latest crawl.'],
@@ -1522,6 +1536,7 @@ const GV=(()=>{
   'i':()=>row(GD_I+pt(),ar,box(`<b>${T('買家看這裡','If you are buying')}</b> ${T('「最低賣」','Low Ask')}<br><b>${T('賣家看這裡','If you are selling')}</b> ${T('「最高買」','Top Bid')}`)),
   '左上角的放大鏡':()=>row(`<img class="gv-lg" src="${$('#logo').src}" alt="">`+pt(),ar,box(`<b>${U('封面')}</b><br>${T('Warframe 掛單白金分析','Warframe Platinum Order Analysis')}`)),
   '手機版、電腦版':()=>row(cap(T('電腦版','Desktop'),'<span class="gv-dv"></span>'),`<span class="gv-col">${ar}${s('arl',ar)}</span>`,cap(T('手機版','Mobile'),'<span class="gv-dv m"></span>')),
+  '第一次使用的導覽':()=>row(b(U('看導覽'),'fn')+pt(),ar,box(`<b>${T('換頁','Changing pages')}</b> ${dim('2 / 5')}<br>${b(U('上一步'))} ${b(U('下一步'),'on')}`)),
   '手機橫拿時':()=>row('<span class="gv-dv m"><i></i></span>',ar,'<span class="gv-dv l"><i></i></span>'),
   '頁面':()=>row(b(cM+U('頁面'))+pt(),ar,pg(op(U('本週重點')),op(U('概覽')+pt(),'on'),op(U('兌換')))),
   '上一頁、下一頁':()=>row(b(cU+U('上一頁')),b(U('本週重點'),'on'),b(cD+U('下一頁'))),
@@ -1630,8 +1645,8 @@ function gdDraw(){const m=isMb(),g=GUIDE[gdI],e=S.lang==='e',z0=s=>conv(s,S.lang
   if(g.hero)h=GV.hero(g.hero)+h;
   if(!g.pages)h+='<dl class="gv-dl">'+rows.map(r=>{const f=GV.f(r[0]),k=mp.indexOf(r[0])+1;return `<div><dt>${k?`<i class="gv-n">${k}</i>`:''}${r[0]==='i'?GD_I:esc(e?r[2]:z0(r[0]))}</dt>${f?`<div class="gv-fig">${f}</div>`:''}<dd>${esc(tx([r[1],r[3]]))}</dd></div>`}).join('')+'</dl>';
   if(g.f)h+=`<p class="gf">${esc(tx(m||!g.f[1]?[g.f[0],g.f[2]]:[g.f[1],g.f[3]]))}</p>`;
-  gd.innerHTML=`<div class="gbx" role="dialog" aria-modal="true" aria-label="${z('使用指南')}"><div class="gh1"><span>${z('使用指南')}</span><button class="gx" aria-label="${z('關閉')}">×</button></div><div class="gtb${e?' en':''}">${GUIDE.map((x,i)=>`<button data-i="${i}" class="${i===gdI?'on':''}">${i+1}. ${z(x.t)}</button>`).join('')}</div><div class="gc">${h}</div><div class="gft"><button data-i="${gdI-1}" ${gdI?'':'disabled'}>${z('上一步')}</button><i>${gdI+1} / ${GUIDE.length}</i><button class="gn" data-i="${gdI+1}">${z(gdI<GUIDE.length-1?'下一步':'開始使用')}</button></div></div>`;
-  gd.querySelector('.gx').onclick=gdClose;
+  gd.innerHTML=`<div class="gbx" role="dialog" aria-modal="true" aria-label="${z('使用指南')}"><div class="gh1"><span>${z('使用指南')}</span><button class="gtr fn">${z('看導覽')}</button><button class="gx" aria-label="${z('關閉')}">×</button></div><div class="gtb${e?' en':''}">${GUIDE.map((x,i)=>`<button data-i="${i}" class="${i===gdI?'on':''}">${i+1}. ${z(x.t)}</button>`).join('')}</div><div class="gc">${h}</div><div class="gft"><button data-i="${gdI-1}" ${gdI?'':'disabled'}>${z('上一步')}</button><i>${gdI+1} / ${GUIDE.length}</i><button class="gn" data-i="${gdI+1}">${z(gdI<GUIDE.length-1?'下一步':'開始使用')}</button></div></div>`;
+  gd.querySelector('.gx').onclick=gdClose;gd.querySelector('.gtr').onclick=()=>{gdClose();trOpen()};
   gd.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>=GUIDE.length){gdClose();return}gdI=i;gdDraw()});
   gd.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const id=b.dataset.p;gdClose();if(S.page!==id)fadeTo(()=>{S.page=id;query='';$('#q').value='';save();render()})});
   const on=gd.querySelector('.gtb .on'),tb=on.parentNode;tb.scrollLeft=on.offsetLeft-tb.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}
@@ -1661,6 +1676,74 @@ function rsGo(){noSave=true;const o={lang:S.lang};if(S.author)o.author=true;
 rs.addEventListener('click',e=>{if(e.target===rs)rsClose()});
 document.addEventListener('keydown',e=>{if(rs.hidden)return;if(e.key==='Escape'){rsClose();e.stopImmediatePropagation()}
   else if(e.key==='Tab'){const f=[...rs.querySelectorAll('button:not(:disabled)')],k=f.indexOf(document.activeElement);if(k<0||(e.shiftKey?k===0:k===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}},true);
+/* ---------- 第一次使用的導覽：第一次來自動打開，之後從「使用指南」右上角的「看導覽」打開。
+   每一步把要介紹的地方照亮 (at 回傳元素，或 [左,上,右,下])，說明放在不會擋到它們的位置。換到示範的頁面時不存檔，結束後回到原本那一頁 ---------- */
+const trB=document.createElement('div');trB.id='tour';trB.hidden=true;document.body.appendChild(trB);
+let trI=0,trFrom=null,trTm=0;
+const trHov=()=>!isMb()&&S.edge&&S.edge!=='b'&&document.documentElement.classList.contains('es');
+const trDemo=()=>{const h=navHid(),ok=p=>D.pages.some(x=>x.id===p.id);return (PAGES.find(p=>ok(p)&&!h.includes(p.id))||PAGES.find(ok)).id};
+const TOUR=[
+ {t:['歡迎使用','Welcome'],lang:true,
+  d:()=>['這個網站每天抓兩次 warframe.market 的掛單，整理出這週什麼值得刷、什麼好賣。','This site collects warframe.market orders twice a day and shows what is worth farming and what sells well this week.'],
+  d2:['接下來用四步介紹最常用的操作。','The next four steps show the basics.']},
+ {t:['換頁','Changing pages'],at:()=>isMb()?['#mnav','#mprev','#mnext']:[S.pinL?'#nav':'#lhint','#prevbtn','#nextbtn'],
+  d:()=>isMb()?['點「頁面」打開選單，直接跳到想看的頁。「上一頁」和「下一頁」可以一頁一頁看。','Tap Pages to open the menu and jump to any page. Previous and Next move one page at a time.']
+   :trHov()?['滑鼠移到畫面最左邊，頁面選單就會滑出來，可以直接跳到想看的頁。上下的藍色箭頭是上一頁和下一頁。','Move the mouse to the far left and the page menu slides out, so you can jump to any page. The blue arrows at the top and bottom go to the previous and next page.']
+   :S.pinL?['左邊的選單可以直接跳到想看的頁。上下的藍色按鈕是上一頁和下一頁。','Use the menu on the left to jump to any page. The blue buttons at the top and bottom go to the previous and next page.']
+   :['點左邊的金色按鈕打開頁面選單，直接跳到想看的頁。上下的藍色按鈕是上一頁和下一頁。','Click the gold button on the left to open the page menu and jump to any page. The blue buttons at the top and bottom go to the previous and next page.']},
+ {t:['看表格','Using the tables'],demo:true,at:trCells,
+  d:()=>isMb()?['點商品名，會打開它在 warframe.market 的頁面。點欄位標題，可以照那一欄排序。','Tap an item name to open its warframe.market page. Tap a column header to sort by that column.']
+   :['點商品名，會打開它在 warframe.market 的頁面。點欄位標題，可以照那一欄排序。','Click an item name to open its warframe.market page. Click a column header to sort by that column.']},
+ {t:['看不懂數字時','What the numbers mean'],demo:true,at:()=>['#pinfo'],
+  d:()=>isMb()?['點標題左邊的 i，會說明這一頁怎麼看，還有買家和賣家各該看哪個價格。每一頁都有。','Tap the i left of the title. It explains the page and which price buyers and sellers should look at. Every page has one.']
+   :['滑鼠移到標題左邊的 i，會說明這一頁怎麼看，還有買家和賣家各該看哪個價格。每一頁都有。','Point at the i left of the title. It explains the page and which price buyers and sellers should look at. Every page has one.']},
+ {t:['設定和使用指南','Settings and User Guide'],cover:true,at:()=>[isMb()?'#mside':S.pinR?'#side':'#rzone .eh','#gdbtn'],
+  d:()=>isMb()?['語言、字體大小和顏色在「設定」裡改。','Change the language, text size and colors in Settings.']
+   :trHov()?['滑鼠移到畫面最右邊會打開「設定」，可以改語言、字體大小和顏色。','Move the mouse to the far right to open Settings, where you can change the language, text size and colors.']
+   :S.pinR?['右邊的「設定」可以改語言、字體大小和顏色。','Use Settings on the right to change the language, text size and colors.']
+   :['點右邊的金色按鈕打開「設定」，可以改語言、字體大小和顏色。','Click the gold button on the right to open Settings, where you can change the language, text size and colors.'],
+  d2:['完整說明在封面的「使用指南」，這個導覽也可以從那裡再看一次。','The full instructions are in the User Guide on the cover. You can replay this tour from there too.']}];
+/* 表格示範：標題列，和前幾個商品名 */
+function trCells(){const a=[...content.querySelectorAll('td a[href*="warframe.market"]')].find(e=>e.offsetParent);if(!a)return ['#content'];
+  const td=a.closest('td'),t=td.closest('table'),tw=(td.closest('.tw')||t).getBoundingClientRect(),cl=(x,y,X,Y)=>[Math.max(x,tw.left),Math.max(y,tw.top),Math.min(X,tw.right),Math.min(Y,tw.bottom)];
+  const hd=[...t.querySelectorAll('th')].map(e=>e.getBoundingClientRect()).filter(q=>q.width),hb=Math.max(...hd.map(q=>q.bottom)),r=t.getBoundingClientRect();
+  const c=[...t.rows].filter(x=>x.cells[td.cellIndex]&&x.cells[td.cellIndex].querySelector('a')).slice(0,innerHeight<450?2:innerHeight<700?3:5).map(x=>x.cells[td.cellIndex].getBoundingClientRect());
+  return [cl(r.left,Math.min(...hd.map(q=>q.top)),r.right,hb),cl(c[0].left,Math.max(hb,c[0].top)+8,c[0].right,c[c.length-1].bottom)]}
+function trPage(id){if(S.page!==id){S.page=id;render()}$('#content').classList.remove('fo')}
+function trOpen(){if(window.__rp||$('#stage').classList.contains('vm'))return;ibShow(false);mbOpen();document.querySelectorAll('#nav,#side').forEach(e=>e.classList.remove('open'));
+  trFrom=S.page;trI=0;trB.hidden=false;document.documentElement.classList.add('tr');trDraw()}
+function trClose(back){if(trB.hidden)return;trB.hidden=true;clearTimeout(trTm);document.documentElement.classList.remove('tr');if(back!==false)trPage(trFrom);
+  const b=$('#gdbtn');if(b&&back!==false)b.focus({preventScroll:true})}
+function trGo(i){if(i>=TOUR.length){trClose();return}if(i<0)return;trI=i;trDraw()}
+function trDraw(){const g=TOUR[trI],z=t=>conv(t,S.lang),n=TOUR.length;
+  trPage(g.demo?trDemo():g.cover||g.lang?'intro':trFrom);
+  trB.innerHTML=`<svg aria-hidden="true"></svg><div class="trc" role="dialog" aria-modal="true" aria-labelledby="trt" aria-describedby="trd"><h3 id="trt"><span>${esc(tx(g.t))}</span><i>${trI+1} / ${n}</i></h3><div id="trd"><p>${esc(tx(g.d()))}</p>${g.d2?`<p>${esc(tx(g.d2))}</p>`:''}</div>
+${g.lang?`<div class="trl">${[['t','繁體中文'],['s','简体中文'],['e','English']].map(([k,x])=>`<button data-l="${k}" class="${S.lang===k?'on':''}" aria-pressed="${S.lang===k}">${x}</button>`).join('')}</div>`:''}
+<div class="trf"><button class="trs"${trI===n-1?' style="visibility:hidden"':''}>${z('跳過')}</button><button class="trp"${trI?'':' disabled'}>${z('上一步')}</button><button class="gn">${z(trI<n-1?'下一步':'開始使用')}</button></div></div>`;
+  const q=c=>trB.querySelector(c);q('.trs').onclick=()=>trClose();q('.trp').onclick=()=>trGo(trI-1);q('.gn').onclick=()=>trGo(trI+1);
+  trB.querySelectorAll('.trl button').forEach(b=>b.onclick=()=>{document.querySelector(`#lang [data-l="${b.dataset.l}"]`).click();trDraw();trB.querySelector(`.trl [data-l="${b.dataset.l}"]`).focus({preventScroll:true})});
+  q('.gn').focus({preventScroll:true});trPlace();clearTimeout(trTm);trTm=setTimeout(trPlace,300)}   /* 字型和版面穩定後再對一次位置 */
+function trPlace(){if(trB.hidden)return;const W=innerWidth,H=innerHeight,m=isMb(),c=trB.querySelector('.trc');
+  trB.style.setProperty('--ts',m?1:$('#stage').getBoundingClientRect().width/$('#stage').offsetWidth);
+  const P=m?4:5,hs=(TOUR[trI].at?TOUR[trI].at():[]).map(x=>{if(Array.isArray(x))return x;const e=$(x);if(!e)return null;const r=e.getBoundingClientRect(),k=x[1]==='m'?P+2:0;return [r.left+k,r.top+k,r.right-k,r.bottom-k]})   /* 手機版底部按鈕緊貼在一起，框畫在按鈕裡面才不會疊到 */
+    
+    .filter(r=>r&&r[2]-r[0]>2&&r[3]-r[1]>2).map(r=>[Math.max(2,r[0]-P),Math.max(2,r[1]-P),Math.min(W-2,r[2]+P),Math.min(H-2,r[3]+P)]).filter(r=>r[2]>r[0]&&r[3]>r[1]);
+  const R=(r,a)=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" rx="6" ${a}/>`;
+  trB.querySelector('svg').innerHTML=`<defs><mask id="trm"><rect width="100%" height="100%" fill="#fff"/>${hs.map(r=>R(r,'fill="#000"')).join('')}</mask></defs><rect width="100%" height="100%" fill="rgba(3,7,11,.8)" mask="url(#trm)"/>${hs.map(r=>R(r,'class="trh"')).join('')}`;
+  /* 說明的位置：先試畫面正中間，再試每個亮處的右、下、左、上，最後試角落，選蓋到最少的 */
+  const w=c.offsetWidth,h=c.offsetHeight,G=16,lim=(v,a)=>Math.max(8,Math.min(v,a-8)),cs=[[(W-w)/2,(H-h)/2]];
+  hs.slice().reverse().forEach(r=>{const cx=(r[0]+r[2]-w)/2,cy=(r[1]+r[3]-h)/2;cs.push([r[2]+G,cy],[cx,r[3]+G],[r[0]-w-G,cy],[cx,r[1]-h-G])});
+  cs.push([W,H],[0,H],[W,0]);   /* 都放不下就試角落 */
+  let b=null,bo=1e18;cs.forEach(([x,y])=>{x=lim(x,W-w);y=lim(y,H-h);const o=hs.reduce((s,r)=>s+Math.max(0,Math.min(x+w,r[2])-Math.max(x,r[0]))*Math.max(0,Math.min(y+h,r[3])-Math.max(y,r[1])),0);if(o<bo-1){bo=o;b=[x,y]}});
+  c.style.left=Math.round(b[0])+'px';c.style.top=Math.round(b[1])+'px'}
+addEventListener('resize',()=>{if(!trB.hidden){clearTimeout(trTm);trDraw()}});
+/* 用 window 攔鍵盤，比其他快速鍵早一步處理，導覽開著時表格和選單不會跟著動 */
+addEventListener('keydown',e=>{if(trB.hidden||/\br[pt]\b/.test(document.documentElement.className)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(k==='Escape')trClose();else if(k==='ArrowRight'){if(trI<TOUR.length-1)trGo(trI+1)}else if(k==='ArrowLeft')trGo(trI-1);
+  else if(k==='Tab'){const f=[...trB.querySelectorAll('button:not(:disabled)')].filter(x=>x.style.visibility!=='hidden'),i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+  else if(k==='Enter'||k===' '){e.stopImmediatePropagation();return}
+  else if(!/^(Arrow|Page|Home|End)/.test(k))return;
+  e.stopImmediatePropagation();e.preventDefault()},true);
 /* ---------- 「比較」：和上週比較。上週的資料 (prev.js) 由 build_site.py 用同一套算法產生，按下去才載入 ---------- */
 const cmpPage=id=>id==='opp'?!!H&&agoIdx(7)>0:!/^(rvattr|snap)$/.test(id)&&D.pages.some(p=>p.id===id);   /* 價差比較本來就在比；紫卡詞條、快照紀錄沒有上週可比 */
 /* 紫卡行情是和 N 週前比，預設開著，和其他頁的開關分開記 */
@@ -2607,6 +2690,7 @@ function rpHoverCSS(){if(rpHov)return;rpHov=true;
   [...document.styleSheets].forEach(sh=>{let rs;try{rs=[...sh.cssRules]}catch(e){return}
     rs.forEach(r=>{if(r.type===1&&r.selectorText&&r.selectorText.includes(':hover')){try{sh.insertRule(r.cssText.replace(/:hover/g,'.fh'),sh.cssRules.length)}catch(e){}}})})}
 function rpApply(map,first,pg){
+  trClose(false);
   document.documentElement.classList.add('rt');   /* 重拍畫面時不顯示「手機版」切換鈕和小箭頭 */
   const s={};Object.keys(map).forEach(k=>{if(k.startsWith('S:'))s[k.slice(2)]=map[k]});
   const lang=RP.lang||S.lang;
@@ -2620,6 +2704,7 @@ function rpApply(map,first,pg){
   mcEl.innerHTML=k?mcSvg(k):RPARROW;mcEl.classList.toggle('nat',!k);RP.hx=k?MC[k][1]:5;RP.hy=k?MC[k][2]:4;
   mcEl.style.setProperty('--hx',RP.hx+'px');mcEl.style.setProperty('--hy',RP.hy+'px');delete mcEl.dataset.k;
   if(pg)requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#content').classList.remove('fo');RP.fo=false}))}
+if(first)requestAnimationFrame(trOpen);
 render();
 })();
 </script>

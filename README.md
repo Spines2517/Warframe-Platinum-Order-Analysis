@@ -54,6 +54,8 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 
 #### Basic controls
 
+A five-step tour opens by itself on your first visit, and you can skip it. To see it again, press **User Guide** on the cover, then **Quick Tour** at the top right.
+
 New here? Press **User Guide** on the cover: 9 pages that explain everything on the site. The numbers in this picture match the table below.
 
 ![Basic controls](docs/img/controls-en.jpg)
@@ -293,6 +295,8 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 #### 基本操作
 
+第一次打開網站時，會自動出現五步導覽，可以跳過。想再看一次，按封面的「**使用指南**」，再按右上角的「**看導覽**」。
+
 第一次使用，可以先按封面的「**使用指南**」，共 9 頁，網站上的操作都有說明。下圖的編號對應下面的表。
 
 ![基本操作圖解](docs/img/controls-tc.jpg)
@@ -531,6 +535,8 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 建议使用电脑版浏览器（Edge／Chrome）。画面以 1920×1080 为基准，会依视窗大小等比缩放。
 
 #### 基本操作
+
+第一次打开网站时，会自动出现五步导览，可以跳过。想再看一次，按封面的「**使用指南**」，再按右上角的「**看导览**」。
 
 第一次使用，可以先按封面的「**使用指南**」，共 9 页，网站上的操作都有说明。下图的编号对应下面的表。
 
