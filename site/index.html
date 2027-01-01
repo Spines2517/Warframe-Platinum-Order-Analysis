@@ -391,7 +391,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r57';
+const VER='2027-01-01 r58';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -558,7 +558,7 @@ if(!S.minV||typeof S.minV!=='object')S.minV={};
 /* ---------- 頁面分類：選單依這個順序分組，影片章節也照這個順序。新頁面沒寫到的會歸到最後一組 ---------- */
 const CATS=[['',['intro']],['本週',['hl','new','video']],['刷取',['plain','box','round','enemy']],['兌換',['rep','endo','exch','arc','prime','nw','baro']],['紫卡',['riven','rvattr']],['倒賣',['hist','opp']],['查詢',['src','snap']]];
 const catIx=id=>{const k=CATS.findIndex(c=>c[1].includes(id));return k<0?CATS.length-1:k};
-Object.assign(UIEN,{'各類開出價':'By Weapon Type','未開':'Veiled','未洗（剛開出來）':'Unrolled (just opened)','已洗（成品）':'Rolled','武器數':'Weapons','較低':'Low','中間':'Middle','較高':'High','比未開貴':'Beats veiled','把同一類所有武器的紫卡放在一起看：四分之一的武器低於「較低」，一半高於「中間」，四分之一高於「較高」。用近 4 週官方成交算，不含沒成交的武器':'All weapons of a type together: a quarter sell below Low, half above Middle, a quarter above High. Official trades, last 4 weeks; weapons with no trades are left out','武器類型':'Weapon type','全部類型':'All types','漲幅 % ≥':'Rise % ≥','跌幅 % ≥':'Fall % ≥','已洗價 ≥':'Rolled price ≥','刷取':'Farming','紫卡':'Rivens','倒賣':'Trading','查詢':'Lookup'});
+Object.assign(UIEN,{'各類開出價':'By Weapon Type','未開':'Veiled','近4週':'Last 4 wks','未洗（剛開出來）':'Unrolled (just opened)','已洗（成品）':'Rolled','武器數':'Weapons','較低':'Low','中間':'Middle','較高':'High','比未開貴':'Beats veiled','把同一類所有武器的紫卡放在一起看：四分之一的武器低於「較低」，一半高於「中間」，四分之一高於「較高」。用近 4 週官方成交算，不含沒成交的武器。未開價成交太少、每週亂跳的類型顯示「—」':'All weapons of a type together: a quarter sell below Low, half above Middle, a quarter above High. Official trades, last 4 weeks; weapons with no trades are left out. — = too few veiled trades to trust','武器類型':'Weapon type','全部類型':'All types','漲幅 % ≥':'Rise % ≥','跌幅 % ≥':'Fall % ≥','已洗價 ≥':'Rolled price ≥','刷取':'Farming','紫卡':'Rivens','倒賣':'Trading','查詢':'Lookup'});
 {const base=PAGES.map(x=>x.id),at=id=>{const c=CATS[catIx(id)][1].indexOf(id);return c<0?99+base.indexOf(id):c};PAGES.sort((a,b)=>catIx(a.id)-catIx(b.id)||at(a.id)-at(b.id))}
 /* ---------- 頁面順序 / 小頁面(分頁、區塊)順序與隱藏 ---------- */
 function applyNavOrder(){const o=S.navOrder;if(!Array.isArray(o)||!o.length)return;const base=PAGES.map(x=>x.id);const ix=id=>{const k=o.indexOf(id);return k<0?1000+base.indexOf(id):k};PAGES.sort((a,b)=>catIx(a.id)-catIx(b.id)||ix(a.id)-ix(b.id))}   /* 拖曳只改同一類裡的順序 */
@@ -921,7 +921,7 @@ const HINTS={
   opp:'找現在值得買賣的商品，下單前再核對買賣單數',
   snap:'每一次抓到的全部商品，直接列出當時的掛單，沒有取中位數也沒有整理，可能有亂掛的極端價格；0 代表沒有掛單'},
  t:{'riven.hot':'依官方公布的本週交易熱門度排名',
-  'riven.cat':'把同一類所有武器的紫卡放在一起看：四分之一的武器低於「較低」，一半高於「中間」，四分之一高於「較高」。用近 4 週官方成交算，不含沒成交的武器',
+  'riven.cat':'把同一類所有武器的紫卡放在一起看：四分之一的武器低於「較低」，一半高於「中間」，四分之一高於「較高」。用近 4 週官方成交算，不含沒成交的武器。未開價成交太少、每週亂跳的類型顯示「—」',
   'riven.up':'只列交易熱門度 10 以上的武器，漲幅和已洗價的門檻可以自己調；成交太少的中位數會亂跳',
   'riven.dn':'只列交易熱門度 10 以上的武器，跌幅和已洗價的門檻可以自己調；成交太少的中位數會亂跳',
   'riven.rise':'只列交易熱門度 10 以上、排名上升 10 名以上的武器',
@@ -1178,11 +1178,11 @@ function rvCat(b){
   const q=(v,p)=>{if(!v.length)return null;const s=v.slice().sort((x,y)=>x-y),h=(s.length-1)*p,l=Math.floor(h);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(h-l)};
   const col=(l,grp,x)=>Object.assign({l,grp,num:true,dec:0,cid:grp.slice(0,2)+'|'+l},x),M=isMb();
   const set=(g,k)=>[col('較低',g),col('中間',g),col('較高',g),col('漲跌',g,{arr:'p',hid:M}),col('走勢',g,{spk:k,hid:M})];
-  b.cols=[{l:'武器類型',num:false,dec:0},col('武器數','',{hid:M}),col('本週',g0,{hid:M}),col('漲跌',g0,{arr:'p',hid:M}),...set(g1,1),col('比未開貴',g1,{unit:'%',hid:M}),...set(g2,2)];
+  b.cols=[{l:'武器類型',num:false,dec:0},col('武器數','',{hid:M}),col('近4週',g0,{hid:M}),col('漲跌',g0,{arr:'p',hid:M}),...set(g1,1),col('比未開貴',g1,{unit:'%',hid:M}),...set(g2,2)];
   b.rows=RV.types.map(t=>{const ws=RV.trend.filter(r=>RV.type[r[0]]===t),ve=(RV.veil||{})[t]||[],val=(k,i)=>nn(ws.map(r=>at(r,k,i)));
     const line=k=>RV.weeks.map((_,i)=>i<B?null:q(val(k,i),.5)),u=line(1),z=line(2);rvSer[t]=[t,u,z];
-    const six=(k,s)=>{const v=val(k,T),c=pc(s[T],s[B]);return [q(v,.25),q(v,.5),q(v,.75),c,c||0]},now=val(1,T),v0=ve[T];
-    return [t,ws.length,v0,pc(v0,ve[B]),...six(1,u),v0&&now.length?Math.round(now.filter(x=>x>v0).length/now.length*100):null,...six(2,z)]})}
+    const six=(k,s)=>{const v=val(k,T),c=pc(s[T],s[B]);return [q(v,.25),q(v,.5),q(v,.75),c,c||0]},now=val(1,T),l12=nn(ve.slice(-12)),wild=!l12.length||Math.max(...l12)>10*Math.min(...l12),v4=i=>{if(wild)return null;const v=nn(ve.slice(Math.max(0,i-3),i+1));return v.length?median(v):null},v0=v4(T);   /* 未開價同樣取近 4 週中位數。近 12 週最高超過最低 10 倍的不顯示：組合槍、Zaw 成交太少，單週會從 15 跳到 1542 */
+    return [t,ws.length,v0,pc(v0,v4(B)),...six(1,u),v0&&now.length?Math.round(now.filter(x=>x>v0).length/now.length*100):null,...six(2,z)]})}
 function rvAttr(b){
   const s=rvS(),mx=k=>Math.max(1,...RV.share.map(r=>r[k].length)),np=Math.min(s.pos||99,mx(3)),nn=Math.min(s.neg||99,mx(4));
   const g=(n,grp)=>Array.from({length:n},(_,i)=>({l:String(i+1),grp,cid:grp,num:true,dec:0,at:true}));
