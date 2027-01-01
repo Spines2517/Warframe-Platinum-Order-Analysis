@@ -96,7 +96,7 @@ for ch in chars:
     if ord(ch) < 0x2E80: continue
     s = t2s_cc.convert(ch)
     if s != ch: t2s_chars[ch] = s
-UI_S = {'虛空塵': '荧尘'}      # 介面用詞：簡體的固定叫法 (不是逐字轉換出來的「虚空尘」)
+UI_S = {'虛空塵': '荧尘', '釘選': '固定', '取消釘選': '取消固定'}      # 介面用詞：簡體的固定叫法 (不是逐字轉換出來的「虚空尘」)
 # 商品名 → warframe.market 的商品代號，網頁用來把商品名連到商品頁 (以最新快照為準，沒有掛單的用官方商品清單補)
 slugs = {}
 _f = os.path.join(ROOT, 'data', 'items.json')
