@@ -488,7 +488,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r74';
+const VER='2027-01-01 r75';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -991,8 +991,8 @@ function renderSide(){
    to：'' = 還沒決定去處，整塊不顯示；'gh' = 開啟填好內容的 GitHub Issue 範本；'g' = 直接送進 Google 表單 (回報者不用登入)。
    網站是公開的靜態頁，這裡只能放公開的表單網址，不要放 webhook 或金鑰。
    g.url 是表單的 …/formResponse，g.f 是各題的 entry 編號；g.kind 的文字要和表單選項一字不差 */
-const REPORT={to:'',gh:'https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/issues/new',
-  g:{url:'',f:{kind:'',item:'',page:'',text:'',exp:'',info:''},kind:{data:'商品資料有誤',bug:'網站操作問題',idea:'功能建議'}}};
+const REPORT={to:'g',gh:'https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/issues/new',
+  g:{url:'https://docs.google.com/forms/d/e/1FAIpQLSdJFTggAJsPWciXBKnkAiBanKhKy69qfMKkXm1AgLKu2CfMwg/formResponse',f:{kind:'entry.781539335',item:'entry.744988741',page:'entry.1498661129',text:'entry.2076347855',exp:'entry.1213062411',info:'entry.500046700'},kind:{data:'商品資料有誤',bug:'網站操作問題',idea:'功能建議'}}};
 let rpK='data',rpEd=false,rpBusy=false;
 const rpTxt={data:'網站現在顯示什麼',bug:'發生了什麼',idea:'想要什麼功能'};
 const rpInfo=()=>['版本 '+VER,'資料 '+(H&&H.last?span(H.last,(D.snapEnd||{})[H.last]):'-'),isMb()?'手機版':'電腦版',{t:'繁',s:'简',e:'EN'}[S.lang],innerWidth+'×'+innerHeight,navigator.userAgent].join('｜');
