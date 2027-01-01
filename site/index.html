@@ -80,6 +80,7 @@ html:not(.rp):not(.rt) #prevbtn:not(.show){transform:translateY(-17px)}html:not(
 .vm #intro .ed{visibility:hidden}
 /* 只有作者拍影片會用到的功能：沒開作者模式 (?author=1) 就不顯示 */
 html:not(.au) #vmode,html:not(.au) #scrollbtn,html:not(.au) #spdbtn,html:not(.au) #side .auo,html:not(.au) #glr,html:not(.au) #intro .ed{display:none!important}
+#stage:not(.vm) #gbtns .cond+.condn{display:none}   /* 作者模式已經有勾選框，不用再寫一次；影片模式藏起勾選框時才顯示文字 */
 #gbtns .condn{align-self:center;color:var(--gold);font-size:16px;white-space:nowrap}
 html:not(.au) #rall{grid-column:1/-1}
 .vm .blk .bx,.vm .chip .cx,.vm .pw .pwx,.vm .ni .nx{display:none!important}
@@ -234,10 +235,10 @@ html:not(.mb) #hctl button{white-space:nowrap;flex:none}html:not(.mb) .tight{gap
 html:not(.mb) .tighter :is(.srcl,.lbl:last-child:not(:first-child)){display:none}html:not(.mb) .tighter input.n{width:44px!important}
 /* 控制列：每個選項 (標題＋它的按鈕或格子) 之間都有一條直線隔開；手機版一個選項一列，不需要 */
 /* 還是放不下：標題縮短加…，控制列改成可以左右捲 */
-html:not(.mb) .bt.tightest>span:first-child{flex:0 1 auto;min-width:70px;overflow:hidden;text-overflow:ellipsis}html:not(.mb) .bt.tightest :is(button,select){padding:0 5px!important;font-size:12.5px!important}html:not(.mb) .bt.tightest .vs{display:none}html:not(.mb) #hctl.tightest{overflow-x:auto;scrollbar-width:thin}html:not(.mb) #bar.tightest :is(.vs){margin:0}html:not(.mb) #bar.tightest{gap:6px!important}html:not(.mb) #bar.tightest #q{flex-basis:90px;min-width:70px}html:not(.mb) #bar.tightest .condn{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+html:not(.mb) .bt.tightest>span:first-child{flex:0 1 auto;min-width:70px;overflow:hidden;text-overflow:ellipsis}html:not(.mb) .bt.tightest :is(button,select){padding:0 5px!important;font-size:12.5px!important}html:not(.mb) .bt.tightest .vs{display:none}html:not(.mb) #hctl.tightest{overflow-x:auto;scrollbar-width:thin}html:not(.mb) #bar.tightest #q{flex-basis:90px;min-width:70px}html:not(.mb) #bar.tightest #gbtns~:not(.vs,.sp){margin-left:-5px}html:not(.mb) #bar.scr{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#2f4556 transparent}html:not(.mb) #bar.scr::before{display:none}html:not(.mb) #bar.scr>*{flex-shrink:0}
 :root{--sep:#4a6275}.vs{flex:none;width:1px;height:24px;margin:0 4px;background:var(--sep)}.mb .vs{display:none}
 html:not(.mb) #bar>.fg{display:inline-flex;align-items:center;gap:10px}html:not(.mb) #bar>.fg:has([style*=none]){display:none}
-#bar>.vs{margin:0 3px}html:not(.mb) #cur{min-width:0;max-width:none;flex:none;text-align:center;text-indent:.06em}html:not(.mb) #gbtns:empty{display:none!important}html:not(.mb) #bar.tight:not(.tightest){gap:12px!important}html:not(.mb) #bar.tight:not(.tightest)>.vs{margin:0 3px}html:not(.mb) #bar.tighter .condn{max-width:150px;overflow:hidden;text-overflow:ellipsis}html:not(.mb) #bar.tightest #cur{font-size:15px}
+#bar>.vs{margin:0 3px}html:not(.mb) #cur{min-width:0;max-width:none;flex:none;text-align:center;text-indent:.06em}html:not(.mb) #gbtns:empty{display:none!important}html:not(.mb) #bar.tight{gap:12px!important}html:not(.mb) #bar.tight>.vs{margin:0 3px}html:not(.mb) #bar.tighter .condn{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 /* 「比較」：和上週比較 */
 #gbtns #cmpb.on{background:linear-gradient(180deg,#6b4317,#46290c);border-color:#f0a24a;color:#fff}
 .cmp td{height:54px;padding-top:4px;padding-bottom:4px}.dl{display:block;font-size:13px;line-height:1.15;margin-top:2px;white-space:nowrap}.dl s{text-decoration:none;color:#8297a7;margin-left:5px}.dl.w{color:#8297a7}
@@ -441,7 +442,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r63';
+const VER='2027-01-01 r64';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -641,7 +642,7 @@ function condGone(p,r){if(p.id!=='exch'&&p.id!=='video')return false;const off=C
 /* 影片模式不列「快照紀錄」：那頁只給觀眾自己查，不進影片 */
 const navHid=()=>(S.navHide||[]).concat(isAu()&&S.vmode==='video'?['snap']:[]);
 function applyVmode(){document.documentElement.classList.toggle('au',isAu());document.getElementById('stage').classList.toggle('vm',isAu()&&S.vmode==='video');document.querySelectorAll('#vmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.vmode==='video'?'video':'view')))}
-document.querySelectorAll('#vmode button').forEach(b=>b.onclick=()=>{S.vmode=b.dataset.v;save();applyVmode();buildNav();barSep()});
+document.querySelectorAll('#vmode button').forEach(b=>b.onclick=()=>{S.vmode=b.dataset.v;save();applyVmode();buildNav();sepBars()});
 let navDrag='';
 function buildNav(){
   const box=$('#navlist');box.innerHTML='';
@@ -702,8 +703,10 @@ function sepBars(){barSep();document.querySelectorAll('#content .vs').forEach(e=
   document.querySelectorAll('#content :is(.blocks:not(.row),#hpanes) .bt').forEach(t=>{let pw=false;[...t.children].slice(1).forEach(e=>{const first=e.matches('.pw')&&!pw;if(first)pw=true;
     if(first||e.matches('.lbl:not(.srcl),.cmpc,.cpk,.spk,.rvc,span.n,select:not(.pw+select)')){if(getComputedStyle(e).display==='none')return;const v=document.createElement('i');v.className='vs';e.before(v)}})});
   /* 放不下時 (英文、放大字體) 先縮小間距和按鈕，不讓標題被擠掉或按鈕折行 */
-  document.querySelectorAll('#bar,#content .blocks:not(.row) .bt,#hctl').forEach(t=>{t.classList.remove('tight','tighter','tightest');const f=t.firstElementChild,bad=()=>t.scrollWidth>t.clientWidth+1||(f&&f.tagName==='SPAN'&&f.scrollWidth>f.clientWidth+1)||[...t.querySelectorAll('button')].some(b=>b.scrollHeight>b.clientHeight+2);
-    if(bad())t.classList.add('tight');if(bad())t.classList.add('tighter');if(bad())t.classList.add('tightest')})}
+  document.querySelectorAll('#bar,#content .blocks:not(.row) .bt,#hctl').forEach(t=>{const sx=t.scrollLeft;t.classList.remove('tight','tighter','tightest','scr');const f=t.firstElementChild,bad=()=>t.scrollWidth>t.clientWidth+1||(f&&f.tagName==='SPAN'&&f.scrollWidth>f.clientWidth+1)||[...t.querySelectorAll('button')].some(b=>b.scrollHeight>b.clientHeight+2);
+    if(bad())t.classList.add('tight');if(bad())t.classList.add('tighter');if(bad())t.classList.add('tightest');if(t.id==='bar'&&t.scrollWidth>t.clientWidth+1){t.classList.add('scr');t.scrollLeft=sx}})}
+/* 上方列縮到最小還是放不下 (英文、放大字體)：可以左右捲動，滑鼠停在上面轉滾輪就行 */
+$('#bar').addEventListener('wheel',e=>{const b=$('#bar');if(!b.classList.contains('scr')||e.ctrlKey)return;b.scrollLeft+=(e.deltaY||e.deltaX)*(e.deltaMode===1?40:1);e.preventDefault()},{passive:false});
 function mbAfter(){
   sepBars();
   document.querySelectorAll('#content>.psw').forEach(e=>e.remove());if(!isMb())return;
