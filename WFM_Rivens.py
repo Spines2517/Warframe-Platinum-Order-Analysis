@@ -2,7 +2,7 @@
 用法 (在 repo 根目錄): python WFM_Rivens.py     # 幾秒；每輪建站前執行
 輸出 (data/riven/)：
   names.json     武器的官方名稱 {slug: [繁, 簡, 英]}
-  types.json     武器的紫卡類型 {slug: 市場給的類型，沒有就用官方成交檔的類型} (rifle、shotgun、pistol、melee…)
+  types.json     武器的紫卡類型 {slug: [官方成交檔的類型, 市場的 group, 市場的 rivenType]}，沒有就是空字串
   weekly.json    {週: {武器英文名(小寫): [未洗中位數, 已洗中位數, 熱門度]}}
 """
 import datetime as dt, json, os, re, time
@@ -100,8 +100,7 @@ def update_names():
         for x in get(f"{API}/v2/riven/weapons", Language=lang).json()["data"]:
             en = x["i18n"]["en"]["name"]
             got.setdefault(x["slug"], [en, en, en])[i] = (x["i18n"].get(lang) or {}).get("name") or en
-            t = x.get("rivenType") or _detype.get(en.lower()) or x.get("group")
-            if t: types[x["slug"]] = t
+            types[x["slug"]] = [_detype.get(en.lower(), ""), x.get("group") or "", x.get("rivenType") or ""]
     if got: store("names.json", got)
     if types: store("types.json", types)
 
