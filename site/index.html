@@ -39,8 +39,9 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 #rsbtn{height:40px;padding:0 20px;margin-top:-18px;border-radius:20px;font-size:17px}.mb #rsbtn{height:44px;margin-top:-8px;border-radius:22px;font-size:15px}.vm #rsbtn,html:is(.rp,.rt) :is(#rsbtn,#rsbox){display:none!important}
 #rsbox{position:absolute;inset:0;z-index:960;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}#rsbox[hidden]{display:none}
 .rsd{width:760px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow-y:auto;padding:30px 36px;background:#0f1b27;border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.7);font-size:20px;line-height:1.6;color:#e6edf2}.rsd h3{margin:0 0 14px;font-size:28px;color:var(--gold)}.rsd p{margin:0 0 12px}.rsd p b{color:var(--gold)}.rsd .rsw{color:#ffb27a}
-.rsf{display:flex;gap:12px;margin-top:24px}.rsf button{height:48px;padding:0 24px;font-size:19px}.rsf #rsexp{margin-right:auto}.rsf #rsyes{min-width:130px;font-variant-numeric:tabular-nums}.rsf #rsyes:not(:disabled){background:#b5452f;border-color:#e0765f;color:#fff;font-weight:700}.rsf #rsyes:disabled{opacity:.5;cursor:default}.rsf #rsno{min-width:110px}
-.mb .rsd{padding:18px 16px;font-size:min(16px,4.3vw)}.mb .rsd h3{font-size:20px;margin-bottom:10px}.mb .rsf{flex-wrap:wrap;gap:10px;margin-top:16px}.mb .rsf button{flex:1;font-size:16px;padding:0 10px;min-width:0}.mb .rsf #rsexp{flex:1 1 100%;margin:0}
+/* 三個按鈕一定一樣寬、一樣高：等寬三欄，字放不下就折行 */
+.rsf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.rsf button{width:100%;min-width:0;height:48px;padding:0 6px;font-size:19px;line-height:1.15;white-space:normal}.rsf #rsyes{font-variant-numeric:tabular-nums}.rsf #rsyes:not(:disabled){background:#b5452f;border-color:#e0765f;color:#fff;font-weight:700}.rsf #rsyes:disabled{opacity:.5;cursor:default}
+.mb .rsd{padding:18px 16px;font-size:min(16px,4.3vw)}.mb .rsd h3{font-size:20px;margin-bottom:10px}.mb .rsf{gap:8px;margin-top:16px}.mb .rsf button{font-size:min(16px,4.3vw)}
 .pg[data-k=w]::after{content:'白';position:absolute;left:0;top:0;line-height:var(--ph,normal);color:#52d6ea;clip-path:var(--pc,inset(50%));pointer-events:none}
 #logo{cursor:pointer}#logo:hover{filter:brightness(1.25)}#logo:focus:not(:focus-visible){outline:none}
 #guide{position:absolute;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}
@@ -567,7 +568,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r98';
+const VER='2027-01-01 r99';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1650,7 +1651,7 @@ function rsOpen(){ibShow(false);mbOpen();const z=(t,e)=>esc(tx([t,e]));
 <p>${z('網站會回到第一次打開的樣子，按下去就不能復原。','The site goes back to how it was on your first visit. This cannot be undone.')}</p>
 <p><b>${z('會清掉：','Cleared: ')}</b>${z('挑選清單、隱藏的商品／欄位／頁面、調整過的順序、搜尋和篩選條件、顏色、字體大小、箭頭樣式、滑鼠圖示、圖釘、手機版／電腦版的選擇。','your lists; hidden items, columns and pages; custom order; search and filters; colors, text size, arrow style, cursor, pins, and the mobile / desktop choice.')}</p>
 <p><b>${z('不受影響：','Kept: ')}</b>${z('目前的語言，以及網站上的價格資料。只影響這台裝置的這個瀏覽器。','your language and the price data. Only this browser on this device is affected.')}</p>${rpEd?`<p class="rsw">${z('你寫的回報還沒送出，重設後會消失。','The report you are writing is not sent yet and will be lost.')}</p>`:''}</div>
-<div class="rsf"><button id="rsexp">${z('先匯出備份','Export Backup first')}</button><button id="rsno">${z('否','No')}</button><button id="rsyes" disabled></button></div></div>`;
+<div class="rsf"><button id="rsexp">${z('先匯出備份','Export Backup')}</button><button id="rsno">${z('否','No')}</button><button id="rsyes" disabled></button></div></div>`;
   const y=$('#rsyes'),yes=z('是','Yes'),t0=Date.now(),tick=()=>{const n=Math.ceil(3-(Date.now()-t0)/1000);y.textContent=n>0?(S.lang==='e'?`${yes} (${n})`:`${yes}（${n}）`):yes;if(n<=0){y.disabled=false;clearInterval(rsT)}};
   clearInterval(rsT);rsT=setInterval(tick,100);tick();rs.hidden=false;
   $('#rsexp').onclick=()=>$('#exp').onclick();$('#rsno').onclick=rsClose;y.onclick=()=>{if(!y.disabled)rsGo()};$('#rsno').focus({preventScroll:true})}
