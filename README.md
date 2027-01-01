@@ -18,7 +18,7 @@ Twice a day it fetches all tradable items' buy and sell orders from [warframe.ma
 
 **Features**
 
-- Updated automatically twice a day (starting around 9 AM and 9 PM Taiwan time); nothing to download or install.
+- Updated automatically twice a day (scheduled for 01:05 and 13:05 UTC, which is 8:05 PM and 8:05 AM EST, or 9:05 PM and 9:05 AM EDT; runs can start late); nothing to download or install.
 - Buy orders, sell orders and spread in one view, with both rank 0 and max rank prices. Press Compare to see what changed since last week.
 - Calculations built for farming: standing per plat, mod / endo conversion, expected value of containers and mission rewards, exchange profit per hour.
 - Rivens: official weekly trade medians, plus how often each stat appears on listings for every weapon.
@@ -91,7 +91,7 @@ Scroll tables with the wheel or the arrow keys: up and down move a whole page, l
 | **Daily** | The latest crawl. It reacts faster but is affected more by a few odd orders. |
 | **Rank 0, Max Rank** | Not upgraded, and fully upgraded. For relics max means Radiant; for Ayatan sculptures, all stars filled. The diamond next to a heading is hollow for rank 0 and solid for max rank. |
 | **Expected value** | The average platinum from one opening, run, kill or pull. Items without a fixed or known chance only show prices. |
-| **Latest data** | When the latest crawl started and finished. Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted. |
+| **Latest data** | When the latest crawl started and finished, in UTC+8 (subtract 8 hours for UTC). Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted. |
 
 </details>
 
@@ -255,7 +255,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 **特色**
 
-- 每天自動更新兩次（台灣時間約早上 9 點、晚上 9 點開始），不用下載或安裝。
+- 每天自動更新兩次（排定在台灣時間 UTC+8 的 09:05 和 21:05，有時會晚一點開始），不用下載或安裝。
 - 買單、賣單、價差一次看，並提供 0 等／滿等兩種價格；按「比較」就能看出和上週的差別。
 - 針對刷取玩法的換算：每白金聲望、豆卡（endo）換算、儲藏箱與任務獎勵期望值、兌換每小時收益。
 - 紫卡：官方每週成交中位數，以及各武器掛單上的詞條比例。
@@ -328,7 +328,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **日價** | 最新一次抓到的價格。反應快，但比週價容易受少數掛單影響。 |
 | **0等、滿等** | 沒升級和升到最高的價格。遺物的滿等是光輝，阿耶檀識塑像的滿等是鑲滿星。標題旁的菱形，空心是 0等，實心是滿等。 |
 | **期望值** | 開一次、打一次或抽一次，平均能賣到多少白金。機率不固定或查不到的只列買賣價。 |
-| **最新資料** | 最近一次抓資料從開始到結束的時間。紫卡行情顯示官方資料的那一週，紫卡詞條顯示統計的日期。 |
+| **最新資料** | 最近一次抓資料從開始到結束的時間，以台灣時間（UTC+8）表示。紫卡行情顯示官方資料的那一週，紫卡詞條顯示統計的日期。 |
 
 </details>
 
@@ -492,7 +492,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 **特色**
 
-- 每天自动更新两次（台湾时间约早上 9 点、晚上 9 点开始），不用下载或安装。
+- 每天自动更新两次（排定在北京时间 UTC+8 的 09:05 和 21:05，有时会晚一点开始），不用下载或安装。
 - 买单、卖单、价差一次看，并提供 0 等／满等两种价格；按「比较」就能看出和上周的差别。
 - 针对刷取玩法的换算：每白金声望、豆卡（endo）换算、储藏箱与任务奖励期望值、兑换每小时收益。
 - 紫卡：官方每周成交中位数，以及各武器挂单上的词条比例。
@@ -565,7 +565,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **日价** | 最新一次抓到的价格。反应快，但比周价容易受少数挂单影响。 |
 | **0等、满等** | 没升级和升到最高的价格。遗物的满等是光辉，阿耶檀识塑像的满等是镶满星。标题旁的菱形，空心是 0等，实心是满等。 |
 | **期望值** | 开一次、打一次或抽一次，平均能卖到多少白金。机率不固定或查不到的只列买卖价。 |
-| **最新资料** | 最近一次抓资料从开始到结束的时间。紫卡行情显示官方资料的那一周，紫卡词条显示统计的日期。 |
+| **最新资料** | 最近一次抓资料从开始到结束的时间，以北京时间（UTC+8）表示。紫卡行情显示官方资料的那一周，紫卡词条显示统计的日期。 |
 
 </details>
 
