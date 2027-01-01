@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<!-- 本站本來就是深色：請瀏覽器的強制夜間模式 (Edge、Chrome) 不要再改顏色 -->
+<meta name="color-scheme" content="only light">
 <title>Warframe 掛單白金分析</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:#05080c;overflow:hidden;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#d8e2ea}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:radial-gradient(ellipse at 50% 0%,#14222e 0%,#0a1118 55%,#06090d 100%);overflow:hidden}
-:root{--gold:#d4b46a;--gold2:#8f7637;--cyan:#52d6ea;--line:#2a3b49;--grid:#223445;--dim:#a3b7c7;--up:#ff6b6b;--down:#4fd18b}
+:root{color-scheme:only light;--gold:#d4b46a;--gold2:#8f7637;--cyan:#52d6ea;--line:#2a3b49;--grid:#223445;--dim:#a3b7c7;--up:#ff6b6b;--down:#4fd18b}
 html.gup{--up:#4fd18b;--down:#ff6b6b}
 .bev{position:relative;background:linear-gradient(180deg,#101c27,#0b141c);border:1px solid var(--line);
  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
@@ -33,6 +35,7 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .mb #upbox{left:10px;right:10px;bottom:10px;gap:8px;padding:8px 6px 8px 14px;font-size:16px}.mb #uptx{flex:1;min-width:0}.mb #upgo{flex:none;height:44px;padding:0 18px;font-size:16px}.mb #upx{flex:none;width:44px;height:44px}
 .vm #upbox,html.rp #upbox,html.rt #upbox{display:none!important}   /* 影片模式與重拍畫面不顯示 */
 .vm #gdbtn{display:none}   /* 影片模式不顯示使用指南 */
+.pg[data-k=w]::after{content:'白';position:absolute;left:0;top:0;line-height:var(--ph,normal);color:#52d6ea;clip-path:var(--pc,inset(50%));pointer-events:none}
 #logo{cursor:pointer}#logo:hover{filter:brightness(1.25)}#logo:focus:not(:focus-visible){outline:none}
 #guide{position:absolute;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}
 .gbx{width:1640px;height:1000px;max-width:calc(100% - 40px);max-height:calc(100% - 40px);display:flex;flex-direction:column;background:#0f1b27;border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.7)}
@@ -237,9 +240,7 @@ td.stk,th.stk{position:sticky;z-index:1}th.stk{z-index:4}
 tr td.stk{background:#0d1721}tr:nth-child(even) td.stk{background:#101b26}tr:hover td.stk{background:#12303d}
 td.stk.s2,th.stk.s2{border-right:2px solid #4a6275}
 thead tr+tr th{box-shadow:none}
-th.g.e.s2{border-right:2px solid #4a6275!important}
-thead tr:first-child th.g.e:first-child{border-right:1px solid var(--grid)!important}
-th.g.e{background:#142230;border-bottom:0;border-right:0;box-shadow:0 -1px 0 #142230}
+th.g.e{background:#142230;border-bottom:0;border-right:1px solid var(--grid);box-shadow:0 -1px 0 #142230}
 th.g{top:0;font-size:15px;color:var(--cyan);cursor:default;border-bottom:1px solid var(--line);background:#0f1b27;text-align:center;box-shadow:0 -1px 0 #0f1b27}
 td{padding:6px 10px;border-bottom:1px solid #223445;white-space:nowrap}
 td.cap{max-width:340px;overflow:hidden;text-overflow:ellipsis}
@@ -250,12 +251,19 @@ td.r{text-align:right}
 .mn th.stk:first-child,.mn td.x0{padding:0;border-right:0}
 .mn td.nmc,.mn th.nmc{border-right:1px solid var(--grid)}
 table.tl th:nth-child(2),table.tl td:nth-child(2){border-right:2px solid #4a6275}
-td.gl,th.gl,th.g{border-right:0!important}.mn td.t .hx{width:20px;height:20px;font-size:12px;margin-right:7px;vertical-align:middle}
+td.gl,th.gl,th.g:not(.e){border-right:0!important}.mn td.t .hx{width:20px;height:20px;font-size:12px;margin-right:7px;vertical-align:middle}
 .mn th.gs,.mn td.gs{border-left:8px solid #05090e}
 .mn th.g.gs:nth-child(2){border-left:0}
 .mn :is(th,td).gs.sb{border-left:7px double #7d9bb3}.mn th.g.gp,.row th.g.gp{font-size:16px;border-bottom:3px solid #4a6275}
 /* 子分類同一個底色，靠雙線和菱形 (空心 0等、實心滿等) 區別 */
 .rkp{height:12px;width:12px;margin-right:7px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.5}.rkp.f{fill:currentColor}
+/* 有粗直線的格子：底線改畫在格子裡面，粗直線才不會在每一列的交界被切一個斜角 */
+:is(td,th):is(.gs,.s2),.mb :is(td,th).mk,table.tl :is(td,th):nth-child(2){border-bottom:0!important;box-shadow:inset 0 -1px 0 #223445}
+th:is(.gs,.s2),.mb th.mk,table.tl th:nth-child(2){box-shadow:inset 0 -2px 0 var(--gold2),0 -1px 0 #142230;padding-bottom:10px}
+thead tr+tr th:is(.gs,.s2,.mk):not(.g){box-shadow:inset 0 -2px 0 var(--gold2)}
+th.g:is(.gs,.s2,.mk){box-shadow:inset 0 -1px 0 var(--line),0 -1px 0 #0f1b27;padding-bottom:9px}th.g.gp.gs{box-shadow:inset 0 -3px 0 #4a6275,0 -1px 0 #0f1b27;padding-bottom:11px}th.g.e:is(.gs,.s2,.mk){box-shadow:0 -1px 0 #142230}
+thead tr+tr th.g{box-shadow:none}thead tr+tr th.g:is(.gs,.s2,.mk):not(.e){box-shadow:inset 0 -1px 0 var(--line)}
+td:is(.gs,.s2),table.tl td:nth-child(2){padding-bottom:7px}table.nar td:is(.gs,.s2){padding-bottom:9px}.row td:is(.gs,.s2){padding-bottom:6px}
 td.x{width:34px;padding:2px;text-align:center}
 td.x input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);cursor:pointer;vertical-align:middle}
 td.x input[disabled]{opacity:.3;cursor:not-allowed}
@@ -432,15 +440,20 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 /* 表格標題列：第一行是名稱與筆數，接著的控制項每列填滿 */
 .mb .blk .bt>span:first-child{flex:1 1 auto;order:-3}.mb .blk .bt>.n:not(input){order:-2;margin-right:0!important;font-size:13px!important}.mb .blk .bt>input.n{flex:1 1 calc(100% - 90px);width:auto!important;height:38px!important}.mb .blk .bt>select,.mb .blk .bt>.spk{flex:1 1 100%;height:38px}.mb .bt>.pw{flex:1 1 100%;min-width:0}.mb .sgm button,.mb .fns button{flex:1 1 auto;min-width:0;height:36px;padding:0 6px;font-size:14px}.mb .fns{order:2}.mb .sgm button{white-space:normal;line-height:1.1}.mb .bt>.pw:has(select){flex-basis:100%;order:1}.mb .bt>.pw:has(select) .chip{width:auto!important;flex:1}.mb .bt>.pw select{flex:2;height:38px}.mb .bt>.pw .chip{width:100%;height:auto;min-height:38px;padding:2px 4px;white-space:normal;line-height:1.2;font-size:13px}.mb .srcl{flex:1 1 100%}
 .mb .srcl{margin-left:0;padding-left:0;font-size:12px;white-space:normal}
-.mb .tw{flex:1 1 0;min-height:0;margin:0 2px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-.mb table,.mb .row .blk,.mb .row td{font-size:14px}.mb table.nar{font-size:15px}.mb th,.mb table.nar th,.mb .row th{font-size:12.5px;padding:7px 6px}.mb th.g{font-size:12px}.mb td,.mb .row td{padding:7px 6px}
+.mb .tw{flex:1 1 0;min-height:0;margin:0;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.mb table,.mb .row .blk,.mb .row td{font-size:14px}.mb table.nar{font-size:15px}.mb th,.mb table.nar th,.mb .row th{font-size:12.5px;padding:7px 6px}.mb th.g{font-size:12px}.mb td,.mb .row td,.mb table.nar td{padding:7px 6px}
 #mbset #lang,#mbset #zoom{display:flex;gap:8px;margin-bottom:12px}#mbset #lang button,#mbset #zoom button{flex:1}#mbset #zv{align-self:center}.mb #mbset #lang button,.mb #mbset #zoom button{height:44px;font-size:16px}.mb #gbtns button{height:36px;padding:0 11px;font-size:14px}.mb #gbtns:empty{display:none!important}
 .mb #bar .lbl:not(#ldt){font-size:12px}.mb #bar{column-gap:6px}
 /* 手機很窄：往右滑時只固定商品名那一欄 */
 .mb table:not(.mn) td.stk:not(.mk){position:static}.mb table:not(.mn) th.stk:not(.mk){left:auto!important;z-index:2}
 .mb td.mk,.mb th.mk{position:sticky;left:0!important;z-index:1;min-width:112px;max-width:44vw;white-space:normal;overflow-wrap:break-word;background:#0d1721}.mb tr:nth-child(even) td.mk{background:#101b26}.mb th.mk{z-index:4;background:#142230}
 .mb table.tl td:nth-child(2),.mb table.tl th:nth-child(2){position:sticky;left:0;z-index:1;min-width:120px;max-width:44vw;white-space:normal;background:#0d1721}.mb table.tl th:nth-child(2){z-index:4;background:#142230}
-.mb td.x{width:30px}.mb #hctl{height:auto;overflow:visible;flex:none;flex-wrap:wrap;gap:6px;padding:8px;margin-bottom:6px}
+.mb table td.x{width:30px;padding:2px}.mb table.mn td.x0{padding:0}
+/* 固定的那一欄自己帶右邊的粗線，滑動時線才會跟著固定；其他欄用一般細線 */
+.mb :is(td,th).mk{border-right:2px solid #4a6275!important}.mb .mk+.gs{border-left:0}.mb :is(td,th).s2:not(.mk,.gl,.mn *){border-right:1px solid var(--grid)}
+.mb .mn :is(td,th).nmc{position:sticky;left:0!important;z-index:1;white-space:normal;overflow-wrap:anywhere;background:#0d1721}.mb .mn tr:nth-child(even) td.nmc{background:#101b26}.mb .mn th.nmc{z-index:4;background:#142230}
+.mb table th:is(.gs,.s2,.mk),.mb table.tl th:nth-child(2){padding-bottom:9px}.mb table th.g:is(.gs,.s2,.mk){padding-bottom:8px}.mb table th.g.gp.gs{padding-bottom:10px}.mb table td:is(.gs,.s2,.mk),.mb table.tl td:nth-child(2){padding-bottom:8px}.mb .fit td:is(.gs,.mk),.mb .fit table.tl td:nth-child(2){padding-bottom:8px!important}.mb .fit th:is(.gs,.mk),.mb .fit table.tl th:nth-child(2){padding-bottom:9px!important}
+.mb #hctl{height:auto;overflow:visible;flex:none;flex-wrap:wrap;gap:6px;padding:8px;margin-bottom:6px}
 .mb #nav{width:min(300px,82vw);opacity:1;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}.mb #nav.open{transform:none;visibility:visible}
 .mb #nav .inner{width:100%;padding:0 10px 12px}.mb .ni{padding:4px 2px 4px 12px;min-height:44px;font-size:17px}.mb .ni span{flex:1;min-width:0;white-space:normal;line-height:1.25}.mb .ni .nx{flex:none;opacity:.6;min-width:44px;height:40px;line-height:38px;text-align:center;font-size:20px}
 .mb .tl .hx{display:none}
@@ -536,7 +549,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r93';
+const VER='2027-01-01 r94';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -2113,7 +2126,12 @@ function blockEl(p,b){
     const isNm=cmpPage(p.id)&&!b.rv&&!b.noHeader&&(gMulti?nameOf(grpDefs[gIdx[cols.indexOf(c)]])===c.i:cols.indexOf(c)===mk),tag=!isNm?0:gMulti||RANKB.test(b.id)?rkW()-8:Math.max(42,nwW()+9);
     return {t:Math.ceil(Math.min(isMb()&&isNm?Math.min(cap,cap+84-tag):cap,m)+(row?12:nar?26:20)+tag+(gMulti?27:0))}};
   let sp=null,ftW=0;const fitW=()=>isMb()&&b.rv?ftW:ncw(p.id)-18;   /* 數字可用的寬度；手機版紫卡行情要等表格放上畫面才知道 */
-  function lay(){const ft=isMb()&&b.rv;if(b.rv==='attr'&&ft)return;if(!sp){sp=[...(ft?[]:[{w:gMulti?6:isMb()?30:34}]),...cols.map(colSp)];
+  /* 多層標題往下捲時各層要停在哪裡；手機版切換小分頁時表格才第一次顯示，所以 lay() 也要重算 */
+  function fixTop(){let y=0;const rs=[...tw.querySelectorAll('thead tr')];if(rs.length<2||!rs[0].offsetHeight)return;rs.forEach((tr,i)=>{if(i)tr.querySelectorAll('th').forEach(x=>x.style.top=y+'px');
+    /* 各層重疊 1px 避免露出縫隙，上層要蓋住下層，上層的底線才不會不見 */
+    tr.querySelectorAll('th').forEach(x=>x.style.zIndex=2*(rs.length-i)+(x.matches(isMb()?'.mk,.nmc,.mn .stk':'.stk')?1:0));y+=tr.offsetHeight-1})}
+  function lay(){lay0();fixTop()}
+  function lay0(){const ft=isMb()&&b.rv;if(b.rv==='attr'&&ft)return;if(!sp){sp=[...(ft?[]:[{w:gMulti?6:isMb()?30:34}]),...cols.map(colSp)];if(gMulti&&isMb()){const nm=cols.map((c,k)=>nmc(k)?sp[k+1]:0).filter(Boolean),w=Math.min(200,Math.max(...nm.map(c=>c.t)));nm.forEach(c=>c.t=w)}   /* 各組商品名同寬：往右滑時後一組才能剛好蓋住前一組 */
       if(ft){const cs=sp.filter(c=>c.w),w=Math.min(92,Math.floor((tw.clientWidth-90)/(b.rv==='cat'?6:3)));if(!tw.clientWidth){sp=null;return}ftW=w-9;cs.forEach(c=>c.w=w);tw.querySelectorAll('td.numc').forEach(td=>fitNum(td,ftW,13));alignDv(tw);sp.forEach(c=>{if(c.t)c.t=90})}
       if(p.layout==='row')el.style.width=sp.reduce((a,c)=>a+(c.w||c.t),0)+22+'px'}
     fitHead(tw,ftW?ftW+9:ncw(p.id));
@@ -2176,7 +2194,7 @@ function blockEl(p,b){
     const hasGrp=cols.some(c=>c.grp);
     let h=(nar?'<table class="nar">':gMulti?'<table class="mn">':'<table>')+'<thead>';
     /* 有共用的大標題時 (例：最高買單價格 → 0等、滿等) 多一列橫跨所有子分類，不看顏色也知道是同一類 */
-    const gRow=(id,tx,up)=>{h+='<tr><th class="g e stk" style="left:0"></th>';let k=0;while(k<cols.length){let j=k;while(j<cols.length&&id(j)===id(k))j++;if(id(k))h+=`<th class="g${up?' gp':apn(cols[k])}${up?(k>0?' gs':''):gsc(k)}" colspan="${j-k}">${up?'':rkPip(tx(k))}${esc(L(tx(k),p))}</th>`;else for(let m=k;m<j;m++)h+=`<th class="g e${m<stkN?' stk':''}${m===stkN-1&&m<j-1?' s2':''}${m===mk?' mk':''}"></th>`;k=j}h+='</tr>'};
+    const gRow=(id,tx,up)=>{h+='<tr><th class="g e stk" style="left:0"></th>';let k=0;while(k<cols.length){let j=k;while(j<cols.length&&id(j)===id(k))j++;if(id(k))h+=`<th class="g${up?' gp':apn(cols[k])}${up?(k>0?' gs':''):gsc(k)}" colspan="${j-k}">${up?'':rkPip(tx(k))}${esc(L(tx(k),p))}</th>`;else for(let m=k;m<j;m++)h+=`<th class="g e${m<stkN?' stk':''}${m===stkN-1?' s2':''}${m===mk?' mk':''}${gsc(m)}${ga(m)}"></th>`;k=j}h+='</tr>'};
     if(cols.some((c,k)=>gpr(k)))gRow(k=>gpr(k)||cols[k].grp,k=>gpr(k)||cols[k].grp,true);
     if(hasGrp)gRow(k=>cols[k].grp,k=>gpr(k)?GPAR[cols[k].grp][1]:cols[k].grp);
     h+='<tr><th class="stk" style="left:0"></th>';
@@ -2187,7 +2205,7 @@ function blockEl(p,b){
     else if(!view.length&&b.multi&&!srcQ.any&&srcQ.a.filter(c=>!c.x).length>1){tw.insertAdjacentHTML('beforeend','<div class="empty">'+conv('沒有商品同時符合所有條件',S.lang)+'<br><button class="chip" style="margin-top:14px">'+conv('改成任一符合',S.lang)+'</button></div>');tw.querySelector('.empty button').onclick=()=>{srcQ.any=true;sq.sync();draw()}}
     else if(!view.length&&pk&&pk.mode==='list'&&!Object.keys(pk.sel).length)tw.insertAdjacentHTML('beforeend','<div class="empty">'+conv('還沒有勾選商品',S.lang)+'<br><small>'+conv('切到「挑選模式」，勾選想追蹤的商品',S.lang)+'</small></div>');
     else if(!view.length)tw.insertAdjacentHTML('beforeend','<div class="empty">'+conv('沒有符合的項目',S.lang)+'<br><small>'+conv(b.rv==='attr'?'找不到的武器可能掛單較少，把「最少掛單」調低再看':b.age?isMb()?'最近沒有新商品，按「選項」把天數調大就能看更早的':'最近沒有新商品，把上方的天數調大就能看更早的':'請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目',S.lang)+'</small></div>');
-    if(hasGrp){const fix=()=>{const h1=tw.querySelector('thead tr:first-child th');if(!h1)return;if(!h1.offsetHeight)return;let y=0;tw.querySelectorAll('thead tr').forEach((tr,i)=>{if(i)tr.querySelectorAll('th').forEach(x=>x.style.top=y+'px');y+=tr.firstChild.offsetHeight-1})};fix();requestAnimationFrame(fix);setTimeout(fix,120)}
+    fixTop();requestAnimationFrame(fixTop);setTimeout(fixTop,120);
     tw.querySelectorAll('th[data-i]').forEach(th=>th.onclick=()=>{const i=+th.dataset.i,st=sortState[key];
       if(!st||st.i!==i)sortState[key]={i,d:-1};else if(st.d===-1)sortState[key]={i,d:1};else delete sortState[key];draw()});
     more();
@@ -2292,7 +2310,7 @@ function spark(v,up){
 function fixPlat(root){
   const SV='#e3eaf0',BL='#52d6ea';
   (root||document).querySelectorAll('.pg').forEach(el=>{
-    const cs=getComputedStyle(el),size=parseFloat(cs.fontSize),ch=el.textContent;
+    const cs=getComputedStyle(el),z0=parseFloat(cs.fontSize),ch=el.textContent,K=el.dataset.k==='w'?Math.max(1,200/z0):1,size=z0*K;   /* 手機字小，放大量筆畫才準 */
     const cv=document.createElement('canvas');cv.width=Math.ceil(size*2);cv.height=Math.ceil(size*2);
     const g=cv.getContext('2d',{willReadFrequently:true});g.font=cs.fontWeight+' '+size+'px '+cs.fontFamily;g.textBaseline='alphabetic';g.fillStyle='#000';
     const m=g.measureText(ch),A=m.fontBoundingBoxAscent,D=m.fontBoundingBoxDescent,base=Math.round(size*1.4);
@@ -2316,15 +2334,11 @@ function fixPlat(root){
       let r=runs.length>=3?runs[1]:runs.reduce((a,b)=>Math.abs((a[0]+a[1])/2-(y0+(y1-y0)*.55))<Math.abs((b[0]+b[1])/2-(y0+(y1-y0)*.55))?a:b);
       const yy=Math.round((y0+r[0])/2*0+(runs.length>=3?runs[0][1]+8:y0+(y1-y0)*.4));
       let t=0;for(let x=x0;x<=x1&&ink(x,Math.min(H-1,yy));x++)t++;t=t||Math.round(size*.09);
-      layer=[x0+t-ox,r[0]-top,wid-2*t,r[1]-r[0]+1];
-    }else{
-      let y=y0;while(y<=y1&&rw[y]>0)y++;           // 點的底
-      layer=[x0-ox-1,y0-top-1,x1-x0+3,y-y0+1];
-    }
-    el.style.cssText+=';color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;'+
-     'background-image:linear-gradient('+BL+','+BL+'),linear-gradient('+SV+','+SV+');'+
-     'background-size:'+layer[2]+'px '+layer[3]+'px,100% 100%;background-position:'+layer[0]+'px '+layer[1]+'px,0 0;text-shadow:none;'+
-     'filter:drop-shadow(0 0 calc(10px*var(--gt,.75)) rgba(82,214,234,calc(.35*var(--gt,.75))))';
+      layer=[x0+t-ox,r[0]-top,wid-2*t,r[1]-r[0]+1].map(v=>v/K);el.style.setProperty('--ph',(A+D)/K+'px');
+    }else return;
+    /* 兩層都用一般文字顏色畫 (青藍那層是 ::after，只露出中間一橫)；不要改回漸層背景，瀏覽器的強制夜間模式會把它壓暗 */
+    el.style.cssText+=';position:relative;color:'+SV+';text-shadow:none;filter:drop-shadow(0 0 calc(10px*var(--gt,.75)) rgba(82,214,234,calc(.35*var(--gt,.75))))';
+    el.style.setProperty('--pc',`polygon(${[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>(layer[0]+a*layer[2]).toFixed(1)+'px '+(layer[1]+b*layer[3]).toFixed(1)+'px').join()})`);
   })
 }
 const platFx=s=>s.replace(/白/g,'<span class="pg" data-k="w">白</span>').replace(/Order/g,'<span class="pg" data-k="o">O</span>rder');
