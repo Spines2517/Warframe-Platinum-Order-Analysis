@@ -253,12 +253,12 @@ html:not(.mb) #bar>.fg{display:inline-flex;align-items:center;gap:10px}html:not(
 /* 「比較」：和上週比較 */
 #gbtns #cmpb.on{background:linear-gradient(180deg,#6b4317,#46290c);border-color:#f0a24a;color:#fff}
 /* 漲跌和數字同一行：數字的位置和沒開比較時一樣，漲跌緊貼在自己的數字左邊，空白留在和左邊那一格之間 */
-.dv{display:flex;justify-content:flex-end;align-items:baseline;gap:5px}.dl{font-size:12.5px;line-height:1;white-space:nowrap}
+.dv{display:flex;justify-content:flex-end;align-items:baseline;gap:5px}.dl{font-size:15px;line-height:1;white-space:nowrap}
 /* 欄寬由 layCols() 算好，不看目前列出哪些商品；數字欄標題太長就折行 */
 .fx{table-layout:fixed;margin-left:auto;margin-right:auto}.fx td{overflow:hidden;text-overflow:ellipsis}.fx :is(td,th).numc{padding-left:7px;padding-right:7px}.fx th.numc{white-space:nowrap;overflow:hidden;padding-left:5px;padding-right:7px}.fx th.numc .sa{margin-left:2px;width:10px}html:not(.mb) .fx tbody tr{height:36px}html:not(.mb) .fx.nar tbody tr{height:43px}html:not(.mb) .fx.mn tbody tr{height:32px}html:not(.mb) .row .mn td.t{white-space:nowrap}.fx td.x{text-overflow:clip}
-.rb{display:inline-block;margin-left:9px;font-size:13px;line-height:1.1;color:#9fb1bf;white-space:nowrap;vertical-align:middle}.rb b{font-weight:600;margin-left:4px}.rb .nw{color:var(--cyan);border:1px solid;padding:0 5px;margin-left:5px}.rb .ot{color:#f0b36a;border:1px solid;padding:0 5px;margin-left:5px}
+.rb{display:inline-block;margin-left:9px;font-size:15px;line-height:1.1;color:#9fb1bf;white-space:nowrap;vertical-align:middle}.rb b{font-weight:600;margin-left:4px}.rb .nw{color:var(--cyan);border:1px solid;padding:0 5px;margin-left:5px}.rb .ot{color:#f0b36a;border:1px solid;padding:0 5px;margin-left:5px}
 td.po{color:#93a6b5!important}td.po a{color:inherit}
-.mn .rb{margin-left:6px}.mn .cmpn{display:inline}.cmpc{display:inline-flex;gap:6px}.mb .rb{margin-left:4px}.mb .dl,.mb .rb{font-size:11px}
+.mn .rb{margin-left:6px}.mn .cmpn{display:inline}.cmpc{display:inline-flex;gap:6px}.mb .rb{margin-left:4px}.row .rb{font-size:14px}.mb .dl,.mb .rb{font-size:12.5px}.mb .fit .dl{font-size:12px}
 html:not(.mb) .rvc>.fg{display:inline-flex;align-items:center;gap:4px}html:not(.mb) .rvc>.fg+.fg::before{content:'';flex:none;width:1px;height:24px;margin:0 8px 0 12px;background:var(--sep)}
 #hpanes{position:absolute;left:0;right:0;top:68px;bottom:0;display:flex;gap:14px}
 #hpanes .blk{flex:1 1 0}
@@ -457,7 +457,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r69';
+const VER='2027-01-01 r70';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1136,9 +1136,9 @@ const INFO={
  nw:{see:['用電波幣換的商品。「白金/每電波幣」＝一個電波幣能換到多少白金，越高越划算。','Items bought with Nightwave creds. Plat per Cred = platinum earned per cred. Higher is better.'],
   buy:['電波幣不夠，或這期沒有上架，就看「最低賣」直接跟玩家買。','Out of creds, or not on offer now? Buy from players at the Low Ask.'],
   sell:['挑「白金/每電波幣」最高、而且「最高買」不是 0 的來換。用「挑選模式」勾起來，會算出總花費。','Exchange for items with the highest Plat per Cred whose Top Bid is not 0. Tick them in "Pick Items" to see the total cost.']},
- baro:{see:['虛空商人賣的商品。「白金/每杜卡德金幣」越高越划算；「上次帶來」是最近一次賣這個東西的日期。','Items sold by Baro Ki\'Teer. Plat per Ducat: higher is better. Last brought is the last date he sold the item.'],
+ baro:{see:['虛空商人賣的商品。「白金/杜卡德」越高越划算；「上次帶來」是最近一次賣這個東西的日期。','Items sold by Baro Ki\'Teer. Plat per Ducat: higher is better. Last brought is the last date he sold the item.'],
   buy:['虛空商人這次沒帶來的，只能跟玩家買，看「最低賣」。如果他正在賣，先算金幣夠不夠，自己換通常比較省白金。','If Baro does not have it this time, buy from players at the Low Ask. If he does, getting it with your own ducats usually saves platinum.'],
-  sell:['挑「白金/每杜卡德金幣」高、「掛買單總數」多的換來賣。「上次帶來」隔很久的先看「最高買」，確認真的有人收。','Pick items with high Plat per Ducat and plenty of Buy Orders. For items not brought in a long time, check the Top Bid to be sure someone is buying.']},
+  sell:['挑「白金/杜卡德」高、「掛買單總數」多的換來賣。「上次帶來」隔很久的先看「最高買」，確認真的有人收。','Pick items with high Plat per Ducat and plenty of Buy Orders. For items not brought in a long time, check the Top Bid to be sure someone is buying.']},
  riven:{see:['官方每週公布的真實成交價（中位數），不是掛單價。「未洗」是剛開出來的，「已洗」是重洗過的成品。','Real trade prices (medians) published weekly by DE, not listings. Unrolled = just opened; Rolled = rerolled.'],
   buy:['想自己洗，看「未洗」；想買現成的，看「已洗」。點武器名會開市場、便宜的排前面，掛單價明顯高於這裡的數字就可以議價或再等。','Want to roll it yourself: check Unrolled. Want a finished one: check Rolled. Click a weapon to open its market listings, cheapest first. If they are far above the price here, negotiate or wait.'],
   sell:['用這裡的價格當起點，詞條好再往上加。「熱門」越高越容易賣掉。還沒開的紫卡，到「各類開出價」比較「未開」和「未洗」，再決定要直接賣還是開掉。','Start from the price here and go higher for good stats. Higher Popularity sells faster. For a veiled riven, compare Veiled and Unrolled in By Weapon Type before deciding to sell or open it.']},
@@ -1314,18 +1314,18 @@ function rankTag(f){const s=document.createElement('span');s.className='rb';cons
 function deltaTag(v,o,c){if(typeof o!=='number'||typeof v!=='number')return null;const a=fmt(Math.abs(v-o),c);if(!+a.replace(/,/g,''))return null;
   const d=document.createElement('span');d.className='dl '+(v>o?'up':'dn');d.textContent=(v>o?'▲':'▼')+(Math.abs(v-o)>=100?Math.round(Math.abs(v-o)):trim0(a));return d}   /* 差 100 以上只寫整數，才放得進同一行 */
 /* ---------- 欄寬：同一頁所有數字欄一樣寬，寬度是固定值，和設定、篩選、隱藏、比較都無關；剩下的寬度給文字欄 ---------- */
-const NCW={rep:115,round:110,enemy:112,arc:100,exch:108,nw:132,baro:132,hist:112,opp:112},NCE={rep:132,round:124,enemy:124,arc:124,exch:124},_mc=document.createElement('canvas').getContext('2d'),_tw={};
+const NCW={rep:124,round:118,enemy:118,arc:114,exch:114,nw:132,baro:132,hist:112,opp:118},NCE={rep:132,round:124,enemy:124,arc:124,exch:124},_mc=document.createElement('canvas').getContext('2d'),_tw={};
 function txw(t,z,b){const t0=t;const k=z+(b?'b':'');const m=_tw[k]||(_tw[k]=new Map());let w=m.get(t);if(w===undefined){t=t.replace(/\d/g,'0');const f=(b?'600 ':'')+z+'px '+(txw.f||(txw.f=getComputedStyle(document.body).fontFamily));if(_mc.font!==f)_mc.font=f;w=_mc.measureText(t).width;m.set(t0,w)}return w}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in _tw)delete _tw[k]});
 /* 紫卡詞條的每一格是「詞條＋百分比」，寬度取最長的詞條 */
 const ncw=pid=>isMb()?/^(rep|baro|nw)$/.test(pid)?116:92:pid==='rvattr'?Math.min(S.lang==='e'?200:165,Math.ceil(Math.max(...RV.attrs.map(x=>txw(conv(x,S.lang),16)))+txw('100%',16)+22)):S.lang==='e'&&NCE[pid]||NCW[pid]||124;
 /* 極少數特別長的數字 (例如十萬以上) 在格子裡縮小，不把欄位撐寬 */
-function fitNum(td,m,z){const d=td.querySelector('.dl'),n=td.textContent.length;if(n<4)return;const t=td.textContent.slice(d?d.textContent.length:0),w=txw(t,z)+(d?txw(d.textContent,mbDl())+4:0);if(w>m)td.style.fontSize=Math.max(8,Math.floor(z*(m-(d?txw(d.textContent,mbDl())+4:0))/txw(t,z)*10)/10)+'px'}
+function fitNum(td,m,z){const d=td.querySelector('.dl'),n=td.textContent.length;if(n<4)return;const dt=d?d.textContent:'',k=m/(txw(td.textContent.slice(dt.length),z)+(d?txw(dt,mbDl())+6:0));if(k<1){td.style.fontSize=Math.max(8,Math.floor(z*k*10)/10)+'px';if(d)d.style.fontSize=Math.max(8,Math.floor(mbDl()*k*10)/10)+'px'}}
 /* 數字欄標題固定一行：太長的用簡稱 (完整名稱在滑鼠提示)，還是放不下就把字縮小 */
-const HSH=[[/^([週周日]) 期望值/,'$1期望'],[/\/每杜卡德金[幣币]/,'/杜卡德'],[/\/每(电波币|電波幣)/,'/$1'],[/投入多少豆子/,'投入豆子'],[/换多少豆子/,'换豆子'],[/換多少豆子/,'換豆子'],[/^(Weekly|Daily) Expected/,'$1 EV'],[/^Price per /,'Price/'],[/^Endo Spent per /,'Endo Spent/'],[/^Plat per /,'Plat/'],[/^Standing per /,'Standing/'],[/^Bonus Multiplier/,'Multiplier'],[/^Highest Bid \(Rank 0\)/,'Top Bid (R0)'],[/^Highest Bid \(Max Rank\)/,'Top Bid (Max)'],[/Orokin Ducats/,'Ducats']];
+const HSH=[[/^([週周日]) 期望值/,'$1期望'],[/\/每杜卡德/,'/杜卡德'],[/杜卡德金[幣币]/,'杜卡德'],[/\/每(电波币|電波幣)/,'/$1'],[/投入多少豆子/,'投入豆子'],[/换多少豆子/,'换豆子'],[/換多少豆子/,'換豆子'],[/^(Weekly|Daily) Expected/,'$1 EV'],[/^Price per /,'Price/'],[/^Endo Spent per /,'Endo Spent/'],[/^Plat per /,'Plat/'],[/^Standing per /,'Standing/'],[/^Bonus Multiplier/,'Multiplier'],[/^Highest Bid \(Rank 0\)/,'Top Bid (R0)'],[/^Highest Bid \(Max Rank\)/,'Top Bid (Max)'],[/Orokin Ducats/,'Ducats']];
 const hsh=t=>HSH.reduce((x,[a,b])=>x.replace(a,b),t);
 function fitHead(tw,W){const fit=tw.classList.contains('fit')&&isMb();tw.querySelectorAll('th.numc').forEach(th=>{const z=th._z||(th._z=parseFloat(getComputedStyle(th).fontSize)),w=txw(th.firstChild.textContent,z,1),m=W-(fit?9:26);th.style.fontSize=w>m?Math.max(8,Math.floor(z*m/w*10)/10)+'px':''})}
-const mbDl=()=>isMb()?11:12.5;
+const mbDl=()=>isMb()?12.5:15;
 /* sp：每一欄 {w:固定寬} 或 {t:文字欄至少要多寬}。文字欄依比例分掉剩下的寬度，最多放大到 gr 倍，名稱和數字才不會離太遠 */
 function putDelta(td,d){const w=document.createElement('div'),n=document.createElement('span');w.className='dv';n.append(...td.childNodes);w.append(d,n);td.appendChild(w)}
 /* 表格放上畫面、釘選邊欄或改字級時重新分配文字欄 */
@@ -1527,17 +1527,17 @@ function rvTrend(b){
   const now=rk(T),old=rk(B),ago=n+'週前',g1='未洗（官方成交中位數）',g2='已洗（官方成交中位數）';
   const col=(l,grp,x)=>Object.assign({l,grp,num:true,dec:0},x);
   const price=g=>[col('本週',g)].concat(n>1?[col('上週',g,{hid:true})]:[],[col(ago,g,{hid:true}),col('漲跌',g,{arr:'p',hid:true}),col('走勢',g,{spk:g===g1?1:2})]);
-  b.cols=[{l:'武器',num:false,dec:0},col('排名','熱門'),col('比'+ago,'熱門',{arr:'n',hid:true}),...price(g1),...price(g2)];
-  b.cols.forEach((c,i)=>{if(i)c.cid=c.grp.slice(0,2)+'|'+c.l.replace(/\d+(?=週前)/,'')});   /* 欄位代號不含週數，改了比較週數設定仍有效 */
+  b.cols=[{l:'武器',num:false,dec:0},{l:'武器類型',num:false,dec:0,hid:isMb()},col('排名','熱門'),col('比'+ago,'熱門',{arr:'n',hid:true}),...price(g1),...price(g2)];
+  b.cols.forEach((c,i)=>{if(c.grp)c.cid=c.grp.slice(0,2)+'|'+c.l.replace(/\d+(?=週前)/,'')});   /* 欄位代號不含週數，改了比較週數設定仍有效 */
   /* 漲跌和名次升降不另外佔一欄，按「比較」時寫在數字旁邊；chg 是那一欄的位置 */
   b.cols.forEach((c,i)=>{if(/^(排名|本週)$/.test(c.l))c.chg=b.cols.findIndex((x,k)=>k>i&&x.arr&&x.grp===c.grp);if(c.l==='本週')c.was=c.chg-1});
   /* 手機版只留看得完的幾欄，不用左右滑：本週價，加上該分頁在比的排名 */
   if(isMb()){const keep=/^(hot|rise)$/.test(b.rv)?['排名']:[];b.cols.forEach((c,i)=>{if(i&&!keep.includes(c.l)&&c.l!=='本週')c.hid=true;if(c.l==='排名')c.grp='';if(/官方成交/.test(c.grp))c.grp=c.grp.slice(0,2)})}
   const all=RV.trend.map((r,k)=>{if(!now[k])return null;const [w,u,z,pop]=r,mv=old[k]&&Math.max(pop[T],pop[B])>=10?old[k]-now[k]:null,cu=pc(u[T],u[B]),cz=pc(z[T],z[B]);
     const P=(a,c)=>[a[T]].concat(n>1?[a[T-1]]:[],[a[B],c,a.slice(B).filter(x=>x!=null).length>1?c||0:null]);   /* 走勢那格放漲跌幅，點標題就照漲跌排序；線在畫表格時才畫 */
-    return {pop:pop[T],mv,cz,ok:Math.max(z[T]||0,z[B]||0)>=rvS().px,row:[w,now[k],mv,...P(u,cu),...P(z,cz)]}}).filter(Boolean);
+    return {pop:pop[T],mv,cz,ok:Math.max(z[T]||0,z[B]||0)>=rvS().px,row:[w,RV.type[w]||null,now[k],mv,...P(u,cu),...P(z,cz)]}}).filter(Boolean);
   const hot=all.filter(x=>x.pop>=10),by=f=>(x,y)=>f(y)-f(x);   /* 成交太少的武器中位數會亂跳，不進漲跌榜 */
-  const pick={hot:()=>all.sort((x,y)=>x.row[1]-y.row[1]),up:()=>hot.filter(x=>x.ok&&x.cz>0&&x.cz>=rvS().pct).sort(by(x=>x.cz)),dn:()=>hot.filter(x=>x.ok&&x.cz<0&&x.cz<=-rvS().pct).sort(by(x=>-x.cz)),rise:()=>hot.filter(x=>x.mv>=10).sort(by(x=>x.mv))};
+  const pick={hot:()=>all.sort((x,y)=>x.row[2]-y.row[2]),up:()=>hot.filter(x=>x.ok&&x.cz>0&&x.cz>=rvS().pct).sort(by(x=>x.cz)),dn:()=>hot.filter(x=>x.ok&&x.cz<0&&x.cz<=-rvS().pct).sort(by(x=>-x.cz)),rise:()=>hot.filter(x=>x.mv>=10).sort(by(x=>x.mv))};
   b.rows=pick[b.rv]().map(x=>x.row)}
 /* 武器名：中文版只顯示中文，英文名留在資料裡，搜尋時中英文都找得到 */
 const rvW=v=>{const t=conv(v,S.lang),x=' ('+conv(v,'e')+')';return S.lang!=='e'&&t.endsWith(x)?t.slice(0,-x.length):t};
@@ -1609,7 +1609,7 @@ function blockEl(p,b){
     b.snapTimes.forEach((x,i)=>{const o=document.createElement('option');o.value=x;o.textContent=span(x,(D.snapEnd||{})[x])+(i?'':' ('+conv('最新',S.lang)+')');se.appendChild(o)});
     se.value=snapT;se.onchange=()=>{snapT=se.value;renderBlocks()};t.insertBefore(se,cntEl)}
   if(b.rv)rvCtl(b,t,cntEl);
-  if(!b.noHeader){const m=new Map();allC.forEach(c=>{if(c!==lockC&&!m.has(cid(c)))m.set(cid(c),gMulti?L(c.grp,p):c.at?L(c.grp||c.l,p):[c.cid||rk(c)?c.grp:'',c.l].filter(Boolean).map(x=>L(x,p).replace(/^([週周日]|Weekly|Daily) /,'').replace(/\s*[（(](官方|Official|official).*[)）]$/,'')).join(' · '))});colMenu(hk,key,[...m],el,t,gMulti?1:0)}
+  if(!b.noHeader){const m=new Map();allC.forEach(c=>{if(c!==lockC&&!m.has(cid(c)))m.set(cid(c),gMulti?L(c.grp,p):c.at?L(c.grp||c.l,p):[c.cid||rk(c)?c.grp:'',c.l].filter(Boolean).map(x=>hsh(L(x,p)).replace(/^([週周日]|Weekly|Daily) /,'').replace(/\s*[（(](官方|Official|official).*[)）]$/,'')).join(' · '))});colMenu(hk,key,[...m],el,t,gMulti?1:0)}
   srcLinks(p,t);
   if(b.key){const lb=document.createElement('span');lb.className='lbl';lb.style.cssText='font-size:14px;margin-left:8px';lb.textContent=conv('最低值',S.lang);
     const inp=document.createElement('input');inp.className='n';inp.type='number';inp.min='0';inp.style.cssText='width:84px;height:26px';inp.value=S.minV[key]||0;
@@ -1690,10 +1690,10 @@ function blockEl(p,b){
   const colSp=c=>{if(c.spk)return {w:146};if(isN(c))return {w:ncw(p.id)};
     const row=p.layout==='row',cap=isMb()?150:gMulti?270:row?190:340;let m=b.noHeader?20:txw(L(c.l,p),isMb()?13:16,1)+20;
     const see=v=>{if(typeof v==='string'&&m<cap)m=Math.max(m,txw(b.multi&&c.i===b.groupCol?v.split(b.multi).map(x=>L(x,p)).join(b.multi):b.rv?rvW(v):L(v,p),fz)+(c.ago?txw(' (9999天)',fz)+6:0)+1)};
-    if(b.rv&&!c.i&&b.rv!=='cat')RV.trend.forEach(r=>see(r[0]));else b.rows.forEach(r=>see(r[c.i]));
+    if(b.rv&&!c.i&&b.rv!=='cat')RV.trend.forEach(r=>see(r[0]));else if(c.l==='武器類型')RV.types.forEach(see);else b.rows.forEach(r=>see(r[c.i]));
     if(b.cand&&c.i===2)Object.values(b.cand).forEach(l=>l.forEach(x=>see(x[1])));
     /* 名稱欄留位置給「比較」的名次和增減標記，按下去才不用挪動 */
-    const tag=!cmpPage(p.id)||b.rv||b.noHeader?0:(gMulti?nameOf(grpDefs[gIdx[cols.indexOf(c)]])===c.i:cols.indexOf(c)===mk)?gMulti?70:RANKB.test(b.id)?96:36:0;
+    const tag=!cmpPage(p.id)||b.rv||b.noHeader?0:(gMulti?nameOf(grpDefs[gIdx[cols.indexOf(c)]])===c.i:cols.indexOf(c)===mk)?gMulti?76:RANKB.test(b.id)?112:40:0;
     return {t:Math.ceil(Math.min(cap,m)+(row?12:nar?26:20)+tag+(gMulti?27:0))}};
   let sp=null,ftW=0;const fitW=()=>isMb()&&b.rv?ftW:ncw(p.id)-16;   /* 數字可用的寬度；手機版紫卡行情要等表格放上畫面才知道 */
   function lay(){const ft=isMb()&&b.rv;if(b.rv==='attr'&&ft)return;if(!sp){sp=[...(ft?[]:[{w:gMulti?6:isMb()?30:34}]),...cols.map(colSp)];
@@ -1754,7 +1754,7 @@ function blockEl(p,b){
     if(inB)inB.parentNode.style.display=nIn||nOut||cmpF[key]?'':'none';
     if(inB)[[inB,'new','增',nIn],[outB,'out','減',nOut]].forEach(([x,id,txt,n])=>{x.textContent=conv(txt,S.lang)+' '+n;x.className='chip'+(cmpF[key]===id?' on':'');x.disabled=!n&&cmpF[key]!==id});
     if(sum&&!p.pick.unit){const n=Object.keys(pkCur(pk)).length;sum.textContent=S.lang==='e'?`${n} items picked`:conv(`已挑 ${n} 項`,S.lang)}
-    else if(sum){const cs=pkCur(pk),ks=Object.keys(cs),tot=b.rows.reduce((a,r)=>a+(cs[r[1]]?(r[2]||0):0),0),u=conv(p.pick.unit,S.lang);
+    else if(sum){const cs=pkCur(pk),ks=Object.keys(cs),tot=b.rows.reduce((a,r)=>a+(cs[r[1]]?(r[2]||0):0),0),u=hsh(conv(p.pick.unit,S.lang));
       sum.textContent=S.lang==='e'?`${ks.length} items · Est. total cost ${tot.toLocaleString()} ${u}`:`${ks.length} 項 · 預估總花費 ${tot.toLocaleString()} ${u}`;
       if(S.lang==='s')sum.textContent=conv(sum.textContent,'s')}
     const hasGrp=cols.some(c=>c.grp),gs=(c,k)=>k>0&&cols[k-1].grp!==c.grp?' gs':'';
