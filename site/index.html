@@ -15,6 +15,30 @@ html.gup{--up:#4fd18b;--down:#ff6b6b}
  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
 .bev::before{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(212,180,106,.35);
  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+/* i 說明：圖示在標題左邊，位置每頁固定；泡泡也固定從同一處跳出 */
+.ii{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid var(--cyan);border-radius:50%;color:var(--cyan);font:700 17px/1 Georgia,"Times New Roman",serif;flex:none}
+#pinfo{flex:none;width:40px;height:40px;padding:0;border:0;background:none;clip-path:none;display:flex;align-items:center;justify-content:center}
+#pinfo:hover .ii,#pinfo.on .ii{background:var(--cyan);color:#08121a}
+#ibub{position:absolute;left:88px;top:76px;width:760px;z-index:90;padding:18px 24px 16px;background:#122130;border:1px solid var(--cyan);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.65);font-size:18px;line-height:1.6}
+#ibub[hidden],#guide[hidden]{display:none}
+#ibub::before{content:'';position:absolute;left:14px;top:-9px;width:16px;height:16px;background:#122130;border:solid var(--cyan);border-width:1px 0 0 1px;transform:rotate(45deg)}
+.ibs+.ibs{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.ibs b{display:block;font-size:17px;color:var(--cyan)}.ibs.buy b,.ibs.sell b{color:var(--gold);font-size:19px}.ibs p{color:#e6edf2}
+.ibg{margin-top:14px;height:36px;font-size:16px}
+#gdbtn{display:inline-flex;align-items:center;gap:14px;height:64px;padding:0 38px;font-size:28px;font-weight:700;letter-spacing:.1em;color:#0b141c;background:var(--gold);border-color:var(--gold)}#gdbtn .ii{width:34px;height:34px;font-size:22px;border-color:#0b141c;color:#0b141c}#gdbtn:hover{background:#ecd08a;color:#0b141c}
+html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){display:none!important}   /* 重拍畫面時不顯示 */
+#guide{position:absolute;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}
+.gbx{width:1480px;height:960px;max-width:calc(100% - 40px);max-height:calc(100% - 40px);display:flex;flex-direction:column;background:#0f1b27;border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.gh1{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px 32px;font-size:28px;font-weight:700;color:var(--gold)}.gx{width:44px;height:44px;padding:0;font-size:26px;clip-path:none;border:0;background:none}
+.gtb{display:flex;gap:8px;padding:0 32px 14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}.gtb button{flex:none;height:40px;font-size:18px}
+.gc{flex:1;min-height:0;overflow-y:auto;padding:22px 32px;font-size:20px;line-height:1.55;scrollbar-width:thin;scrollbar-color:#2f4556 transparent}
+.gc dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}.gc dt{font-weight:700;color:var(--gold);font-size:22px;min-height:34px}.gc dd{color:#e6edf2}.gf{margin-top:20px;color:var(--dim);font-size:18px}
+.gft{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-top:1px solid var(--line)}.gft button{height:44px;min-width:130px;font-size:18px}.gft i{font-style:normal;color:var(--dim)}.gft button:disabled{opacity:.3}.gft .gn{color:#0b141c;background:var(--gold);font-weight:700}
+.gm{position:relative;width:900px;height:306px;margin:0 auto 20px;border:2px solid #3b5266;border-radius:8px;background:#0a121a;font-size:20px}
+.ga{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.ga svg{width:24px;height:30px;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ga.gu svg,.ga.gd svg{stroke:var(--cyan);width:30px;height:24px}
+.gl{left:10px;top:50%;transform:translateY(-50%);color:var(--gold)}.gr{right:10px;top:50%;transform:translateY(-50%);flex-direction:row-reverse;color:var(--gold)}.gu,.gd{left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;color:var(--cyan)}.gu{top:6px}.gd{bottom:6px;flex-direction:column-reverse}
+.gmt{position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:10px}.gmt u{width:130px;height:14px;background:#2c4052;border-radius:3px}.gmt em{margin-left:auto;font-style:normal;font-size:16px;color:var(--gold);border:1px solid var(--gold2);padding:2px 10px}
+.gmb{position:absolute;left:190px;right:190px;top:84px;bottom:76px;display:flex;flex-direction:column;justify-content:space-between}.gmb u{height:12px;background:#1b2b39;border-radius:3px}
+.gp h4{color:var(--cyan);font-size:20px;margin:18px 0 8px}.gp h4:first-child{margin-top:0}.gp button{display:flex;gap:20px;width:100%;height:auto;padding:10px 14px;margin-bottom:6px;text-align:left;clip-path:none;border-color:var(--line);font-size:18px;line-height:1.5}.gp b{flex:0 0 210px;color:var(--gold)}.gp span{color:#d8e2ea}
 /* 左側分頁選單：滑鼠移到左緣自動展開 */
 #nav{position:absolute;left:0;top:0;bottom:0;width:24px;z-index:60;display:flex;overflow:hidden;opacity:0;transition:width .22s ease,opacity .2s ease;
  background:linear-gradient(90deg,#0d1822,#0a121a);border-right:2px solid var(--gold2);box-shadow:4px 0 18px rgba(0,0,0,.5)}
@@ -92,10 +116,7 @@ input.n::-webkit-inner-spin-button,input.n::-webkit-outer-spin-button{-webkit-ap
  filter:drop-shadow(0 0 calc(var(--gc,.75)*7px) rgba(212,180,106,calc(var(--gc,.75)*.9))) drop-shadow(0 0 calc(var(--gc,.75)*16px) rgba(212,180,106,calc(var(--gc,.75)*.4)))}
 #mcur.act svg{transform:scale(1.25)}#mcur.dn svg{transform:scale(.88)}
 html.mc,html.mc *{cursor:none!important}
-#hintbar{position:absolute;left:24px;right:24px;top:76px;height:24px;display:flex;align-items:center;gap:0;padding:0 6px;white-space:nowrap;overflow:hidden;font-size:15px;letter-spacing:.03em;z-index:5;pointer-events:none}
-#hintbar span{color:var(--gold);padding-left:10px;border-left:2px solid var(--gold2);margin-right:22px;overflow:hidden;text-overflow:ellipsis}
-#hintbar span.tt{color:#c9d6e0;border-left-color:var(--cyan)}
-#content{position:absolute;left:24px;right:24px;top:106px;bottom:20px;transition:opacity .28s ease}
+#content{position:absolute;left:24px;right:24px;top:82px;bottom:20px;transition:opacity .28s ease}
 #nextbtn{position:absolute;left:50%;bottom:14px;margin-left:-32px;width:64px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;cursor:pointer;opacity:0;transform:translateY(26px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:5}
 #nextbtn.show{opacity:.9;transform:translateY(0);pointer-events:auto}
 #nextbtn:hover{background:transparent;border:0;opacity:1}
@@ -211,7 +232,7 @@ td.rk .hx{width:22px;height:22px;margin-left:7px;vertical-align:middle}.vm td.rk
 td.rk{width:40px;white-space:nowrap;text-align:center;color:var(--gold);font-weight:700}
 .spark{display:block;margin:auto}
 /* 側欄 */
-#side{position:absolute;right:0;top:106px;bottom:20px;width:440px;transform:translateX(100%);transition:transform .25s;z-index:30;display:flex;flex-direction:column;overflow-y:auto}
+#side{position:absolute;right:0;top:82px;bottom:20px;width:440px;transform:translateX(100%);transition:transform .25s;z-index:30;display:flex;flex-direction:column;overflow-y:auto}
 #side.open{transform:none}
 #side .bt{justify-content:space-between}
 #side .list{flex:1 0 96px;overflow:auto;padding:8px 14px}
@@ -269,6 +290,15 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .psw{display:none}.mb .psw{display:flex;flex:none;gap:6px;margin-bottom:6px}.mb .psw button{flex:1 1 0;min-width:0;height:auto;min-height:36px;padding:3px 6px;font-size:13px;line-height:1.15;white-space:normal}.mb .psw.many{overflow-x:auto;scrollbar-width:none;touch-action:pan-x pinch-zoom;overscroll-behavior:contain}.mb .psw.many button{flex:none;padding:0 11px;font-size:14px;white-space:nowrap}
 .mb .psw~div .blk:not(.pon){display:none!important}
 .mb #gbtns{flex-wrap:wrap;min-width:0}.mb #gbtns .condn{white-space:normal;font-size:14px;line-height:1.3}
+.mb #pinfo{order:-4;width:36px;height:36px;margin:0 -4px 0 -4px}.mb #ibub{position:fixed;left:8px;right:8px;top:52px;width:auto;max-height:calc(100% - 64px);overflow-y:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;padding:12px 14px;font-size:15px;line-height:1.55}.mb #ibub::before{display:none}.mb .ibs b{font-size:14px}.mb .ibs.buy b,.mb .ibs.sell b{font-size:16px}
+.mb #gdbtn{height:52px;padding:0 28px;font-size:20px;gap:10px}.mb #gdbtn .ii{width:28px;height:28px;font-size:18px}
+.mb #guide{position:fixed}.mb .gbx{max-width:none;max-height:none;width:100%;height:100%;border:0}.mb .gh1{padding:8px 8px 6px 14px;font-size:19px}.mb .gtb{padding:0 12px 8px;gap:6px;touch-action:pan-x pinch-zoom;overscroll-behavior:contain}.mb .gtb button{height:36px;font-size:14px;padding:0 11px}
+.mb .gc{padding:12px 14px;font-size:15px;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}.mb .gc dl{grid-template-columns:1fr;gap:10px}.mb .gc dt{font-size:16px;min-height:0}.mb .gf{font-size:14px;margin-top:12px}.mb .gft{padding:8px 14px}.mb .gft button{height:42px;min-width:96px;font-size:15px}
+.gmm{width:min(300px,100%);height:150px;margin-bottom:14px;font-size:12px}.gmm .gmt{top:8px;left:8px;right:8px}.gmm .gmt u{width:80px}.gmm .gmt em{font-size:12px}.gmm .gmb{left:12px;right:12px;top:48px;bottom:64px}.gmn{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;border-top:1px solid var(--gold2)}.gmn div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;text-align:center;color:var(--gold)}.gmn svg{width:20px;height:20px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mb .gp button{flex-direction:column;gap:2px;font-size:14px}.mb .gp b{flex:none;font-size:16px}
+.mb .gc dl.g0>div{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start}.mb .gc dl.g0 dt{font-size:15px;line-height:1.4}
+.ibx{display:none}.mb .ibx{display:block;position:sticky;top:0;float:right;width:36px;height:36px;margin:-6px -8px 0 6px;padding:0;border:0;background:#122130;clip-path:none;font-size:22px}
+@media (orientation:landscape) and (max-height:520px){.mb .gmm{display:none}.mb .gc dl{grid-template-columns:1fr 1fr;gap:10px 20px}.mb .gh1{padding:2px 8px 0 14px;font-size:16px}.mb .gx{height:34px}.mb .gtb{padding-bottom:5px}.mb .gtb button{height:30px}.mb .gft{padding:4px 14px}.mb .gft button{height:34px}.mb .gc{padding:8px 14px;font-size:14px;line-height:1.45}}
 .mb #prevbtn,.mb #nextbtn,.mb #rzone,.mb #sidebtn,.mb #logo,.mb #hint,.mb #scrollbtn,.mb #spdbtn,.mb .chip:not(.on) .cx,.mb #nav .grip,.mb #hctl .sep{display:none!important}
 .mb #bar{position:static;flex:none;height:auto;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;clip-path:none}.mb .bev{clip-path:none}.mb .bev::before{display:none}
 .mb #cur{flex:1 1 auto;max-width:none;font-size:18px;min-width:0}
@@ -276,8 +306,6 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb #q{flex:1 1 0;min-width:56px;width:auto;height:36px;padding:0 10px}.mb #bar>.fg{flex:1 1 40%}.mb #bar>.fg:has([style*=none]){display:none}.mb #bar>.fg .n{flex:1;width:auto;min-width:0}.mb #bar .sp{display:none}
 .mb .lbl{font-size:13px}.mb input,.mb select{font-size:16px}   /* 16px 以下 iPhone 點輸入格會自動放大畫面 */
 .mb #bar.nq #ldt{order:-1;flex:1 1 0}.mb #mhead #cur{white-space:normal;line-height:1.15;font-size:17px}
-.mb #hintbar{position:static;flex:none;height:auto;display:block;white-space:normal;font-size:12px;line-height:1.4;padding:6px 10px 0;pointer-events:auto;max-height:42px}
-.mb #hintbar:empty{display:none}.mb #hintbar span{padding-left:6px;margin-right:8px}
 .mb #content{position:relative;left:0;right:0;top:0;bottom:0;flex:1 1 0;min-height:0;margin:6px 6px 4px;display:flex;flex-direction:column}
 .mb #content .chips{flex:none;height:38px;gap:6px;margin-bottom:6px}.mb .chip{height:36px;font-size:14px;padding:0 11px}
 .mb #content .blocks,.mb #hpanes{position:relative;top:0!important;flex:1 1 0;min-height:0;gap:8px;overflow:hidden;padding-bottom:0}
@@ -320,7 +348,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 @media (orientation:landscape) and (max-height:520px){
  .mb #mbar{left:auto;top:0;width:var(--mw);height:auto;flex-direction:column;border-top:0;border-left:1px solid var(--gold2);padding-bottom:0}
  .mb #mbar button{height:auto;border-right:0;border-bottom:1px solid var(--line)}
- .mb #bar{padding:4px 10px}.mb #hintbar,.mb #mhead{display:none}.mb #cur{flex:0 1 auto;max-width:23%;font-size:15px;letter-spacing:0}.mb #mtog{order:0;margin-left:auto}.mb:not(.mo) #ldt{display:none!important}.mb #bar #ldt,.mb #bar.nq #ldt{order:9;flex:0 1 auto}.mb #bar>.fg{flex:1 1 0}
+ .mb #bar{padding:4px 10px}.mb #mhead{display:none}.mb #cur{flex:0 1 auto;max-width:23%;font-size:15px;letter-spacing:0}.mb #mtog{order:0;margin-left:auto}.mb:not(.mo) #ldt{display:none!important}.mb #bar #ldt,.mb #bar.nq #ldt{order:9;flex:0 1 auto}.mb #bar>.fg{flex:1 1 0}
  .mb:not(.mo) :is(.chips,.psw)~div .bt:not(:has(.srcl)){display:none}   /* 分頁按鈕已經寫了表名 */
  .mb #hctl>.fg{flex:1 1 calc(50% - 6px)}
  .mb #content .chips{height:36px;margin-bottom:4px}
@@ -334,7 +362,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
  <div id="nav"><div class="grip"></div><div class="inner"><div class="hd">NAVIGATION</div><div id="navlist" style="display:flex;flex-direction:column;gap:2px"></div><div class="nrs" id="nrs"></div><div class="nrs" id="nrb" style="margin-top:4px;padding-top:0"></div><div class="nrs" id="nro" style="margin-top:4px;padding-top:0"></div><div class="nrs" id="nra" style="margin-top:10px;padding-top:0;color:#8fa3b3"></div><div id="vmode" class="seg"><button data-v="view" data-t="檢視模式">檢視模式</button><button data-v="video" data-t="影片模式">影片模式</button></div></div></div>
  <svg id="lhint" class="eh" viewBox="0 0 20 32"><polyline points="4,3 16,16 4,29"/></svg>
  <div id="bar" class="bev">
-  <img id="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:30px;width:auto;flex:none;margin-right:6px"><span id="cur"></span>
+  <img id="logo" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:30px;width:auto;flex:none;margin-right:6px"><button id="pinfo" aria-expanded="false" aria-controls="ibub"><span class="ii">i</span></button><span id="cur"></span>
   <span id="gbtns" style="display:flex;gap:8px"></span>
   <input id="q" placeholder="搜尋" data-tp="搜尋">
   <span class="fg"><span class="lbl" id="l1" data-t="最少買單">最少買單</span><input id="minb" class="n" type="number" min="0" value="0"></span>
@@ -344,8 +372,9 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
   <button id="mopt"></button><button id="scrollbtn">▶ 滾動</button><button id="spdbtn">×1</button><button id="mtog"></button>
   <button id="sidebtn">隱藏項目 (0)</button>
  </div>
- <div id="hintbar"></div>
  <div id="content"></div>
+ <div id="ibub" hidden></div>
+ <div id="guide" hidden></div>
  <button id="prevbtn" aria-label="上一頁"><svg viewBox="0 0 32 20"><polyline points="3,16 16,4 29,16"/></svg></button>
  <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
  <div id="rzone"><svg class="eh" viewBox="0 0 20 32"><polyline points="16,3 4,16 16,29"/></svg></div>
@@ -391,13 +420,13 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r58';
+const VER='2027-01-01 r59';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
 const isMb=()=>!window.__rp&&(mbS!=null?mbS==='1':matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600);
 /* 手機直拿：標題和切換鈕放在固定不動的最上面一列；電腦版和手機橫拿 (高度很矮) 放回上方列 */
-function mbMove(m,ls){const h=$('#mhead'),c=$('#cur'),t=$('#mtog');if(m&&!ls){if(c.parentNode!==h)h.append(c,t)}else if(c.parentNode===h){$('#logo').after(c);$('#spdbtn').after(t)}}
+function mbMove(m,ls){const h=$('#mhead'),c=$('#cur'),t=$('#mtog');if(m&&!ls){if(c.parentNode!==h)h.append($('#pinfo'),c,t)}else if(c.parentNode===h){$('#logo').after($('#pinfo'),c);$('#spdbtn').after(t)}}
 function hintFit(){const h=document.getElementById('hint');if(!h)return;h.style.display='';if(h.textContent&&h.clientWidth<120)h.style.display='none'}
 function fit(){const v=document.getElementById('ver');if(v){v.textContent=VER;v.title='版本 '+VER+'｜DPR '+(window.devicePixelRatio||1)}const R=document.documentElement,mb=isMb(),ls=mb&&innerWidth>innerHeight&&innerHeight<=520,W=innerWidth-(ls?72:0),HH=innerHeight-(mb&&!ls?56:0);R.classList.toggle('mb',mb);mbMove(mb,ls);
   const s=mb?Z:Math.min(innerWidth/1920,innerHeight/1080)*Z;R.style.setProperty('--ds',s/Z);R.style.setProperty('--mh','56px');R.style.setProperty('--mw','72px');
@@ -900,26 +929,8 @@ content.addEventListener('wheel',()=>{if(sc.on)scStop(false)},{passive:true});
 let _ft=null;
 function fadeTo(fn){const c=$('#content');clearTimeout(_ft);c.classList.add('fo');_ft=setTimeout(()=>{fn();requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.remove('fo')))},230)}
 
-/* ---------- 每頁上方的「怎麼看這張表」提示 (想改文字直接改這裡) ---------- */
+/* ---------- 各分頁的說明，顯示在 i 泡泡的「目前的分頁」 (想改文字直接改這裡) ---------- */
 const HINTS={
- p:{new:'第一筆資料距今不超過所設天數的商品（預設 7 天），剛上架或剛有人掛單，價格還不穩定',hl:'挑出這週要講的商品，切到「本週清單」就只顯示你挑的，依挑選順序排列',video:'本週重點一頁看完：聲望、豆卡、兌換、虛空塵',
-  src:'先挑入手方式，再看哪些貨有人買、價差夠大',
-  rep:'每白金/聲望越小，同樣的聲望換到的白金越多',
-  endo:'比較豆子與白金的兌換效率，先看前幾名的買賣單數',
-  plain:'平原資源：價格高且買單多的，才賣得掉',
-  exch:'價格/兌換、價格/每小時越高越賺，先看有買單的',
-  prime:'入庫、出庫核桃與 Prime 戰甲、武器；挑出本期要看的，買單多的才好賣',
-  nw:'白金/每電波幣越高越划算，買單多的才好賣',
-  baro:'白金/每杜卡德金幣越高越划算，優先考慮',
-  arc:'期望值越高，同樣的兌換數換到的白金越多',
-  box:'期望值＝抽一次平均能賣到的白金，越高越值得開',
-  round:'期望值＝拿到一次該輪獎勵平均能賣到的白金，越高越值得刷',
-  enemy:'擊敗敵人會掉的商品，機率以打倒一隻計算',
-  riven:'官方每週公布的成交中位數，看哪些武器的紫卡變熱門、漲價或跌價；資料是最新公布的一週，每週一早上 8 點更新',
-  rvattr:'目前掛在市場上的紫卡，每種詞條出現在幾 % 的掛單上；不分價格全部計算，每週統計一次，只是統計，不代表好壞',
-  hist:'比較今天與 N 天前的價格，找漲跌特別大的商品',
-  opp:'找現在值得買賣的商品，下單前再核對買賣單數',
-  snap:'每一次抓到的全部商品，直接列出當時的掛單，沒有取中位數也沒有整理，可能有亂掛的極端價格；0 代表沒有掛單'},
  t:{'riven.hot':'依官方公布的本週交易熱門度排名',
   'riven.cat':'把同一類所有武器的紫卡放在一起看：四分之一的武器低於「較低」，一半高於「中間」，四分之一高於「較高」。用近 4 週官方成交算，不含沒成交的武器。未開價成交太少、每週亂跳的類型顯示「—」',
   'riven.up':'只列交易熱門度 10 以上的武器，漲幅和已洗價的門檻可以自己調；成交太少的中位數會亂跳',
@@ -967,14 +978,160 @@ const HINTS={
   'opp.fl':'掛單轉手：掛買單收、掛賣單賣，兩邊都成交才賺到，價差是上限不是保證',
   'opp.pos':'目前價格在區間內的位置：低位可留意買入，高位可留意賣出',
   'opp.vol':'波動越小價格越穩；波動大代表行情不穩、風險較高'}};
-const hintP=id=>HINTS.p[id]?conv(HINTS.p[id],S.lang):'';
-const hintT=(pid,bid)=>{const t=HINTS.t[pid+'.'+bid];if(!t)return null;const e=document.createElement('span');e.className='tt';e.textContent=conv(t,S.lang);return e};
-function setHints(pageText){const b=document.getElementById('hintbar');if(!b)return;b.innerHTML='';if(pageText){const s=document.createElement('span');s.textContent=pageText;b.appendChild(s)}}
-function addTabHint(pid,bid){const b=document.getElementById('hintbar'),e=hintT(pid,bid);if(b&&e)b.appendChild(e)}
+/* ---------- 每頁的 i 泡泡：see=怎麼看、buy=買家、sell=賣家，各寫 [繁, 英]；簡體由繁體轉換。想改文字直接改這裡 ---------- */
+const INFO={
+ intro:{see:['這裡是封面，日期是本週的範圍。第一次來，先按畫面中間的「使用指南」。','This is the cover; the dates are the current week. New here? Press "User Guide" in the middle of the screen.'],
+  buy:['想找便宜貨，先看「週/日價差比較」的跌幅排行；想買核心，看「豆卡」。','Looking for bargains? Start with Top Losers on Weekly/Daily Spread. Buying endo? See Mod/Endo.'],
+  sell:['想知道刷什麼最好賣，看「刷取」和「兌換」兩類的頁面；手上已經有貨，到「入手方式」搜尋它的價格。','To see what is worth farming, open the Farming and Exchange pages. Already have an item? Search for it on Sources.']},
+ hl:{see:['列出全部商品。按「挑選模式」勾選想追蹤的，再切到「本週清單」只看你挑的；「作者清單」是作者這週選的。','Lists every item. Use "Pick Items" to tick what you want to follow, then "This Week\'s List" to see only those. "Author\'s picks" shows the author\'s choices.'],
+  buy:['馬上要：看「最低賣」，那就是你要付的價格。願意等：掛一張比「最高買」高一點的買單。日價比週價低，代表現在比平常便宜。','Need it now: pay the Low Ask. Can wait: post a buy order slightly above the Top Bid. Daily below weekly means it is cheaper than usual right now.'],
+  sell:['馬上賣：看「最高買」，賣給那位買家。願意等：掛一張比「最低賣」低一點的賣單。「掛買單總數」越多越容易賣掉。','Sell now: take the Top Bid. Can wait: list slightly below the Low Ask. More Buy Orders means it sells faster.']},
+ new:{see:['剛開始有人掛單的商品，掛單少、價格還在變，數字先當參考。','Items that only recently got orders. Few listings and moving prices, so treat the numbers as rough.'],
+  buy:['不急就先等，過幾天再比較「最低賣」有沒有下降；急用才照現在的「最低賣」買。','If you can wait, check again in a few days whether the Low Ask has dropped. Pay today\'s Low Ask only if you need it now.'],
+  sell:['先看「最高買」：有數字代表已經有人要收，可以馬上賣；是 0 就只能掛賣單，價格參考「最低賣」。「掛賣單總數」越少，競爭越少。','Check the Top Bid first: a number means someone is buying now. If it is 0, list it near the Low Ask. Fewer Sell Orders means less competition.']},
+ video:{see:['把各頁最重要的排行放在一起。「每白金/聲望」越小越好，其他排行的價格和期望值越高越好。','The key rankings from other pages side by side. Standing per Plat: lower is better. Prices and expected values: higher is better.'],
+  buy:['看「豆卡表」的「每白金換多少豆子」：數字越大，花同樣白金買到的核心越多。','In the Mod/Endo table, look at Endo per Plat: the bigger the number, the more endo you get for your platinum.'],
+  sell:['聲望、平原資源、兌換這幾張表都用「最高買」算，排在最前面的就是現在最值得換來賣的。賣之前到該頁確認買單數。','The Standing, Plains and Exchange lists use the Top Bid, so the top rows are the best to sell right now. Check the number of buy orders on that page first.']},
+ plain:{see:['平原的挖礦、捕魚、保育資源。「商品明細」看完整買賣價，「平原資源價格」是由高到低的排行。','Mining, fishing and conservation resources. Item Details has all prices; Plains Resource Prices ranks them from high to low.'],
+  buy:['到「商品明細」看「最低賣」。缺的數量不多時，直接買通常比自己去抓省時間。','Look at the Low Ask in Item Details. For small amounts, buying is usually quicker than farming.'],
+  sell:['從「平原資源價格」排行挑前面的，那是買家現在願意付的「最高買」。再回「商品明細」確認「掛買單總數」夠多才去刷。','Pick from the top of Plains Resource Prices, which shows the Top Bid. Then check Buy Orders in Item Details before you farm it.']},
+ box:{see:['期望值＝開一次平均能賣到的白金，用「最高買」乘上抽取機率算出來。','Expected value = the platinum one opening sells for on average (Top Bid times drop chance).'],
+  buy:['只想要某一樣東西：比較「抽取機率」和「最低賣」。機率很低、價格又不高，直接買比較划算。','Want one specific item? Compare Drop Chance with the Low Ask. Low chance and low price: just buy it.'],
+  sell:['先看「各來源期望值」決定開哪一種，再到「商品明細」看開出來的東西「最高買」是多少、有沒有買單。','Use Expected Value by Source to choose what to open, then check the Top Bid and Buy Orders of the contents in Item Details.']},
+ round:{see:['期望值＝拿到一次該輪獎勵平均能賣到的白金。沒有機率的項目（賞金、入侵等）只看買賣價。','Expected value = the platinum one reward of that rotation sells for on average. Entries without a chance (bounties, invasions) only show prices.'],
+  buy:['只想要某一樣東西：「抽取機率」很低時，看「最低賣」直接買，通常比一直刷省時間。','Want one specific item? If Drop Chance is low, paying the Low Ask is usually quicker than farming.'],
+  sell:['先看「各來源期望值」挑任務，越高越值得刷；再到「商品明細」確認「最高買」和「掛買單總數」，沒有買單的再高也賣不掉。','Choose a mission with Expected Value by Source (higher is better), then confirm the Top Bid and Buy Orders in Item Details. Without buyers it will not sell.']},
+ enemy:{see:['擊敗敵人會掉的商品，機率以打倒一隻計算；空白代表沒有查到機率。','Items dropped by enemies; the chance is per kill. Blank means no known chance.'],
+  buy:['看「掉落機率%」和「最低賣」：機率低、價格不高的，直接買比較快。','Compare Drop Chance % with the Low Ask: low chance and low price means buying is quicker.'],
+  sell:['看「各來源期望值」，越高代表打倒一次平均賣得越多；再看該商品的「最高買」和「掛買單總數」確認賣得掉。','Use Expected Value by Source (higher means more platinum per kill), then check the Top Bid and Buy Orders to be sure it sells.']},
+ rep:{see:['用聲望換來的商品。「每白金/聲望」＝賺 1 白金要花多少聲望，數字越小越划算。','Items bought with standing. Standing per Plat = standing spent to earn 1 platinum. Lower is better.'],
+  buy:['自己沒有那個集團的聲望，就到「商品明細」看「最低賣」，那是直接買要付的價格。','No standing with that syndicate? Look at the Low Ask in Item Details; that is what you pay to buy it.'],
+  sell:['看「每白金聲望排行」最前面的幾項，挑你聲望夠換的，用「最高買」馬上賣；願意等就掛比「最低賣」低一點。「最高買」是 0 的先不要換。','Take the top rows of the Standing per Plat rankings that you can afford. Sell at the Top Bid, or list slightly below the Low Ask. Skip items whose Top Bid is 0.']},
+ endo:{see:['豆子就是內融核心。這頁比較買 MOD 拆核心、或花核心升級 MOD 去賣，哪個划算。','Compares buying mods to dissolve for endo with spending endo to rank up mods and sell them.'],
+  buy:['想買核心：看標題有「買」的分頁，或「每白金換豆子」。數字越大越好，代表用「最低賣」買下來拆掉，每 1 白金換到的核心越多。','Want endo? Use the "Buy" tabs or Endo per Plat. Bigger is better: more endo for each platinum when you buy at the Low Ask and dissolve.'],
+  sell:['想用核心賺白金：看標題有「賣」的分頁，或「每白金投入豆子」。數字越小越好，代表升級後賣給「最高買」，每賺 1 白金花掉的核心越少。','Turning endo into platinum? Use the "Sell" tabs or Endo Spent per Plat. Smaller is better: less endo for each platinum when you rank up and sell to the Top Bid.']},
+ exch:{see:['用兌換物換來的商品。「價格/每兌換」看一個兌換物值多少白金，「價格/每小時」看刷一小時值多少。','Items from token exchanges. Price per Exchange = platinum per token; Price per Hour = platinum per hour of farming.'],
+  buy:['不想刷兌換物，就到「商品明細」看「最低賣」直接買。','Do not want to farm tokens? Buy at the Low Ask shown in Item Details.'],
+  sell:['手上已經有兌換物：看「價格/兌換數」排行。還沒開始刷：看「價格/每小時」排行。兩種都用「最高買」算，越高越好，換之前確認「掛買單總數」。','Already have tokens: use the Price per Exchange ranking. Still deciding what to farm: use Price per Hour. Both use the Top Bid, higher is better. Check Buy Orders before exchanging.']},
+ arc:{see:['用虛空塵抽賦能組合包。期望值＝抽一次平均能賣到的白金，越高越好。','Arcane packs bought with Vosfor. Expected value = the platinum one pull sells for on average. Higher is better.'],
+  buy:['只想要某一個賦能，到「商品明細」看「最低賣」直接買，不用靠運氣抽。','Want one specific arcane? Buy it at the Low Ask in Item Details instead of relying on luck.'],
+  sell:['看「各來源期望值」挑最高的組合包來抽；抽到後看「最高買」決定馬上賣，或掛賣單等。','Pull the pack with the highest value in Expected Value by Source, then sell to the Top Bid or list it and wait.']},
+ prime:{see:['Prime 戰甲、武器和核桃，包含一套與各部件。用「挑選模式」勾出想看的，切到「本期清單」只看那些。','Prime warframes, weapons and relics, as sets and parts. Tick items in "Pick Items" and switch to the list to see only those.'],
+  buy:['比較「一套」的「最低賣」，和所有部件「最低賣」加起來，買便宜的那種。','Compare the Low Ask of the set with the Low Asks of all its parts added together, and buy the cheaper way.'],
+  sell:['同樣比較「一套」和部件加總的「最高買」，賣總價高的那種。「掛買單總數」多的比較快賣掉。','Likewise compare the Top Bid of the set with the parts added together, and sell the way that pays more. More Buy Orders means a faster sale.']},
+ nw:{see:['用電波幣換的商品。「白金/每電波幣」＝一個電波幣能換到多少白金，越高越划算。','Items bought with Nightwave creds. Plat per Cred = platinum earned per cred. Higher is better.'],
+  buy:['電波幣不夠，或這期沒有上架，就看「最低賣」直接跟玩家買。','Out of creds, or not on offer now? Buy from players at the Low Ask.'],
+  sell:['挑「白金/每電波幣」最高、而且「最高買」不是 0 的來換。用「挑選模式」勾起來，會算出總花費。','Exchange for items with the highest Plat per Cred whose Top Bid is not 0. Tick them in "Pick Items" to see the total cost.']},
+ baro:{see:['虛空商人賣的商品。「白金/每杜卡德金幣」越高越划算；「上次帶來」是最近一次賣這個東西的日期。','Items sold by Baro Ki\'Teer. Plat per Ducat: higher is better. Last brought is the last date he sold the item.'],
+  buy:['虛空商人這次沒帶來的，只能跟玩家買，看「最低賣」。如果他正在賣，先算金幣夠不夠，自己換通常比較省白金。','If Baro does not have it this time, buy from players at the Low Ask. If he does, getting it with your own ducats usually saves platinum.'],
+  sell:['挑「白金/每杜卡德金幣」高、「掛買單總數」多的換來賣。「上次帶來」隔很久的先看「最高買」，確認真的有人收。','Pick items with high Plat per Ducat and plenty of Buy Orders. For items not brought in a long time, check the Top Bid to be sure someone is buying.']},
+ riven:{see:['官方每週公布的真實成交價（中位數），不是掛單價。「未洗」是剛開出來的，「已洗」是重洗過的成品。','Real trade prices (medians) published weekly by DE, not listings. Unrolled = just opened; Rolled = rerolled.'],
+  buy:['想自己洗，看「未洗」；想買現成的，看「已洗」。點武器名會開市場、便宜的排前面，掛單價明顯高於這裡的數字就可以議價或再等。','Want to roll it yourself: check Unrolled. Want a finished one: check Rolled. Click a weapon to open its market listings, cheapest first. If they are far above the price here, negotiate or wait.'],
+  sell:['用這裡的價格當起點，詞條好再往上加。「熱門」越高越容易賣掉。還沒開的紫卡，到「各類開出價」比較「未開」和「未洗」，再決定要直接賣還是開掉。','Start from the price here and go higher for good stats. Higher Popularity sells faster. For a veiled riven, compare Veiled and Unrolled in By Weapon Type before deciding to sell or open it.']},
+ rvattr:{see:['目前掛在市場上的紫卡，每種詞條出現在幾 % 的掛單上。只是統計數量，不代表詞條好壞，也不是價格。','How often each stat appears on rivens listed on the market. It only counts listings; it does not rate stats or show prices.'],
+  buy:['想要的詞條百分比高，代表選擇多，可以慢慢比價；百分比低的比較難找。點詞條會開市場上符合條件的紫卡。','If the stat you want has a high percentage, there are many to compare. A low one is harder to find. Click a stat to open matching listings.'],
+  sell:['先點自己紫卡的詞條，看市場上類似的開多少，再到「紫卡行情」對照成交價。你的詞條百分比越低，同類的競爭越少。','Click the stats of your riven to see what similar ones are listed for, then compare with Riven Prices. A lower percentage means fewer competing listings.']},
+ hist:{see:['比較今天和前幾天的價格。左邊是漲最多的，右邊是跌最多的；「指標」可以選要看買單價還是賣單價。','Compares today with earlier days. Left: biggest rises. Right: biggest falls. Choose bid or ask prices with Metric.'],
+  buy:['「指標」選「賣單」，看「跌幅排行」。「今日價」比「基準價」低，就是比之前便宜；「走勢」還在往下的可以再等。','Set Metric to Sell and look at Top Losers. Today below Baseline means it is cheaper than before. If the trend is still falling, you can wait.'],
+  sell:['「指標」選「買單」，看「漲幅排行」。「今日價」高於「基準價」，代表買家出價比之前高，適合賣。只有一天突然衝高的，先確認是不是亂掛的單。','Set Metric to Buy and look at Top Gainers. Today above Baseline means buyers pay more than before. For a sudden one-day spike, check that the order is real.']},
+ opp:{see:['五種找買賣機會的排行，都用掛單價算，不保證成交。下單前先看買賣單數。','Five rankings for finding trades. They use listing prices and do not guarantee a sale. Check the order counts first.'],
+  buy:['看「價格區間位置」的「接近區間低點」，現在價格比最近一段時間低。想買來升級再賣，看「升級利潤榜」的「0等最低賣」，那是你的成本。','See "Near Low" under Price Range Position: cheap compared with recent days. To buy, rank up and resell, use Upgrade Profit; the rank 0 Low Ask is your cost.'],
+  sell:['看「供需失衡榜」的「買單多賣單少」，最容易賣掉，價格看「最高買價」；或看「接近區間高點」，現在價格比最近高。','See "More Buyers" under Supply/Demand Imbalance: easiest to sell, at the Top Bid. Or see "Near High", where prices are above recent days.']},
+ src:{see:['查每個商品怎麼取得。先選入手方式，或直接在搜尋框輸入商品名。','Look up how to get each item. Choose a source, or type an item name in the search box.'],
+  buy:['搜尋想要的商品，先看「入手方式」自己刷得到嗎；刷不到或太花時間，就照「最低賣」買。','Search for the item and check its source first. If it is hard or slow to farm, buy it at the Low Ask.'],
+  sell:['搜尋手上的商品，「最高買」是現在馬上賣掉的價格。「最高買」和「最低賣」差很多時，掛賣單等比較划算。','Search for what you own. The Top Bid is what you get right now. If it is far below the Low Ask, listing and waiting pays better.']},
+ snap:{see:['每一次抓到的原始掛單，沒有取中位數也沒有整理，可能有亂掛的極端價格；0 代表沒有掛單。','Raw orders from each crawl, with no medians or cleanup, so extreme prices may appear. 0 means no orders.'],
+  buy:['「最低賣」特別低時，可能是單獨一張亂掛的單。和其他頁的週價對照，差太多就不要當成行情。','A very low Low Ask may be a single odd listing. Compare it with the weekly price on other pages before trusting it.'],
+  sell:['「最高買」特別高時也一樣，先點商品名到市場確認那張買單還在，再決定價格。','The same goes for a very high Top Bid. Click the item and check that the order still exists before you set your price.']}
+};
+/* 長句的簡體：先換成大陸慣用的詞，再逐字轉換 */
+const SW=[['滑鼠','鼠标'],['選單','菜单'],['螢幕','屏幕'],['虛空塵','荧尘'],['搜尋','搜索'],['資料','数据'],['預設','默认']];
+const tx=a=>S.lang==='e'?a[1]:S.lang==='s'?conv(SW.reduce((s,[x,y])=>s.split(x).join(y),a[0]),'s'):a[0];
+Object.assign(UIEN,{'使用指南':'User Guide','這一頁怎麼看':'How to read this page','怎麼看':'How to read it','買家看這裡':'If you are buying','賣家看這裡':'If you are selling','目前的分頁':'Current tab','完整使用指南':'Full user guide','關閉':'Close','上一步':'Back','下一步':'Next','開始使用':'Start','基本操作':'Basics','看懂價格':'Reading Prices','找商品與篩選':'Find and Filter','整理畫面':'Customize','每一頁在做什麼':'What Each Page Does'});
+
+/* i 泡泡：圖示在標題左邊，泡泡固定從同一個位置、同樣寬度跳出來。電腦版滑鼠移上去顯示，手機版點一下顯示、點其他地方關掉 */
+const ib=$('#pinfo'),bub=$('#ibub');let ibT,tabHint='';
+function ibFill(){const p=PAGES.find(x=>x.id===S.page),n=INFO[S.page];bub.innerHTML='';if(!p||!n){ib.style.display='none';return}ib.style.display='';
+  ib.title='';ib.setAttribute('aria-label',conv('這一頁怎麼看',S.lang));
+  const add=(c,h,t)=>{const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('p');d.className='ibs '+c;b.textContent=conv(h,S.lang);s.textContent=t;d.append(b,s);bub.appendChild(d)};
+  const x=document.createElement('button');x.className='ibx';x.textContent='×';x.setAttribute('aria-label',conv('關閉',S.lang));x.onclick=()=>ibShow(false);bub.appendChild(x);
+  add('see','怎麼看',tx(n.see));if(tabHint)add('tab','目前的分頁',tx([tabHint,conv(tabHint,'e')]));add('buy','買家看這裡',tx(n.buy));add('sell','賣家看這裡',tx(n.sell));
+  const g=document.createElement('button');g.className='ibg';g.textContent=conv('完整使用指南',S.lang);g.onclick=()=>{ibShow(false);gdOpen(0)};bub.appendChild(g)}
+function ibShow(on){clearTimeout(ibT);if(on===!bub.hidden)return;if(on)ibFill();bub.hidden=!on;ib.classList.toggle('on',on);ib.setAttribute('aria-expanded',on)}
+{const later=()=>{clearTimeout(ibT);ibT=setTimeout(()=>ibShow(false),220)},ms=f=>e=>{if(e.pointerType==='mouse')f()};let tch=false;
+ ib.addEventListener('pointerenter',ms(()=>ibShow(true)));ib.addEventListener('pointerleave',ms(later));
+ bub.addEventListener('pointerenter',ms(()=>clearTimeout(ibT)));bub.addEventListener('pointerleave',ms(later));
+ ib.addEventListener('pointerdown',e=>{tch=e.pointerType!=='mouse'});
+ ib.onclick=e=>{ibShow(tch||!e.detail?bub.hidden:true);tch=false};   /* 觸控和鍵盤：點一下開、再點一下關 */
+ document.addEventListener('pointerdown',e=>{if(!bub.hidden&&!e.target.closest('#ibub,#pinfo'))ibShow(false)})}
+
+/* ---------- 使用指南：第一頁一定是基本操作 (電腦版、手機版內容不同)，詳細功能放後面 ---------- */
+const GD_I='<span class="ii">i</span>';
+const GUIDE=[
+ {t:'基本操作',mock:true,
+  d:[['左邊','滑鼠移到畫面最左邊，頁面選單會滑出來，點頁名就直接跳過去。','Left edge','Move the mouse to the far left. The page menu slides out; click a name to jump there.'],
+   ['右邊','滑鼠移到畫面最右邊，打開「其他設定」：語言、字體大小、還原隱藏的項目。','Right edge','Move the mouse to the far right for Settings: language, text size and hidden items.'],
+   ['下方中間','點畫面下緣中間的箭頭，到下一頁。最後一頁的下一頁是封面。','Bottom middle','Click the arrow at the bottom to go to the next page. After the last page comes the cover.'],
+   ['上方中間','點畫面上緣中間的箭頭，回上一頁。','Top middle','Click the arrow at the top to go to the previous page.'],
+   ['分頁按鈕','有些頁面上方有一排按鈕，點了會換成另一張表。表格裡用滾輪上下捲動。','Tabs','Some pages have a row of buttons at the top that switch tables. Scroll the table with the mouse wheel.'],
+   ['i','滑鼠移到標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Point at the i left of the title to see how to read the page and which column buyers and sellers need.']],
+  m:[['頁面','點「頁面」按鈕打開選單，點頁名就直接跳過去。','Pages','Tap Pages to open the menu, then tap a page name.'],
+   ['上一頁、下一頁','點這兩個按鈕，一頁一頁切換。最後一頁的下一頁是封面。','Previous, Next','Tap these two buttons to move page by page. After the last page comes the cover.'],
+   ['其他設定','改語言、字體大小，還原隱藏的項目。','Settings','Language, text size and hidden items.'],
+   ['左右滑、上下滑','上方一排分頁按鈕可以左右滑，點了換一張表；表格本身上下滑。','Swipe','Swipe the row of tabs sideways and tap one to switch tables. Swipe the table up and down.'],
+   ['選項','篩選和其他按鈕收在「選項」裡，點一下展開。','Options','Filters and extra buttons are folded under Options. Tap to open it.'],
+   ['i','點標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Tap the i left of the title to see how to read the page and which column buyers and sellers need.']],
+  f:['手機橫拿時，下方的四個按鈕會移到右側。右上角的按鈕可以切換手機版和電腦版。','右上角的按鈕可以切換手機版和電腦版。','In landscape the four bottom buttons move to the right side. The button at the top right switches between mobile and desktop.','The button at the top right switches between desktop and mobile.']},
+ {t:'看懂價格',
+  d:[['最低賣','賣家開的最低價。你是買家，想馬上買到就付這個價格。','Low Ask','The lowest price a seller asks. To buy right now, you pay this.'],
+   ['最高買','買家出的最高價。你是賣家，想馬上賣掉就是拿這個價格。','Top Bid','The highest price a buyer offers. To sell right now, you get this.'],
+   ['願意等的話','買家：掛一張比「最高買」高一點的買單。賣家：掛一張比「最低賣」低一點的賣單。兩個價格差越多，等越划算。','If you can wait','Buyers: post a buy order slightly above the Top Bid. Sellers: list slightly below the Low Ask. The wider the gap, the more waiting pays.'],
+   ['掛買單總數、掛賣單總數','買單多，東西好賣；賣單多，可以慢慢比價。買單是 0，價格再高也賣不掉。','Buy Orders, Sell Orders','Many buy orders: easy to sell. Many sell orders: easy to compare prices. With 0 buy orders nothing sells, whatever the price.'],
+   ['週、日','週價是近 7 天的中位數，比較穩；日價是最新一次抓到的。日價低於週價適合買，高於週價適合賣。','Weekly, Daily','Weekly is the median of the last 7 days and steadier; Daily is the latest crawl. Daily below weekly favors buying, above favors selling.'],
+   ['0等、滿等','0等是沒升級，滿等是升到最高。遺物的滿等是光輝，塑像的滿等是鑲滿星。','Rank 0, Max Rank','Rank 0 is not upgraded, Max Rank is fully upgraded. For relics max means Radiant; for sculptures, all stars filled.']],
+  f:['網站顯示的是掛單價，不是成交價（紫卡行情除外）。交易前請到 warframe.market 再確認一次。',0,'Prices are listings, not completed trades (except Riven Prices). Check warframe.market before you trade.']},
+ {t:'找商品與篩選',
+  d:[['搜尋','輸入商品名，繁體、簡體、英文都可以。','Search','Type an item name in Chinese or English.'],
+   ['最少買單、最少賣單','只留下掛單夠多的商品，可以濾掉沒人買的東西。手機版在「選項」裡。','Min Buy / Sell Orders','Keep only items with enough orders. On mobile it is under Options.'],
+   ['週、日按鈕','選擇要看週價、日價，或兩個都看。','Weekly / Daily buttons','Show weekly prices, daily prices or both.'],
+   ['排序','點欄位標題排序，再點一次反過來。','Sort','Click a column header to sort; click again to reverse.'],
+   ['點商品名','開啟 warframe.market 的商品頁。點買價或賣價，會直接開在買單或賣單。','Click an item','Opens its warframe.market page. Clicking a bid or ask opens that side of the orders.'],
+   ['最低期望值','有期望值的表可以填一個數字，低於它的就不顯示。','Min Expected Value','On tables with expected value, hide rows below the number you enter.']]},
+ {t:'整理畫面',
+  d:[['隱藏商品','點那一列最左邊的「×」。','Hide an item','Click the × at the left end of its row.'],
+   ['隱藏欄位','點表格標題旁的「欄位」，取消勾選不想看的。','Hide columns','Click Columns next to the table title and untick what you do not need.'],
+   ['隱藏頁面和分頁','點頁面選單或分頁按鈕上的「×」。','Hide pages and tabs','Click × in the page menu or on a tab.'],
+   ['調整順序','電腦版可以直接拖曳頁名和分頁，頁面只能在同一類裡換位置。','Reorder','On desktop, drag page names and tabs. Pages move only within their group.'],
+   ['還原','隱藏的商品在「其他設定」還原；頁面和分頁在頁面選單最下面還原。','Restore','Restore hidden items in Settings; restore pages and tabs at the bottom of the page menu.'],
+   ['備份','設定只存在這台裝置。「其他設定」可以匯出，再到別的裝置匯入。','Backup','Settings stay on this device. Export them in Settings and import them elsewhere.']]},
+ {t:'每一頁在做什麼',pages:true}
+];
+const gd=$('#guide');let gdI=0;
+function gdOpen(i){ibShow(false);mbOpen();$('#nav').classList.remove('open');gdI=i;gd.hidden=false;gdDraw();gd.querySelector('.gx').focus({preventScroll:true})}
+function gdClose(){if(gd.hidden)return;gd.hidden=true;const b=$('#gdbtn');if(b)b.focus({preventScroll:true})}
+function gdMock(m){const z=s=>esc(conv(s,S.lang)),ar={l:'5,4 15,14 5,24',r:'15,4 5,14 15,24',u:'2,15 12,5 22,15',d:'2,5 12,15 22,5'},a=(k,t)=>`<div class="ga g${k}"><svg viewBox="0 0 ${k==='l'||k==='r'?'20 28':'24 20'}"><polyline points="${ar[k]}"/></svg><span>${z(t)}</span></div>`;
+  if(!m)return `<div class="gm">${a('l','頁面')}${a('r','其他設定')}${a('u','上一頁')}${a('d','下一頁')}<div class="gmt">${GD_I}<u></u><em>${z('手機版')}</em></div><div class="gmb"><u></u><u></u><u></u><u></u><u></u></div></div>`;
+  return `<div class="gm gmm"><div class="gmt">${GD_I}<u></u><em>${z('電腦版')}</em></div><div class="gmb"><u></u><u></u></div><div class="gmn">${['mnav','mprev','mnext','mside'].map(k=>`<div>${$('#'+k+' svg').outerHTML}<span>${esc($('#'+k+' span').textContent)}</span></div>`).join('')}</div></div>`}
+function gdDraw(){const m=isMb(),g=GUIDE[gdI],e=S.lang==='e',z=s=>esc(conv(s,S.lang)),rows=m&&g.m||g.d||[];
+  let h='';if(g.mock)h+=gdMock(m);   /* 手機橫拿時按鈕在右側，CSS 會藏起這張直拿的示意圖 */
+  if(g.pages)h+='<div class="gp">'+CATS.slice(1).map(c=>{const ps=c[1].map(id=>PAGES.find(p=>p.id===id)).filter(p=>p&&INFO[p.id]);return ps.length?`<h4>${z(c[0])}</h4>`+ps.map(p=>`<button data-p="${p.id}"><b>${z(p.name)}</b><span>${esc(tx(INFO[p.id].see))}</span></button>`).join(''):''}).join('')+'</div>';
+  else h+='<dl class="'+(g.mock?'g0':'')+'">'+rows.map(r=>`<div><dt>${r[0]==='i'?GD_I:esc(tx([r[0],r[2]]))}</dt><dd>${esc(tx([r[1],r[3]]))}</dd></div>`).join('')+'</dl>';
+  if(g.f)h+=`<p class="gf">${esc(tx(m||!g.f[1]?[g.f[0],g.f[2]]:[g.f[1],g.f[3]]))}</p>`;
+  gd.innerHTML=`<div class="gbx" role="dialog" aria-modal="true" aria-label="${z('使用指南')}"><div class="gh1"><span>${z('使用指南')}</span><button class="gx" aria-label="${z('關閉')}">×</button></div><div class="gtb">${GUIDE.map((x,i)=>`<button data-i="${i}" class="${i===gdI?'on':''}">${i+1}. ${z(x.t)}</button>`).join('')}</div><div class="gc">${h}</div><div class="gft"><button data-i="${gdI-1}" ${gdI?'':'disabled'}>${z('上一步')}</button><i>${gdI+1} / ${GUIDE.length}</i><button class="gn" data-i="${gdI+1}">${z(gdI<GUIDE.length-1?'下一步':'開始使用')}</button></div></div>`;
+  gd.querySelector('.gx').onclick=gdClose;
+  gd.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>=GUIDE.length){gdClose();return}gdI=i;gdDraw()});
+  gd.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const id=b.dataset.p;gdClose();if(S.page!==id)fadeTo(()=>{S.page=id;query='';$('#q').value='';save();render()})});
+  const on=gd.querySelector('.gtb .on'),tb=on.parentNode;tb.scrollLeft=on.offsetLeft-tb.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}
+gd.addEventListener('click',e=>{if(e.target===gd)gdClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bub.hidden){ibShow(false);return}
+  if(gd.hidden)return;if(e.key==='Escape')gdClose();
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=gdI+(e.key==='ArrowRight'?1:-1);if(i>=0&&i<GUIDE.length){gdI=i;gdDraw()}e.stopImmediatePropagation();e.preventDefault()}
+  else if(e.key==='Tab'){const f=[...gd.querySelectorAll('button:not(:disabled)')],k=f.indexOf(document.activeElement);if(e.shiftKey?k<=0:k===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}},true);
+const setTabHint=k=>{tabHint=HINTS.t[k]||''};   /* 泡泡裡「目前的分頁」那一段 */
 function render(){
   scStop(true);buildNav();renderSide();$('#scrollbtn').style.display=S.page==='intro'?'none':'';
   const pm=PAGES.find(x=>x.id===S.page)||PAGES[0];
-  $('#cur').textContent=conv(pm.name,S.lang);$('#hint').textContent='';setHints(S.page==='intro'?'':hintP(S.page));requestAnimationFrame(hintFit);
+  $('#cur').textContent=conv(pm.name,S.lang);$('#hint').textContent='';setTabHint('');ibShow(false);requestAnimationFrame(hintFit);
   document.querySelectorAll('#lang button').forEach(b=>b.className=b.dataset.l===S.lang?'on':'');applyStatic();
   
   const gb=$('#gbtns');gb.innerHTML='';
@@ -998,7 +1155,7 @@ function render(){
       c.ondrop=ev=>{ev.preventDefault();const f=ev.dataTransfer.getData('text/plain');if(f&&f!==b.id){blkMove(p,f,b.id);render()}};
       if(vbl.length>1){const x=document.createElement('span');x.className='cx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(p,b.id);if(S.tab[p.id]===b.id)S.tab[p.id]=null;render()};c.appendChild(x)}
       chips.appendChild(c)});
-    addTabHint(p.id,cur);
+    setTabHint(p.id+'.'+cur);
     content.appendChild(chips);
   }
   const wrap=document.createElement('div');wrap.className='blocks'+(p.layout==='row'?' row':'');wrap.id='blocks';content.appendChild(wrap);
@@ -1017,7 +1174,9 @@ function renderIntro(){
   const s=startDate(),e=new Date(s);e.setDate(e.getDate()+6);
   content.innerHTML=`<div id="intro"><div class="ib"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:200px;width:auto;margin-bottom:-6px;filter:drop-shadow(0 0 14px rgba(212,180,106,calc(.5*var(--gl,.75)))) drop-shadow(0 0 40px rgba(212,180,106,calc(.28*var(--gl,.75)))) drop-shadow(0 0 70px rgba(212,180,106,calc(.14*var(--gl,.75))))"><div class="t1">WARFRAME</div><div class="t2">${platFx(conv('掛單白金分析',S.lang))}</div><div class="line"></div>
   <div class="rng bev">${ymd(s)} ~ ${ymd(e)}</div>
+  <button id="gdbtn">${GD_I}${conv('使用指南',S.lang)}</button>
     <div class="ed"><span>${conv('起始日(週一)',S.lang)}</span><input type="date" id="sd" value="${s.getFullYear()}-${pad(s.getMonth()+1)}-${pad(s.getDate())}"><button id="sdr">${conv('改回本週',S.lang)}</button></div><div class="disc">${esc(discText())}<br><b>${esc(authorText())}</b></div></div></div>`;
+  $('#gdbtn').onclick=()=>gdOpen(0);
   $('#sd').onchange=ev=>{if(ev.target.value){S.start=ev.target.value;save();renderIntro()}};
   $('#sdr').onclick=()=>{S.start=null;save();renderIntro()};
   fitIntro();fixPlat(content);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fixPlat(content));
@@ -1585,7 +1744,7 @@ function renderOpp(){
     dragWire(b,b,'opp',id,{order:vb(pO,true).map(x=>x.id),redraw:renderOpp});
     if(vO.length>1)b.appendChild((()=>{const x=document.createElement('span');x.className='cx';x.textContent='×';x.title=conv('隱藏此小頁面',S.lang);x.onclick=ev=>{ev.stopPropagation();blkHide(pO,id);buildNav();renderOpp()};return x})());
     chips.appendChild(b)});
-  setHints(hintP('opp'));addTabHint('opp',o.tab);
+  setTabHint('opp.'+o.tab);
   content.appendChild(chips);
   const c=mkCtl();
   const R=()=>{save();renderOpp()};

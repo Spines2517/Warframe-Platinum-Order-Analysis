@@ -91,11 +91,11 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 
 ### Page guide
 
-Each page has a short "how to read this table" hint at the top. What each page is for:
+Every page has a circled **i** left of its title. Point at it (or tap it on mobile) to see how to read the page and which columns and prices matter for buyers and for sellers. What each page is for:
 
 | Page | Purpose and how to read it |
 |---|---|
-| **Cover** | Shows this week's date range, the disclaimer and credit. |
+| **Cover** | Shows this week's date range, the disclaimer and credit. The **User Guide** button opens a guide: basic operation first, then reading prices, filters, customizing and what each page does. |
 | **This Week's Highlights** | Lists **all items**. Use "Pick Items" to tick what you want to talk about or track this week, then switch to "This Week" to see only your picks in the order you ticked them. "Paste List" lets you paste a long list of names at once (see below). Ticks are saved in the browser. "Author's picks" shows what the author picked for the week's video; past weeks can be selected from the menu next to it (also on Prime Resurgence, Nightwave and Baro Ki'Teer). |
 | **New Items** | Items whose first data point is **no more than a week old** (just listed or just got orders); prices are usually unsettled. |
 | **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
@@ -273,11 +273,11 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 ### 各頁面說明
 
-每個頁面上方都有一行簡短的「怎麼看這張表」提示。以下是各頁的用途：
+每個頁面標題左邊都有一個圓圈 **i**：電腦版滑鼠移上去、手機版點一下，就會說明這一頁怎麼看，以及買家和賣家各該看哪一欄、哪個價格。以下是各頁的用途：
 
 | 頁面 | 用途與看法 |
 |---|---|
-| **封面** | 顯示本週日期範圍，以及免責聲明與署名。 |
+| **封面** | 顯示本週日期範圍，以及免責聲明與署名。中間的「**使用指南**」按鈕會打開說明，第一頁是基本操作，後面是看懂價格、篩選、整理畫面和各頁用途。 |
 | **本週重點** | 列出**全部商品**，用「挑選模式」勾選這週想講／想追蹤的商品，再切到「本週清單」只看你挑的，並依你勾選的順序排列。可用「貼上名單」一次貼上一長串商品名（見下）。勾選會保存在瀏覽器。「作者清單」可看作者這週影片選了哪些商品，旁邊的選單可切換到過去幾週（Prime重生、午夜電波、虛空商人也有）。 |
 | **新商品** | 第一筆資料距今**不超過一週**的商品（剛上架或剛有人掛單），價格通常還不穩定。 |
 | **Prime重生** | 入庫、出庫核桃與 Prime 戰甲、武器（含一套與各部件），欄位同新商品，可用「挑選模式」勾出本期要看的，切到「本期清單」只看你挑的。位置在虛空塵與午夜電波之間。 |
@@ -457,11 +457,11 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 ### 各页面说明
 
-每个页面上方都有一行简短的「怎么看这张表」提示。以下是各页的用途：
+每个页面标题左边都有一个圆圈 **i**：电脑版鼠标移上去、手机版点一下，就会说明这一页怎么看，以及买家和卖家各该看哪一栏、哪个价格。以下是各页的用途：
 
 | 页面 | 用途与看法 |
 |---|---|
-| **封面** | 显示本周日期范围，以及免责声明与署名。 |
+| **封面** | 显示本周日期范围，以及免责声明与署名。中间的「**使用指南**」按钮会打开说明，第一页是基本操作，后面是看懂价格、筛选、整理画面和各页用途。 |
 | **本周重点** | 列出**全部商品**，用「挑选模式」勾选这周想讲／想追踪的商品，再切到「本周清单」只看你挑的，并依你勾选的顺序排列。可用「贴上名单」一次贴上一长串商品名（见下）。勾选会保存在浏览器。「作者清单」可看作者这周影片选了哪些商品，旁边的选单可切换到过去几周（Prime重生、午夜电波、虚空商人也有）。 |
 | **新商品** | 第一笔资料距今**不超过一周**的商品（刚上架或刚有人挂单），价格通常还不稳定。 |
 | **Prime重生** | 入库、出库核桃与 Prime 战甲、武器（含一套与各部件），栏位同新商品，可用「挑选模式」勾出本期要看的，切到「本期清单」只看你挑的。位置在荧尘与午夜电波之间。 |
