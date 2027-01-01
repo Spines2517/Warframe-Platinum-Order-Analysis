@@ -492,7 +492,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r85';
+const VER='2027-01-01 r86';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -530,6 +530,16 @@ const pkCur=k=>k.mode==='auth'?k.auth:k.sel;
 /* 作者模式：網址加 ?author=1 開一次就記住 (?author=0 關閉)，只決定要不要顯示發布與拍影片用的功能；真正能不能寫入由 GitHub 權限決定 */
 const isAu=()=>!!(S.author||window.__rp);   /* 重拍畫面時一律照作者模式顯示 */
 {const a=new URLSearchParams(location.search).get('author');if(a!=null){S.author=a==='1';save()}}
+/* 語言網址，和 warframe.market 同一套規律：/zh-hant/、/zh-hans/，英文用 /en/。
+   這幾個入口小頁面 (site/zh-hant 等) 帶著 ?lang= 轉到這裡；開啟後與切換語言時，網址列改成目前語言的網址。
+   沒有前綴的網址照舊能用：沿用上次的語言，第一次來是繁中。
+   設定全部存在同一個網站底下，換網址不會遺失。直接開檔案 (file://) 與重拍畫面時不動網址。改網址後相對路徑會變，之後才載入的檔案要加 ROOT */
+const LU={t:'zh-hant/',s:'zh-hans/',e:'en/'},ROOT=location.protocol.startsWith('http')?new URL('.',location.href).href:'';
+{const q=new URLSearchParams(location.search).get('lang');const l={'zh-hant':'t','zh-hans':'s',en:'e'}[(q||'').toLowerCase()];
+  if(l&&l!==S.lang){if(S.cmLink!==false&&S.cm)S.cm=l==='e'?'g':'r';S.lang=l;save()}}
+function langUrl(){document.title=S.lang==='e'?'Warframe Platinum Order Analysis':conv('Warframe 掛單白金分析',S.lang);
+  if(window.__rp||!ROOT)return;const q=new URLSearchParams(location.search);q.delete('lang');const t=q.toString();
+  try{history.replaceState(null,'',ROOT+LU[S.lang]+(t?'?'+t:'')+location.hash)}catch(e){}}
 const PUB_URL='https://github.com/Spines2517/Warframe-Platinum-Order-Analysis/new/main/manual/picks';
 function pubPicks(pid,names){const d=new Date(),w=startDate(),iso=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
   const fn=iso(w)+'_'+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.txt',txt=names.join('\n')+'\n';
@@ -816,7 +826,8 @@ applyCm();
 /* 紫卡詞條的正面、負面底色：和漲跌顏色無關，也不跟語言變 */
 function applyAc(){const a=S.ac||'g',c=document.documentElement.classList;c.toggle('acr',a==='r');c.toggle('acc',a==='c');document.querySelectorAll('#acsel button').forEach(b=>b.classList.toggle('on',b.dataset.c===a))}
 document.querySelectorAll('#acsel button').forEach(b=>b.onclick=()=>{S.ac=b.dataset.c;save();applyAc()});
-document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{if(S.cmLink!==false&&S.lang!==b.dataset.l)S.cm=cmOf(b.dataset.l);S.lang=b.dataset.l;applyCm();save();render();if(typeof mcApply==='function')mcApply()});
+langUrl();
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{if(S.cmLink!==false&&S.lang!==b.dataset.l)S.cm=cmOf(b.dataset.l);S.lang=b.dataset.l;applyCm();save();langUrl();render();if(typeof mcApply==='function')mcApply()});
 $('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();rerun()};
 $('#minb').value=S.minB;$('#mins').value=S.minS;
 $('#minb').oninput=e=>{S.minB=Math.max(0,+e.target.value||0);save();rerun()};
@@ -1290,7 +1301,7 @@ const GUIDE=[
    ['i','滑鼠移到標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Point at the i left of the title to see how to read the page and which column buyers and sellers need.']],
   m:[['頁面','點「頁面」按鈕打開選單，點頁名就直接跳過去。','Pages','Tap Pages to open the menu, then tap a page name.'],
    ['上一頁、下一頁','點這兩個按鈕，一頁一頁切換。最後一頁的下一頁是封面。','Previous, Next','Tap these two buttons to move page by page. After the last page comes the cover.'],
-   ['設定','改語言、字體大小、顏色，還原隱藏的項目、備份，最下面可以回報問題。','Settings','Language, text size, colors, hidden items, backup, and a report form at the bottom.'],
+   ['設定','改語言（網址會跟著變）、字體大小、顏色，還原隱藏的項目、備份，最下面可以回報問題。','Settings','Language (the address changes with it), text size, colors, hidden items, backup, and a report form at the bottom.'],
    ['左右滑、上下滑','上方一排分頁按鈕可以左右滑，點了換一張表。同一頁有好幾張表時，一次顯示一張，點表格上方的表名切換。表格上下滑，欄位多的也可以左右滑。','Swipe','Swipe the row of tabs sideways and tap one to switch tables. Pages with several tables show one at a time; tap a table name above it to switch. Swipe tables up and down, and wide ones sideways.'],
    ['選項','篩選和其他按鈕收在「選項」裡，點一下展開。','Options','Filters and extra buttons are folded under Options. Tap to open it.'],
    ['i','點標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Tap the i left of the title to see how to read the page and which column buyers and sellers need.']],
@@ -1411,7 +1422,7 @@ const cmpPage=id=>id==='opp'?!!H&&agoIdx(7)>0:!/^(rvattr|snap)$/.test(id)&&D.pag
 /* 紫卡行情是和 N 週前比，預設開著，和其他頁的開關分開記 */
 const cmpK=()=>S.page==='riven'?S.cmpR!==false:!!S.cmp,cmpOn=()=>cmpK()&&cmpPage(S.page);
 let pvSt='';
-function pvLoad(){if(window.WFM_PREV||pvSt==='…')return;pvSt='…';const s=document.createElement('script');s.src='prev.js';
+function pvLoad(){if(window.WFM_PREV||pvSt==='…')return;pvSt='…';const s=document.createElement('script');s.src=ROOT+'prev.js';
   const done=()=>{s.remove();pvSt=window.WFM_PREV&&window.WFM_PREV.time?'':'x';if(cmpOn())keepPos(render)};s.onload=done;s.onerror=done;document.head.appendChild(s)}
 const md=x=>{const q=x.split('-');return +q[1]+'/'+ +q[2]};
 function cmpSpan(){let n,o;if(S.page==='opp'){return [md(H.dates[T]),md(H.dates[agoIdx(7)])]}
@@ -1704,7 +1715,7 @@ function snapLoad(b){
   const use=()=>{b.rows=window.WFM_SNAPS[t].map(r=>['快照紀錄',b.snapNames[r[0]],...r.slice(1)]);b._t=t;b._st='';prep(b);b.cols.forEach(c=>c.raw=true)};
   if((window.WFM_SNAPS||{})[t]){use();return}
   b.rows=[];b._t=null;if(b._st===t||b._st==='x'+t)return;b._st=t;
-  const s=document.createElement('script');s.src='snaps/'+t.replace(/\D/g,'')+'.js';
+  const s=document.createElement('script');s.src=ROOT+'snaps/'+t.replace(/\D/g,'')+'.js';
   const done=()=>{s.remove();if(b._st!==t)return;if((window.WFM_SNAPS||{})[t])use();else b._st='x'+t;if(S.page==='snap')renderBlocks()};
   s.onload=done;s.onerror=done;document.head.appendChild(s);
 }
