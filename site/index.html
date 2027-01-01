@@ -35,6 +35,12 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .mb #upbox{left:10px;right:10px;bottom:10px;gap:8px;padding:8px 6px 8px 14px;font-size:16px}.mb #uptx{flex:1;min-width:0}.mb #upgo{flex:none;height:44px;padding:0 18px;font-size:16px}.mb #upx{flex:none;width:44px;height:44px}
 .vm #upbox,html.rp #upbox,html.rt #upbox{display:none!important}   /* 影片模式與重拍畫面不顯示 */
 .vm #gdbtn{display:none}   /* 影片模式不顯示使用指南 */
+/* 封面的「重設所有設定」和確認畫面 */
+#rsbtn{height:40px;padding:0 20px;margin-top:-18px;border-radius:20px;font-size:17px}.mb #rsbtn{height:44px;margin-top:-8px;border-radius:22px;font-size:15px}.vm #rsbtn,html:is(.rp,.rt) :is(#rsbtn,#rsbox){display:none!important}
+#rsbox{position:absolute;inset:0;z-index:960;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}#rsbox[hidden]{display:none}
+.rsd{width:760px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow-y:auto;padding:30px 36px;background:#0f1b27;border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.7);font-size:20px;line-height:1.6;color:#e6edf2}.rsd h3{margin:0 0 14px;font-size:28px;color:var(--gold)}.rsd p{margin:0 0 12px}.rsd p b{color:var(--gold)}.rsd .rsw{color:#ffb27a}
+.rsf{display:flex;gap:12px;margin-top:24px}.rsf button{height:48px;padding:0 24px;font-size:19px}.rsf #rsexp{margin-right:auto}.rsf #rsyes{min-width:130px;font-variant-numeric:tabular-nums}.rsf #rsyes:not(:disabled){background:#b5452f;border-color:#e0765f;color:#fff;font-weight:700}.rsf #rsyes:disabled{opacity:.5;cursor:default}.rsf #rsno{min-width:110px}
+.mb .rsd{padding:18px 16px;font-size:min(16px,4.3vw)}.mb .rsd h3{font-size:20px;margin-bottom:10px}.mb .rsf{flex-wrap:wrap;gap:10px;margin-top:16px}.mb .rsf button{flex:1;font-size:16px;padding:0 10px;min-width:0}.mb .rsf #rsexp{flex:1 1 100%;margin:0}
 .pg[data-k=w]::after{content:'白';position:absolute;left:0;top:0;line-height:var(--ph,normal);color:#52d6ea;clip-path:var(--pc,inset(50%));pointer-events:none}
 #logo{cursor:pointer}#logo:hover{filter:brightness(1.25)}#logo:focus:not(:focus-visible){outline:none}
 #guide{position:absolute;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;background:rgba(3,7,11,.78)}
@@ -50,7 +56,7 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .gv-dl dt .gv-n{margin-right:8px;vertical-align:2px}
 .gv-fig{flex:1 0 auto;min-height:134px;display:flex;align-items:center;justify-content:center;padding:12px 10px;margin:0 14px;border:1px solid #223648;background:#070d13;font-size:16px;line-height:1.35;color:#e6edf2;overflow:hidden}
 .gv-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em .6em}.gv-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;min-width:0}.gv-wide{gap:1em 2.2em}.gv-btw{justify-content:space-between;width:100%}.gv-fig>.gv-row,.gv-fig>.gv-col{max-width:100%}
-.gv-b{display:inline-flex;align-items:center;height:2em;padding:0 .7em;border:1px solid var(--gold2);background:#0b131b;color:#e8dcb8;white-space:nowrap;clip-path:polygon(.45em 0,100% 0,100% calc(100% - .45em),calc(100% - .45em) 100%,0 100%,0 .45em)}.gv-b.fn{clip-path:none;gap:.35em;border-color:#3b5266;border-radius:1em;background:#1a2733;color:#b9c8d3}.gv-b svg:not(.gv-ic){width:1.1em;height:1.1em;margin-right:.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gv-b.cu{flex-direction:column;height:auto;padding:.4em .6em;gap:.2em}.gv-b.cu svg:not(.gv-ic){width:1.6em;height:1.6em;margin:0;stroke:none}.gv-b.on{background:linear-gradient(180deg,#27465a,#18303f);color:#fff;border-color:var(--cyan)}.gv-b.hot{background:linear-gradient(180deg,#7a4a14,#54300b);color:#fff;border-color:#f0b36a}.gv-b.gold{background:var(--gold);color:#0b141c;font-weight:700}
+.gv-b{display:inline-flex;align-items:center;height:2em;padding:0 .7em;border:1px solid var(--gold2);background:#0b131b;color:#e8dcb8;white-space:nowrap;clip-path:polygon(.45em 0,100% 0,100% calc(100% - .45em),calc(100% - .45em) 100%,0 100%,0 .45em)}.gv-b.fn{clip-path:none;gap:.35em;border-color:#3b5266;border-radius:1em;background:#1a2733;color:#b9c8d3}.gv-b svg:not(.gv-ic){width:1.1em;height:1.1em;margin-right:.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gv-b.cu{flex-direction:column;height:auto;padding:.4em .6em;gap:.2em}.gv-b.cu svg:not(.gv-ic){width:1.6em;height:1.6em;margin:0;stroke:none}.gv-b.on{background:linear-gradient(180deg,#27465a,#18303f);color:#fff;border-color:var(--cyan)}.gv-b.hot{background:linear-gradient(180deg,#7a4a14,#54300b);color:#fff;border-color:#f0b36a}.gv-b.gv-off{opacity:.5}.gv-b.gv-red{background:#b5452f;border-color:#e0765f;color:#fff;font-weight:700}.gv-b.gold{background:var(--gold);color:#0b141c;font-weight:700}
 .gv-in{display:inline-flex;align-items:center;gap:.3em;min-height:2em;min-width:2.6em;justify-content:center;padding:0 .6em;border:1px solid var(--gold2);background:#04080c;color:#fff}.gv-in.w{width:100%;justify-content:flex-start}
 .gv-dim{color:var(--dim);font-size:.9em}.gv-hl{color:var(--cyan);font-weight:700}.gv-ok{color:#8fe3b4;font-weight:700}.gv-no{color:#ffb37a;font-weight:700}.gv-up{color:var(--up)}.gv-dn{color:var(--down)}.gv-eq{font-size:1.15em;font-weight:700;color:#fff;white-space:nowrap}.gv-mi{color:var(--dim);font-size:.85em}.gv-cut{color:#7d8f9d;text-decoration:line-through}.gv-fd{color:#7d8f9d}.gv-iv{color:#fff}
 .gv-cr{color:#ff6b6b}.gv-cg{color:#4fd18b}.gv-cc{color:#52d6ea}.gv-cv{color:#c792ea}
@@ -504,6 +510,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
  <div id="spop" class="pop cpp" hidden></div>
  <div id="ibub" hidden></div>
  <div id="guide" hidden></div>
+ <div id="rsbox" hidden></div>
  <div id="upbox" role="status" hidden><span id="uptx"></span><button id="upgo" type="button"></button><button id="upx" type="button"><svg viewBox="0 0 16 16"><path d="M2 2L14 14M14 2L2 14"/></svg></button></div>
  <button id="prevbtn" aria-label="上一頁"><svg viewBox="0 0 32 20"><polyline points="3,16 16,4 29,16"/></svg></button>
  <button id="nextbtn" aria-label="下一頁"><svg viewBox="0 0 32 20"><polyline points="3,4 16,16 29,4"/></svg></button>
@@ -560,7 +567,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r97';
+const VER='2027-01-01 r98';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -588,7 +595,8 @@ function migHidden(){const o={};Object.keys(S.hidden||{}).forEach(k=>{const m=k.
 migHidden();
 Object.keys(S.hidden||{}).forEach(k=>{if(/^video\|[^|]+\|g\d+\|/.test(k))delete S.hidden[k]}); /* 舊版概覽的隱藏鑰匙已不通用，清掉 */
 if(S.zoom)Z=Math.min(1.4,Math.max(.8,+S.zoom||1));fit();
-function save(){if(window.__rp)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+let noSave=false;   /* 重設時擋住重新載入前的存檔，才不會把舊設定寫回去 */
+function save(){if(window.__rp||noSave)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 let query='',sortState={},groupSel={};
 const PK={};
 const pkGet=p=>{if(PK[p.id])return PK[p.id];const sel=Object.assign({},(p.pick&&p.pick.keep&&S.pk&&S.pk[p.id])||{}),au=p.pick&&p.pick.author;PK[p.id]={sel,mode:au&&p.id==='hl'&&!Object.keys(sel).length?'auth':'pick',auth:{},wk:0};if(au)pkWeek(p,0);return PK[p.id]}; /* 本週重點：自己還沒勾選時，先顯示作者最新一份清單 */
@@ -874,7 +882,7 @@ function mbAfter(){
   wrap.before(row);pick(Math.min(mbPane[key]||0,bs.length-1))}
 /* 點輸入格時瀏覽器可能把畫面往上推，離開輸入格就歸位 */
 document.addEventListener('focusout',()=>{if(isMb()){stage.scrollTop=0;content.scrollTop=0}});
-function mbOpen(w){stage.scrollTop=0;const n=$('#nav'),d=$('#side'),no=w==='nav'&&!n.classList.contains('open'),so=w==='side'&&!d.classList.contains('open');n.classList.toggle('open',no);d.classList.toggle('open',so);$('#mnav').classList.toggle('on',no);$('#mside').classList.toggle('on',so);$('#mshade').classList.toggle('on',no||so)}
+function mbOpen(w){rsClose();stage.scrollTop=0;const n=$('#nav'),d=$('#side'),no=w==='nav'&&!n.classList.contains('open'),so=w==='side'&&!d.classList.contains('open');n.classList.toggle('open',no);d.classList.toggle('open',so);$('#mnav').classList.toggle('on',no);$('#mside').classList.toggle('on',so);$('#mshade').classList.toggle('on',no||so)}
 $('#mnav').onclick=()=>mbOpen('nav');$('#mside').onclick=()=>mbOpen('side');$('#mshade').onclick=()=>mbOpen();
 $('#mprev').onclick=()=>{mbOpen();$('#prevbtn').onclick()};$('#mnext').onclick=()=>{mbOpen();$('#nextbtn').onclick()};
 $('#mtog').onclick=()=>{mbS=isMb()?'0':'1';try{localStorage.setItem(MK,mbS)}catch(e){}mbOpen();fit();render()};
@@ -1369,7 +1377,7 @@ const INFO={
 /* 長句的簡體：先換成大陸慣用的詞，再逐字轉換 */
 const SW=[['個人資料','个人信息'],['滑鼠','鼠标'],['那一列','那一行'],['選單','菜单'],['螢幕','屏幕'],['虛空塵','荧尘'],['搜尋','搜索'],['資料','数据'],['預設','默认'],['重新整理','刷新'],['裝置','设备'],['登入','登录'],['匯出','导出'],['匯入','导入'],['連結','链接'],['檔案','文件'],['著','着']];
 const tx=a=>S.lang==='e'?a[1]:S.lang==='s'?a[0].split(/(「[^」]*」)/).map(t=>conv(t[0]==='「'?t:SW.reduce((s,[x,y])=>s.split(x).join(y),t),'s')).join(''):a[0];   /* 「」裡是畫面上的按鈕名稱，要和按鈕一致，只逐字轉換 */
-Object.assign(UIEN,{'使用指南':'User Guide','這一頁怎麼看':'How to read this page','怎麼看':'How to read it','買家看這裡':'If you are buying','賣家看這裡':'If you are selling','目前的分頁':'Current tab','完整使用指南':'Full user guide','關閉':'Close','上一步':'Back','下一步':'Next','開始使用':'Start','基本操作':'Basics','回到封面':'Back to cover','比較':'Compare','增':'New','減':'Out','「比較」按鈕':'The Compare button','沒有上週資料':'No data for last week','看懂價格':'Reading Prices','週價怎麼算':'Weekly Price Formula','找商品與篩選':'Find and Filter','比較與挑選清單':'Compare and Pick','紫卡與買賣排行':'Rivens and Rankings','整理畫面':'Customize','設定與回報':'Settings and Reports','每一頁在做什麼':'What Each Page Does'});
+Object.assign(UIEN,{'使用指南':'User Guide','重設所有設定':'Reset All Settings','已重設所有設定':'All settings reset','這一頁怎麼看':'How to read this page','怎麼看':'How to read it','買家看這裡':'If you are buying','賣家看這裡':'If you are selling','目前的分頁':'Current tab','完整使用指南':'Full user guide','關閉':'Close','上一步':'Back','下一步':'Next','開始使用':'Start','基本操作':'Basics','回到封面':'Back to cover','比較':'Compare','增':'New','減':'Out','「比較」按鈕':'The Compare button','沒有上週資料':'No data for last week','看懂價格':'Reading Prices','週價怎麼算':'Weekly Price Formula','找商品與篩選':'Find and Filter','比較與挑選清單':'Compare and Pick','紫卡與買賣排行':'Rivens and Rankings','整理畫面':'Customize','設定與回報':'Settings and Reports','每一頁在做什麼':'What Each Page Does'});
 
 /* i 泡泡：圖示在標題左邊，泡泡固定從同一個位置、同樣寬度跳出來。電腦版滑鼠移上去顯示，手機版點一下顯示、點其他地方關掉 */
 const ib=$('#pinfo'),bub=$('#ibub');let ibT,tabHint='';
@@ -1473,6 +1481,7 @@ const GUIDE=[
    ['四邊箭頭','「按鈕式」有底色，點一下才打開選單；「感應式」是沒有底色的小箭頭，滑鼠移到左右邊緣，選單就會自己滑出來；「隱藏感應式」連箭頭都看不見，滑鼠移到邊緣才出現，只有用滑鼠的裝置可以選。上下箭頭都是點了才換頁。','Edge arrows','Buttons are solid, and menus open when you click. Hover uses small plain arrows, and menus slide out when the mouse reaches the left or right edge. Hidden hover works the same but the arrows stay invisible until the mouse reaches an edge; it needs a mouse. The top and bottom arrows always change pages on click.','d'],
    ['滑鼠圖示','可以換成不同的圖案，背光的強弱用下面的滑桿調整。','Mouse cursor','Choose a different cursor. The slider below sets its glow.','d'],
    ['備份','所有設定只存在這台裝置的這個瀏覽器，換裝置要用備份檔。包含隱藏的項目、頁面順序、挑選清單、篩選、顏色和箭頭樣式；語言、字體大小、「滑鼠圖示」和圖釘要重新設定。','Backup','Settings live only in this browser on this device, so use a backup file to move them. It covers hidden items, page order, your lists, filters, colors and arrow style. Language, text size, cursor and pins must be set again.'],
+   ['重設所有設定','設定弄亂了，可以按封面「使用指南」下面的「重設所有設定」。會先跳出確認畫面，「是」要等 3 秒才能按，按了就回到第一次打開的樣子，只保留語言。挑選清單也會清掉，想留著就先匯出備份。','Reset All Settings','If your settings get messy, press Reset All Settings under User Guide on the cover. A confirmation opens, and Yes can only be pressed after 3 seconds. Everything returns to how it was on your first visit, except the language. Your lists are cleared too, so export a backup first to keep them.'],
    ['回報問題與建議','在「設定」最下面，不用登入。會一併附上網站版本、資料時間和瀏覽器版本，請不要填個人資料。','Report a problem or idea','At the bottom of Settings, no sign-in needed. The site version, data time and browser version are included. Please leave out personal details.'],
    ['想附圖片','連結在回報表單下面。已經寫好的內容會一起帶過去。','Adding a picture','The link is under the form. What you already wrote is carried over.'],
    ['畫面和這裡寫的不一樣','你開的可能是舊版。網站有新版時會跳出提示，按「更新」就會換成新版，也可以自己重新整理網頁。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. When a new version is out, a notice appears; press Update to switch to it, or reload the page yourself. The version is near the bottom of Settings; a higher number after the r is newer.']]},
@@ -1580,6 +1589,7 @@ const GV=(()=>{
   '四邊箭頭':()=>d('row gv-wide',cap(b(U('按鈕式'),'on'),row(s('edge',cR)+pt(),s('edge c',cD)))+cap(b(U('感應式')),row(s('edge pl',cR)+pt(),s('edge c pl',cD)))+cap(b(U('隱藏感應式')),row(s('edge pl gv-hid',cR),s('edge c pl gv-hid',cD)))),
   '滑鼠圖示':()=>col(row(...['原生','箭頭','準星','放大鏡'].map((x,i)=>b(([...document.querySelectorAll('#side button')].find(e=>e.textContent.trim()===conv(x,S.lang))||{innerHTML:U(x)}).innerHTML,'cu'+(i===2?' on':'')))),d('sl','<i></i>')),
   '備份':()=>row(cap(T('這台裝置','This device'),b(U('匯出備份'))),ar,s('file','.json'),ar,cap(T('另一台裝置','Another device'),b(U('匯入備份')))),
+  '重設所有設定':()=>row(num(1,b(ic('M20 12A8 8 0 1 1 17 5.8M17.5 1.5V6.5H12.5')+U('重設所有設定'),'fn')+pt()),num(2,b(T('是（3）','Yes (3)'),'gv-off')),dim(T('等 3 秒','wait 3 s')),num(3,b(T('是','Yes'),'gv-red'))),
   '回報問題與建議':()=>row(num(1,b(U('網站操作問題'),'on')),num(2,inp(T('哪一頁、發生什麼…','Which page, what happened…'))),num(3,b(U('送出回報'),'gold'))),
   '想附圖片':()=>row(s('lnk',T('Google 表單連結','Google Form link'))+pt(),ar,T('登入 Google','Google sign-in'),ar,s('img','<svg viewBox="0 0 30 22"><path d="M2 2H28V20H2ZM4 18L11 10L16 15L20 11L26 18"/><circle cx="21" cy="7" r="2"/></svg>')),
   '畫面和這裡寫的不一樣':()=>row(box(row(s('n','!'),U('網站有新版'),b(U('更新'),'on')+pt())),ar,box(hl(VER.split(' ')[1])))
@@ -1630,6 +1640,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bub.hidden){ibShow
   else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=gdI+(e.key==='ArrowRight'?1:-1);if(i>=0&&i<GUIDE.length){gdI=i;gdDraw()}e.stopImmediatePropagation();e.preventDefault()}
   else if(e.key==='ArrowUp'||e.key==='ArrowDown'){const g=gd.querySelector('.gc');if(g)glide(g,'y',Math.max(0,Math.min(g.scrollHeight-g.clientHeight,(g._gy?g._gy.to:g.scrollTop)+(e.key==='ArrowDown'?1:-1)*g.clientHeight*.9)),450);e.stopImmediatePropagation();e.preventDefault()}
   else if(e.key==='Tab'){const f=[...gd.querySelectorAll('button:not(:disabled)')],k=f.indexOf(document.activeElement);if(e.shiftKey?k<=0:k===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}},true);
+/* ---------- 封面「重設所有設定」：確認畫面的「是」要等 3 秒才能按。語言和作者模式保留，其餘清空後重新載入，回到第一次進站的樣子 ---------- */
+const RSK='wfm_reset',rs=$('#rsbox');let rsT=0,rsDone=false;
+try{rsDone=!!sessionStorage.getItem(RSK);sessionStorage.removeItem(RSK)}catch(e){}
+if(rsDone)setTimeout(()=>{rsDone=false;const b=$('#rsbtn span');if(b)b.textContent=conv('重設所有設定',S.lang)},5000);
+function rsClose(){if(rs.hidden)return;clearInterval(rsT);rs.hidden=true;const b=$('#rsbtn');if(b)b.focus({preventScroll:true})}
+function rsOpen(){ibShow(false);mbOpen();const z=(t,e)=>esc(tx([t,e]));
+  rs.innerHTML=`<div class="rsd" role="alertdialog" aria-modal="true" aria-labelledby="rst" aria-describedby="rsm"><h3 id="rst">${z('確定要重設所有設定嗎？','Reset all settings?')}</h3><div id="rsm">
+<p>${z('網站會回到第一次打開的樣子，按下去就不能復原。','The site goes back to how it was on your first visit. This cannot be undone.')}</p>
+<p><b>${z('會清掉：','Cleared: ')}</b>${z('挑選清單、隱藏的商品／欄位／頁面、調整過的順序、搜尋和篩選條件、顏色、字體大小、箭頭樣式、滑鼠圖示、圖釘、手機版／電腦版的選擇。','your lists; hidden items, columns and pages; custom order; search and filters; colors, text size, arrow style, cursor, pins, and the mobile / desktop choice.')}</p>
+<p><b>${z('不受影響：','Kept: ')}</b>${z('目前的語言，以及網站上的價格資料。只影響這台裝置的這個瀏覽器。','your language and the price data. Only this browser on this device is affected.')}</p>${rpEd?`<p class="rsw">${z('你寫的回報還沒送出，重設後會消失。','The report you are writing is not sent yet and will be lost.')}</p>`:''}</div>
+<div class="rsf"><button id="rsexp">${z('先匯出備份','Export Backup first')}</button><button id="rsno">${z('否','No')}</button><button id="rsyes" disabled></button></div></div>`;
+  const y=$('#rsyes'),yes=z('是','Yes'),t0=Date.now(),tick=()=>{const n=Math.ceil(3-(Date.now()-t0)/1000);y.textContent=n>0?(S.lang==='e'?`${yes} (${n})`:`${yes}（${n}）`):yes;if(n<=0){y.disabled=false;clearInterval(rsT)}};
+  clearInterval(rsT);rsT=setInterval(tick,100);tick();rs.hidden=false;
+  $('#rsexp').onclick=()=>$('#exp').onclick();$('#rsno').onclick=rsClose;y.onclick=()=>{if(!y.disabled)rsGo()};$('#rsno').focus({preventScroll:true})}
+function rsGo(){noSave=true;const o={lang:S.lang};if(S.author)o.author=true;
+  try{localStorage.setItem(LS,JSON.stringify(o));localStorage.removeItem(MK);sessionStorage.setItem(RSK,'1')}catch(e){}
+  location.reload()}
+rs.addEventListener('click',e=>{if(e.target===rs)rsClose()});
+document.addEventListener('keydown',e=>{if(rs.hidden)return;if(e.key==='Escape'){rsClose();e.stopImmediatePropagation()}
+  else if(e.key==='Tab'){const f=[...rs.querySelectorAll('button:not(:disabled)')],k=f.indexOf(document.activeElement);if(k<0||(e.shiftKey?k===0:k===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}},true);
 /* ---------- 「比較」：和上週比較。上週的資料 (prev.js) 由 build_site.py 用同一套算法產生，按下去才載入 ---------- */
 const cmpPage=id=>id==='opp'?!!H&&agoIdx(7)>0:!/^(rvattr|snap)$/.test(id)&&D.pages.some(p=>p.id===id);   /* 價差比較本來就在比；紫卡詞條、快照紀錄沒有上週可比 */
 /* 紫卡行情是和 N 週前比，預設開著，和其他頁的開關分開記 */
@@ -1754,8 +1784,9 @@ function renderIntro(){
   content.innerHTML=`<div id="intro"><div class="ib"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 700 740%22%3E%3Ccircle cx=%22255%22 cy=%22268%22 r=%22214%22 fill=%22none%22 stroke=%22%23d4b46a%22 stroke-width=%2266%22/%3E%3Cline x1=%22420%22 y1=%22432%22 x2=%22620%22 y2=%22632%22 stroke=%22%23d4b46a%22 stroke-width=%2292%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%2352d6ea%22%3E%3Crect x=%22190%22 y=%22189.5%22 width=%2220%22 height=%2263%22 rx=%222%22/%3E%3Crect x=%22317.5%22 y=%22314%22 width=%2214%22 height=%2242%22 rx=%221.5%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e3eaf0%22 stroke-width=%2228%22%3E%3Ccircle cx=%22200%22 cy=%22221%22 r=%2262%22/%3E%3Ccircle cx=%22324%22 cy=%22335%22 r=%2246%22/%3E%3C/g%3E%3C/svg%3E" alt="" style="height:200px;width:auto;margin-bottom:-6px;filter:drop-shadow(0 0 14px rgba(212,180,106,calc(.5*var(--gl,.75)))) drop-shadow(0 0 40px rgba(212,180,106,calc(.28*var(--gl,.75)))) drop-shadow(0 0 70px rgba(212,180,106,calc(.14*var(--gl,.75))))"><div class="t1">WARFRAME</div><div class="t2">${platFx(conv('掛單白金分析',S.lang))}</div><div class="line"></div>
   <div class="rng bev">${ymd(s)} ~ ${ymd(e)}</div>
   <button id="gdbtn">${GD_I}${conv('使用指南',S.lang)}</button>
+  <button id="rsbtn" class="fn"><svg viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 1 17 5.8M17.5 1.5V6.5H12.5"/></svg><span>${conv(rsDone?'已重設所有設定':'重設所有設定',S.lang)}</span></button>
     <div class="ed"><span>${conv('起始日(週一)',S.lang)}</span><input type="date" id="sd" value="${s.getFullYear()}-${pad(s.getMonth()+1)}-${pad(s.getDate())}"><button id="sdr">${conv('改回本週',S.lang)}</button></div><div class="disc">${esc(discText())}<br><b>${esc(authorText())}</b></div></div></div>`;
-  $('#gdbtn').onclick=()=>gdOpen(0);
+  $('#gdbtn').onclick=()=>gdOpen(0);$('#rsbtn').onclick=rsOpen;
   $('#sd').onchange=ev=>{if(ev.target.value){S.start=ev.target.value;save();renderIntro()}};
   $('#sdr').onclick=()=>{S.start=null;save();renderIntro()};
   fitIntro();fixPlat(content);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fixPlat(content));

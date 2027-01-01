@@ -140,6 +140,7 @@ Phones start in the mobile version; after that, the site remembers the layout yo
 - **Edge arrows** (desktop): Buttons are solid and open a menu when you click. Hover uses small plain arrows, and menus slide out when the mouse reaches the left or right edge. Hidden hover keeps the arrows invisible until the mouse reaches an edge (only offered on devices with a mouse).
 - **Mouse cursor**: choose a different cursor and set its glow with the slider. It only applies to this page.
 - **Backup**: settings live only in this browser on this device. Use Export Backup and Import Backup to move them. The file covers hidden items, page order, your lists, filters, colors and arrow style. Language, text size, cursor, pins and the mobile / desktop choice must be set again.
+- **Reset All Settings**: the button under User Guide on the cover. A confirmation opens, and Yes can only be pressed after 3 seconds. Everything returns to how it was on your first visit, except the language. Your lists are cleared too, so export a backup first to keep them.
 - **Report a Problem or Idea**: at the bottom of Settings, no sign-in needed. The site version, data time and browser version are included. To add a picture, use the link under the form to open the Google Form (needs a Google sign-in).
 
 ---
@@ -150,7 +151,7 @@ Every page has a circled **i** left of its title. Point at it (or tap it on mobi
 
 | Page | Purpose and how to read it |
 |---|---|
-| **Cover** | Shows this week's date range, the disclaimer and credit. The **User Guide** button opens the full instructions. |
+| **Cover** | Shows this week's date range, the disclaimer and credit. The **User Guide** button opens the full instructions, and **Reset All Settings** below it returns the site to its first-visit state. |
 | **This Week's Highlights** | Lists **all items**. Use Pick Items to tick what you want to follow, then switch to This Week's List to see only your picks, in the order you ticked them. "Author's picks" shows what the author chose this week, and appears first until you tick something yourself; the menu next to it opens past weeks. |
 | **New Items** | Items first listed within the last 7 days; you can change the number of days. Few listings and moving prices, so treat the numbers as rough. |
 | **Overview** | The most important rankings (standing, plains resources, mod / endo, exchange, void dust…) side by side on one page. |
@@ -378,6 +379,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 - **四邊箭頭**（電腦版）：「按鈕式」有底色，點一下才打開選單；「感應式」是沒有底色的小箭頭，滑鼠移到左右邊緣，選單就會自己滑出來；「隱藏感應式」連箭頭都看不見，滑鼠移到邊緣才出現，只有用滑鼠的裝置可以選。
 - **滑鼠圖示**：換成不同圖案，滑桿調整背光，只在這個網頁裡有效。
 - **備份**：設定只存在這台裝置的這個瀏覽器。用「匯出備份」和「匯入備份」搬到別的裝置，包含隱藏的項目、頁面順序、挑選清單、篩選、顏色和箭頭樣式；語言、字體大小、滑鼠圖示、圖釘和手機版／電腦版要重新設定。
+- **重設所有設定**：按封面「使用指南」下面的按鈕。會先跳出確認畫面，「是」要等 3 秒才能按，按了就回到第一次打開的樣子，只保留語言。挑選清單也會清掉，想留著就先匯出備份。
 - **回報問題與建議**：在「設定」最下面，不用登入就能送出，會附上網站版本、資料時間和瀏覽器版本。想附圖片，用表單下面的連結開啟 Google 表單（需要登入 Google）。
 
 ---
@@ -388,7 +390,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 
 | 頁面 | 用途與看法 |
 |---|---|
-| **封面** | 顯示本週日期範圍，以及免責聲明與署名。「**使用指南**」按鈕會打開完整的操作說明。 |
+| **封面** | 顯示本週日期範圍，以及免責聲明與署名。「**使用指南**」按鈕會打開完整的操作說明，下面的「**重設所有設定**」可以回到第一次打開的樣子。 |
 | **本週重點** | 列出**全部商品**。用「挑選模式」勾選想追蹤的，再切到「本週清單」只看你挑的，依勾選的順序排列。「作者清單」是作者這週選的商品，你還沒勾選時會先顯示這份；旁邊的選單可以看過去幾週。 |
 | **新商品** | 7 天內第一次有人掛單的商品，天數可以自己改。掛單少、價格還在變，數字先當參考。 |
 | **Prime重生** | Prime 戰甲、武器和核桃，包含一套與各部件。用「挑選模式」勾出想看的，切到「本期清單」只看那些。 |
@@ -616,6 +618,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 - **四边箭头**（电脑版）：「按钮式」有底色，点一下才打开选单；「感应式」是没有底色的小箭头，滑鼠移到左右边缘，选单就会自己滑出来；「隐藏感应式」连箭头都看不见，滑鼠移到边缘才出现，只有用滑鼠的装置可以选。
 - **滑鼠图示**：换成不同图案，滑杆调整背光，只在这个网页里有效。
 - **备份**：设定只存在这台装置的这个浏览器。用「汇出备份」和「汇入备份」搬到别的装置，包含隐藏的项目、页面顺序、挑选清单、筛选、颜色和箭头样式；语言、字体大小、滑鼠图示、图钉和手机版／电脑版要重新设定。
+- **重设所有设定**：按封面「使用指南」下面的按钮。会先跳出确认画面，「是」要等 3 秒才能按，按了就回到第一次打开的样子，只保留语言。挑选清单也会清掉，想留着就先汇出备份。
 - **回报问题与建议**：在「设定」最下面，不用登入就能送出，会附上网站版本、资料时间和浏览器版本。想附图片，用表单下面的链接开启 Google 表单（需要登入 Google）。
 
 ---
@@ -626,7 +629,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 
 | 页面 | 用途与看法 |
 |---|---|
-| **封面** | 显示本周日期范围，以及免责声明与署名。「**使用指南**」按钮会打开完整的操作说明。 |
+| **封面** | 显示本周日期范围，以及免责声明与署名。「**使用指南**」按钮会打开完整的操作说明，下面的「**重设所有设定**」可以回到第一次打开的样子。 |
 | **本周重点** | 列出**全部商品**。用「挑选模式」勾选想追踪的，再切到「本周清单」只看你挑的，依勾选的顺序排列。「作者清单」是作者这周选的商品，你还没勾选时会先显示这份；旁边的选单可以看过去几周。 |
 | **新商品** | 7 天内第一次有人挂单的商品，天数可以自己改。挂单少、价格还在变，数字先当参考。 |
 | **Prime重生** | Prime 战甲、武器和核桃，包含一套与各部件。用「挑选模式」勾出想看的，切到「本期清单」只看那些。 |
