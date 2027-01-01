@@ -104,7 +104,15 @@ if os.path.exists(_f):
     for _s, _i in json.load(open(_f, encoding='utf-8')).items(): slugs[cx.n((_i.get('zh') or '').strip())] = _s
 for r in latest['rows']: slugs[cx.n((r[1] or '').strip())] = r[0]
 slugs.pop('', None)
-data = {'pages': pages, 'riven': riven_data, 'slug': slugs, 'snapEnd': {s['time']: s['end'] for s in snaps if s.get('end')}, 'cond': P.read_conditions(cx), 't2s_terms': {**{t: s for t, s in LS.items() if t != s}, **UI_S}, 't2s_chars': t2s_chars,
+# 賦能升滿總共要幾個相同的 0等 (含被升級的那一個)：每升一級多用一個，共 (R+1)(R+2)/2 個，5 級 21、3 級 10 (wiki Arcane Enhancement)。
+# 怪奇系列 MOD 也有 arcane_enhancement 標籤，但它是用內融核心升級的 MOD，要排除
+_rank = {(_i.get('zh') or '').strip(): _i.get('maxRank') for _i in json.load(open(_f, encoding='utf-8')).values()} if os.path.exists(_f) else {}
+copies = {}
+for s in snaps:
+    for r in s['rows']:
+        n = (r[1] or '').strip()
+        if 'arcane_enhancement' in r[3] and 'mod' not in r[3] and _rank.get(n): copies[cx.n(n)] = (_rank[n] + 1) * (_rank[n] + 2) // 2
+data = {'pages': pages, 'riven': riven_data, 'slug': slugs, 'copies': copies, 'snapEnd': {s['time']: s['end'] for s in snaps if s.get('end')}, 'cond': P.read_conditions(cx), 't2s_terms': {**{t: s for t, s in LS.items() if t != s}, **UI_S}, 't2s_chars': t2s_chars,
         'e_terms': {t: e for t, e in LE.items() if t != e}, 'se_terms': {s_: e for s_, e in SE.items() if s_ != e}}
 os.makedirs(OUTD, exist_ok=True)
 # ---- 快照紀錄：每份快照一個檔，網頁選到才載入 ----
@@ -161,7 +169,7 @@ if os.path.exists(_f):
     if _new: todo.append('【近 8 天市場網站的商品變動】 改名的請加到 manual/name_aliases.csv\n' + '\n'.join(f'  {r[0][:10]} {r[1]}：{r[3]} ({r[4]})' for r in _new))
 _f = os.path.join(ROOT, 'data', 'items.json')
 if os.path.exists(_f):
-    todo += P.check_official(cx, json.load(open(_f, encoding='utf-8')))
+    todo += P.check_official(cx, json.load(open(_f, encoding='utf-8')), copies)
 todo += riven.todo(ROOT, today)
 for k, v in missing.items():
     todo.append(f'【{k} 裡找不到的商品名 (改名或已下架?)】\n' + '\n'.join('  ' + n for n in v))

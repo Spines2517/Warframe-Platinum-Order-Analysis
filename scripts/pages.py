@@ -428,8 +428,8 @@ def page_enemy(cx):
     return p
 
 # ---------------- 用官方商品資料核對手動表 (只列出不一致，不會自動改) ----------------
-def check_official(cx, items):
-    """items: data/items.json。回傳待處理清單的段落。"""
+def check_official(cx, items, copies):
+    """items: data/items.json；copies: 賦能 → 升滿要幾個。回傳待處理清單的段落。"""
     by = {v['zh']: v for v in items.values()}
     out, bad = [], []
     for r in readcsv(os.path.join(cx.M, 'source_class.csv')):
@@ -444,6 +444,16 @@ def check_official(cx, items):
         v = by.get(cx.n(r[0].strip()))
         if v and v.get('maxRank') is not None and num(r[1]) != v['maxRank']: bad.append(f"{r[0].strip()}：官方 {v['maxRank']}，表上 {r[1]}")
     if bad: out.append('【最高等級與官方不同】 請確認 manual/arcane_list.csv\n' + '\n'.join('  ' + b for b in bad))
+    bad = []
+    for fn in ('augment', 'enemies', 'exchange', 'rounds', 'vault'):
+        rows = list(csv.reader(open(os.path.join(cx.M, fn + '.csv'), encoding='utf-8-sig')))
+        i0, i1 = rows[0].index('需兌換數(0等)'), rows[0].index('需兌換數(滿等)')
+        for r in rows[1:]:
+            a, b = (num(r[i0]), num(r[i1])) if len(r) > i1 else (None, None)
+            if not isinstance(a, (int, float)) or not isinstance(b, (int, float)): continue
+            want = copies.get(cx.n(r[1].strip()), 1)
+            if b != a * want: bad.append(f"{fn}.csv {r[0].strip()} / {r[1].strip()}：滿等應是 0等的 {want} 倍，表上 {r[i0]} → {r[i1]}")
+    if bad: out.append('【賦能升滿份數不對】 請修正「需兌換數(滿等)」\n' + '\n'.join('  ' + b for b in bad))
     bad = []
     for r in readcsv(os.path.join(cx.M, 'ayatan_endo.csv')):
         v = by.get(cx.n(r[0].strip()))
