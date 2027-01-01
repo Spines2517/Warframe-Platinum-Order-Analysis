@@ -56,7 +56,7 @@ riven_pages, riven_data, riven_lang = riven.build(ROOT)      # 紫卡：data/riv
 pages = [*now_pages, *riven_pages, P.page_snapshot(snap_names, [t for t, _ in reversed(snap_rows)])]
 # 以 週/日 為單位的分頁：標上 g，網站的「週／日」按鈕就能切換顯示
 for _p, _m in ((endo, {'db': '日', 'ds': '日', 'vd': '日', 'wb': '週', 'ws': '週', 'vw': '週'}), (exch, {'w1': '週', 'w2': '週', 'd1': '日', 'd2': '日'}),
-               (plain, {'pr': '週', 'prd': '日', 'raw': '週'}), (arc, {'rk': '週', 'rkd': '日'})):
+               (plain, {'pr': '週', 'prd': '日'}), (arc, {'rk': '週', 'rkd': '日'})):
     for _b in _p['blocks']:
         if _b['id'] in _m: _b['g'] = _m[_b['id']]
 

@@ -177,17 +177,7 @@ def page_plain(cx):
     lab = ['商品名', '價格', '來源']
     pr = panes('pr', '週 平原資源價格', [(rank_desc(items, 1, 4, 0), lab, '0等'), (rank_desc(items, 1, 6, 0), lab, '滿等')])
     prd = panes('prd', '日 平原資源價格', [(rank_desc(items, 1, 12, 0), lab, '0等'), (rank_desc(items, 1, 14, 0), lab, '滿等')])
-    # 保育活動等：各來源(有買價的)列出 商品名… 再接 價格…
-    srcs, seen = ['來源'], {'來源'}
-    for it in items:
-        if it[0] not in seen and it[4] not in (None, 0): seen.add(it[0]); srcs.append(it[0])
-    raw = [['來源', '商品名', '最高買單價格(0等)']]
-    for s in srcs[1:]:
-        sel = [it for it in items if it[0] == s and it[2] not in (None, 0)]
-        raw.append([s] + [it[1] for it in sel] + [it[4] for it in sel])
-    wd = max(len(x) for x in raw); raw = [x + [None] * (wd - len(x)) for x in raw]
-    rawb = {'id': 'raw', 'title': '週 保育活動等(原樣)', 'cols': [{'l': ''} for _ in range(wd)], 'rows': raw, 'groupCol': None, 'noHeader': True}
-    return {'id': 'plain', 'name': '平原資源相關', 'layout': 'tabs', 'blocks': [main, pr, prd, rawb]}
+    return {'id': 'plain', 'name': '平原資源相關', 'layout': 'tabs', 'blocks': [main, pr, prd]}
 
 # ---------------- 兌換 ----------------
 def page_exchange(cx):
