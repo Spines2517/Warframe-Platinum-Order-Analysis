@@ -5,7 +5,7 @@
 ```
 GitHub Actions 每 12 小時自動執行
    └─ WFM_Searcher.py   抓 warframe.market → 存快照 data/snapshots/*.json.gz、官方商品資料 data/items.json、商品變動紀錄 data/item_changes.csv
-   └─ scripts/build_site.py   快照 + manual/ 的手動表 → site/data.js、site/history.js
+   └─ scripts/build_site.py   快照 + manual/ 的手動表 → site/data.js、site/history.js、site/prev.js
    └─ 打包成 artifact「wfm-site」(保留 14 天) 供下載，並發布到 GitHub Pages
 ```
 紫卡的成交資料由 `WFM_Rivens.py` 在每次建站前更新（→ `data/riven/`）：DE 官方每週一台灣 08:00 公布前一週的成交，只要幾秒。
@@ -18,7 +18,7 @@ GitHub Actions 每 12 小時自動執行
 也可以下載產物自己開：
 1. 到 GitHub 專案的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**。
 2. 拉到最下面的 **Artifacts**，下載 **wfm-site**，解壓縮。
-3. 用瀏覽器開啟 `index.html` (資料檔 `data.js`、`history.js` 和資料夾 `snaps` 要和它放在同一個資料夾)。
+3. 用瀏覽器開啟 `index.html` (資料檔 `data.js`、`history.js`、`prev.js` 和資料夾 `snaps` 要和它放在同一個資料夾)。
 4. 同一個壓縮檔裡的 `待處理清單.txt` 會告訴你有哪些商品需要補資料 (見下方)。
 
 ## 手動維護的表 (manual/ 資料夾)

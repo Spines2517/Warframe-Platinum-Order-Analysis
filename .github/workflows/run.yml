@@ -77,6 +77,7 @@ jobs:
             site/index.html
             site/data.js
             site/history.js
+            site/prev.js
             site/snaps/
             site/待處理清單.txt
           retention-days: 14
@@ -86,7 +87,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p _pages
-          cp site/index.html site/data.js _pages/
+          cp site/index.html site/data.js site/prev.js _pages/
           cp -r site/snaps _pages/
           cp site/history.js _pages/ 2>/dev/null || true
 

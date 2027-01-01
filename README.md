@@ -46,7 +46,7 @@ Every 12 hours it fetches all tradable items' buy and sell orders from [warframe
 | Method | Description |
 |---|---|
 | **Click the URL (recommended)** | Open the live site above. It updates twice a day and needs no download or install. |
-| Download the Actions artifact | In the GitHub **Actions** tab, open the latest successful **Run WFM_Script**, download `wfm-site` from **Artifacts** at the bottom, unzip it and open `index.html` (keep `data.js`, `history.js` and `snaps` in the same folder). Kept for 14 days. |
+| Download the Actions artifact | In the GitHub **Actions** tab, open the latest successful **Run WFM_Script**, download `wfm-site` from **Artifacts** at the bottom, unzip it and open `index.html` (keep `data.js`, `history.js`, `prev.js` and `snaps` in the same folder). Kept for 14 days. |
 | Build on your own computer | `git pull` for the latest snapshots, run `python scripts/build_site.py`, then open `site/index.html`. See [docs/usage.md](docs/usage.md). |
 
 A desktop browser (Edge / Chrome) is recommended. The layout is designed for 1920×1080 and scales proportionally to the window.
@@ -227,7 +227,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | 方式 | 說明 |
 |---|---|
 | **直接點網址（推薦）** | 打開上方的線上網站網址即可，每天兩次自動更新，不需要下載或安裝任何東西。 |
-| 下載 Actions 產物 | 到 GitHub 的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**，在最下面的 **Artifacts** 下載 `wfm-site` 解壓縮後打開 `index.html`（`data.js`、`history.js`、`snaps` 要放在同一個資料夾）。保留 14 天。 |
+| 下載 Actions 產物 | 到 GitHub 的 **Actions** 分頁，點最新一次成功的 **Run WFM_Script**，在最下面的 **Artifacts** 下載 `wfm-site` 解壓縮後打開 `index.html`（`data.js`、`history.js`、`prev.js`、`snaps` 要放在同一個資料夾）。保留 14 天。 |
 | 在自己的電腦建置 | `git pull` 取得最新快照後執行 `python scripts/build_site.py`，再開啟 `site/index.html`。詳見 [docs/usage.md](docs/usage.md)。 |
 
 建議使用電腦版瀏覽器（Edge／Chrome）。畫面以 1920×1080 為基準，會依視窗大小等比縮放。
@@ -244,6 +244,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **最少買單／最少賣單** | 只顯示買單數、賣單數達到門檻的商品，用來濾掉沒人買、賣不掉的東西。 |
 | **最低期望值** | 有期望值的表（儲藏箱、任務獎勵、敵人掉落、虛空塵）標題旁的數字框。週、日的 0 等和滿等四項都低於這個數字的列不顯示，沒有期望值的列也不顯示；設 0 就全部顯示。每張表分開記。 |
 | **週／日** | 切換顯示「上週中位數」和「最新一天」的價格。週價是近 7 天的中位數，越近期的價格份量越重（每往前 3 天減半）。週價較穩，日價反應短期行情。有分頁的頁面（集團聲望、豆卡、兌換）會依此顯示對應的週／日分頁，預設只顯示週；兩個都按亮就全部顯示。 |
+| **比較** | 在週、日旁邊，按亮後直接在原本的表格標出和上週的差別：數字下方是漲跌和上週的數字，排行會寫名次與升降（「#6 ▲4」是第 6 名，比上週進步 4 名），並標出「新」進榜和「掉出」的商品。表格標題列的「新進」「掉出」可以只看那幾項。紫卡行情和週/日價差比較本來就在比較，所以沒有這個按鈕；紫卡詞條和快照紀錄沒有上週可比。 |
 | **排序** | 點欄位標題排序，再點一次反向。 |
 | **語言** | 滑鼠移到畫面**最右邊**（金色小箭頭），在「其他設定」裡切換 **繁／简／EN**；手機版按下方的「其他設定」。商品連結也會開對應語言的 warframe.market。 |
 | **字體大小** | 同樣在「其他設定」，**A−／A+**，80% 到 140%。 |
@@ -411,7 +412,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | 方式 | 说明 |
 |---|---|
 | **直接点网址（推荐）** | 打开上方的线上网站网址即可，每天两次自动更新，不需要下载或安装任何东西。 |
-| 下载 Actions 产物 | 到 GitHub 的 **Actions** 分页，点最新一次成功的 **Run WFM_Script**，在最下面的 **Artifacts** 下载 `wfm-site` 解压缩后打开 `index.html`（`data.js`、`history.js`、`snaps` 要放在同一个资料夹）。保留 14 天。 |
+| 下载 Actions 产物 | 到 GitHub 的 **Actions** 分页，点最新一次成功的 **Run WFM_Script**，在最下面的 **Artifacts** 下载 `wfm-site` 解压缩后打开 `index.html`（`data.js`、`history.js`、`prev.js`、`snaps` 要放在同一个资料夹）。保留 14 天。 |
 | 在自己的电脑建置 | `git pull` 取得最新快照后执行 `python scripts/build_site.py`，再开启 `site/index.html`。详见 [docs/usage.md](docs/usage.md)。 |
 
 建议使用电脑版浏览器（Edge／Chrome）。画面以 1920×1080 为基准，会依视窗大小等比缩放。
@@ -428,6 +429,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **最少买单／最少卖单** | 只显示买单数、卖单数达到门槛的商品，用来滤掉没人买、卖不掉的东西。 |
 | **最低期望值** | 有期望值的表（储藏箱、任务奖励、敌人掉落、虚空尘）标题旁的数字框。周、日的 0 级和满级四项都低于这个数字的列不显示，没有期望值的列也不显示；设 0 就全部显示。每张表分开记。 |
 | **周／日** | 切换显示「上周中位数」和「最新一天」的价格。周价是近 7 天的中位数，越近期的价格份量越重（每往前 3 天减半）。周价较稳，日价反应短期行情。有分页的页面（集团声望、豆卡、兑换）会依此显示对应的周／日分页，预设只显示周；两个都按亮就全部显示。 |
+| **比较** | 在周、日旁边，按亮后直接在原本的表格标出和上周的差别：数字下方是涨跌和上周的数字，排行会写名次与升降（「#6 ▲4」是第 6 名，比上周进步 4 名），并标出「新」进榜和「掉出」的商品。表格标题列的「新进」「掉出」可以只看那几项。紫卡行情和周/日价差比较本来就在比较，所以没有这个按钮；紫卡词条和快照记录没有上周可比。 |
 | **排序** | 点栏位标题排序，再点一次反向。 |
 | **语言** | 滑鼠移到画面**最右边**（金色小箭头），在「其他设定」里切换 **繁／简／EN**；手机版按下方的「其他设定」。商品链接也会开对应语言的 warframe.market。 |
 | **字体大小** | 同样在「其他设定」，**A−／A+**，80% 到 140%。 |

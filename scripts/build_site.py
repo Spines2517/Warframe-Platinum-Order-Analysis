@@ -35,21 +35,25 @@ cx = P.Ctx(store, MANUAL, today, daily_bug=DAILY_BUG, alias=alias)
 latest = snaps[-1]
 
 # ---- 各分頁 ----
-rep, endo, plain, exch = P.page_rep(cx), P.page_endo(cx, latest['rows']), P.page_plain(cx), P.page_exchange(cx)
-nw = P.page_pick(cx, '午夜電波', 'nw', '午夜電波', '電波幣')
-baro = P.page_pick(cx, "Baro Ki'Teer", 'baro', "Baro Ki'Teer", '杜卡德金幣')
-arc = P.page_arcane_like(cx, 'augment', 'arc', '賦能組合包', ev_bug=EV_BUG)
-box = P.page_arcane_like(cx, 'vault', 'box', '儲藏箱', ev_bug=EV_BUG, exchange=False)
-rnd = P.page_arcane_like(cx, 'rounds', 'round', '任務獎勵', exchange=False)
-rnd['blocks'][0]['find'] = True      # 來源很多，網頁改用打字搜尋挑選
-enm = P.page_enemy(cx)
-pg = {'rep': rep, 'endo': endo, 'plain': plain, 'exch': exch, 'arc': arc}
-hl = P.page_highlight(cx, latest['rows'])
+def price_pages(cx, latest):
+    """所有列出價格的頁面。這週和上週 (網站的「比」按鈕) 用同一套算法，只差在看到哪一天為止的快照"""
+    rep, endo, plain, exch = P.page_rep(cx), P.page_endo(cx, latest['rows']), P.page_plain(cx), P.page_exchange(cx)
+    nw = P.page_pick(cx, '午夜電波', 'nw', '午夜電波', '電波幣')
+    baro = P.page_pick(cx, "Baro Ki'Teer", 'baro', "Baro Ki'Teer", '杜卡德金幣')
+    arc = P.page_arcane_like(cx, 'augment', 'arc', '賦能組合包', ev_bug=EV_BUG)
+    box = P.page_arcane_like(cx, 'vault', 'box', '儲藏箱', ev_bug=EV_BUG, exchange=False)
+    rnd = P.page_arcane_like(cx, 'rounds', 'round', '任務獎勵', exchange=False)
+    rnd['blocks'][0]['find'] = True      # 來源很多，網頁改用打字搜尋挑選
+    enm = P.page_enemy(cx)
+    pg = {'rep': rep, 'endo': endo, 'plain': plain, 'exch': exch, 'arc': arc}
+    return [P.page_highlight(cx, latest['rows']), P.page_newitems(cx, latest['rows']), P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, rnd, enm, exch, arc,
+            P.page_prime(cx, latest['rows']), nw, baro]
+now_pages = price_pages(cx, latest)
+_by = {p['id']: p for p in now_pages}
+endo, plain, exch, arc, baro = (_by[k] for k in ('endo', 'plain', 'exch', 'arc', 'baro'))
 snap_names, snap_rows = P.snapshot_files(cx, snaps)
-newp = P.page_newitems(cx, latest['rows'])
-primep = P.page_prime(cx, latest['rows'])
 riven_pages, riven_data, riven_lang = riven.build(ROOT)      # 紫卡：data/riven/ (WFM_Rivens.py 每天抓)
-pages = [hl, newp, P.page_overview(pg), P.page_source(cx), rep, endo, plain, box, rnd, enm, exch, arc, primep, nw, baro, *riven_pages, P.page_snapshot(snap_names, [t for t, _ in reversed(snap_rows)])]
+pages = [*now_pages, *riven_pages, P.page_snapshot(snap_names, [t for t, _ in reversed(snap_rows)])]
 # 以 週/日 為單位的分頁：標上 g，網站的「週／日」按鈕就能切換顯示
 for _p, _m in ((endo, {'db': '日', 'ds': '日', 'vd': '日', 'wb': '週', 'ws': '週', 'vw': '週'}), (exch, {'w1': '週', 'w2': '週', 'd1': '日', 'd2': '日'}),
                (plain, {'pr': '週', 'prd': '日', 'raw': '週'}), (arc, {'rk': '週', 'rkd': '日'})):
@@ -112,6 +116,22 @@ for t, rows_ in snap_rows:
 with open(os.path.join(OUTD, 'data.js'), 'w', encoding='utf-8') as f:
     f.write('window.WFM_DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';')
 print('data.js', os.path.getsize(os.path.join(OUTD, 'data.js')) // 1024, 'KB', '| 快照', len(snaps), '| 最新', latest['time'])
+
+# ---- 上週資料：網頁按「比」才載入。把快照截到 7 天前，用同一套算法重算每一頁 ----
+WEEK = dt.timedelta(days=7)
+old_snaps = [s for s in snaps if dt.date.fromisoformat(s['time'][:10]) <= today - WEEK]
+prev = {'b': {}}
+if old_snaps:
+    old_day = dt.date.fromisoformat(old_snaps[-1]['time'][:10])
+    old_cx = P.Ctx(Store(read_legacy(legacy) if legacy else None, old_snaps, alias), MANUAL, old_day, daily_bug=DAILY_BUG, alias=alias)
+    prev.update(time=old_snaps[-1]['time'], now=[str(today - WEEK), str(today)], old=[str(old_day - WEEK), str(old_day)])
+    for p_ in price_pages(old_cx, old_snaps[-1]):
+        for b_ in p_['blocks']:
+            for x_ in b_.get('panes', [b_]):
+                prev['b'][p_['id'] + '|' + x_['id']] = {k: x_[k] for k in ('rows', 'cand') if k in x_}
+with open(os.path.join(OUTD, 'prev.js'), 'w', encoding='utf-8') as f:
+    f.write('window.WFM_PREV=' + json.dumps(prev, ensure_ascii=False, separators=(',', ':')) + ';')
+print('prev.js', os.path.getsize(os.path.join(OUTD, 'prev.js')) // 1024, 'KB', '| 上週資料到', prev.get('time', '無'))
 
 # ---- 待處理清單 ----
 api_names = {r[1] for r in latest['rows']}
