@@ -2,6 +2,7 @@
 用法 (在 repo 根目錄): python WFM_Rivens.py     # 幾秒；每輪建站前執行
 輸出 (data/riven/)：
   names.json     武器的官方名稱 {slug: [繁, 簡, 英]}
+  types.json     武器的紫卡類型 {slug: 市場給的類型，沒有就用官方成交檔的類型} (rifle、shotgun、pistol、melee…)
   weekly.json    {週: {武器英文名(小寫): [未洗中位數, 已洗中位數, 熱門度]}}
 """
 import datetime as dt, json, os, re, time
@@ -17,6 +18,7 @@ HEADERS = {"User-Agent": "WFM-Searcher/1.0 (+https://github.com/Spines2517/Warfr
            "Accept": "application/json", "Platform": "pc", "Crossplay": "true"}
 session = requests.Session(); session.headers.update(HEADERS)
 _last = 0.0
+_detype = {}                 # {武器英文名(小寫): 官方成交檔寫的紫卡類型}
 
 
 class Blocked(Exception):
@@ -62,6 +64,7 @@ def parse_de(text):
     out = {}
     for d in rows:
         if not d["compatibility"]: continue          # 未揭開的紫卡
+        if d.get("itemType"): _detype[d["compatibility"].lower()] = d["itemType"].replace(" Riven Mod", "").strip().lower()
         w = out.setdefault(d["compatibility"].lower(), [None, None, 0])
         w[1 if d["rerolled"] else 0] = d["median"]
         w[2] += d["pop"]
@@ -92,12 +95,15 @@ def update_weekly():
 
 
 def update_names():
-    got = {}
+    got, types = {}, {}
     for i, lang in enumerate(("zh-hant", "zh-hans")):
         for x in get(f"{API}/v2/riven/weapons", Language=lang).json()["data"]:
             en = x["i18n"]["en"]["name"]
             got.setdefault(x["slug"], [en, en, en])[i] = (x["i18n"].get(lang) or {}).get("name") or en
+            t = x.get("rivenType") or _detype.get(en.lower()) or x.get("group")
+            if t: types[x["slug"]] = t
     if got: store("names.json", got)
+    if types: store("types.json", types)
 
 
 def main():
