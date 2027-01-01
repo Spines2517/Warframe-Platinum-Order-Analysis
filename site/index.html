@@ -533,7 +533,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r87';
+const VER='2027-01-01 r88';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -698,9 +698,11 @@ const rerun=()=>S.page==='hist'?renderHist():S.page==='opp'?renderOpp():renderBl
 function applyStatic(){mbLabel();applyAc();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=conv(e.dataset.t,S.lang));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=conv(e.dataset.tp,S.lang));zlabel();ldtSet()}
 /* 抓一輪要半小時左右：顯示「開始～抓完」；紫卡行情顯示官方那一週的日期，紫卡詞條顯示統計日期與已抓到幾把。舊快照沒有抓完時間，只顯示開始 */
 function span(a,z){a=a.slice(0,16);if(!z)return a;z=z.slice(0,16);return a+'～'+(z.slice(0,10)===a.slice(0,10)?z.slice(11):z.slice(5))}
+/* 抓取時間存的是台灣時間。中文顯示 UTC+8，英文換算成 UTC，都標上時區 */
+function spanZ(a,z){const e=S.lang==='e',u=x=>{const d=x&&Date.parse(x.replace(' ','T')+'+08:00');return d?new Date(d).toISOString().slice(0,16).replace('T',' '):x};return e?span(u(a),u(z))+' UTC':span(a,z)+' (UTC+8)'}
 /* 官方檔案每週一更新，內容是前一週 (週一～週日) 的成交 */
 function rvWeek(m){const d=k=>new Date(Date.parse(m)+k*864e5).toISOString().slice(0,10);return d(-7)+'～'+d(-1).slice(5)}
-function ldtSet(){const r=S.page==='riven'&&RV&&RV.weeks[RV.weeks.length-1],q=S.page==='rvattr'&&RV&&RV.share&&RV.share.map(x=>x[2]).sort(),t=r?rvWeek(r):q?q[0]+(q[q.length-1]===q[0]?'':'～'+q[q.length-1].slice(5))+(RV.got<RV.total?' · '+RV.got+' / '+RV.total+(S.lang==='e'?' weapons':conv(' 把武器',S.lang)):''):H&&H.last?span(H.last,(D.snapEnd||{})[H.last]):'';$('#ldt').textContent=t?conv('最新資料',S.lang)+' '+t:''}
+function ldtSet(){const r=S.page==='riven'&&RV&&RV.weeks[RV.weeks.length-1],q=S.page==='rvattr'&&RV&&RV.share&&RV.share.map(x=>x[2]).sort(),t=r?rvWeek(r):q?q[0]+(q[q.length-1]===q[0]?'':'～'+q[q.length-1].slice(5))+(RV.got<RV.total?' · '+RV.got+' / '+RV.total+(S.lang==='e'?' weapons':conv(' 把武器',S.lang)):''):H&&H.last?spanZ(H.last,(D.snapEnd||{})[H.last]):'';$('#ldt').textContent=t?conv('最新資料',S.lang)+' '+t:''}
 /* ---------- 左側選單 ---------- */
 const NAMES={snap:'快照紀錄',intro:'封面',hl:'本週重點',new:'新商品',video:'概覽',src:'商品總覽',rep:'集團聲望',endo:'豆卡',plain:'平原資源',exch:'兌換',nw:'午夜電波',baro:'虛空商人',arc:'虛空塵',prime:'Prime重生',box:'儲藏箱',round:'任務獎勵',enemy:'敵人掉落',riven:'紫卡行情',rvattr:'紫卡詞條',hist:'週/日價差比較',opp:'交易機會榜'};
 D.pages.forEach(p=>{if(NAMES[p.id])p.name=NAMES[p.id]});
@@ -1075,7 +1077,7 @@ const rpOpen=()=>!REPORT.anon.url;   /* 按鈕要開 Google 表單，還是直�
 const rpPairs=(F,r)=>Object.entries(F.f).filter(([k,n])=>n&&r[k]).flatMap(([k,n])=>k==='kind'&&!REPORT.kind[r.kind]?[[n,'__other_option__'],[n+'.other_option_response','其他']]:[[n,k==='kind'?REPORT.kind[r.kind]:r[k]]]);
 let rpK='data',rpEd=false,rpBusy=false;
 const rpTxt={data:'網站現在顯示什麼',bug:'發生了什麼',idea:'想要什麼功能',other:'內容'};
-const rpInfo=()=>['版本 '+VER,'資料 '+(H&&H.last?span(H.last,(D.snapEnd||{})[H.last]):'-'),isMb()?'手機版':'電腦版',{t:'繁',s:'简',e:'EN'}[S.lang],innerWidth+'×'+innerHeight,navigator.userAgent].join('｜');
+const rpInfo=()=>['版本 '+VER,'資料 '+(H&&H.last?span(H.last,(D.snapEnd||{})[H.last])+' (UTC+8)':'-'),isMb()?'手機版':'電腦版',{t:'繁',s:'简',e:'EN'}[S.lang],innerWidth+'×'+innerHeight,navigator.userAgent].join('｜');
 function rpMsg(t,er){const m=$('#rpmsg');m.textContent=t?conv(t,S.lang):'';m.className=er?'er':''}
 function rpUi(){const f=$('#rpf');f.hidden=false;const go=rpOpen();
   document.querySelectorAll('#rpk button').forEach(b=>{const on=b.dataset.k===rpK;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -1354,7 +1356,7 @@ const GUIDE=[
    ['排行用的價格','大多數排行用「最高買」，也就是馬上賣掉能拿到的錢。排在前面也要看買單數：買單很少的，賣掉一兩個價格就掉了。','Prices used in rankings','Most rankings use the Top Bid: what you get by selling right away. Check Buy Orders too. With only a few, the price drops after one or two sales.'],
    ['期望值','開一次、打一次或抽一次，平均能賣到多少白金：每項機率乘上價格，再全部加起來。機率查不到的項目沒有期望值。','Expected value','The average platinum from one opening, run, kill or pull: each chance times its price, all added up. Items without a known chance have none.'],
    ['看起來很誇張的價格','只有一兩個人掛單時，價格可能是亂開的。掛單越少越不準；日價比週價更容易受影響。','Prices that look extreme','With only one or two orders, the price may be made up. The fewer the orders, the less reliable; daily prices are affected more than weekly ones.'],
-   ['最新資料','上方列的時間，是最近一次抓資料從開始到抓完的時間，每天兩次。「紫卡行情」顯示官方資料的那一週，「紫卡詞條」是統計的日期。','Latest data','The time in the top bar is when the latest crawl started and finished. It runs twice a day. Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted.']],
+   ['最新資料','上方列的時間，是最近一次抓資料從開始到抓完的時間，每天兩次，時區是 UTC+8（台灣、北京時間）。「紫卡行情」顯示官方資料的那一週，「紫卡詞條」是統計的日期。','Latest data','The time in the top bar is when the latest crawl started and finished, in UTC. It runs twice a day. Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted.']],
   f:['網站顯示的是掛單價，不是成交價（紫卡行情除外），而且只算抓資料當下在遊戲中的玩家。交易前請到 warframe.market 再確認一次。',0,'Prices are listings, not completed trades (except Riven Prices), and only count players who were in game at that moment. Check warframe.market before you trade.']},
  {t:'週價怎麼算',calc:true,
   d:[['同一天抓了好幾次','那一天的權重平分給每一次，不會因為抓得多就比較重。','Several crawls in one day','They share that day\'s weight equally, so a day never weighs more just because it was crawled more often.'],
@@ -1462,7 +1464,7 @@ const GV=(()=>{
   '排行用的價格':()=>tb('auto auto auto auto',['#',U('商品名'),T('最高買','Top Bid'),U('掛買單總數')],['1',I('A'),['95','c'],['1 '+bad('!'),'r']],['2',I('B'),['80','c'],[good('12'),'r']]),
   '期望值':()=>col(tb('auto auto auto',[T('機率','Chance'),U('價格'),''],['10%','× 200','= 20'],['90%','× 5','= 4.5']),row(T('開一次平均','Average per opening'),eq('24.5'))),
   '看起來很誇張的價格':()=>col(d('axis','<i style="left:8%"></i><i style="left:11%"></i><i style="left:14%"></i><i style="left:17%"></i><i style="left:20%"></i><i class="x" style="left:93%"></i>'),`<div class="gv-row gv-btw">${good(T('20 左右，5 人掛單','About 20, 5 orders'))}${bad(T('999，只有 1 人','999, 1 order'))}</div>`),
-  '最新資料':()=>row(cap(T('開始','Start'),hl('04:29')),s('bar',''),cap(T('抓完','Finish'),hl('04:53'))),
+  '最新資料':()=>row(cap(T('開始','Start'),hl(T('04:29','20:29'))),s('bar',''),cap(T('抓完','Finish'),hl(T('04:53','20:53')))),
   /* 3 週價怎麼算 */
   '同一天抓了好幾次':()=>row(d('wb',`<i style="flex:1">1</i>`),dim(T('平分','split')),ar,d('wb',`<i style="flex:1">0.5</i><i style="flex:1">0.5</i>`)),
   '沒有人掛單的時候':()=>row(...[20,0,22,0,20].map(x=>x?eq(x):s('cut','0')),ar,dim(T('只算有價格的','only real prices count'))),
@@ -1976,7 +1978,7 @@ function blockEl(p,b){
     t.insertBefore(grpSel,t.querySelector('.n'));
   }
   if(b.snapTimes){const se=document.createElement('select');se.className='wksel';se.title=conv('選擇要看哪一次抓到的資料',S.lang);
-    b.snapTimes.forEach((x,i)=>{const o=document.createElement('option');o.value=x;o.textContent=span(x,(D.snapEnd||{})[x])+(i?'':' ('+conv('最新',S.lang)+')');se.appendChild(o)});
+    b.snapTimes.forEach((x,i)=>{const o=document.createElement('option');o.value=x;o.textContent=spanZ(x,(D.snapEnd||{})[x])+(i?'':' ('+conv('最新',S.lang)+')');se.appendChild(o)});
     se.value=snapT;se.onchange=()=>{snapT=se.value;renderBlocks()};t.insertBefore(se,cntEl)}
   if(b.rv)rvCtl(b,t,cntEl);
   if(!b.noHeader){const m=new Map();allC.forEach(c=>{if(c!==lockC&&!m.has(cid(c)))m.set(cid(c),gMulti?L(c.grp,p):c.at?L(c.grp||c.l,p):[c.cid||rk(c)?c.grp:'',c.l].filter(Boolean).map(x=>hsh(L(x,p)).replace(/^([週周日]|Weekly|Daily) /,'').replace(/\s*[（(](官方|Official|official).*[)）]$/,'')).join(' · '))});colMenu(hk,key,[...m],el,t,gMulti?1:0)}

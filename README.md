@@ -91,7 +91,7 @@ Scroll tables with the wheel or the arrow keys: up and down move a whole page, l
 | **Daily** | The latest crawl. It reacts faster but is affected more by a few odd orders. |
 | **Rank 0, Max Rank** | Not upgraded, and fully upgraded. For relics max means Radiant; for Ayatan sculptures, all stars filled. The diamond next to a heading is hollow for rank 0 and solid for max rank. |
 | **Expected value** | The average platinum from one opening, run, kill or pull. Items without a fixed or known chance only show prices. |
-| **Latest data** | When the latest crawl started and finished, in UTC+8 (subtract 8 hours for UTC). Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted. |
+| **Latest data** | When the latest crawl started and finished, in UTC on the English site and UTC+8 on the Chinese ones. Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted. |
 
 </details>
 
