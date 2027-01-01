@@ -62,14 +62,14 @@ A desktop browser (Edge / Chrome) is recommended. The layout is designed for 192
 | **Search** | The search box at the top accepts Traditional, Simplified or English item names. |
 | **Min buy / min sell orders** | Show only items with at least this many buy / sell orders, to filter out things nobody buys or sells. |
 | **Min Expected Value** | The number box next to the title of tables with expected values (Stashes, Mission Rewards, Enemy Drops, arcane packs). Rows whose four expected values are all below it are hidden, as are rows with no expected value; 0 shows everything. Each table remembers its own number. |
-| **Week / Day** | Switch between the "last week's median" and "latest day" prices. Weekly prices are steadier; daily prices follow short-term moves. On pages with tabs (Standing, Mod/Endo, Exchange) the matching week / day tabs are shown; by default only week is shown, and lighting both shows all. |
+| **Week / Day** | Switch between the "last week's median" and "latest day" prices. The weekly price is a median of the past 7 days in which newer days count more (the weight halves every 3 days). Weekly prices are steadier; daily prices follow short-term moves. On pages with tabs (Standing, Mod/Endo, Exchange) the matching week / day tabs are shown; by default only week is shown, and lighting both shows all. |
 | **Sort** | Click a column header to sort; click again to reverse. |
 | **Language** | Move the mouse to the **right edge** (small gold arrow) to open Settings, then pick **繁 / 简 / EN**. In the mobile version, tap Settings. Item links also open warframe.market in that language. |
 | **Font size** | Also in Settings: **A− / A+**, 80% to 140%. |
 | **Mobile / desktop version** | One button switches between them, on every page: at the top right in both versions. Phones start in the mobile version; your choice is remembered on that device. In the mobile version, the page menu, previous, next and settings buttons always stay on screen. The page itself does not scroll, only the tabs and the table do; filters and pick lists are under Options, and pages with several tables show one at a time. To avoid sideways scrolling, the spread, trade opportunity and riven pages show key columns only; switch to desktop for all of them. |
 | **Open an item on warframe.market** | Click an item name. On rankings based on buy or sell orders, and on buy or sell prices in tables, the link opens that side of the orders. On both riven pages, a weapon name opens its riven search (cheapest first); on Riven Stats, clicking a stat adds that positive or negative stat to the search. |
 | **Hide a row** | Move the mouse to the far left of a table row and click the "×" that appears. On the price-change and Trade Opportunities pages, a hidden item disappears from every ranking on that page. |
-| **Hide columns** | Click "Columns" next to a table title and untick what you do not want to see; "Show all columns" brings everything back. The name column always stays. Weekly and daily columns with the same name are hidden together. Each table remembers its own choice; the four Riven Prices tabs share one, and so do the two tables shown side by side on Weekly/Daily Spread and Trade Opportunities. In the overview, tables with several lists hide a whole list. On mobile, open "Options" first. Tables with only one value column have no such button. |
+| **Hide columns** | Click "Columns" next to a table title and untick what you do not want to see; "Show all columns" brings everything back. The name column always stays. Weekly and daily columns with the same name are hidden together. Each table remembers its own choice; the four per-weapon Riven Prices tabs share one, and so do the two tables shown side by side on Weekly/Daily Spread and Trade Opportunities. In the overview, tables with several lists hide a whole list. On mobile, open "Options" first. Tables with only one value column have no such button. |
 | **Hidden-items panel** | Move the mouse to the **far right** of the screen. The panel slides out, lists all hidden items (restore them one by one), and holds the mouse-cursor picker, and backup export / import. |
 | **Rank 0 / Max rank** | Prices for items not yet upgraded (rank 0) and fully upgraded (max rank). For relics, rank 0 = Intact and max rank = Radiant; for Ayatan sculptures, rank 0 = no stars and max rank = all stars socketed. Nightwave and Baro items have no rank; there it only means whether the item was upgraded after purchase. |
 
@@ -105,7 +105,7 @@ Each page has a short "how to read this table" hint at the top. What each page i
 | **Plains Resources** | Mining and fishing on the plains (Earth, Venus, Deimos), Orb Vallis fishing, conservation and other resource prices. Only high-priced items with many buy orders actually sell. |
 | **Storage Containers** | Drop chances, buy / sell prices and expected value for each storage container. Expected value = average platinum you can sell per opening. |
 | **Mission Rewards** | Rewards from missions, rotations, bounties and Invasions: official drop chance (blank where it is not fixed, such as bounties), buy / sell prices and expected value per reward (excluding endo, credits and relics). |
-| **Riven Prices** | Official weekly riven trade medians (published by Digital Extremes), unrolled and rolled, compared with 1 to N weeks ago (default 4); tabs for popular, rising, falling and gaining popularity. Each weapon has a small trend line; filter by weapon type and set your own change and rolled-price limits for the rising and falling tabs. |
+| **Riven Prices** | Official weekly riven trade medians (published by Digital Extremes), unrolled and rolled, compared with 1 to N weeks ago (default 4); tabs for popular, rising, falling and gaining popularity, plus By Weapon Type: what all rivens of a type (rifle, melee, pistol...) sell for, veiled, unrolled and rolled. Each weapon has a small trend line; filter by weapon type and set your own change and rolled-price limits for the rising and falling tabs. |
 | **Riven Stats** | For each weapon, the share of riven listings on warframe.market carrying each stat, counted once a week. Positive (green cells) and negative (red cells) stats are counted apart; the colours can be changed in Settings; choose how many to show (default 5 each). Only weapons with at least 1,000 listings are shown by default; lower "Min listings" to see more. A plain count, not a rating. |
 | **Exchange** | "Price per exchange" and "price per hour" rankings for exchange items; higher earns more. Weekly and daily baselines. |
 | **Vosfor Packs** | Expected value of Vosfor packs and platinum value per exchange. |
@@ -243,14 +243,14 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **搜尋** | 上方搜尋框，可以輸入繁體、簡體或英文商品名。 |
 | **最少買單／最少賣單** | 只顯示買單數、賣單數達到門檻的商品，用來濾掉沒人買、賣不掉的東西。 |
 | **最低期望值** | 有期望值的表（儲藏箱、任務獎勵、敵人掉落、虛空塵）標題旁的數字框。週、日的 0 等和滿等四項都低於這個數字的列不顯示，沒有期望值的列也不顯示；設 0 就全部顯示。每張表分開記。 |
-| **週／日** | 切換顯示「上週中位數」和「最新一天」的價格。週價較穩，日價反應短期行情。有分頁的頁面（集團聲望、豆卡、兌換）會依此顯示對應的週／日分頁，預設只顯示週；兩個都按亮就全部顯示。 |
+| **週／日** | 切換顯示「上週中位數」和「最新一天」的價格。週價是近 7 天的中位數，越近期的價格份量越重（每往前 3 天減半）。週價較穩，日價反應短期行情。有分頁的頁面（集團聲望、豆卡、兌換）會依此顯示對應的週／日分頁，預設只顯示週；兩個都按亮就全部顯示。 |
 | **排序** | 點欄位標題排序，再點一次反向。 |
 | **語言** | 滑鼠移到畫面**最右邊**（金色小箭頭），在「其他設定」裡切換 **繁／简／EN**；手機版按下方的「其他設定」。商品連結也會開對應語言的 warframe.market。 |
 | **字體大小** | 同樣在「其他設定」，**A−／A+**，80% 到 140%。 |
 | **手機版／電腦版** | 每一頁都有同一個切換按鈕：在畫面右上角，兩種版本都一樣。手機第一次開會自動用手機版，之後記住你選的（只記在這台裝置）。手機版的頁面選單、上一頁、下一頁、其他設定都固定在畫面上，不會隱藏；整個畫面不會滑動，只有分頁列和表格可以滑，篩選和清單按「選項」展開，有好幾張表的頁面一次看一張；為了不用左右滑，價差比較、交易機會榜和紫卡兩頁只列重點欄位，要看全部欄位請切到電腦版。 |
 | **打開 warframe.market 商品頁** | 點商品名。只看買單或賣單的排行，以及表格裡的買價、賣價，會直接開在那一邊的掛單。紫卡兩頁點武器名會開該武器的紫卡搜尋（便宜的排前面）；紫卡詞條頁點詞條，會再加上那個正面或負面詞條當條件。 |
 | **隱藏商品列** | 滑鼠移到表格某一列最左邊，會出現「×」，點了就隱藏該列。在價差比較和交易機會榜隱藏的商品，該頁所有排行都不會再列。 |
-| **隱藏欄位** | 按表格標題旁的「欄位」，取消勾選不想看的欄；按「顯示全部欄位」就全部恢復。名稱欄固定顯示，週、日的同名欄位會一起隱藏。每張表分開記；紫卡行情的四個分頁共用一份設定，價差比較和交易機會榜左右兩張表也共用。概覽裡並排好幾組清單的表，是整組隱藏。手機版先按「選項」。只有一欄數字的表沒有這個按鈕。 |
+| **隱藏欄位** | 按表格標題旁的「欄位」，取消勾選不想看的欄；按「顯示全部欄位」就全部恢復。名稱欄固定顯示，週、日的同名欄位會一起隱藏。每張表分開記；紫卡行情依武器列的四個分頁共用一份設定，價差比較和交易機會榜左右兩張表也共用。概覽裡並排好幾組清單的表，是整組隱藏。手機版先按「選項」。只有一欄數字的表沒有這個按鈕。 |
 | **其他設定面板** | 滑鼠移到畫面**最右邊**，面板滑出，最上面是語言和字體大小，接著列出所有隱藏的項目，可逐筆還原，下方有滑鼠圖示選擇與備份匯出／匯入。 |
 | **0等／滿等** | 商品尚未升級（0 等）與升到最高等（滿等）的兩種價格。遺物的 0 等是完整、滿等是光輝；阿耶檀識塑像的 0 等是不鑲星、滿等是全部鑲滿。電波幣、Baro 的商品沒有等級，0 等／滿等只代表買來後有沒有升級。 |
 
@@ -289,7 +289,7 @@ Data comes from the public API of [warframe.market](https://warframe.market). Wa
 | **儲藏箱** | 各儲藏箱的抽取機率、買賣價與期望值。期望值＝開一次平均能賣到的白金。 |
 | **任務獎勵** | 各種任務、輪次、賞金與入侵的獎勵：官方掉落機率（賞金等機率不固定的留空）、買賣價與期望值。期望值＝拿到一次該輪獎勵平均能賣到的白金，未計入核心、信用點與遺物。 |
 | **敵人掉落** | 分成一般敵人與特殊敵人（頭目等）：打倒一隻的掉落機率、掉落的敵人、買賣價與期望值。同一商品有多種敵人會掉時列出機率最高的那種，查不到機率的留空。 |
-| **紫卡行情** | 官方每週公布的紫卡成交中位數，分未洗與已洗，和 1～N 週前比（預設 4 週）；分頁有熱門武器、已洗漲價、已洗跌價、熱度上升。每把武器有走勢小圖；可依武器類型篩選，漲跌榜的漲跌幅與已洗價門檻可以自己調。 |
+| **紫卡行情** | 官方每週公布的紫卡成交中位數，分未洗與已洗，和 1～N 週前比（預設 4 週）；分頁有熱門武器、已洗漲價、已洗跌價、熱度上升，以及「各類開出價」：把同一類（步槍、近戰、手槍等）所有武器合在一起，看未開、未洗和已洗的紫卡大概值多少。每把武器有走勢小圖；可依武器類型篩選，漲跌榜的漲跌幅與已洗價門檻可以自己調。 |
 | **紫卡詞條** | 每把武器在市場網站的紫卡掛單上，各種詞條出現的比例，每週統計一次；正面（綠底）、負面（紅底）分開算，顏色可在「其他設定」改，各自選要顯示幾項（預設 5）。預設只列掛單數至少 1000 的武器，「最少掛單」可以調低。只是統計，不代表好壞。 |
 | **兌換** | 各種兌換商品的「價格/兌換」與「價格/每小時」排行，越高越賺；有週與日兩種基準。 |
 | **虛空塵** | 賦能組合包（Vosfor Packs）的期望值與每兌換數的白金價值。 |
@@ -427,14 +427,14 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **搜寻** | 上方搜寻框，可以输入繁体、简体或英文商品名。 |
 | **最少买单／最少卖单** | 只显示买单数、卖单数达到门槛的商品，用来滤掉没人买、卖不掉的东西。 |
 | **最低期望值** | 有期望值的表（储藏箱、任务奖励、敌人掉落、虚空尘）标题旁的数字框。周、日的 0 级和满级四项都低于这个数字的列不显示，没有期望值的列也不显示；设 0 就全部显示。每张表分开记。 |
-| **周／日** | 切换显示「上周中位数」和「最新一天」的价格。周价较稳，日价反应短期行情。有分页的页面（集团声望、豆卡、兑换）会依此显示对应的周／日分页，预设只显示周；两个都按亮就全部显示。 |
+| **周／日** | 切换显示「上周中位数」和「最新一天」的价格。周价是近 7 天的中位数，越近期的价格份量越重（每往前 3 天减半）。周价较稳，日价反应短期行情。有分页的页面（集团声望、豆卡、兑换）会依此显示对应的周／日分页，预设只显示周；两个都按亮就全部显示。 |
 | **排序** | 点栏位标题排序，再点一次反向。 |
 | **语言** | 滑鼠移到画面**最右边**（金色小箭头），在「其他设定」里切换 **繁／简／EN**；手机版按下方的「其他设定」。商品链接也会开对应语言的 warframe.market。 |
 | **字体大小** | 同样在「其他设定」，**A−／A+**，80% 到 140%。 |
 | **手机版／电脑版** | 每一页都有同一个切换按钮：在画面右上角，两种版本都一样。手机第一次开会自动用手机版，之后记住你选的（只记在这台装置）。手机版的页面选单、上一页、下一页、其他设定都固定在画面上，不会隐藏；整个画面不会滑动，只有分页列和表格可以滑，筛选和清单按「选项」展开，有好几张表的页面一次看一张；为了不用左右滑，价差比较、交易机会榜和紫卡两页只列重点栏位，要看全部栏位请切到电脑版。 |
 | **打开 warframe.market 商品页** | 点商品名。只看买单或卖单的排行，以及表格里的买价、卖价，会直接开在那一边的挂单。紫卡两页点武器名会打开该武器的紫卡搜索（便宜的排前面）；紫卡词条页点词条，会再加上那个正面或负面词条当条件。 |
 | **隐藏商品列** | 滑鼠移到表格某一列最左边，会出现「×」，点了就隐藏该列。在价差比较和交易机会榜隐藏的商品，该页所有排行都不会再列。 |
-| **隐藏栏位** | 按表格标题旁的「栏位」，取消勾选不想看的栏；按「显示全部栏位」就全部恢复。名称栏固定显示，周、日的同名栏位会一起隐藏。每张表分开记；紫卡行情的四个分页共用一份设定，价差比较和交易机会榜左右两张表也共用。概览里并排好几组清单的表，是整组隐藏。手机版先按「选项」。只有一栏数字的表没有这个按钮。 |
+| **隐藏栏位** | 按表格标题旁的「栏位」，取消勾选不想看的栏；按「显示全部栏位」就全部恢复。名称栏固定显示，周、日的同名栏位会一起隐藏。每张表分开记；紫卡行情依武器列的四个分页共用一份设定，价差比较和交易机会榜左右两张表也共用。概览里并排好几组清单的表，是整组隐藏。手机版先按「选项」。只有一栏数字的表没有这个按钮。 |
 | **其他设定面板** | 滑鼠移到画面**最右边**，面板滑出，最上面是语言和字体大小，接着列出所有隐藏的项目，可逐笔还原，下方有滑鼠图示选择与备份汇出／汇入。 |
 | **0等／满等** | 商品尚未升级（0 等）与升到最高等（满等）的两种价格。遗物的 0 等是完整、满等是光辉；阿耶檀识塑像的 0 等是不镶星、满等是全部镶满。电波币、Baro 的商品没有等级，0 等／满等只代表买来后有没有升级。 |
 
@@ -472,7 +472,7 @@ https://docs.google.com/spreadsheets/d/1TZPekd6nKtRvn-XKJZZuaH5CjNNGzfw1nH9nnqYw
 | **平原资源** | 各平原（地球、金星、火卫二）的挖矿与捕鱼、渡域捕鱼，以及保育活动等资源行情。价格高且买单多的，才卖得掉。 |
 | **储藏箱** | 各储藏箱的抽取机率、买卖价与期望值。期望值＝开一次平均能卖到的白金。 |
 | **任务奖励** | 各种任务、轮次、赏金与入侵的奖励：官方掉落机率（赏金等机率不固定的留空）、买卖价与期望值。期望值＝拿到一次该轮奖励平均能卖到的白金，未计入核心、信用点与遗物。 |
-| **紫卡行情** | 官方每周公布的紫卡成交中位数，分未洗与已洗，和 1～N 周前比（默认 4 周）；分页有热门武器、已洗涨价、已洗跌价、热度上升。每把武器有走势小图；可依武器类型筛选，涨跌榜的涨跌幅与已洗价门槛可以自己调。 |
+| **紫卡行情** | 官方每周公布的紫卡成交中位数，分未洗与已洗，和 1～N 周前比（默认 4 周）；分页有热门武器、已洗涨价、已洗跌价、热度上升，以及「各类开出价」：把同一类（步枪、近战、手枪等）所有武器合在一起，看未开、未洗和已洗的紫卡大概值多少。每把武器有走势小图；可依武器类型筛选，涨跌榜的涨跌幅与已洗价门槛可以自己调。 |
 | **紫卡词条** | 每把武器在市场网站的紫卡挂单上，各种词条出现的比例，每周统计一次；正面（绿底）、负面（红底）分开算，颜色可在「其他设定」改，各自选要显示几项（默认 5）。默认只列挂单数至少 1000 的武器，「最少挂单」可以调低。只是统计，不代表好坏。 |
 | **兑换** | 各种兑换商品的「价格/兑换」与「价格/每小时」排行，越高越赚；有周与日两种基准。 |
 | **荧尘** | 赋能组合包（Vosfor Packs）的期望值与每兑换数的白金价值。 |

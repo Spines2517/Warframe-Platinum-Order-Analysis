@@ -391,7 +391,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r56';
+const VER='2027-01-01 r57';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -558,7 +558,7 @@ if(!S.minV||typeof S.minV!=='object')S.minV={};
 /* ---------- 頁面分類：選單依這個順序分組，影片章節也照這個順序。新頁面沒寫到的會歸到最後一組 ---------- */
 const CATS=[['',['intro']],['本週',['hl','new','video']],['刷取',['plain','box','round','enemy']],['兌換',['rep','endo','exch','arc','prime','nw','baro']],['紫卡',['riven','rvattr']],['倒賣',['hist','opp']],['查詢',['src','snap']]];
 const catIx=id=>{const k=CATS.findIndex(c=>c[1].includes(id));return k<0?CATS.length-1:k};
-Object.assign(UIEN,{'武器類型':'Weapon type','全部類型':'All types','漲幅 % ≥':'Rise % ≥','跌幅 % ≥':'Fall % ≥','已洗價 ≥':'Rolled price ≥','刷取':'Farming','紫卡':'Rivens','倒賣':'Trading','查詢':'Lookup'});
+Object.assign(UIEN,{'各類開出價':'By Weapon Type','未開':'Veiled','未洗（剛開出來）':'Unrolled (just opened)','已洗（成品）':'Rolled','武器數':'Weapons','較低':'Low','中間':'Middle','較高':'High','比未開貴':'Beats veiled','把同一類所有武器的紫卡放在一起看：四分之一的武器低於「較低」，一半高於「中間」，四分之一高於「較高」。用近 4 週官方成交算，不含沒成交的武器':'All weapons of a type together: a quarter sell below Low, half above Middle, a quarter above High. Official trades, last 4 weeks; weapons with no trades are left out','武器類型':'Weapon type','全部類型':'All types','漲幅 % ≥':'Rise % ≥','跌幅 % ≥':'Fall % ≥','已洗價 ≥':'Rolled price ≥','刷取':'Farming','紫卡':'Rivens','倒賣':'Trading','查詢':'Lookup'});
 {const base=PAGES.map(x=>x.id),at=id=>{const c=CATS[catIx(id)][1].indexOf(id);return c<0?99+base.indexOf(id):c};PAGES.sort((a,b)=>catIx(a.id)-catIx(b.id)||at(a.id)-at(b.id))}
 /* ---------- 頁面順序 / 小頁面(分頁、區塊)順序與隱藏 ---------- */
 function applyNavOrder(){const o=S.navOrder;if(!Array.isArray(o)||!o.length)return;const base=PAGES.map(x=>x.id);const ix=id=>{const k=o.indexOf(id);return k<0?1000+base.indexOf(id):k};PAGES.sort((a,b)=>catIx(a.id)-catIx(b.id)||ix(a.id)-ix(b.id))}   /* 拖曳只改同一類裡的順序 */
@@ -921,6 +921,7 @@ const HINTS={
   opp:'找現在值得買賣的商品，下單前再核對買賣單數',
   snap:'每一次抓到的全部商品，直接列出當時的掛單，沒有取中位數也沒有整理，可能有亂掛的極端價格；0 代表沒有掛單'},
  t:{'riven.hot':'依官方公布的本週交易熱門度排名',
+  'riven.cat':'把同一類所有武器的紫卡放在一起看：四分之一的武器低於「較低」，一半高於「中間」，四分之一高於「較高」。用近 4 週官方成交算，不含沒成交的武器',
   'riven.up':'只列交易熱門度 10 以上的武器，漲幅和已洗價的門檻可以自己調；成交太少的中位數會亂跳',
   'riven.dn':'只列交易熱門度 10 以上的武器，跌幅和已洗價的門檻可以自己調；成交太少的中位數會亂跳',
   'riven.rise':'只列交易熱門度 10 以上、排名上升 10 名以上的武器',
@@ -1170,6 +1171,18 @@ function rvTrend(b){
 /* 武器名：中文版只顯示中文，英文名留在資料裡，搜尋時中英文都找得到 */
 const rvW=v=>{const t=conv(v,S.lang),x=' ('+conv(v,'e')+')';return S.lang!=='e'&&t.endsWith(x)?t.slice(0,-x.length):t};
 const apn=c=>c.at?/^正面/.test(c.grp||c.l)?' ap':' an':'';
+/* 各類開出價：把同一類的每把武器放在一起看。每把先取近 4 週的中位數 (補上冷門武器沒成交的週)，再取四分位；不用平均，少數天價武器會把平均拉高好幾倍 */
+function rvCat(b){
+  const T=RV.weeks.length-1,n=rvN(),B=T-n,g0='未開',g1='未洗（剛開出來）',g2='已洗（成品）',pc=(a,c)=>a&&c?Math.round((a/c-1)*100):null;
+  const at=(r,k,i)=>{const v=nn(r[k].slice(Math.max(0,i-3),i+1));return v.length?median(v):null};
+  const q=(v,p)=>{if(!v.length)return null;const s=v.slice().sort((x,y)=>x-y),h=(s.length-1)*p,l=Math.floor(h);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(h-l)};
+  const col=(l,grp,x)=>Object.assign({l,grp,num:true,dec:0,cid:grp.slice(0,2)+'|'+l},x),M=isMb();
+  const set=(g,k)=>[col('較低',g),col('中間',g),col('較高',g),col('漲跌',g,{arr:'p',hid:M}),col('走勢',g,{spk:k,hid:M})];
+  b.cols=[{l:'武器類型',num:false,dec:0},col('武器數','',{hid:M}),col('本週',g0,{hid:M}),col('漲跌',g0,{arr:'p',hid:M}),...set(g1,1),col('比未開貴',g1,{unit:'%',hid:M}),...set(g2,2)];
+  b.rows=RV.types.map(t=>{const ws=RV.trend.filter(r=>RV.type[r[0]]===t),ve=(RV.veil||{})[t]||[],val=(k,i)=>nn(ws.map(r=>at(r,k,i)));
+    const line=k=>RV.weeks.map((_,i)=>i<B?null:q(val(k,i),.5)),u=line(1),z=line(2);rvSer[t]=[t,u,z];
+    const six=(k,s)=>{const v=val(k,T),c=pc(s[T],s[B]);return [q(v,.25),q(v,.5),q(v,.75),c,c||0]},now=val(1,T),v0=ve[T];
+    return [t,ws.length,v0,pc(v0,ve[B]),...six(1,u),v0&&now.length?Math.round(now.filter(x=>x>v0).length/now.length*100):null,...six(2,z)]})}
 function rvAttr(b){
   const s=rvS(),mx=k=>Math.max(1,...RV.share.map(r=>r[k].length)),np=Math.min(s.pos||99,mx(3)),nn=Math.min(s.neg||99,mx(4));
   const g=(n,grp)=>Array.from({length:n},(_,i)=>({l:String(i+1),grp,cid:grp,num:true,dec:0,at:true}));
@@ -1180,19 +1193,19 @@ function rvAttr(b){
   b.cols=[{l:'武器',num:false,dec:0},{l:'掛單數',num:true,dec:0,grp:''},...g(np,'正面詞條'),...g(nn,'負面詞條'),{l:'統計日',num:false,dec:0,grp:'',ago:true}];
   const f=(a,n,c)=>Array.from({length:n},(_,i)=>a[i]?[RV.attrs[a[i][0]],Math.round(a[i][1]/c*100)]:null);
   b.rows=RV.share.map(([w,c,t,p,q])=>[w,c,...f(p,np,c),...f(q,nn,c),t])}
-function rvFill(b){b.rv==='attr'?rvAttr(b):rvTrend(b);b._bi=b._si=-1;delete b.ord}
+function rvFill(b){b.rv==='attr'?rvAttr(b):b.rv==='cat'?rvCat(b):rvTrend(b);b._bi=b._si=-1;delete b.ord}
 /* 週數或項數改變時欄位數也會變，原本點的排序欄位不再對得上，一併清掉 */
 function rvCtl(b,t,nEl){
   const s=rvS(),w=document.createElement('span');w.className='rvc';w.style.cssText='display:inline-flex;align-items:center;gap:4px;margin-left:4px';
   const M=isMb(),grp=(txt,k,opts,mx)=>{const g=document.createElement('span'),l=document.createElement('span'),fc=document.createElement('span');g.className='fg';fc.className='fc';g.append(l,fc);w.appendChild(g);l.className='lbl';l.style.cssText='font-size:14px;margin-left:5px';l.textContent=conv(txt,S.lang);
-    const cur=k==='n'?rvN():s[k],set=v=>{s[k]=v;['hot','up','dn','rise','attr'].forEach(i=>{delete sortState['riven|'+i];delete sortState['rvattr|'+i]});save();renderBlocks()};
+    const cur=k==='n'?rvN():s[k],set=v=>{s[k]=v;['hot','up','dn','rise','cat','attr'].forEach(i=>{delete sortState['riven|'+i];delete sortState['rvattr|'+i]});save();renderBlocks()};
     opts.filter(v=>v<=mx).forEach(v=>{const c=document.createElement('button');c.className='chip'+(cur===v?' on':'');c.textContent=v||conv('全部',S.lang);c.onclick=()=>set(v);fc.appendChild(c)});if(M&&k!=='n'&&k!=='min')return;const z0=/^(min|pct|px)$/.test(k);
     const i=document.createElement('input');i.type='number';i.className='n';const lo=z0?0:1;i.min=lo;i.max=mx;i.style.cssText=(b.rv==='attr'?'width:50px':'width:58px')+';height:26px;margin-left:2px';i.value=z0?cur:cur||'';i.onchange=()=>set(Math.min(mx,Math.max(lo,Math.round(+i.value)||lo)));fc.appendChild(i)};
   if(b.rv==='attr'){grp('最少掛單','min',[0,500,1000],99999);grp('正面顯示','pos',[3,5,10,0],50);grp('負面顯示','neg',[3,5,10,0],50)}
   else {grp('比較週數','n',M?[1,4,12,52]:[1,2,4,8,12,26,52],rvMax());
     if(b.rv==='up'||b.rv==='dn'){grp(b.rv==='up'?'漲幅 % ≥':'跌幅 % ≥','pct',M?[5,10,20,30]:[],999);grp('已洗價 ≥','px',M?[0,20,50,100]:[],99999)}}
   /* 武器類型：兩頁、所有分頁共用一個選擇 */
-  if(RV.types){const g=document.createElement('span'),q=document.createElement('select');g.className='fg';q.className='rvt';if(!M)q.style.width='110px';q.title=conv('武器類型',S.lang);
+  if(RV.types&&b.rv!=='cat'){const g=document.createElement('span'),q=document.createElement('select');g.className='fg';q.className='rvt';if(!M)q.style.width='110px';q.title=conv('武器類型',S.lang);
     q.innerHTML='<option value="">'+conv('全部類型',S.lang)+'</option>'+RV.types.map(x=>`<option value="${esc(x)}">${esc(conv(x,S.lang))}</option>`).join('');q.value=groupSel.rvt||'';q.onchange=()=>{if(q.value)groupSel.rvt=q.value;else delete groupSel.rvt;renderBlocks()};g.appendChild(q);w.prepend(g)}
   /* 2026-10-22 取消紫卡傾向，比較區間跨過那天時提醒一下，避免把規則改變當成漲跌 */
   if(b.rv!=='attr'&&RV.weeks[RV.weeks.length-1-rvN()]<'2026-10-26'){const x=document.createElement('span');x.className='lbl';x.style.cssText='font-size:14px;margin-left:12px;color:#e6b450';x.textContent=conv('比較區間跨過 2026/10/22 取消傾向的改版，漲跌含改版影響',S.lang);w.appendChild(x)}
@@ -1200,7 +1213,7 @@ function rvCtl(b,t,nEl){
 function blockEl(p,b){
   if(b.snapTimes)snapLoad(b);
   if(b.rv)rvFill(b);
-  const el=document.createElement('div');el.className='blk bev';const key=p.id+'|'+b.id,hk=b.rv&&b.rv!=='attr'?p.id:key;   /* hk：藏欄設定的鑰匙；紫卡行情四個分頁欄位相同，共用一份 */
+  const el=document.createElement('div');el.className='blk bev';const key=p.id+'|'+b.id,hk=b.rv&&!/^(attr|cat)$/.test(b.rv)?p.id:key;   /* hk：藏欄設定的鑰匙；紫卡行情依武器列的四個分頁欄位相同，共用一份 */
   /* allC：這張表目前能看的欄位；cols：再扣掉使用者在「欄位」選單藏起來的 */
   const isT=i=>b.rows.some(r=>typeof r[i]==='string'),allC=(b.ord||b.cols.map((c,i)=>i)).map(i=>({...b.cols[i],i})).filter(c=>!c.hid&&(!c.g||S.groups[c.g]));
   const gMulti=p.layout==='row'&&allC.some(c=>c.grp)&&allC.filter(c=>isT(c.i)).length>=2;   /* 概覽的多組並排表：整組一起藏 */
@@ -1318,7 +1331,7 @@ function blockEl(p,b){
       if(!gMulti&&!b.rv&&p.id!=='new'&&!passCount(b,r))return false;      /* 新商品頁不受最少買單／賣單影響 */
       if(b.key){const v=kv(r);if(v==null||v<(S.minV[key]||0))return false}
       if(!evOk(r))return false;
-      if(b.rv&&RV.types&&groupSel.rvt&&RV.type[r[0]]!==groupSel.rvt)return false;
+      if(b.rv&&b.rv!=='cat'&&RV.types&&groupSel.rvt&&RV.type[r[0]]!==groupSel.rvt)return false;
       if(b.rv==='attr'&&rvCnt[r[0]]<rvS().min)return false;      /* 紫卡詞條：最少掛單數 */
       if(query&&!gMulti){const h=r.map(v=>v==null?'':String(v)).join(' ').toLowerCase()+' '+r.flat().map(v=>typeof v==='string'?conv(v,'s')+' '+conv(v,'e'):'').join(' ').toLowerCase();if(!h.includes(query))return false}
       return true});
@@ -1364,6 +1377,7 @@ function blockEl(p,b){
         td.className=(c.num?'r':'t')+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');
         if(v==null){td.className='nul'+apn(c)+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'')+(b.rv&&c.num?' nr':'');td.textContent=c.at?'':'—'}
         else if(c.arr){td.textContent=v?(v>0?'▲ ':'▼ ')+fmt(Math.abs(v),{dec:0})+(c.arr==='p'?'%':''):'0'+(c.arr==='p'?'%':'');if(v)td.className+=v>0?' up':' dn'}
+        else if(c.unit)td.textContent=v+c.unit;
         else if(c.spk){const a=rvSer[r[0]][c.spk].slice(-rvN()-1),q=a.filter(x=>x!=null);td.className+=' spc';td.innerHTML=spark(a,q[q.length-1]>=q[0])}
         else if(c.at){td.className+=' rva'+apn(c);(c.atl?v:[v]).forEach(a=>{const d=document.createElement('div'),n=document.createElement('span'),s=document.createElement('span');d.className='rvl';putLink(n,rvUrl(r[0],rvStat(c,a[0])),L(a[0],p));s.className='rvs';s.textContent=a[1]+'%';d.append(n,s);td.appendChild(d)})}
         else if(c.ago&&/^\d{4}-\d\d-\d\d$/.test(v)){const t=new Date(),q=v.split('-');td.textContent=v+` (${Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(q[0],q[1]-1,q[2]))/864e5))}${S.lang==='e'?'d':conv('天',S.lang)})`}
@@ -1407,12 +1421,13 @@ function blockEl(p,b){
 /* ---------- 歷史資料工具 ---------- */
 const METRICS=[['sell0','賣單 0等'],['sellmax','賣單 滿等'],['buy0','買單 0等'],['buymax','買單 滿等']];
 function median(a){const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function wmedian(p){p.sort((x,y)=>x[0]-y[0]);const h=p.reduce((t,x)=>t+x[1],0)/2;let c=0;for(let k=0;k<p.length;k++){c+=p[k][1];if(Math.abs(c-h)<1e-9&&k+1<p.length)return (p[k][0]+p[k+1][0])/2;if(c>h)return p[k][0]}return null}
 const DT=H?H.dates.map(d=>Math.floor(Date.parse(d)/864e5)):[];
 const T=H?H.dates.length-1:-1;
 const dayIdx=N=>{const t=DT[T]-N;let s=0;while(s<T&&DT[s]<t)s++;return s};          // 區間起點(含)
 const agoIdx=N=>{const t=DT[T]-N;for(let i=T;i>=0;i--)if(DT[i]<=t)return DT[i]>=t-2?i:-1;return -1};
 const nn=a=>a.filter(x=>x!=null);
-function snap(i,metric,basis){const A=H.m[metric];if(!A)return null;const a=A[i];if(basis==='latest')return a[T];const v=nn(a.slice(dayIdx(6)));return v.length?median(v):null}
+function snap(i,metric,basis){const A=H.m[metric];if(!A)return null;const a=A[i];if(basis==='latest')return a[T];return wmedian(a.map((v,i)=>[v,.5**((DT[T]-DT[i])/3)]).slice(dayIdx(6)).filter(x=>x[0]!=null))}   /* 和週價同一個算法：每往前 3 天權重減半 (scripts/wfm_core.py 的 wmedian) */
 function cnt(k,i,basis){const a=H.cnt[k]&&H.cnt[k][i];if(!a)return null;if(basis==='latest')return a[T];const v=nn(a.slice(dayIdx(6)));return v.length?median(v):null}
 /* 類別篩選：商品名單取自第 2~10 頁 (依頁面與來源) */
 const CAT=(()=>{const o={};D.pages.forEach(p=>{if(p.id==='video')return;const names=new Set,groups={};

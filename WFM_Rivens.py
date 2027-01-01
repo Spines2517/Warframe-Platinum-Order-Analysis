@@ -3,6 +3,7 @@
 輸出 (data/riven/)：
   names.json     武器的官方名稱 {slug: [繁, 簡, 英]}
   types.json     武器的紫卡類型 {slug: [官方成交檔的類型, 市場的 group, 市場的 rivenType]}，沒有就是空字串
+  veiled.json    {週: {未開紫卡的類型: [成交中位數, 熱門度]}}
   weekly.json    {週: {武器英文名(小寫): [未洗中位數, 已洗中位數, 熱門度]}}
 """
 import datetime as dt, json, os, re, time
@@ -61,35 +62,37 @@ def parse_de(text):
     """官方檔案不是標準 JSON (鍵沒有引號、字串用單引號)"""
     try: rows = json.loads(text)
     except ValueError: rows = json.loads(re.sub(r"(\n\s*)(\w+):", r'\1"\2":', text).replace("'", '"'))
-    out = {}
+    out, veil = {}, {}
     for d in rows:
-        if not d["compatibility"]: continue          # 未揭開的紫卡
+        if not d["compatibility"]:                   # 未揭開的紫卡
+            veil[(d.get("itemType") or "").replace(" Riven Mod", "").strip().lower()] = [d["median"], d["pop"]]
+            continue
         if d.get("itemType"): _detype[d["compatibility"].lower()] = d["itemType"].replace(" Riven Mod", "").strip().lower()
         w = out.setdefault(d["compatibility"].lower(), [None, None, 0])
         w[1 if d["rerolled"] else 0] = d["median"]
         w[2] += d["pop"]
-    return out
+    return out, veil
 
 
 def update_weekly():
-    weekly = load("weekly.json", {})
+    weekly, veiled = load("weekly.json", {}), load("veiled.json", {})
     today = dt.datetime.now(dt.timezone.utc).date()
     wk = lambda d: "{}_W{:02d}".format(*d.isocalendar()[:2])
     this = wk(today)
     d = today - dt.timedelta(weeks=KEEP_WEEKS)
     while wk(d) < this:                              # 補缺的週
         k = wk(d); d += dt.timedelta(weeks=1)
-        if k >= FIRST_WEEK and k not in weekly:
-            try: r = get(ARCHIVE.format(k)); got = parse_de(r.content.decode("utf-8-sig")) if r else None
+        if k >= FIRST_WEEK and (k not in weekly or k not in veiled):
+            try: r = get(ARCHIVE.format(k)); got, veil = parse_de(r.content.decode("utf-8-sig")) if r else (None, None)
             except (Blocked, ValueError): got = None
-            if got: weekly[k] = got; print("補上", k, len(got), flush=True)
+            if got: weekly.setdefault(k, got); veiled[k] = veil; print("補上", k, len(got), flush=True)
     r = get(DE)
-    now = parse_de(r.content.decode("utf-8-sig"))
+    now, veil = parse_de(r.content.decode("utf-8-sig"))
     if len(now) < 100: raise ValueError(f"官方成交資料只有 {len(now)} 把武器，格式可能改了")
     prev = [k for k in sorted(weekly) if k < this]
-    if not prev or weekly[prev[-1]] != now: weekly[this] = now     # 官方還沒換週時內容和上週相同，不重複記
+    if not prev or weekly[prev[-1]] != now: weekly[this], veiled[this] = now, veil     # 官方還沒換週時內容和上週相同，不重複記
     for k in sorted(weekly)[:-KEEP_WEEKS]: del weekly[k]
-    store("weekly.json", weekly)
+    store("weekly.json", weekly); store("veiled.json", {k: v for k, v in veiled.items() if k in weekly})
     print("每週成交：", len(weekly), "週，最新", max(weekly), flush=True)
     return weekly
 

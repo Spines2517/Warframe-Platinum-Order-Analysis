@@ -51,9 +51,13 @@ def build(root):
     typ, used, _ = _types(root, names, label)
     if used:
         data.update(type=typ, types=used)
+        tr = {k: t for k, t, _, _ in TYPES} | {'companion weapon': '夥伴武器'}      # 未開紫卡的成交價，官方檔案另外列
+        try: veil = json.load(open(os.path.join(root, 'data', 'riven', 'veiled.json'), encoding='utf-8'))
+        except FileNotFoundError: veil = {}
+        data['veil'] = {t: [next((v[0] for k, v in veil.get(w, {}).items() if tr.get(k) == t), None) for w in weeks] for t in used}
         lang.update({t: (s, e) for _, t, s, e in TYPES if t in used})
     blk = lambda i, t: {'id': i, 'title': t, 'rv': i, 'cols': [], 'rows': [], 'groupCol': None}
-    pages = [{'id': 'riven', 'name': '紫卡行情', 'layout': 'tabs', 'blocks': [blk('hot', '熱門武器'), blk('up', '已洗漲價'), blk('dn', '已洗跌價'), blk('rise', '熱度上升')]}]
+    pages = [{'id': 'riven', 'name': '紫卡行情', 'layout': 'tabs', 'blocks': [blk('hot', '熱門武器'), blk('up', '已洗漲價'), blk('dn', '已洗跌價'), blk('rise', '熱度上升')] + ([blk('cat', '各類開出價')] if used else [])}]
     try:
         attrs, stats = [json.load(open(os.path.join(root, 'data', 'riven', f), encoding='utf-8')) for f in ('attrs.json', 'stats.json')]
     except FileNotFoundError:
