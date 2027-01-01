@@ -173,7 +173,7 @@ html:not(.rp):not(.rt) :is(#prevbtn,#nextbtn){clip-path:none}#prevbtn::after,#ne
 .spl{width:420px;max-height:min(460px,70%);overflow:auto}.spl .opt{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;cursor:pointer}.spl .opt.on,.spl .opt:hover{background:#1f3a4d;color:#fff}.spl small{color:var(--dim)}.spl .none{padding:10px 12px;color:var(--dim)}
 .cpp{overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px}.cpp input{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--gold);cursor:pointer}.cpp label{display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
 .bt select.wksel{height:36px;margin-left:6px;margin-right:14px}
-.tw{flex:1;overflow:auto;padding:0 0 10px;margin:0 10px}
+.tw{flex:1;overflow:auto;scrollbar-gutter:stable;padding:0 0 10px;margin:0 10px}
 /* 全站捲軸只有這一種樣子；新增會捲動的區塊不用另外設定 */
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2f4556}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:#0a1118}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#2f4556 #0a1118}}
@@ -186,7 +186,7 @@ th.gs,td.gs{border-left:2px solid #4a6275}
 th{position:sticky;top:0;background:#142230;color:var(--gold);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--gold2);white-space:nowrap;cursor:pointer;z-index:2;font-size:16px;box-shadow:0 -1px 0 #142230}
 th.l{text-align:left}th.r{text-align:right}
 th[data-i]:hover{color:#fff;background:#1a2d3e}
-.sa{opacity:.4;font-size:12px;margin-left:4px}
+.sa{opacity:.4;font-size:12px;margin-left:4px;display:inline-block;width:12px;text-align:center}.sa.on{opacity:1}
 td.stk,th.stk{position:sticky;z-index:1}th.stk{z-index:4}
 tr td.stk{background:#0d1721}tr:nth-child(even) td.stk{background:#101b26}tr:hover td.stk{background:#12303d}
 td.stk.s2,th.stk.s2{border-right:2px solid #4a6275}
@@ -214,7 +214,7 @@ td.x input[disabled]{opacity:.3;cursor:not-allowed}
 td.nul{color:#52687a;text-align:center}td.nul.nr{text-align:right}
 .wfm{color:inherit;text-decoration:none}.wfm:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.vm .wfm{pointer-events:none}
 .srcl{font-size:14px;color:var(--dim);letter-spacing:0;margin-left:auto;padding-left:16px;white-space:nowrap}.srcl a{color:var(--cyan);text-decoration:none;margin-left:8px}.srcl a:hover{text-decoration:underline}
-.rvs{color:var(--dim);margin-left:8px;font-variant-numeric:tabular-nums}td.r.rva{text-align:left}.rvl{display:flex;justify-content:space-between;align-items:baseline;gap:6px}html:not(.mb) td.rva{font-size:16px;padding-left:7px;padding-right:7px}.rvl .rvs{margin-left:0}   /* 詞條靠左、百分比靠右 */
+.rvs{color:var(--dim);margin-left:8px;font-variant-numeric:tabular-nums}td.r.rva{text-align:left}.rvl{display:flex;justify-content:space-between;align-items:baseline;gap:6px}html:not(.mb) td.rva{font-size:16px;padding-left:7px;padding-right:7px}.rvl .rvs{margin-left:0}html:not(.mb) .rvl>span:first-child{overflow:hidden;text-overflow:ellipsis}   /* 詞條靠左、百分比靠右 */
 /* 正面、負面詞條用格子底色區分，字的顏色不變；疊在原本的隔行底色上。預設綠正紅負 (和遊戲內一樣)，在右側面板「詞條顏色」改，跟漲跌顏色分開 */
 :root{--apc:55,205,110;--anc:255,65,75;--apt:#8be8ae;--ant:#ffaaaa}html.acr{--apc:255,65,75;--anc:55,205,110;--apt:#ffaaaa;--ant:#8be8ae}html.acc{--apc:60,200,225;--anc:190,110,235;--apt:#7fe3f2;--ant:#d9b3f5}
 .ap{--c:var(--apc)}.an{--c:var(--anc)}table tbody tr :is(td.ap,td.an){background-image:linear-gradient(rgba(var(--c),.16),rgba(var(--c),.16))}:is(th.ap,th.an){background-image:linear-gradient(rgba(var(--c),.24),rgba(var(--c),.24))}th.g.ap{color:var(--apt)}th.g.an{color:var(--ant)}
@@ -252,10 +252,13 @@ html:not(.mb) #bar>.fg{display:inline-flex;align-items:center;gap:10px}html:not(
 #bar>.vs{margin:0 3px}html:not(.mb) #cur{min-width:0;max-width:none;flex:none;text-align:center;text-indent:.06em}html:not(.mb) #gbtns:empty{display:none!important}html:not(.mb) #bar.tight{gap:12px!important}html:not(.mb) #bar.tight>.vs{margin:0 3px}html:not(.mb) #bar.tighter .condn{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 /* 「比較」：和上週比較 */
 #gbtns #cmpb.on{background:linear-gradient(180deg,#6b4317,#46290c);border-color:#f0a24a;color:#fff}
-.cmp td{height:54px;padding-top:4px;padding-bottom:4px}.dl{display:block;font-size:13px;line-height:1.15;margin-top:2px;white-space:nowrap}.dl s{text-decoration:none;color:#8297a7;margin-left:5px}.dl.w{color:#8297a7}
-.rb{display:inline-block;margin-left:9px;font-size:13px;line-height:1.3;color:#9fb1bf;white-space:nowrap;vertical-align:middle}.rb b{font-weight:600;margin-left:4px}.rb .nw{color:var(--cyan);border:1px solid;padding:0 5px;margin-left:5px}.rb .ot{color:#f0b36a;border:1px solid;padding:0 5px;margin-left:5px}
+/* 漲跌和數字同一行：數字的位置和沒開比較時一樣，漲跌放在同一格靠左的空位 */
+.dv{display:flex;justify-content:space-between;align-items:baseline;gap:4px}.dl{font-size:12.5px;line-height:1;white-space:nowrap}
+/* 欄寬由 layCols() 算好，不看目前列出哪些商品；數字欄標題太長就折行 */
+.fx{table-layout:fixed;margin-left:auto;margin-right:auto}.fx td{overflow:hidden;text-overflow:ellipsis}.fx :is(td,th).numc{padding-left:7px;padding-right:7px}.fx th.numc{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.25}html:not(.mb) .fx tbody tr{height:36px}html:not(.mb) .fx.nar tbody tr{height:43px}html:not(.mb) .fx.mn tbody tr{height:32px}html:not(.mb) .row .mn td.t{white-space:nowrap}.fx td.x{text-overflow:clip}
+.rb{display:inline-block;margin-left:9px;font-size:13px;line-height:1.1;color:#9fb1bf;white-space:nowrap;vertical-align:middle}.rb b{font-weight:600;margin-left:4px}.rb .nw{color:var(--cyan);border:1px solid;padding:0 5px;margin-left:5px}.rb .ot{color:#f0b36a;border:1px solid;padding:0 5px;margin-left:5px}
 td.po{color:#93a6b5!important}td.po a{color:inherit}
-.mn .dl s{display:none}.mn .rb{margin-left:6px}.mn .cmpn{display:inline}.cmpc{display:inline-flex;gap:6px}.mb .cmp td{height:46px}.mb .rb{margin-left:4px}.mb .fit .dl s{display:none}.mb .dl,.mb .rb{font-size:11px}
+.mn .rb{margin-left:6px}.mn .cmpn{display:inline}.cmpc{display:inline-flex;gap:6px}.mb .rb{margin-left:4px}.mb .dl,.mb .rb{font-size:11px}
 html:not(.mb) .rvc>.fg{display:inline-flex;align-items:center;gap:4px}html:not(.mb) .rvc>.fg+.fg::before{content:'';flex:none;width:1px;height:24px;margin:0 8px 0 12px;background:var(--sep)}
 #hpanes{position:absolute;left:0;right:0;top:68px;bottom:0;display:flex;gap:14px}
 #hpanes .blk{flex:1 1 0}
@@ -454,7 +457,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r67';
+const VER='2027-01-01 r68';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1270,8 +1273,8 @@ function pvLoad(){if(window.WFM_PREV||pvSt==='…')return;pvSt='…';const s=doc
 const md=x=>{const q=x.split('-');return +q[1]+'/'+ +q[2]};
 function cmpSpan(){let n,o;if(S.page==='opp'){return [md(H.dates[T]),md(H.dates[agoIdx(7)])]}
   const P=window.WFM_PREV;return P&&P.time?[P.now.map(md).join('～'),P.old.map(md).join('～')]:null}
-function cmpTip(){const s=cmpSpan();return tx(['按下「比較」，和上週比較'+(s?`（這週 ${s[0]}，上週 ${s[1]}）`:'')+'。數字下方是漲跌和上週的數字。排行會寫名次，例如「#6 ▲4」是這週第 6 名，比上週進步 4 名。「增」是這週才出現；「減」是上週有、這週沒有了，那一列寫的是現在的數字，沒有人掛單就是 0。',
-  'Press Compare to compare with last week'+(s?` (this week ${s[0]}, last week ${s[1]})`:'')+'. Under each number is the change and last week\'s number. Rankings show the place: “#6 ▲4” is 6th now, up 4 places. “New” appeared this week; “Out” was listed last week but not now, and its row shows the numbers now (0 if nobody has an order).'])}
+function cmpTip(){const s=cmpSpan();return tx(['按下「比較」，和上週比較'+(s?`（這週 ${s[0]}，上週 ${s[1]}）`:'')+'。數字左邊的小字是和上週相比的漲跌。排行會寫名次，例如「#6 ▲4」是這週第 6 名，比上週進步 4 名。「增」是這週才出現；「減」是上週有、這週沒有了，那一列寫的是現在的數字，沒有人掛單就是 0。',
+  'Press Compare to compare with last week'+(s?` (this week ${s[0]}, last week ${s[1]})`:'')+'. The small figure beside each number is the change since last week. Rankings show the place: “#6 ▲4” is 6th now, up 4 places. “New” appeared this week; “Out” was listed last week but not now, and its row shows the numbers now (0 if nobody has an order).'])}
 function cmpUi(gb){if(!cmpPage(S.page))return;const b=document.createElement('button');b.id='cmpb';b.textContent=conv('比較',S.lang);b.className=S.cmp?'on':'';b.title=cmpTip();b.setAttribute('aria-pressed',!!S.cmp);
   b.onclick=()=>{S.cmp=!S.cmp;save();keepPos(render)};gb.appendChild(b);
   if(S.cmp&&S.page!=='opp'){if(!window.WFM_PREV&&pvSt!=='x')pvLoad();
@@ -1303,12 +1306,30 @@ function nowRow(o,cs,g){const q=o.map(v=>typeof v==='string'&&nowOf(v)).find(Boo
 function cmpMerge(rows,outs,get){const o=rows.slice();outs.forEach(x=>{const i=o.findIndex(r=>{const f=get(r);return f&&f.rk>=x[1].ork});o.splice(i<0?o.length:i,0,x[0])});return o}
 const trim0=x=>x.includes('.')?x.replace(/\.?0+$/,''):x;   /* 小字的漲跌去掉尾端的 0，比較好讀 */
 function rankTag(f){const s=document.createElement('span');s.className='rb';const t=(c,x)=>{const b=document.createElement('b');b.className=c;b.textContent=x;s.appendChild(b)};
-  if(f.out){if(f.rank)s.append((f.nrk?'#'+f.nrk+' · ':'')+conv('上週',S.lang)+' #'+f.ork);t('ot',conv('減',S.lang));return s}
+  if(f.out){if(f.nrk){s.append('#'+f.nrk);t('dn','▼'+(f.nrk-f.ork))}t('ot',conv('減',S.lang));return s}
   if(f.rank&&!f.col)s.append('#'+f.rk);if(f.nw)t('nw',conv('增',S.lang));else if(f.rank&&f.rk!==f.ork)t(f.rk<f.ork?'up':'dn',(f.rk<f.ork?'▲':'▼')+Math.abs(f.rk-f.ork));
   return s.childNodes.length?s:null}
-function deltaTag(v,o,c){if(typeof o!=='number'||(v!=null&&typeof v!=='number'))return null;const d=document.createElement('span'),s=document.createElement('s');s.textContent=conv('上週',S.lang)+' '+trim0(fmt(o,c));d.className='dl w';
-  if(v==null){if(!o)return null;d.appendChild(s);return d}
-  const a=fmt(Math.abs(v-o),c);if(!+a.replace(/,/g,''))return null;d.className='dl '+(v>o?'up':'dn');d.append((v>o?'▲':'▼')+trim0(a),s);return d}
+function deltaTag(v,o,c){if(typeof o!=='number'||typeof v!=='number')return null;const a=fmt(Math.abs(v-o),c);if(!+a.replace(/,/g,''))return null;
+  const d=document.createElement('span');d.className='dl '+(v>o?'up':'dn');d.textContent=(v>o?'▲':'▼')+(Math.abs(v-o)>=100?Math.round(Math.abs(v-o)):trim0(a));return d}   /* 差 100 以上只寫整數，才放得進同一行 */
+/* ---------- 欄寬：同一頁所有數字欄一樣寬，寬度是固定值，和設定、篩選、隱藏、比較都無關；剩下的寬度給文字欄 ---------- */
+const NCW={riven:92,rep:115,round:110,enemy:112,arc:100,exch:100,hist:112,opp:112},_mc=document.createElement('canvas').getContext('2d'),_tw={};
+function txw(t,z,b){const k=z+(b?'b':'');const m=_tw[k]||(_tw[k]=new Map());let w=m.get(t);if(w===undefined){const f=(b?'600 ':'')+z+'px '+(txw.f||(txw.f=getComputedStyle(document.body).fontFamily));if(_mc.font!==f)_mc.font=f;w=_mc.measureText(t).width;m.set(t,w)}return w}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in _tw)delete _tw[k]});
+/* 紫卡詞條的每一格是「詞條＋百分比」，寬度取最長的詞條 */
+const ncw=pid=>isMb()?92:pid==='rvattr'?Math.min(S.lang==='e'?200:165,Math.ceil(Math.max(...RV.attrs.map(x=>txw(conv(x,S.lang),16)))+txw('100%',16)+22)):NCW[pid]||124;
+/* 極少數特別長的數字 (例如十萬以上) 在格子裡縮小，不把欄位撐寬 */
+function fitNum(td,m,z){const d=td.querySelector('.dl'),n=td.textContent.length;if(n<4)return;const t=td.textContent.slice(d?d.textContent.length:0),w=txw(t,z)+(d?txw(d.textContent,mbDl())+4:0);if(w>m)td.style.fontSize=Math.max(8,Math.floor(z*(m-(d?txw(d.textContent,mbDl())+4:0))/txw(t,z)*10)/10)+'px'}
+const hwb=t=>esc(t).replace(/(?=[(（])|(?<=\/)/g,'<wbr>');   /* 標題要折行時，從括號前或斜線後折 */
+const mbDl=()=>isMb()?11:12.5;
+/* sp：每一欄 {w:固定寬} 或 {t:文字欄至少要多寬}。文字欄依比例分掉剩下的寬度，最多放大到 gr 倍，名稱和數字才不會離太遠 */
+function putDelta(td,d){const w=document.createElement('div'),n=document.createElement('span');w.className='dv';n.append(...td.childNodes);w.append(d,n);td.appendChild(w)}
+/* 表格放上畫面、釘選邊欄或改字級時重新分配文字欄 */
+const onW=(tw,f)=>{let w=0;new ResizeObserver(()=>{if(tw.clientWidth!==w){w=tw.clientWidth;f()}}).observe(tw);
+  tw.addEventListener('mouseover',e=>{const d=e.target.closest('td.t');if(d&&!d.title&&d.scrollWidth>d.clientWidth+1)d.title=d.textContent})};   /* 名稱被截短時，滑鼠移上去看全名 */
+function layCols(tw,sp,mx,gr){const t=tw.querySelector('table');if(!t)return;const cw=Math.min(mx||1e9,tw.clientWidth);if(!cw)return;
+  let fx=0,tx=0;sp.forEach(c=>c.w?fx+=c.w:tx+=c.t);const k=tx?Math.min(gr||9,Math.max(1,(cw-fx)/tx)):1,ws=sp.map(c=>c.w||Math.floor(c.t*k));
+  let cg=t.querySelector('colgroup');if(!cg){cg=document.createElement('colgroup');t.prepend(cg)}
+  cg.innerHTML=ws.map(w=>`<col style="width:${w}px">`).join('');t.classList.add('fx');t.style.width=ws.reduce((a,b)=>a+b,0)+'px';return ws}
 const RANKB=/^(r0|r1|r0d|r1d|db|ds|wb|ws|vd|vw|pr|prd|w1|w2|d1|d2|rk|rkd)(_\d)?$/;   /* 本身就是排行的分頁 */
 const cmpF={};   /* 每張表目前只看新進或掉出 */
 const setTabHint=k=>{tabHint=HINTS.t[k]||''};   /* 泡泡裡「目前的分頁」那一段 */
@@ -1563,7 +1584,7 @@ function blockEl(p,b){
   const lockC=gMulti?null:allC.find(c=>/^(商品名|名稱|武器)/.test(c.l))||allC[0],rk=c=>c.grp&&/^(0等|滿等)$/.test(c.l),cid=c=>gMulti?c.grp:c.cid||(rk(c)?c.grp.replace(/^[週日] /,'')+'|':'')+c.l;   /* 週、日的同名欄位一起藏；只寫 0等／滿等 的要加組名才分得出來 */
   const cHid=b.noHeader?[]:colHid(hk).filter(k=>allC.some(c=>c!==lockC&&cid(c)===k)),cols=allC.filter(c=>c===lockC||!cHid.includes(cid(c)));
   {const st=sortState[key];if(st&&allC.some(c=>c.i===st.i)&&!cols.some(c=>c.i===st.i))delete sortState[key]}   /* 排序中的欄位被藏起來，就回到原本的順序 */
-  if(p.layout==='row'){const tc=cols.filter(c=>isT(c.i)).length;el.style.flex='none';el.style.width=Math.round((cols.length+tc*1.2)*72)+'px'}
+  if(p.layout==='row')el.style.flex='none';
   else el.style.flex='1 1 0';
   const t=document.createElement('div');t.className='bt';
   t.innerHTML=`<span>${esc(L(b.title,p))}</span><span class="n"></span>`;el.appendChild(t);const cntEl=t.querySelector('.n');
@@ -1656,9 +1677,25 @@ function blockEl(p,b){
       if(b6){b6.textContent=conv('發布清單',S.lang);b6.disabled=!n}
       b1.className='chip'+(pk0.mode==='pick'?' on':'');b2.className='chip'+(pk0.mode==='list'?' on':'');keepPos(draw)};
   }
+  /* 欄寬：文字欄的最小寬度看整份資料最長的字，不看目前列出的列 */
+  const isN=c=>c.num&&!c.spk,nar=p.layout!=='row'&&b.cols.filter(c=>!c.hid).length<=3,fz=isMb()?nar?15:14:nar?19:p.layout==='row'||b.rv==='attr'?16:17;
+  const colSp=c=>{if(c.spk)return {w:146};if(isN(c))return {w:ncw(p.id)};
+    const row=p.layout==='row',cap=isMb()?150:gMulti?270:row?190:340;let m=b.noHeader?20:txw(L(c.l,p),isMb()?13:16,1)+20;
+    const see=v=>{if(typeof v==='string'&&m<cap)m=Math.max(m,txw(b.multi&&c.i===b.groupCol?v.split(b.multi).map(x=>L(x,p)).join(b.multi):b.rv?rvW(v):L(v,p),fz)+(c.ago?txw(' (999天)',fz):0)+1)};
+    if(b.rv&&!c.i&&b.rv!=='cat')RV.trend.forEach(r=>see(r[0]));else b.rows.forEach(r=>see(r[c.i]));
+    if(b.cand&&c.i===2)Object.values(b.cand).forEach(l=>l.forEach(x=>see(x[1])));
+    /* 名稱欄留位置給「比較」的名次和增減標記，按下去才不用挪動 */
+    const tag=!cmpPage(p.id)||b.rv||b.noHeader?0:(gMulti?nameOf(grpDefs[gIdx[cols.indexOf(c)]])===c.i:cols.indexOf(c)===mk)?gMulti?70:RANKB.test(b.id)?96:36:0;
+    return {t:Math.ceil(Math.min(cap,m)+(row?12:20)+tag+(gMulti?27:0))}};
+  let sp=null,ftW=0;const fitW=()=>isMb()&&b.rv?ftW:ncw(p.id)-16;   /* 數字可用的寬度；手機版紫卡行情要等表格放上畫面才知道 */
+  function lay(){const ft=isMb()&&b.rv;if(b.rv==='attr'&&ft)return;if(!sp){sp=[...(ft?[]:[{w:gMulti?6:isMb()?30:34}]),...cols.map(colSp)];
+      if(ft){const cs=sp.filter(c=>c.w),w=Math.floor((tw.clientWidth-90)/6);if(!tw.clientWidth){sp=null;return}ftW=w-9;cs.forEach(c=>c.w=w);tw.querySelectorAll('td.numc').forEach(td=>fitNum(td,ftW,13));sp.forEach(c=>{if(c.t)c.t=90})}
+      if(p.layout==='row')el.style.width=sp.reduce((a,c)=>a+(c.w||c.t),0)+22+'px'}
+    const ws=layCols(tw,sp,nar?680:0,p.layout==='row'||isMb()||b.noHeader?0:1.6);
+    if(ws&&stkN&&!ft){let a=0;stkL=ws.slice(0,stkN).map(w=>a+=w);for(let k=0;k<stkN;k++){stkH(k);tw.querySelectorAll('tbody tr').forEach(tr=>{const td=tr.children[k+1];if(td&&td.classList.contains('stk'))td.style.left=stkL[k]+'px'})}}}
   let stkN=0;while(stkN<2&&stkN<cols.length&&!cols[stkN].num)stkN++;
   const pk=p.pick?pkGet(p):null;
-  let shown=0,view=[],stkL=[];
+  let shown=0,view=[],stkL=[];   /* stkL：固定欄的位置，由 lay() 算 */
   /* 「各入手方式最佳」：每個入手方式只留一名第一名，套用最少買賣單／最低值後，要從剩下的候選裡重新選，而不是把整列拿掉 */
   function bestRows(q,C){q=q||b;C=C||CNT;const mn=S.minV[key]||0,o=[];
     q.rows.forEach(r=>{const c=q.cand[r[0]];if(!c){o.push(r);return}
@@ -1712,20 +1749,19 @@ function blockEl(p,b){
       sum.textContent=S.lang==='e'?`${ks.length} items · Est. total cost ${tot.toLocaleString()} ${u}`:`${ks.length} 項 · 預估總花費 ${tot.toLocaleString()} ${u}`;
       if(S.lang==='s')sum.textContent=conv(sum.textContent,'s')}
     const hasGrp=cols.some(c=>c.grp),gs=(c,k)=>k>0&&cols[k-1].grp!==c.grp?' gs':'';
-    let h=(cols.length<=3&&p.layout!=='row'?'<table class="nar">':(gMulti?'<table class="mn">'+mnCols():'<table>'))+'<thead>';
+    let h=(nar?'<table class="nar">':gMulti?'<table class="mn">':'<table>')+'<thead>';
     if(hasGrp){h+='<tr><th class="g e stk" style="left:0"></th>';let k=0;while(k<cols.length){let j=k;while(j<cols.length&&cols[j].grp===cols[k].grp)j++;if(cols[k].grp)h+=`<th class="g${apn(cols[k])}${k>0?' gs':''}${gMulti&&gIdx[k]%2===1?' ga':''}" colspan="${j-k}">${esc(L(cols[k].grp,p))}</th>`;else for(let m=k;m<j;m++)h+=`<th class="g e${m<stkN?' stk':''}${m===stkN-1&&m<j-1?' s2':''}${m===mk?' mk':''}"></th>`;k=j}h+='</tr>'}
     h+='<tr><th class="stk" style="left:0"></th>';
-    cols.forEach((c,k)=>{const st=sortState[key],mark=st&&st.i===c.i?(st.d>0?' ▲':' ▼'):'';
-      h+=b.noHeader?'<th></th>':`<th class="${c.num&&!c.at?'r':'l'}${c.spk?' spc':''}${apn(c)}${gs(c,k)}${ga(k)}${nmc(k)}${k<stkN?' stk'+(k===stkN-1?' s2':''):''}${k===mk?' mk':''}" data-i="${c.i}" title="${conv('點擊排序',S.lang)}">${esc(L(c.l,p))}${mark||'<span class="sa">↕</span>'}</th>`});
+    cols.forEach((c,k)=>{const st=sortState[key],mark=st&&st.i===c.i?`<span class="sa on">${st.d>0?'▲':'▼'}</span>`:'';
+      h+=b.noHeader?'<th></th>':`<th class="${c.num&&!c.at?'r':'l'}${isN(c)?' numc':''}${c.spk?' spc':''}${apn(c)}${gs(c,k)}${ga(k)}${nmc(k)}${k<stkN?' stk'+(k===stkN-1?' s2':''):''}${k===mk?' mk':''}" data-i="${c.i}" title="${conv('點擊排序',S.lang)}">${hwb(L(c.l,p))}${mark||'<span class="sa">↕</span>'}</th>`});
     h+='</tr></thead><tbody></tbody></table>';tw.innerHTML=h;
     if(!view.length&&b.snapTimes&&b._t!==snapT)tw.insertAdjacentHTML('beforeend','<div class="empty">'+conv(b._st==='x'+snapT?'這份快照載入失敗，請重新整理網頁再試':'載入中…',S.lang)+'</div>');
     else if(!view.length)tw.insertAdjacentHTML('beforeend','<div class="empty">'+conv('沒有符合的項目',S.lang)+'<br><small>'+conv(b.rv==='attr'?'找不到的武器可能掛單較少，把「最少掛單」調低再看':b.age?isMb()?'最近沒有新商品，按「選項」把天數調大就能看更早的':'最近沒有新商品，把上方的天數調大就能看更早的':'請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目',S.lang)+'</small></div>');
-    {const hr=tw.querySelectorAll('thead tr:last-child th');stkL=[];let acc=hr[0]?hr[0].offsetWidth:0;for(let k=0;k<stkN;k++){const th=hr[k+1];if(th){stkL[k]=acc;acc+=th.offsetWidth;stkH(k)}}}
     if(hasGrp){const fix=()=>{const h1=tw.querySelector('thead tr:first-child th');if(!h1)return;const hh=h1.offsetHeight;if(hh>0)tw.querySelectorAll('thead tr:nth-child(2) th').forEach(x=>x.style.top=(hh-1)+'px')};fix();requestAnimationFrame(fix);setTimeout(fix,120)}
     tw.querySelectorAll('th[data-i]').forEach(th=>th.onclick=()=>{const i=+th.dataset.i,st=sortState[key];
       if(!st||st.i!==i)sortState[key]={i,d:-1};else if(st.d===-1)sortState[key]={i,d:1};else delete sortState[key];draw()});
     more();
-    if(stkN){const re=()=>{const hr=tw.querySelectorAll('thead tr:last-child th');if(!hr.length)return;let acc=hr[0].offsetWidth;for(let k=0;k<stkN;k++){const th=hr[k+1];if(!th)break;stkL[k]=acc;stkH(k);tw.querySelectorAll('tbody tr').forEach(tr=>{const td=tr.children[k+1];if(td&&td.classList.contains('stk'))td.style.left=acc+'px'});acc+=th.offsetWidth}};requestAnimationFrame(re)}
+    lay();
   }
   function more(){
     const tb=tw.querySelector('tbody'),end=Math.min(view.length,shown+120),frag=document.createDocumentFragment();
@@ -1741,10 +1777,10 @@ function blockEl(p,b){
         let v=r[c.i];if(v==null&&nf&&nf.out&&typeof ov==='number')v=0;const ft=v===0&&nf&&nf.out?'0':fmt(v,c);
         td.className=(c.num?'r':'t')+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'');
         if(v==null){td.className='nul'+apn(c)+(gs0(c,k)?' gs':'')+ga(k)+nmc(k)+(k<stkN?' stk'+(k===stkN-1?' s2':''):'')+(b.rv&&c.num?' nr':'');td.textContent=c.at?'':'—'}
-        else if(c.arr){td.textContent=v?(v>0?'▲ ':'▼ ')+fmt(Math.abs(v),{dec:0})+(c.arr==='p'?'%':''):'0'+(c.arr==='p'?'%':'');if(v)td.className+=v>0?' up':' dn'}
+        else if(c.arr){td.textContent=v?(v>0?'▲':'▼')+(isMb()?'':' ')+fmt(Math.abs(v),{dec:0})+(c.arr==='p'?'%':''):'0'+(c.arr==='p'?'%':'');if(v)td.className+=v>0?' up':' dn'}
         else if(c.unit)td.textContent=v+c.unit;
         else if(c.spk){const a=rvSer[r[0]][c.spk].slice(-rvN()-1),q=a.filter(x=>x!=null);td.className+=' spc';td.innerHTML=spark(a,q[q.length-1]>=q[0])}
-        else if(c.at){td.className+=' rva'+apn(c);(c.atl?v:[v]).forEach(a=>{const d=document.createElement('div'),n=document.createElement('span'),s=document.createElement('span');d.className='rvl';putLink(n,rvUrl(r[0],rvStat(c,a[0])),L(a[0],p));s.className='rvs';s.textContent=a[1]+'%';d.append(n,s);td.appendChild(d)})}
+        else if(c.at){td.className+=' rva'+apn(c);(c.atl?v:[v]).forEach(a=>{const d=document.createElement('div'),n=document.createElement('span'),s=document.createElement('span');d.className='rvl';putLink(n,rvUrl(r[0],rvStat(c,a[0])),L(a[0],p));s.className='rvs';s.textContent=a[1]+'%';d.append(n,s);td.appendChild(d);if(!isMb()){const w=txw(n.textContent,16)+txw(s.textContent,16),m=ncw(p.id)-22;if(w>m)d.style.fontSize=Math.max(11,Math.floor(160*m/w)/10)+'px'}})}
         else if(c.ago&&/^\d{4}-\d\d-\d\d$/.test(v)){const t=new Date(),q=v.split('-');td.textContent=v+` (${Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(q[0],q[1]-1,q[2]))/864e5))}${S.lang==='e'?'d':conv('天',S.lang)})`}
         else if(typeof v==='string'){
           if(gMulti&&nameOf(grpDefs[gIdx[k]])===c.i){const gi=gIdx[k],nb=document.createElement('button');nb.className='hx';nb.textContent='×';nb.title=conv('隱藏此列',S.lang);
@@ -1754,10 +1790,11 @@ function blockEl(p,b){
           else if(!b.rv&&c.i!==b.groupCol&&wfmUrl(v)){putName(td,v,L(v,p),tdir(c.grp)||bdir(p,b));if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}
           else{td.textContent=b.multi&&c.i===b.groupCol?v.split(b.multi).map(x=>L(x,p)).join(b.multi):L(v,p);if(td.textContent.length>44){td.classList.add('cap');td.title=td.textContent}}}
         else{const cd=c.num&&!b.rv&&!gMulti?tdir(c.l):'',nm=cd&&r.find(z=>typeof z==='string'&&wfmUrl(z));if(nm)putName(td,nm,ft,cd);else td.textContent=ft}
+        if(isN(c))td.classList.add('numc');
         if(nf){if(nf.out)td.classList.add('po');
-          if(c.num){const d=deltaTag(v,ov,c);if(d)td.appendChild(d)}
-          else if(typeof v==='string'&&typeof ov==='string'&&v!==ov&&!isDay(v)){const d=document.createElement('span');d.className='dl w';d.textContent=conv('上週',S.lang)+' '+L(ov,p);td.appendChild(d)}
+          if(c.num){const d=deltaTag(v,ov,c);if(d)putDelta(td,d)}
           if(gMulti?nmc(k):k===mk){const g=rankTag(nf);if(g)td.appendChild(g)}}
+        if(isN(c)&&!c.at&&fitW())fitNum(td,fitW(),fz);
         if(k<stkN&&stkL[k]!=null)td.style.left=stkL[k]+'px';if(k===mk)td.classList.add('mk');
         tr.appendChild(td)});
       frag.appendChild(tr);
@@ -1773,8 +1810,6 @@ function blockEl(p,b){
   const gOrg=i=>{let g=0;for(let k=1;k<allC.length;k++){if(allC[k-1].grp!==allC[k].grp)g++;if(allC[k].i===i)return g}return 0};   /* 這一組原本是第幾組：藏掉前面的組，隱藏商品的紀錄也不會對錯 */
   const nameOf=idxs=>idxs.find(i=>b.rows.some(r=>typeof r[i]==='string'));
   const gkey=(gi,sub)=>{const c=b.cols[nameOf(grpDefs[gi])],s=c&&c.src?c.src:[p.id,b.id+'|g'+gOrg(grpDefs[gi][0])];return s[0]+'|'+s[1]+'|'+sub.slice(0,4).join('~')};
-  function mnCols(){const n=grpDefs.length;let h='<colgroup><col style="width:6px">';
-    grpDefs.forEach((idxs,gi)=>{const w=100/n,m=idxs.length;idxs.forEach((ci,t)=>{const nm=ci===nameOf(idxs);const rest=m>1?(1-.6)/(m-1):0;h+=`<col style="width:${(nm?(m>1?.6:1):rest)*w}%">`})});return h+'</colgroup>'}
   function regroup(){
     const mk1=(rows,idxs)=>{const ni=nameOf(idxs);return rows.filter(r=>typeof r[ni]==='string').map(r=>idxs.map(i=>r[i]))};
     if(old){const C=cntPrev(),lists=grpDefs.map((idxs,gi)=>{const nx=idxs.indexOf(nameOf(idxs)),cur=mk1(b.rows,idxs),c=b.cols[nameOf(idxs)],hid=s=>!!S.hidden[gkey(gi,s)],hs=hidNames(c&&c.src||[p.id,b.id+'|g'+gOrg(idxs[0])]);
@@ -1791,7 +1826,7 @@ function blockEl(p,b){
   const nmc=k=>gMulti&&cols[k].i===nameOf(grpDefs[gIdx[k]])?' nmc':'';
   const gs0=(c,k)=>k>0&&cols[k-1].grp!==c.grp&&cols.some(z=>z.grp);
   tw._more=()=>{if(shown<view.length)more()};let _snap=null;tw.onscroll=()=>{clearTimeout(_snap);_snap=setTimeout(()=>{const dp=window.devicePixelRatio||1,r=Math.round(tw.scrollTop*dp)/dp;if(Math.abs(tw.scrollTop-r)>.01)tw.scrollTop=r},120);if(shown<view.length&&tw.scrollTop+tw.clientHeight>tw.scrollHeight-300)more()};
-  if(p.pick)ctl();else draw();return el;
+  if(p.pick)ctl();else draw();onW(tw,lay);return el;
 }
 
 /* ---------- 歷史資料工具 ---------- */
@@ -1907,12 +1942,15 @@ function listPane(title,heads,rows,dir,keep,old,now){
   const lk=(r,k,h)=>{const u=r[0]&&r[0].u,d=k?tdir(heads[k][0]):dir;return !u||(k&&(!d||h==='—'))?h:`<a class="wfm" href="${esc(wt(u,d))}" target="_blank" rel="noopener" draggable="false">${h}</a>`};
   const el=document.createElement('div');el.className='blk bev';
   el.innerHTML=`<div class="bt"><span>${esc(zh(title))}</span><span class="n">${nAll}</span></div><div class="tw${keep?' fit':''}${ro?' cmp':''}"></div>`;
-  let h='<table class="tl"><thead><tr><th>#</th>'+heads.map(x=>{const st=sortState[sk];return x[1]==='c'?`<th class="c">${esc(zh(x[0]))}</th>`:`<th class="${x[1]||'r'}" data-k="${esc(x[0])}" title="${esc(zh('點擊排序'))}">${esc(zh(x[0]))}${st&&st.i===x[0]?(st.d>0?' ▲':' ▼'):'<span class="sa">↕</span>'}</th>`}).join('')+'</tr></thead><tbody>';
+  let h='<table class="tl"><thead><tr><th>#</th>'+heads.map(x=>{const st=sortState[sk];return x[1]==='c'?`<th class="c">${esc(zh(x[0]))}</th>`:`<th class="${x[1]||'r numc'}" data-k="${esc(x[0])}" title="${esc(zh('點擊排序'))}">${hwb(zh(x[0]))}${st&&st.i===x[0]?`<span class="sa on">${st.d>0?'▲':'▼'}</span>`:'<span class="sa">↕</span>'}</th>`}).join('')+'</tr></thead><tbody>';
   const dig=c=>{const t=String(c&&c.h!==undefined?c.h:c).split('.')[1];return t?(t.match(/^\d*/)[0]||'').length:0};
   const extra=(r,c,k)=>{const f=r._c;if(!f)return '';if(!k){const g=rankTag(f);return g?g.outerHTML:''}if(!f.o||heads[k][1]==='c')return '';const a=val(c),b=val(f.o[k]);if(a==null||b==null)return '';const g=deltaTag(a,b,{dec:Math.max(dig(c),dig(f.o[k]))});return g?g.outerHTML:''};
-  rows.slice(0,ro?250:100).forEach((r,i)=>{h+=`<tr><td class="rk">${ro?r._c.out?'':r._c.rk:i+1}<button class="hx" title="${esc(zh('隱藏此列'))}">×</button></td>`+r.map((c,k)=>`<td class="${heads[k][1]==='l'?'t':'r'}${c&&c.cls?' '+c.cls:''}${r._c&&r._c.out?' po':''}">${lk(r,k,c&&c.h!==undefined?c.h:c)}${extra(r,c,k)}</td>`).join('')+'</tr>'});
+  const cell=(r,c,k)=>{const a=lk(r,k,c&&c.h!==undefined?c.h:c),x=extra(r,c,k);return !x?a:k?`<div class="dv">${x}<span>${a}</span></div>`:a+x};
+  rows.slice(0,ro?250:100).forEach((r,i)=>{h+=`<tr><td class="rk">${ro?r._c.out?'':r._c.rk:i+1}<button class="hx" title="${esc(zh('隱藏此列'))}">×</button></td>`+r.map((c,k)=>`<td class="${heads[k][1]==='l'?'t':heads[k][1]==='c'?'r':'r numc'}${c&&c.cls?' '+c.cls:''}${r._c&&r._c.out?' po':''}">${cell(r,c,k)}</td>`).join('')+'</tr>'});
   const tw=el.querySelector('.tw');tw.innerHTML=h+'</tbody></table>';
   if(!rows.length)tw.insertAdjacentHTML('beforeend','<div class="empty">'+zh('沒有符合的項目')+'<br><small>'+zh('請調整搜尋、最少買單／賣單、最低值，或還原隱藏項目')+'</small></div>');
+  onW(tw,()=>{const ft=keep&&isMb(),cw=tw.clientWidth,W=ft?Math.min(ncw(pid),Math.floor((cw-136)/3)):ncw(pid);if(!cw)return;tw.querySelectorAll('td.numc').forEach(td=>fitNum(td,W-(ft?9:16),isMb()?13:17));
+    layCols(tw,[{w:ft?40:70},...heads.map(x=>x[1]==='l'?{t:ft?90:isMb()?130:240}:{w:x[1]==='c'?ft?70:130:W})])});
   tw.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const i=th.dataset.k,st=sortState[sk];if(!st||st.i!==i)sortState[sk]={i,d:-1};else if(st.d===-1)st.d=1;else delete sortState[sk];rerun()});
   tw.querySelectorAll('.rk .hx').forEach((x,i)=>x.onclick=()=>{const r=rows[i];S.hidden[hk(r)]={label:conv(r[0].n,S.lang),where:zh(pid==='opp'?'交易機會榜':'週/日價差比較')};save();renderSide();keepPos(rerun)});
   colMenu(ck,ck+'|'+title,its,el,el.querySelector('.bt'));
@@ -1996,7 +2034,7 @@ function renderOpp(){
 }
 function oppRows(o,bs){
   /* 每張表最後附一個函式：算某個商品現在的那一列，給「比較」掉出的商品用。沒有人掛單寫 0 */
-  const out=[],z1=v=>v?f1(v):'0',zc=(v,d,u)=>v?chg(v,d,u):'0'+(u||'');
+  const out=[],chg=(v,d,u)=>({h:fmt(v,{dec:d})+(u||''),v,cls:'up'}),z1=v=>v?f1(v):'0',zc=(v,d,u)=>v?chg(v,d,u):'0'+(u||'');   /* 這頁的利潤、價差一定是正數，不加箭頭，免得和「比較」的箭頭混在一起 */
   const N=H.items.length,mp=o.minPrice;
   if(o.tab==='up'){
     const rows=[];
