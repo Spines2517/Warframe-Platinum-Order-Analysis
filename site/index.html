@@ -33,8 +33,7 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .gh1{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px 32px;font-size:28px;font-weight:700;color:var(--gold)}.gx{width:44px;height:44px;padding:0;font-size:26px;clip-path:none;border:0;background:none}
 .gtb{display:flex;flex-wrap:wrap;gap:8px;padding:0 32px 14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}.gtb button{flex:none;height:40px;font-size:18px}html:not(.mb) .gtb.en{gap:6px}html:not(.mb) .gtb.en button{font-size:16px;padding:0 9px}
 .gc{flex:1;min-height:0;overflow-y:auto;padding:22px 32px;font-size:20px;line-height:1.55;}
-.gc dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}.gc dt{font-weight:700;color:var(--gold);font-size:22px;min-height:34px}.gc dd{color:#e6edf2}.gf{margin-top:20px;color:var(--dim);font-size:18px}
-.gcx{margin-bottom:20px}.gcx p,.gcx ol{margin:0 0 10px}.gcx ol{padding-left:1.5em}.gcx b{color:var(--gold)}.gfm{display:inline-block;margin:0 0 12px;padding:8px 20px;border:1px solid var(--gold2);background:#08111a;color:var(--gold);font-size:1.3em;font-weight:700}.gfm sup{font-size:.62em}.gtw{overflow-x:auto;margin-bottom:12px}.gcx table{width:auto;font-size:.9em}.gcx :is(th,td){position:static;padding:5px 14px;text-align:center;border:1px solid var(--line);background:none;box-shadow:none;cursor:default;font-size:inherit}.gcx th{text-align:left}.gcx :is(th,td):last-child{border-right:1px solid var(--line)}.mb .gcx table{width:100%;font-size:12px}.mb .gcx :is(th,td){padding:5px 3px;font-size:12px;white-space:normal}
+.gc dt{font-weight:700;color:var(--gold);font-size:22px;min-height:34px}.gc dd{color:#e6edf2}.gf{margin-top:20px;color:var(--dim);font-size:18px}
 .gft{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-top:1px solid var(--line)}.gft button{height:44px;min-width:130px;font-size:18px}.gft i{font-style:normal;color:var(--dim)}.gft button:disabled{opacity:.3}.gft .gn{color:#0b141c;background:var(--gold);font-weight:700}
 .gm{position:relative;width:900px;height:290px;margin:0 auto 20px;border:2px solid #3b5266;border-radius:8px;background:#0a121a;font-size:20px}
 .gk{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.gk svg{width:24px;height:30px;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.gk.gk-u svg,.gk.gk-d svg{stroke:var(--cyan);width:30px;height:24px}
@@ -42,6 +41,49 @@ html.rp :is(#pinfo,#ibub,#gdbtn,#guide),html.rt :is(#pinfo,#ibub,#gdbtn,#guide){
 .gmt{position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:10px}.gmt u{width:130px;height:14px;background:#2c4052;border-radius:3px}.gmt em{margin-left:auto;font-style:normal;font-size:16px;color:var(--gold);border:1px solid var(--gold2);padding:2px 10px}
 .gmb{position:absolute;left:190px;right:190px;top:84px;bottom:76px;display:flex;flex-direction:column;justify-content:space-between}.gmb u{height:12px;background:#1b2b39;border-radius:3px}
 .gp h4{color:var(--cyan);font-size:20px;margin:18px 0 8px}.gp h4:first-child{margin-top:0}.gp button{display:flex;gap:20px;width:100%;height:auto;padding:10px 14px;margin-bottom:6px;text-align:left;clip-path:none;border-color:var(--line);font-size:18px;line-height:1.5}.gp b{flex:0 0 210px;color:var(--gold)}.gp span{color:#d8e2ea}
+/* 使用指南的圖解 (GV)：全部 gv- 開頭，尺寸用 em，跟著 .gv-fig / .gv-hero 的字級縮放 */
+.gv-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.gv-dl>div{display:flex;flex-direction:column;border:1px solid var(--line);background:#0c1722;min-width:0}.gv-dl dt{padding:8px 14px 4px}.gv-dl dd{padding:10px 14px 12px;font-size:18px;line-height:1.5}
+.gv-dl dt .gv-n{margin-right:8px;vertical-align:2px}
+.gv-fig{flex:1 0 auto;min-height:134px;display:flex;align-items:center;justify-content:center;padding:12px 10px;margin:0 14px;border:1px solid #223648;background:#070d13;font-size:16px;line-height:1.35;color:#e6edf2;overflow:hidden}
+.gv-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em .6em}.gv-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;min-width:0}.gv-wide{gap:1em 2.2em}.gv-btw{justify-content:space-between;width:100%}.gv-fig>.gv-row,.gv-fig>.gv-col{max-width:100%}
+.gv-b{display:inline-flex;align-items:center;height:2em;padding:0 .7em;border:1px solid var(--gold2);background:#0b131b;color:#e8dcb8;white-space:nowrap}.gv-b.on{background:linear-gradient(180deg,#27465a,#18303f);color:#fff;border-color:var(--cyan)}.gv-b.hot{background:linear-gradient(180deg,#7a4a14,#54300b);color:#fff;border-color:#f0b36a}.gv-b.gold{background:var(--gold);color:#0b141c;font-weight:700}
+.gv-in{display:inline-flex;align-items:center;gap:.3em;min-height:2em;min-width:2.6em;justify-content:center;padding:0 .6em;border:1px solid var(--gold2);background:#04080c;color:#fff}.gv-in.w{width:100%;justify-content:flex-start}
+.gv-dim{color:var(--dim);font-size:.9em}.gv-hl{color:var(--cyan);font-weight:700}.gv-ok{color:#8fe3b4;font-weight:700}.gv-no{color:#ffb37a;font-weight:700}.gv-up{color:var(--up)}.gv-dn{color:var(--down)}.gv-eq{font-size:1.15em;font-weight:700;color:#fff;white-space:nowrap}.gv-mi{color:var(--dim);font-size:.85em}.gv-cut{color:#7d8f9d;text-decoration:line-through}.gv-fd{color:#7d8f9d}.gv-iv{color:#fff}
+.gv-cr{color:#ff6b6b}.gv-cg{color:#4fd18b}.gv-cc{color:#52d6ea}.gv-cv{color:#c792ea}
+.gv-ar,.gv-ad,.gv-pt{flex:none;fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.gv-ar{width:1.7em;height:1em}.gv-ad{width:.9em;height:1.2em}.gv-arl{display:inline-flex;transform:scaleX(-1)}
+.gv-pt{width:1.15em;height:1.4em;margin:.5em -.3em -.7em -.55em;fill:#fff;stroke:#05080c;stroke-width:1.6;vertical-align:middle;position:relative;z-index:1}.gv-tap{display:inline-block;flex:none;width:1.1em;height:1.1em;margin:0 -.2em 0 -.5em;border:2px solid #fff;border-radius:50%;background:rgba(82,214,234,.55);vertical-align:middle;position:relative;z-index:1}
+.gv-box,.gv-menu{border:1px solid var(--line);background:#101f2c;padding:.45em .7em;text-align:left}.gv-box b{color:var(--gold)}.gv-box b.gv-iv{color:#fff}.gv-box.in{background:#04080c;border-color:var(--gold2)}.gv-menu{padding:.2em 0;border-color:var(--gold2)}.gv-menu>div{padding:.16em .8em;white-space:nowrap}.gv-menu>.on{background:#24425a;color:#fff}.gv-menu>.t{color:var(--gold);border-bottom:1px solid var(--line)}.gv-li{white-space:nowrap}
+.gv-pin svg{width:1em;height:1em;fill:none;stroke:var(--gold);stroke-width:2;vertical-align:-.15em;margin-left:.5em}
+.gv-edge{display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:4em;border:1px solid var(--gold);background:linear-gradient(180deg,#6a5120,#3d2e10);color:#ffe3a0;font-weight:700}.gv-edge.c{width:3.4em;height:1.2em;border-color:var(--cyan);background:linear-gradient(180deg,#1f6070,#123844);color:#d9f8ff}
+.gv-key{display:inline-block;padding:.15em .6em;border:1px solid #6b8496;border-bottom-width:3px;border-radius:4px;background:#1b2b39}.gv-ln{display:block;width:7em;height:.6em;background:#2c4052}.gv-fade{opacity:.45}
+.gv-ck{display:inline-block;width:1em;height:1em;margin:0 .15em;border:1px solid #6b8496;vertical-align:-.12em;position:relative}.gv-ck.on{background:var(--gold);border-color:var(--gold)}.gv-ck.on::after{content:'';position:absolute;left:.32em;top:.08em;width:.28em;height:.58em;border:solid #0b141c;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gv-x{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin:0 .3em;border:1px solid #3b5266;color:var(--dim);font-style:normal;line-height:1}
+.gv-tb{display:grid;border:1px solid var(--line);background:#101f2c;max-width:100%}.gv-tb>span{padding:.28em .7em;border-top:1px solid #1c2e3d;min-width:0}.gv-tb>.h{color:var(--gold);font-weight:700;font-size:.9em;border-top:0;background:#15283a}.gv-tb>.r{text-align:right}.gv-tb>.c{text-align:center}.gv-tb .gv-b{height:auto;min-height:1.7em;white-space:normal}
+.gv-dia{display:inline-block;width:.6em;height:.6em;margin-right:.5em;border:1.5px solid var(--gold);transform:rotate(45deg)}.gv-dia.f{background:var(--gold)}.gv-pips i{display:inline-block;width:.5em;height:.5em;margin-right:.25em;border:1px solid var(--cyan);border-radius:50%}.gv-pips.f i{background:var(--cyan)}
+.gv-pp{display:inline-flex;gap:.2em}.gv-pp i{width:.62em;height:1em;border-radius:.31em .31em 0 0;background:var(--cyan)}.gv-pp.s i{background:var(--gold)}.gv-kv{display:grid;grid-template-columns:auto auto auto;gap:.5em 1em;align-items:center}.gv-kv .h{color:var(--dim);font-size:.9em}
+.gv-axis{position:relative;width:20em;max-width:100%;height:2em;border-bottom:2px solid #3b5266}.gv-axis i{position:absolute;bottom:.25em;width:.75em;height:.75em;border-radius:50%;background:var(--cyan)}.gv-axis .x{background:#ffb37a}
+.gv-bar{width:6em;height:.7em;align-self:flex-end;margin-bottom:.35em;background:linear-gradient(90deg,var(--cyan),#1f6070)}
+.gv-wb{display:flex;width:6em;height:2.2em;gap:2px}.gv-wb i{display:flex;align-items:center;justify-content:center;background:#1f6070;font-style:normal;color:#fff}.gv-ws{display:flex;align-items:flex-end;gap:.3em;height:2.6em;margin:.4em 0}.gv-ws i{width:1.2em;height:60%;background:var(--cyan)}
+.gv-tl{position:relative;width:19em;max-width:100%;height:3.2em;margin:0 1em}.gv-tl::after{content:'';position:absolute;left:0;right:0;top:.9em;height:2px;background:#3b5266}.gv-tl .w{position:absolute;right:7%;width:55%;top:0;height:1.8em;border:1px solid var(--cyan);background:rgba(82,214,234,.18)}.gv-tl em{position:absolute;top:2em;transform:translateX(-50%);font-style:normal;font-size:.85em;color:var(--dim);white-space:nowrap}.gv-tl em::before{content:'';position:absolute;left:50%;top:-1.6em;width:.8em;height:.8em;margin-left:-.4em;border-radius:50%;background:#6b8496;z-index:1}.gv-tl .on{color:#fff}.gv-tl .on::before{background:var(--cyan)}
+.gv-tg{display:inline-block;padding:.05em .5em;margin-right:.25em;border:1px solid #33495b;border-radius:3px;background:#16283a;color:#cfe0ec;font-size:.9em;white-space:nowrap}.gv-tg.on{border-color:var(--gold);background:#2a2615;color:var(--gold)}.gv-tg.no{border-color:#e0685f;background:#2c1517;color:#ff9d95}.gv-del{text-decoration:line-through}
+.gv-vn{width:5.4em;height:3.2em}.gv-vn .a{fill:none}.gv-vn .m{fill:none}.gv-vn.any .a{fill:#1f6070}.gv-vn.all .m{fill:var(--cyan)}.gv-vn .o{fill:none;stroke:#8fb0c5;stroke-width:1.6}
+.gv-n{display:inline-flex;flex:none;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--cyan);color:#08121a;font-style:normal;font-weight:700;font-size:.85em;line-height:1}.gv-fl{display:grid;grid-template-columns:auto auto;gap:.55em 1.4em}.gv-fl .gv-row{justify-content:flex-start;flex-wrap:nowrap}
+.gv-seg{display:inline-flex;max-width:100%;border:1px solid var(--gold2)}.gv-seg span{padding:.3em .7em;color:#cdbf95}.gv-seg .on{background:linear-gradient(180deg,#a3822f,#6e5519);color:#fff}
+.gv-new,.gv-out{padding:0 .3em;border:1px solid;font-weight:600;font-size:.9em;color:var(--cyan)}.gv-out{color:#f0b36a}.gv-warn{padding:.3em .8em;border:1px solid #f0b36a;color:#f0b36a}
+.gv-ch{width:18em;max-width:100%;height:5.5em}.gv-ch polyline{fill:none;stroke:#8fb0c5;stroke-width:2.5}.gv-ch .m{stroke:var(--gold);stroke-width:2.5;stroke-dasharray:6 5}.gv-ch circle{fill:var(--gold)}.gv-ch .e{fill:var(--cyan)}
+.gv-scr{display:flex;width:8em;height:4.4em;border:1px solid #6b8496}.gv-scr .p{width:2em;background:#6a5120}.gv-scr .c{flex:1;background:repeating-linear-gradient(180deg,#1b2b39 0 .5em,#0a121a .5em .9em)}
+.gv-sl{width:12em;height:.35em;background:#2c4052;position:relative}.gv-sl i{position:absolute;left:55%;top:-.35em;width:1em;height:1em;border-radius:50%;background:var(--cyan)}.gv-file{display:inline-flex;align-items:flex-end;justify-content:center;width:3em;height:3.5em;padding-bottom:.3em;border:1px solid #8fb0c5;border-top-right-radius:1em;background:#16283a}.gv-lnk{color:var(--cyan);text-decoration:underline}.gv-img svg{width:2.6em;height:1.9em;fill:none;stroke:#8fb0c5;stroke-width:2}.gv-grab{cursor:default}
+.gv-li :is(.gv-pt,.gv-tap){position:absolute;margin-left:-.75em}.gv-li .gv-pt{margin-top:.3em}.gv-li .gv-tap{margin-top:.1em}
+.gv-hero{margin:0 0 18px;padding:16px 18px;border:1px solid var(--gold2);background:#070d13;font-size:19px;line-height:1.45}
+.gv-ld{display:grid;grid-template-columns:1fr minmax(0,1.25fr) 1fr;gap:28px;align-items:center}.gv-who b{display:block;font-size:1.2em;color:var(--gold);margin-bottom:.3em}.gv-who p+p{margin-top:.4em}.gv-who.r{text-align:right}.gv-who p:first-of-type{color:#fff;font-weight:700}
+.gv-od{display:flex;justify-content:space-between;padding:.2em 1em;margin:2px 0;background:#33280f;color:#d9c79a}.gv-od.q{background:#0f3038;color:#a9dbe4}.gv-od.best{border:1px solid currentColor;color:#ffe3a0;font-weight:700}.gv-od.q.best{color:#9ff0ff}.gv-gap{text-align:center;padding:.5em;color:#fff}
+.gv-map{display:flex;flex-direction:column;gap:8px}.gv-ba{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.3em;padding:.5em .8em;border:1px solid var(--line);background:#101c27}.gv-ba em{flex:1}.gv-ba.l{padding:.3em .8em}.gv-mk{display:inline-flex;align-items:center;gap:.5em}.gv-hd{color:var(--gold)}
+.gv-goal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}.gv-goal>div{display:flex;align-items:center;gap:.6em}.gv-goal span{flex:1}.gv-goal b{color:var(--cyan);white-space:nowrap;min-width:4em}
+.gv-calc{margin-bottom:18px}.gv-lead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-bottom:14px}.gv-fm{display:inline-block;padding:6px 18px;border:1px solid var(--gold2);background:#08111a;color:var(--gold);font-size:1.2em;font-weight:700}.gv-fm sup{font-size:.62em}.gv-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gv-st{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border:1px solid var(--gold2);background:#070d13;min-width:0}.gv-st .gv-n{margin-right:.6em}
+.gv-wk{display:flex;align-items:flex-end;gap:2%;margin-top:auto}.gv-wk>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.35}.gv-wk u{text-decoration:none;font-size:.75em;color:var(--dim)}.gv-wk i{width:100%;background:#1f6070}.gv-wk .k i{background:var(--cyan)}.gv-wk span{font-size:.75em;color:var(--dim);white-space:nowrap}
+.gv-half{position:relative;padding-top:1.9em}.gv-half>div{display:flex;gap:2px;height:3em}.gv-half i{display:flex;align-items:center;justify-content:center;background:#1b3144;font-style:normal;font-weight:700}.gv-half .on{justify-content:flex-start;padding-left:.8em;background:var(--gold);color:#0b141c}.gv-half em{position:absolute;left:50%;top:0;height:5.3em;padding-left:.5em;border-left:3px solid #fff;font-style:normal;z-index:1;line-height:1.3}.gv-half p{display:flex;gap:.5em;align-items:center;font-size:.85em;color:var(--dim);margin-top:.4em}.gv-half p span{flex:1;height:1px;background:#3b5266}.gv-big{font-size:1.6em;color:var(--gold);margin-right:.5em}
+.mb .gv-dl{grid-template-columns:1fr;gap:12px}.mb .gv-dl dt{padding:8px 10px 6px}.mb .gv-dl dd{padding:8px 10px 10px;font-size:15px}.mb .gv-fig{margin:0 10px;min-height:96px;padding:12px 6px;font-size:13.5px}.mb .gv-hero{padding:12px;font-size:14px;margin-bottom:12px}.mb .gv-ld{grid-template-columns:1fr;gap:10px}.mb .gv-who.r{text-align:left}.mb .gv-goal{grid-template-columns:1fr;gap:8px}.mb .gv-2{grid-template-columns:1fr;gap:12px}.mb .gv-st{padding:12px 10px}.mb .gv-calc{margin-bottom:12px}
+@media (orientation:landscape) and (max-height:520px){.mb .gv-dl{grid-template-columns:repeat(2,minmax(0,1fr))}.mb .gv-ld{grid-template-columns:1fr 1.25fr 1fr}.mb .gv-who.r{text-align:right}.mb .gv-goal,.mb .gv-2{grid-template-columns:1fr 1fr}}
 /* 左側分頁選單：滑鼠移到左緣自動展開 */
 #nav{position:absolute;left:0;top:0;bottom:0;width:24px;z-index:60;display:flex;overflow:hidden;opacity:0;transition:width .22s ease,opacity .2s ease;
  background:linear-gradient(90deg,#0d1822,#0a121a);border-right:2px solid var(--gold2);box-shadow:4px 0 18px rgba(0,0,0,.5)}
@@ -355,12 +397,11 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 .mb #pinfo{order:-4;width:36px;height:36px;margin:0 -4px 0 -4px}.mb #ibub{position:fixed;left:8px;right:8px;top:52px;width:auto;max-height:calc(100% - 64px);overflow-y:auto;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;padding:12px 14px;font-size:15px;line-height:1.55}.mb #ibub::before{display:none}.mb .ibs b{font-size:14px}.mb .ibs.buy b,.mb .ibs.sell b{font-size:16px}
 .mb #gdbtn{height:52px;padding:0 28px;font-size:20px;gap:10px}.mb #gdbtn .ii{width:28px;height:28px;font-size:18px}
 .mb #guide{position:fixed}.mb .gbx{max-width:none;max-height:none;width:100%;height:100%;border:0}.mb .gh1{padding:8px 8px 6px 14px;font-size:19px}.mb .gtb{flex-wrap:nowrap;padding:0 12px 8px;gap:6px;touch-action:pan-x pinch-zoom;overscroll-behavior:contain}.mb .gtb button{height:36px;font-size:14px;padding:0 11px}
-.mb .gc{padding:12px 14px;font-size:15px;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}.mb .gc dl{grid-template-columns:1fr;gap:10px}.mb .gc dt{font-size:16px;min-height:0}.mb .gf{font-size:14px;margin-top:12px}.mb .gft{padding:8px 14px}.mb .gft button{height:42px;min-width:96px;font-size:15px}
+.mb .gc{padding:12px 14px;font-size:15px;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}.mb .gc dt{font-size:16px;min-height:0}.mb .gf{font-size:14px;margin-top:12px}.mb .gft{padding:8px 14px}.mb .gft button{height:42px;min-width:96px;font-size:15px}
 .gmm{width:min(300px,100%);height:150px;margin-bottom:14px;font-size:12px}.gmm .gmt{top:8px;left:8px;right:8px}.gmm .gmt u{width:80px}.gmm .gmt em{font-size:12px}.gmm .gmb{left:12px;right:12px;top:48px;bottom:64px}.gmn{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;border-top:1px solid var(--gold2)}.gmn div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;text-align:center;color:var(--gold)}.gmn svg{width:20px;height:20px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mb .gp button{flex-direction:column;gap:2px;font-size:14px}.mb .gp b{flex:none;font-size:16px}
-.mb .gc dl.g0>div{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start}.mb .gc dl.g0 dt{font-size:15px;line-height:1.4}
 .ibx{display:none}.mb .ibx{display:block;position:sticky;top:0;float:right;width:36px;height:36px;margin:-6px -8px 0 6px;padding:0;border:0;background:#122130;clip-path:none;font-size:22px}
-@media (orientation:landscape) and (max-height:520px){.mb .gmm{display:none}.mb .gc dl{grid-template-columns:1fr 1fr;gap:10px 20px}.mb .gh1{padding:2px 8px 0 14px;font-size:16px}.mb .gx{height:34px}.mb .gtb{padding-bottom:5px}.mb .gtb button{height:30px}.mb .gft{padding:4px 14px}.mb .gft button{height:34px}.mb .gc{padding:8px 14px;font-size:14px;line-height:1.45}}
+@media (orientation:landscape) and (max-height:520px){.mb .gmm{display:none}.mb .gh1{padding:2px 8px 0 14px;font-size:16px}.mb .gx{height:34px}.mb .gtb{padding-bottom:5px}.mb .gtb button{height:30px}.mb .gft{padding:4px 14px}.mb .gft button{height:34px}.mb .gc{padding:8px 14px;font-size:14px;line-height:1.45}}
 .mb #prevbtn,.mb #nextbtn,.mb #rzone,.mb #sidebtn,.mb #logo,.mb #hint,.mb #scrollbtn,.mb #spdbtn,.mb #nav .grip,.mb #hctl .sep{display:none!important}
 .mb #bar{position:static;flex:none;height:auto;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;clip-path:none}.mb .bev{clip-path:none}.mb .bev::before{display:none}
 .mb #cur{flex:1 1 auto;max-width:none;font-size:18px;min-width:0}
@@ -492,7 +533,7 @@ html.rp #mbar,html.rt #mtog,html.rp #mtog,html.rt #rzone{display:none!important}
 (function(){
 const D=window.WFM_DATA,H=window.WFM_HISTORY||null,$=s=>document.querySelector(s);
 const stage=$('#stage');
-const VER='2027-01-01 r85';
+const VER='2027-01-01 r86';
 let Z=1;
 /* 手機版／電腦版：第一次開時手機 (觸控且短邊不到 600) 自動用手機版，之後記住使用者按的。只記在這台裝置，不放進 S，備份不受影響；重拍畫面一律用電腦版 */
 const MK='wfm_mobile';let mbS=null;try{mbS=localStorage.getItem(MK)}catch(e){}
@@ -1295,79 +1336,76 @@ const GUIDE=[
    ['選項','篩選和其他按鈕收在「選項」裡，點一下展開。','Options','Filters and extra buttons are folded under Options. Tap to open it.'],
    ['i','點標題左邊的 i，會說明這一頁怎麼看、買家和賣家該看哪一欄。','i','Tap the i left of the title to see how to read the page and which column buyers and sellers need.']],
   f:['手機橫拿時，下方的四個按鈕會移到右側。右上角的按鈕可以切換手機版和電腦版。','點左上角的放大鏡，隨時回到封面。右上角的按鈕可以切換手機版和電腦版。','In landscape the four bottom buttons move to the right side. The button at the top right switches between mobile and desktop.','Click the magnifier at the top left to return to the cover at any time. The button at the top right switches between desktop and mobile.']},
- {t:'看懂價格',
-  d:[['最低賣','賣家開的最低價。你是買家，想馬上買到就付這個價格。','Low Ask','The lowest price a seller asks. To buy right now, you pay this.'],
-   ['最高買','買家出的最高價。你是賣家，想馬上賣掉就是拿這個價格。','Top Bid','The highest price a buyer offers. To sell right now, you get this.'],
-   ['願意等的話','買家：掛一張比「最高買」高一點的買單。賣家：掛一張比「最低賣」低一點的賣單。兩個價格差越多，等越划算。','If you can wait','Buyers: post a buy order slightly above the Top Bid. Sellers: list slightly below the Low Ask. The wider the gap, the more waiting pays.'],
-   ['掛買單總數、掛賣單總數','買單多，東西好賣；賣單多，可以慢慢比價。買單是 0，代表現在沒有人收，只能掛賣單等。','Buy Orders, Sell Orders','Many buy orders: easy to sell. Many sell orders: easy to compare prices. 0 buy orders means nobody is buying now, so you can only list it and wait.'],
-   ['週、日','週價是近 7 天的加權中位數，越近的日子影響越大，算式在下一頁；日價是最新一次抓到的。日價低於週價適合買，高於週價適合賣。','Weekly, Daily','Weekly is a weighted median of the last 7 days where recent days count more (formula on the next page); Daily is the latest crawl. Daily below weekly favors buying, above favors selling.'],
-   ['0等、滿等','0等是沒升級，滿等是升到最高。遺物的滿等是光輝，塑像的滿等是鑲滿星。標題旁的菱形，空心是 0等，實心是滿等。','Rank 0, Max Rank','Rank 0 is not upgraded, Max Rank is fully upgraded. For relics max means Radiant; for sculptures, all stars filled. The diamond next to a heading is hollow for rank 0 and solid for max rank.'],
-   ['排行用的價格','大多數排行用「最高買」計算，也就是換到之後馬上賣給收購的人能拿到的錢。排在前面也要看買單數：買單很少的，賣掉一兩個價格就掉了。','Prices used in rankings','Most rankings use the Top Bid: what you get by selling right away to a buyer. Check Buy Orders too. With only a few, the price drops after one or two sales.'],
-   ['期望值','開一次、打一次或抽一次，平均能賣到多少白金。機率不固定或查不到的項目只列買賣價，沒有期望值。','Expected value','The average platinum from one opening, run, kill or pull. Items without a fixed or known chance only show prices.'],
-   ['看起來很誇張的價格','只有一兩個人掛單時，價格可能是亂開的。掛單越少，數字越不準；日價又比週價更容易受影響。','Prices that look extreme','With only one or two orders, the price may be made up. The fewer the orders, the less reliable the number, and daily prices are affected more than weekly ones.'],
-   ['最新資料','上方列的時間，是最近一次抓資料從開始到結束的時間，每天更新兩次。「紫卡行情」顯示的是官方資料的那一週，「紫卡詞條」是統計的日期。','Latest data','The time in the top bar is when the latest crawl started and finished. It runs twice a day. Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted.']],
+ {t:'看懂價格',hero:'ladder',
+  d:[['掛買單總數、掛賣單總數','買單多，東西好賣；賣單多，可以慢慢比價。買單是 0，只能掛賣單等。','Buy Orders, Sell Orders','Many buy orders: easy to sell. Many sell orders: easy to compare prices. With 0 buy orders you can only list it and wait.'],
+   ['週、日','週價是近 7 天的加權中位數，越近的日子影響越大，算式在下一頁；日價是最新一次抓到的。','Weekly, Daily','Weekly is a weighted median of the last 7 days where recent days count more (formula on the next page); Daily is the latest crawl.'],
+   ['0等、滿等','標題旁的菱形，空心是 0等，實心是滿等。','Rank 0, Max Rank','The diamond next to a heading is hollow for rank 0 and solid for max rank.'],
+   ['排行用的價格','大多數排行用「最高買」，也就是馬上賣掉能拿到的錢。排在前面也要看買單數：買單很少的，賣掉一兩個價格就掉了。','Prices used in rankings','Most rankings use the Top Bid: what you get by selling right away. Check Buy Orders too. With only a few, the price drops after one or two sales.'],
+   ['期望值','開一次、打一次或抽一次，平均能賣到多少白金：每項機率乘上價格，再全部加起來。機率查不到的項目沒有期望值。','Expected value','The average platinum from one opening, run, kill or pull: each chance times its price, all added up. Items without a known chance have none.'],
+   ['看起來很誇張的價格','只有一兩個人掛單時，價格可能是亂開的。掛單越少越不準；日價比週價更容易受影響。','Prices that look extreme','With only one or two orders, the price may be made up. The fewer the orders, the less reliable; daily prices are affected more than weekly ones.'],
+   ['最新資料','上方列的時間，是最近一次抓資料從開始到抓完的時間，每天兩次。「紫卡行情」顯示官方資料的那一週，「紫卡詞條」是統計的日期。','Latest data','The time in the top bar is when the latest crawl started and finished. It runs twice a day. Riven Prices shows the week of the official data, and Riven Stats the date the listings were counted.']],
   f:['網站顯示的是掛單價，不是成交價（紫卡行情除外），而且只算抓資料當下在遊戲中的玩家。交易前請到 warframe.market 再確認一次。',0,'Prices are listings, not completed trades (except Riven Prices), and only count players who were in game at that moment. Check warframe.market before you trade.']},
  {t:'週價怎麼算',calc:true,
-  d:[['同一天抓了好幾次','那一天的權重平分給每一次。例如今天抓到兩次，每次各算 0.5，不會因為抓得多就比較重。','Several crawls in one day','They share that day\'s weight equally. Two crawls today count 0.5 each, so a day never weighs more just because it was crawled more often.'],
-   ['沒有人掛單的時候','價格顯示 0 代表沒人掛單，不是賣 0 白金，所以不列入計算。如果這 7 天多數日子都沒人掛單，週價直接顯示 0。','When nobody has an order','A price of 0 means no orders, not 0 platinum, so it is left out. If most of the 7 days had no orders, the weekly price simply shows 0.'],
-   ['價差','每一次先算「最低賣 − 最高買」，再用同樣的權重取中位數，所以不一定等於週價的兩欄直接相減。','Spread','Low Ask − Top Bid is worked out for each crawl first, then the same weighted median is taken. It may differ from subtracting the two weekly columns.'],
+  d:[['同一天抓了好幾次','那一天的權重平分給每一次，不會因為抓得多就比較重。','Several crawls in one day','They share that day\'s weight equally, so a day never weighs more just because it was crawled more often.'],
+   ['沒有人掛單的時候','0 代表沒人掛單，不是賣 0 白金，所以不列入計算。這 7 天多數日子都沒人掛單時，週價直接顯示 0。','When nobody has an order','0 means no orders, not 0 platinum, so it is left out. If most of the 7 days had no orders, the weekly price simply shows 0.'],
+   ['價差','每一次先算「最低賣 − 最高買」，再用同樣的權重取中位數，所以不一定等於週價兩欄直接相減。','Spread','Low Ask − Top Bid is worked out for each crawl first, then the same weighted median is taken. It may differ from subtracting the two weekly columns.'],
    ['哪些有加權，哪些沒有','所有頁面的週價、週價差，還有交易機會榜的「近7天中位數」都用這個權重。掛買單總數、掛賣單總數沒有加權：先取每天的中位數，再取這幾天的中位數，每天一樣重。紫卡行情用官方公布的成交中位數，也沒有加權。','What is weighted','Weekly prices and spreads on every page use these weights, and so does “7-day median” on the Trade Opportunities page. Buy Orders and Sell Orders do not: they take the median of each day, then the median of those days, every day equal. Riven Prices use the official trade medians, also unweighted.']],
   f:['為什麼是 3 天：用 2026 年 12 月的 57 次資料，比較 11 種算法誰最能猜中之後 1～7 天的掛單價。這個算法比每天一樣重的中位數，平均誤差少約 5%。表格標題寫的「上週中位數」就是這個週價。',0,'Why 3 days: using 57 crawls from December 2026, 11 methods were compared on how well they predicted listing prices over the next 1–7 days. This one had about 5% less error on average than a median with equal days. Table headers that say “Last Week Median” mean this weekly price.']},
- {t:'找商品與篩選',
+ {t:'找商品與篩選',hero:'map',
   d:[['搜尋','輸入商品名的一部分就可以，繁體、簡體、英文都找得到。按 Esc 清空，換頁也會自動清空。','Search','Type part of an item name in English or Chinese. Esc clears it, and so does changing pages.','d'],
    ['搜尋','輸入商品名的一部分就可以，繁體、簡體、英文都找得到。換頁會自動清空。','Search','Type part of an item name in English or Chinese. It clears when you change pages.','m'],
-   ['最少買單、最少賣單','只留下掛單夠多的商品，可以濾掉沒人買的東西。每一頁共用，會一直記住。手機版在「選項」裡。','Min Buy / Sell Orders','Keep only items with enough orders. It applies to every page and is remembered. On mobile it is under Options.'],
-   ['週、日按鈕','選擇要看週價、日價，或兩個都看，每一頁共用。關掉其中一個，用那種價格的分頁也會一起收起來。','Weekly / Daily buttons','Show weekly prices, daily prices or both, on every page. Turning one off also hides the tabs that use it.'],
-   ['來源選單','有些表格的標題旁可以選來源，例如只看某個集團或某種儲藏箱。來源很多的頁面可以直接打字找。','Source menu','Some tables let you pick a source next to the title, such as one syndicate or container. Where there are many, type to find one.'],
+   ['最少買單、最少賣單','只留下掛單夠多的商品。每一頁共用，會一直記住。手機版在「選項」裡。','Min Buy / Sell Orders','Keep only items with enough orders. It applies to every page and is remembered. On mobile it is under Options.'],
+   ['週、日按鈕','每一頁共用。關掉其中一個，用那種價格的分頁也會一起收起來。','Weekly / Daily buttons','Applies to every page. Turning one off also hides the tabs that use it.'],
+   ['來源選單','只看某個集團或某種儲藏箱。來源很多的頁面可以直接打字找。','Source menu','Show one syndicate or container only. Where there are many, type to find one.'],
    ['最低值、最低期望值','填一個數字，低於它的就不顯示。有填「最低期望值」時，沒有期望值的商品也不顯示。每張表分開記。','Min Value, Min Expected Value','Hide rows below the number you enter. Min Expected Value also hides items that have no expected value. Each table keeps its own number.'],
-   ['新商品的天數','「新商品」預設列出 7 天內第一次有人掛單的商品，改大就能看更早的。','Days on New Items','New Items lists items first listed within the last 7 days. Raise the number to see older ones.'],
-   ['排序','點欄位標題排序，再點反過來，點第三次恢復原本的順序。','Sort','Click a column header to sort, again to reverse, and a third time to restore the original order.'],
+   ['新商品的天數','「新商品」列出這幾天內第一次有人掛單的商品，預設 7 天，改大就能看更早的。','Days on New Items','New Items lists items first listed within this many days, 7 by default. Raise the number to see older ones.'],
+   ['排序','點欄位標題，第三次恢復原本的順序。','Sort','Click a column header. The third click restores the original order.'],
    ['點商品名','開啟 warframe.market 的商品頁。點買價或賣價，會直接開在買單或賣單。滑鼠移上去，旁邊會出現小箭頭。名稱太長被截短時，滑鼠停在上面會顯示全名。','Click an item','Opens its warframe.market page. Clicking a bid or ask opens that side of the orders. A small arrow appears when you point at a link. Point at a shortened name to see all of it.','d'],
    ['點商品名','開啟 warframe.market 的商品頁。點買價或賣價，會直接開在買單或賣單。','Tap an item','Opens its warframe.market page. Tapping a bid or ask opens that side of the orders.','m'],
    ['搜尋標籤','在「商品總覽」的「全部商品的入手方式」。輸入標籤或入手方式再選，可以加很多個；點表格裡的小方框也會加進去，「+2」這種數字點開是其餘的。','Search tags','On All Items, under "Sources of all items". Type a tag or source and choose it; add as many as you like. Clicking the small boxes in the table adds them too. A number like +2 opens the rest.'],
    ['排除、全部符合、任一符合','點搜尋列裡的條件，會在包含和排除之間切換；輸入時前面加 - 也是排除。旁邊可以選要全部符合，還是符合一個就列出。例如輸入 mod rare -primary 再按 Enter。','Exclude, Match all, Match any','Click a condition in the bar to switch between include and exclude, or type - in front. Next to it, choose whether items must meet all conditions or any one. Example: type mod rare -primary and press Enter.'],
-   ['找不到商品或分頁時','依序檢查：搜尋框、最少買單和最少賣單、最低值、週和日有沒有關掉、「小頁面」有沒有取消勾選、「設定」裡的已隱藏項目。','Something missing?','Check in this order: the search box, Min Buy / Sell Orders, Min Value, whether Weekly or Daily is off, unticked Sub-pages, and Hidden Items in Settings.']]},
+   ['找不到商品或分頁時','照這個順序檢查：是不是填了字或數字、關掉了、取消勾選了，或是已經隱藏（在「設定」）。','Something missing?','Check in this order for text or a number left in a box, something turned off or unticked, or an item you hid (in Settings).']]},
  {t:'比較與挑選清單',
-  d:[['「比較」按鈕','在週、日旁邊。按亮後，直接在原本的表格標出和上週的差別，再按一次關掉。「紫卡行情」的比較分開記，一開始就是打開的。','Compare button','Next to Weekly and Daily. It marks what changed since last week in the same table; press again to turn it off. Riven Prices has its own switch, which starts on.'],
-   ['▲▼ 小數字','數字旁邊的是比上週多或少了多少；排行裡名次旁邊的，是上升或下降幾名。','Small ▲▼ figures','Next to a number: how much it rose or fell since last week. Next to a place in a ranking: how many places it moved.'],
-   ['增、減','增是這週新出現的，減是上週有、這週掉出去的，減的那幾列寫的是現在的價格。點表格上方的「增」或「減」，只看那幾項。','New, Out','New means it was not there last week. Out means it was there last week but dropped out; those rows show current prices. Click New or Out above the table to see only those.'],
-   ['挑選模式','「本週重點」、「Prime重生」、「午夜電波」、「虛空商人」四頁可以挑商品。切到「挑選模式」，勾選想追蹤的；勾選會一直保留在這台裝置。','Pick Items','On This Week\'s Highlights, Prime Resurgence, Nightwave and Baro Ki\'Teer. Switch to Pick Items and tick what you want to follow. Your ticks are kept on this device.'],
+  d:[['「比較」按鈕','按亮後，直接在表格標出和上週的差別，再按一次關掉。「紫卡行情」的比較分開記，一開始就是打開的。','Compare button','Marks what changed since last week in the same table; press again to turn it off. Riven Prices has its own switch, which starts on.'],
+   ['▲▼ 小數字','數字旁邊的，是比上週多或少了多少；名次旁邊的，是上升或下降幾名。','Small ▲▼ figures','Next to a number: how much it rose or fell since last week. Next to a place: how many places it moved.'],
+   ['增、減','增是這週新出現的，減是這週掉出去的，減的那幾列寫的是現在的價格。點「增」或「減」，只看那幾項。','New, Out','New appeared this week. Out dropped out this week; those rows show current prices. Click New or Out to see only those.'],
+   ['挑選模式','「本週重點」、「Prime重生」、「午夜電波」、「虛空商人」四頁可以勾選想追蹤的商品，勾選會一直保留在這台裝置。','Pick Items','On This Week\'s Highlights, Prime Resurgence, Nightwave and Baro Ki\'Teer, tick what you want to follow. Your ticks are kept on this device.'],
    ['本週清單、本期清單','只看你勾選的商品，價格會跟著更新。「午夜電波」和「虛空商人」會算出全部換下來要花多少。','Your list','Shows only what you ticked, with prices that keep updating. Nightwave and Baro Ki\'Teer also add up the total cost.'],
-   ['貼上名單','把一串商品名貼進去，一次全部勾選。商品名要和網站上的完全一樣，用換行或逗號分開；找不到的會列出來。','Paste List','Paste a list of item names to tick them all at once. Names must match the site exactly, separated by line breaks or commas. Any that are not found are shown.'],
+   ['貼上名單','商品名要和網站上的完全一樣，用換行或逗號分開；找不到的會列出來。','Paste List','Names must match the site exactly, separated by line breaks or commas. Any that are not found are shown.'],
    ['清空','換一週或換一期時，按「清空本週」或「清空本期」重新挑。','Clear','When a new week or rotation starts, press Clear and pick again.'],
-   ['作者清單','「本週重點」是作者這週挑的商品，你還沒勾選時會先顯示這份。「午夜電波」列的是這週換得到的商品，不是推薦。旁邊的選單可以選過去幾週，價格一律是現在的。','Author\'s picks','On This Week\'s Highlights, what the author chose this week, shown first until you tick something yourself. On Nightwave it lists what is on offer this week, not recommendations. The menu next to it opens past weeks; prices are always current.'],
-   ['本週沒有…','「兌換」和「概覽」上方出現「本週沒有」時，代表那種獎勵這週拿不到，相關的商品不列入每小時排行。','This week: no …','When this appears at the top of Exchange or Overview, that reward is not available this week, so its items are left out of the per-hour rankings.']]},
+   ['作者清單','「本週重點」是作者這週挑的商品，你還沒勾選時會先顯示這份。「午夜電波」列的是這週換得到的商品，不是推薦。','Author\'s picks','On This Week\'s Highlights, what the author chose this week, shown first until you tick something yourself. On Nightwave it lists what is on offer this week, not recommendations.'],
+   ['本週沒有…','「兌換」和「概覽」上方出現這行字，代表那種獎勵這週拿不到。','This week: no …','When this appears at the top of Exchange or Overview, that reward is not available this week.']]},
  {t:'紫卡與買賣排行',
-  d:[['紫卡行情：比較週數','選擇和幾週前比，可以按數字，也可以自己填。每個分頁的漲跌都會跟著改。','Riven Prices: weeks','Choose how many weeks back to compare, with the buttons or your own number. Every tab follows it.'],
+  d:[['紫卡行情：比較週數','選擇和幾週前比，也可以自己填數字。每個分頁的漲跌都會跟著改。','Riven Prices: weeks','Choose how many weeks back to compare, or type your own number. Every tab follows it.'],
    ['紫卡行情：類型和門檻','可以只看一種武器類型。「已洗漲價」和「已洗跌價」可以填漲跌至少幾 %、已洗價至少多少，濾掉便宜又亂跳的。「各類開出價」把同類武器放在一起，估計一張未開的紫卡開出來值多少。','Riven Prices: type and limits','Show one weapon type. On Rolled: Rising and Rolled: Falling, set the minimum change in % and minimum rolled price to remove cheap, jumpy ones. By Weapon Type groups weapons to estimate what a veiled riven is worth once opened.'],
    ['紫卡詞條','只列出掛單至少 1000 張的武器，找不到就把「最少掛單」調低。正面、負面詞條各顯示幾項也可以改。','Riven Stats','Only weapons with at least 1000 listings are shown; lower Min listings if yours is missing. You can also change how many positive and negative stats appear.'],
-   ['紫卡連結','點武器名，開啟市場上那把武器的紫卡，便宜的排前面。在「紫卡詞條」點詞條，會再加上那個詞條當條件。','Riven links','Click a weapon to open its riven listings, cheapest first. On Riven Stats, click a stat to search with that stat as well.'],
-   ['類別、最少價格','「週/日價差比較」和「交易機會榜」上方可以選商品類別，再選來源。「基準價 ≥」和「價格 ≥」用來濾掉太便宜的商品，預設是 5。','Category and price','On Weekly/Daily Spread and Trade Opportunities, choose an item category and then a source. Base price ≥ and Price ≥ remove very cheap items; both start at 5.'],
+   ['紫卡連結','點武器名或詞條，直接開啟市場的搜尋結果。','Riven links','Click a weapon or a stat to open the market search.'],
+   ['類別、最少價格','「週/日價差比較」和「交易機會榜」先選類別，再選來源。「基準價 ≥」和「價格 ≥」濾掉太便宜的商品，預設是 5。','Category and price','On Weekly/Daily Spread and Trade Opportunities, choose a category, then a source. Base price ≥ and Price ≥ remove very cheap items; both start at 5.'],
    ['週/日價差比較','「指標」選要看買單還是賣單；「區間(天)」選和幾天前比；「基準」選那一天的價格，或那幾天的中位數，用中位數比較不會被一天的怪價格影響。','Weekly/Daily Spread','Metric chooses bids or asks. Window sets how many days back. Baseline is either the price on that day or the median of those days; the median is less affected by one odd day.'],
    ['交易機會榜：共用選項','「資料基準」選最新一筆，或近 7 天的中位數，後者比較穩。「價格區間位置」和「穩定度榜」改成選看幾天。','Trade Opportunities: options','Data basis is the latest crawl or the 7-day median, which is steadier. Price Range Position and Stability let you choose the number of days instead.'],
-   ['升級利潤榜','利潤＝滿等價格減掉「升滿成本」。賦能要用很多個相同的才能升滿，最高 5 等的要 21 個，最高 3 等的要 10 個，「升滿成本」就是 0等最低賣乘上這個數量，數量寫在那一格左邊。最便宜的賣單常常不夠買齊，實際成本會再高一點。MOD 的內融核心和現金、遺物和塑像升級用的材料都沒有算。','Upgrade Profit','Profit = the max rank price minus Cost to Max. Arcanes need many copies: 21 if the max rank is 5, 10 if it is 3. Cost to Max is the rank 0 Low Ask times that number, which is shown at the left of the cell. The cheapest seller often does not have enough copies, so the real cost is a bit higher. Endo and credits for mods, and materials for relics and sculptures, are not included.'],
+   ['升級利潤榜','賦能要用很多個相同的才能升滿：最高 5 等的要 21 個，最高 3 等的要 10 個，數量寫在「升滿成本」那一格左邊。最便宜的賣單常常不夠買齊，實際成本會再高一點。MOD 的內融核心和現金、遺物和塑像升級用的材料都沒有算。','Upgrade Profit','Arcanes need many copies: 21 if the max rank is 5, 10 if it is 3. The number is shown at the left of Cost to Max. The cheapest seller often does not have enough copies, so the real cost is a bit higher. Endo and credits for mods, and materials for relics and sculptures, are not included.'],
    ['轉手利潤榜','要先掛買單買到，再掛賣單賣掉，兩邊都成交才賺得到。價差很大通常是因為很少人交易。','Flip Profit','You must buy with a buy order and then sell with a sell order; you only earn if both go through. A very wide spread often means few people trade it.'],
    ['只列前 100 名','這兩頁的每張表只列前 100 名，標題旁的數字是符合條件的總數。用搜尋或類別就能找到後面的商品。','Top 100 only','Each table on these two pages lists the top 100; the number next to the title is how many items qualify. Use the search box or a category to find the rest.'],
-   ['快照紀錄','標題旁的選單可以選任何一次抓到的資料。這裡是原始掛單，沒有整理過。','Snapshots','Use the menu next to the title to open any past crawl. These are raw orders with no cleanup.']]},
+   ['快照紀錄','可以選任何一次抓到的資料。這裡是原始掛單，沒有整理過。','Snapshots','Open any past crawl. These are raw orders with no cleanup.']]},
  {t:'整理畫面',
   d:[['隱藏商品','點那一列最左邊的「×」。價格變動後也會繼續隱藏，想看回來就到「設定」按「還原」。有勾選框的頁面不能隱藏，用挑選清單代替。','Hide an item','Click the × at the left end of its row. It stays hidden when prices change; press Restore in Settings to bring it back. Pages with tick boxes have no ×; use your list there instead.'],
-   ['隱藏欄位','點表格標題旁的「欄位」，取消勾選不想看的。名稱欄固定顯示。','Hide columns','Click Columns next to the table title and untick what you do not need. The name column always stays.'],
+   ['隱藏欄位','點「欄位」，取消勾選不想看的。名稱欄固定顯示。','Hide columns','Click Columns and untick what you do not need. The name column always stays.'],
    ['隱藏頁面','點頁面選單上的「×」。','Hide pages','Click × in the page menu.'],
-   ['隱藏小頁面','點上方列的「小頁面」，取消勾選不想看的分頁或表格，再勾回來就會出現。每一頁都在同一個位置。','Hide sub-pages','Click Sub-pages in the top bar and untick the tabs or tables you do not need. Tick them again to bring them back. It is in the same place on every page.'],
+   ['隱藏小頁面','點上方列的「小頁面」，取消勾選不想看的分頁或表格，勾回來就會出現。','Hide sub-pages','Click Sub-pages in the top bar and untick the tabs or tables you do not need. Tick them again to bring them back.'],
    ['調整順序','直接拖曳頁名和分頁按鈕。頁面只能在同一類裡換位置。','Reorder','Drag page names and tab buttons. Pages move only within their group.','d'],
-   ['還原','商品在「設定」還原，可以一項一項還原，或按「全部還原」。頁面和頁面順序在頁面選單最下面還原；小頁面在「小頁面」選單裡還原，可以只還原這一頁或每一頁。','Restore','Restore items in Settings, one by one or with Restore All. Pages and their order are restored at the bottom of the page menu; sub-pages in the Sub-pages menu, for this page or every page.'],
+   ['還原','商品也可以一項一項還原。頁面選單還有「還原預設頁面順序」；小頁面可以只還原這一頁或每一頁。','Restore','Items can also be restored one by one. The page menu also has Reset page order. Sub-pages can be reset for this page or every page.'],
    ['圖釘','釘住左右選單後，表格會自動讓出位置。字體放大又兩邊都釘住時會很擠，建議只釘一邊。','Pins','Tables make room for a pinned menu. With large text and both sides pinned it gets cramped, so pin only one.','d']]},
  {t:'設定與回報',
-  d:[['語言、字體大小','可以切換繁體中文、簡體中文、英文，字體可以放大或縮小。市場連結也會跟著語言切換。','Language, text size','Traditional Chinese, Simplified Chinese or English, with larger or smaller text. Market links follow the language.'],
-   ['漲跌顏色','選紅漲綠跌或綠漲紅跌。勾選「切換語言時跟著改」，中文會用紅漲、英文用綠漲。','Rise / fall colors','Choose red up or green up. With the box ticked, the colors change with the language: red up in Chinese, green up in English.'],
+  d:[['語言、字體大小','市場連結也會跟著語言切換。','Language, text size','Market links follow the language too.'],
+   ['漲跌顏色','勾選「切換語言時跟著改」，中文會用紅漲、英文用綠漲。','Rise / fall colors','With the box ticked, the colors change with the language: red up in Chinese, green up in English.'],
    ['詞條顏色（紫卡）','「紫卡詞條」的正面和負面詞條，有三種配色可以選。','Riven stat colors','Three color pairs for positive and negative stats on Riven Stats.'],
    ['滑鼠圖示','可以換成不同的圖案，背光的強弱用下面的滑桿調整。','Mouse cursor','Choose a different cursor. The slider below sets its glow.','d'],
-   ['備份','所有設定只存在這台裝置的這個瀏覽器。按「匯出備份」存成檔案，到別的裝置按「匯入備份」。包含隱藏的項目、頁面順序、挑選清單、篩選和顏色；語言、字體大小、「滑鼠圖示」和圖釘要重新設定。','Backup','Settings live only in this browser on this device. Use Export Backup to save a file and Import Backup on another device. It covers hidden items, page order, your lists, filters and colors. Language, text size, cursor and pins must be set again.'],
-   ['回報問題與建議','在「設定」最下面，不用登入。選好種類，寫下是哪一頁、發生什麼事，再按「送出回報」。會一併附上網站版本、資料時間和瀏覽器版本，請不要填個人資料。','Report a problem or idea','At the bottom of Settings, no sign-in needed. Choose a type, say which page and what happened, then press Send report. The site version, data time and browser version are included. Please leave out personal details.'],
-   ['想附圖片','用回報表單下面的連結開啟 Google 表單，需要登入 Google。已經寫好的內容會一起帶過去。','Adding a picture','Use the link under the form to open the Google Form, which needs a Google sign-in. What you already wrote is carried over.'],
+   ['備份','所有設定只存在這台裝置的這個瀏覽器，換裝置要用備份檔。包含隱藏的項目、頁面順序、挑選清單、篩選和顏色；語言、字體大小、「滑鼠圖示」和圖釘要重新設定。','Backup','Settings live only in this browser on this device, so use a backup file to move them. It covers hidden items, page order, your lists, filters and colors. Language, text size, cursor and pins must be set again.'],
+   ['回報問題與建議','在「設定」最下面，不用登入。會一併附上網站版本、資料時間和瀏覽器版本，請不要填個人資料。','Report a problem or idea','At the bottom of Settings, no sign-in needed. The site version, data time and browser version are included. Please leave out personal details.'],
+   ['想附圖片','連結在回報表單下面。已經寫好的內容會一起帶過去。','Adding a picture','The link is under the form. What you already wrote is carried over.'],
    ['畫面和這裡寫的不一樣','你開的可能是舊版，按 Ctrl+F5 重新整理（Mac 是 Cmd+Shift+R）。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. Press Ctrl+F5 to reload (Cmd+Shift+R on a Mac). The version is near the bottom of Settings; a higher number after the r is newer.','d'],
    ['畫面和這裡寫的不一樣','你開的可能是舊版，重新整理網頁就會更新。版本號在「設定」下方，r 後面的數字越大越新。','Something looks different from this guide','You may have an old version open. Reload the page to update it. The version is near the bottom of Settings; a higher number after the r is newer.','m']]},
- {t:'每一頁在做什麼',pages:true}
+ {t:'每一頁在做什麼',hero:'goal',pages:true}
 ];
 /* 左上角的放大鏡：回到封面 */
 {const go=()=>{if(S.page!=='intro')fadeTo(()=>{S.page='intro';query='';$('#q').value='';save();render()})};$('#logo').onclick=go;$('#logo').onkeydown=e=>{if(e.key==='Enter')go()}}
@@ -1377,23 +1415,129 @@ function gdClose(){if(gd.hidden)return;gd.hidden=true;const b=$('#gdbtn');if(b)b
 function gdMock(m){const z=s=>esc(conv(s,S.lang)),ar={l:'5,4 15,14 5,24',r:'15,4 5,14 15,24',u:'2,15 12,5 22,15',d:'2,5 12,15 22,5'},a=(k,t)=>`<div class="gk gk-${k}"><svg viewBox="0 0 ${k==='l'||k==='r'?'20 28':'24 20'}"><polyline points="${ar[k]}"/></svg><span>${z(t)}</span></div>`;
   if(!m)return `<div class="gm">${a('l','頁面')}${a('r','設定')}${a('u','上一頁')}${a('d','下一頁')}<div class="gmt">${GD_I}<u></u><em>${z('手機版')}</em></div><div class="gmb"><u></u><u></u><u></u><u></u><u></u></div></div>`;
   return `<div class="gm gmm"><div class="gmt">${GD_I}<u></u><em>${z('電腦版')}</em></div><div class="gmb"><u></u><u></u></div><div class="gmn">${['mnav','mprev','mnext','mside'].map(k=>`<div>${$('#'+k+' svg').outerHTML}<span>${esc($('#'+k+' span').textContent)}</span></div>`).join('')}</div></div>`}
+/* ---------- 指南的圖解：鑰匙是 GUIDE 每列的中文標題，值是回傳 HTML 的函式；沒有圖的列就只顯示文字。全部用 HTML/CSS 畫，按鈕名稱和畫面共用 conv，所以會跟著語言換。樣式一律 gv- 開頭，不用 <table>，才不會影響網站本身的表格 ---------- */
+const GV=(()=>{
+  const U=s=>esc(conv(s,S.lang)),T=(t,e)=>esc(tx([t,e])),s=(c,h)=>`<span class="gv-${c}">${h}</span>`,d=(c,h,st)=>`<div class="gv-${c}"${st?` style="${st}"`:''}>${h}</div>`;
+  const b=(h,c='')=>`<span class="gv-b ${c}">${h}</span>`,inp=(h,c='')=>`<span class="gv-in ${c}">${h}</span>`,dim=h=>s('dim',h),hl=h=>s('hl',h),good=h=>s('ok',h),bad=h=>s('no',h),up=h=>s('up','▲'+h),dn=h=>s('dn','▼'+h);
+  const ar='<svg class="gv-ar" viewBox="0 0 28 16"><path d="M2 8H24M17 2L25 8L17 14"/></svg>',ad='<svg class="gv-ad" viewBox="0 0 16 22"><path d="M8 2V18M2 12L8 19L14 12"/></svg>';
+  const pt=()=>isMb()?'<i class="gv-tap"></i>':'<svg class="gv-pt" viewBox="0 0 20 24"><path d="M3 2L17 13L10.5 14L14 21.5L11 23L7.5 15.3L3 19.5Z"/></svg>';
+  const row=(...h)=>d('row',h.join('')),col=(...h)=>d('col',h.join('')),box=(h,c='')=>d('box '+c,h),cap=(t,h)=>col(dim(t),h);
+  const I=(x='A')=>T('商品 '+x,'Item '+x),W=(x='A')=>T('武器 '+x,'Weapon '+x),ck=on=>`<i class="gv-ck${on?' on':''}"></i>`,xx='<i class="gv-x">×</i>';
+  /* 小表格：w 是 grid 欄寬，第一列是標題；每格可以是字串或 [內容, 樣式] */
+  const tb=(w,hd,...rs)=>`<div class="gv-tb" style="grid-template-columns:${w}">${[hd,...rs].filter(Boolean).map((r,i)=>r.map(c=>{const[a,k]=Array.isArray(c)?c:[c,''];return `<span class="${i||!hd?'':'h '}${k}">${a}</span>`}).join('')).join('')}</div>`;
+  const spk=(p,c='')=>`<svg class="gv-sp ${c}" viewBox="0 0 120 40"><polyline points="${p}"/></svg>`,num=(n,h)=>row(s('n',n),h);
+  const menu=(...o)=>d('menu',o.join('')),op=(h,c='')=>`<div class="${c}">${h}</div>`,tag=(h,c='')=>`<span class="gv-tg ${c}">${h}</span>`;
+  const bars=(a,f)=>d('bars',a.map(f).join('')),seg=(on,l)=>s('seg',[['挑選模式','Pick Items'],[l||'本週清單'],['作者清單']].map((x,i)=>`<span class="${i===on?'on':''}">${U(x[0])}</span>`).join(''));
+  const pg=(...o)=>menu(...o),ppl=(n,c)=>`<span class="gv-pp ${c||''}">${'<i></i>'.repeat(n)}</span>`;
+  const venn=(c)=>`<svg class="gv-vn ${c}" viewBox="0 0 100 60"><defs><clipPath id="gvc"><circle cx="37" cy="30" r="25"/></clipPath></defs><circle class="a" cx="37" cy="30" r="25"/><circle class="a" cx="63" cy="30" r="25"/><circle class="m" cx="63" cy="30" r="25" clip-path="url(#gvc)"/><circle class="o" cx="37" cy="30" r="25"/><circle class="o" cx="63" cy="30" r="25"/></svg>`;
+  const filt=(l,v)=>row(dim(U(l)),inp(v)),eq=h=>s('eq',h);
+  const F={
+  /* 1 基本操作 */
+  '左邊':()=>row(s('edge','›'),ar,pg(op(`${U('頁面')} ${s('pin','<svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg>')}`,'t'),op(U('本週重點')),op(U('概覽')+pt(),'on'),op(U('兌換')))),
+  '右邊':()=>row(pg(op(`${U('設定')} ${s('pin','<svg viewBox="0 0 24 24"><path d="M9 4v5c0 1.7-1.3 3-3 3v2h12v-2c-1.7 0-3-1.3-3-3V4M7 3.5h10M12 14v7.5"/></svg>')}`,'t'),op('繁 · 简 · EN'),op('A−　A+'),op(U('匯出備份'))),s('arl',ar),s('edge','‹')),
+  '下方中間':()=>row(b(U('本週重點'),'on'),s('edge c','⌄')+pt(),ar,b(U('新商品'))),
+  '上方中間':()=>row(b(U('新商品'),'on'),s('edge c','⌃')+pt(),ar,b(U('本週重點'))),
+  '分頁按鈕':()=>col(row(b(T('表 1','Table 1'),'on'),b(T('表 2','Table 2')),b(T('表 3','Table 3'))+pt()),row(s('key','Shift'),'+',s('key',T('滾輪','Wheel')),ar,dim(T('看後面的按鈕','see more tabs')))),
+  'i':()=>row(GD_I+pt(),ar,box(`<b>${T('買家看這裡','If you are buying')}</b> ${T('「最低賣」','Low Ask')}<br><b>${T('賣家看這裡','If you are selling')}</b> ${T('「最高買」','Top Bid')}`)),
+  '頁面':()=>row(b('☰ '+U('頁面'))+pt(),ar,pg(op(U('本週重點')),op(U('概覽')+pt(),'on'),op(U('兌換')))),
+  '上一頁、下一頁':()=>row(b('⌃ '+U('上一頁')),b(U('本週重點'),'on'),b('⌄ '+U('下一頁'))),
+  '設定':()=>row(b(U('設定'))+pt(),ar,pg(op('繁 · 简 · EN'),op('A−　A+'),op(U('匯出備份')))),
+  '左右滑、上下滑':()=>row(col(row(b(T('表 1','Table 1'),'on'),b(T('表 2','Table 2')),s('fade',b(T('表 3','Table 3')))),dim(T('↔ 左右滑','↔ Swipe sideways'))),col(`<i class="gv-ln"></i><i class="gv-ln"></i><i class="gv-ln"></i>`,dim(T('↕ 上下滑','↕ Swipe up, down')))),
+  '選項':()=>row(b(U('選項')+' ⌄')+pt(),ar,box(filt('最少買單',0)+filt('最少賣單',0))),
+  /* 2 看懂價格 */
+  '掛買單總數、掛賣單總數':()=>d('kv',[[ppl(7),ppl(2,'s'),good(T('好賣','Easy to sell'))],[ppl(2),ppl(7,'s'),good(T('慢慢比價','Compare prices'))],[dim('0'),ppl(4,'s'),bad(T('現在沒人收','No buyers now'))]].map(r=>`<span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>`).join('').replace(/^/,`<span class="h">${U('掛買單總數')}</span><span class="h">${U('掛賣單總數')}</span><span></span>`)),
+  '週、日':()=>row(box(dim(U('週'))+' '+eq(22)),col(row(dim(U('日')),eq(18),ar,good(T('適合買','Good time to buy'))),row(dim(U('日')),eq(26),ar,good(T('適合賣','Good time to sell'))))),
+  '0等、滿等':()=>tb('auto auto auto',['',s('dia','')+U('0等'),s('dia f','')+U('滿等')],[dim('MOD'),s('pips','<i></i><i></i><i></i><i></i><i></i>'),s('pips f','<i></i><i></i><i></i><i></i><i></i>')],[dim(T('遺物','Relic')),T('沒升級','Not upgraded'),T('光輝','Radiant')],[dim(T('塑像','Sculpture')),'☆☆☆','★★★']),
+  '排行用的價格':()=>tb('auto auto auto auto',['#',U('商品名'),T('最高買','Top Bid'),U('掛買單總數')],['1',I('A'),['95','c'],['1 '+bad('!'),'r']],['2',I('B'),['80','c'],[good('12'),'r']]),
+  '期望值':()=>col(tb('auto auto auto',[T('機率','Chance'),U('價格'),''],['10%','× 200','= 20'],['90%','× 5','= 4.5']),row(T('開一次平均','Average per opening'),eq('24.5'))),
+  '看起來很誇張的價格':()=>col(d('axis','<i style="left:8%"></i><i style="left:11%"></i><i style="left:14%"></i><i style="left:17%"></i><i style="left:20%"></i><i class="x" style="left:93%"></i>'),`<div class="gv-row gv-btw">${good(T('20 左右，5 人掛單','About 20, 5 orders'))}${bad(T('999，只有 1 人','999, 1 order'))}</div>`),
+  '最新資料':()=>row(cap(T('開始','Start'),hl('04:29')),s('bar',''),cap(T('抓完','Finish'),hl('04:53'))),
+  /* 3 週價怎麼算 */
+  '同一天抓了好幾次':()=>row(d('wb',`<i style="flex:1">1</i>`),dim(T('平分','split')),ar,d('wb',`<i style="flex:1">0.5</i><i style="flex:1">0.5</i>`)),
+  '沒有人掛單的時候':()=>row(...[20,0,22,0,20].map(x=>x?eq(x):s('cut','0')),ar,dim(T('只算有價格的','only real prices count'))),
+  '價差':()=>row(col(row('90 − 70 =',eq(20)),row('88 − 70 =',eq(18)),row('95 − 71 =',eq(24))),ar,cap(T('再取中位數','then the median'),hl(20))),
+  '哪些有加權，哪些沒有':()=>row(box(`<b>${T('越近越重','Recent days weigh more')}</b><div class="gv-ws"><i style="height:20%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:100%"></i></div>${T('週價、週價差','Weekly price, spread')}`),box(`<b>${T('每天一樣重','Every day equal')}</b><div class="gv-ws"><i></i><i></i><i></i><i></i></div>${T('掛單數、紫卡行情','Order counts, Riven Prices')}`)),
+  /* 4 找商品與篩選 */
+  '搜尋':()=>row(inp('🔍 prime|'),ar,box(['A','B'].map(x=>d('li',hl('Prime')+' '+x)).join(''))),
+  '最少買單、最少賣單':()=>row(filt('最少買單',5),ar,tb('auto auto',[U('商品名'),U('掛買單總數')],[I('A'),['8','r']],[s('cut',I('B')),[s('cut','2'),'r']])),
+  '週、日按鈕':()=>d('row gv-wide',[col(row(b(U('週'),'on'),b(U('日'))),dim(T('只看週價','Weekly only'))),col(row(b(U('週'),'on'),b(U('日'),'on')),dim(T('兩個都看','Both')))].join('')),
+  '來源選單':()=>row(b(U('全部來源')+' ▾')+pt(),ar,menu(op(U('全部來源')),op(T('集團 A','Syndicate A'),'on'),op(T('集團 B','Syndicate B')))),
+  '最低值、最低期望值':()=>row(filt('最低值',20),ar,tb('auto auto',null,[I('A'),['45','r']],[I('B'),['20','r']],[s('cut',I('C')),[s('cut','8'),'r']])),
+  '新商品的天數':()=>col(d('tl',`<i class="w"></i><em style="left:12%">${T('12 天前','12 days ago')}</em><em class="on" style="left:62%">${T('3 天前','3 days ago')}</em><em style="left:93%">${T('今天','Today')}</em>`),row(dim(U('天數')),inp(7))),
+  '排序':()=>row(...[['↓','90<br>50<br>20'],['↑','20<br>50<br>90'],['↕','50<br>90<br>20']].map((x,i)=>cap(T(`點 ${i+1} 次`,`Click ${i+1}`),box(`<b>${U('價格')} ${x[0]}</b><br>${x[1]}`)))),
+  '點商品名':()=>tb('auto auto auto',[U('商品名'),T('最高買','Top Bid'),T('最低賣','Low Ask')],[hl(I()+(isMb()?'':' ↗')),[hl('70'),'c'],[hl('90'),'c']],[dim(T('↓ 商品頁','↓ Item page')),[dim(T('↓ 買單','↓ Buy orders')),'c'],[dim(T('↓ 賣單','↓ Sell orders')),'c']]),
+  '搜尋標籤':()=>col(inp(tag('mod ×','on')+tag('rare ×','on')+'|','w'),ad,row(I(),tag('mod','on'),tag('rare','on'),tag('pistol'),tag('+2'))),
+  '排除、全部符合、任一符合':()=>col(row(tag('mod ×','on')+pt(),s('arl',ar)+ar,tag(s('del','mod')+' ×','no'),dim(T('點一下換成排除','click to exclude'))),row(col(venn('all'),b(U('全部符合')+' ▾')),col(venn('any'),b(U('任一符合')+' ▾')))),
+  '找不到商品或分頁時':()=>d('fl',['搜尋','最少買單','最低值'].map(U).concat([U('週')+' / '+U('日'),U('小頁面'),T('已隱藏項目','Hidden Items')]).map((x,i)=>row(s('n',i+1),x)).join('')),
+  /* 5 比較與挑選清單 */
+  '「比較」按鈕':()=>row(b(U('週'),'on'),b(U('日')),b(U('比較'),'hot')+pt(),ar,box(`${I()}　${up(5)} <b class="gv-iv">45</b>`)),
+  '▲▼ 小數字':()=>tb('auto auto auto',null,[dim(T('價格','Price')),`${up(5)} <b class="gv-iv">45</b>`,T('上週 40，多了 5','40 last week, up 5')],[dim(T('名次','Place')),`#6 ${up(4)}`,T('上升 4 名','up 4 places')],[dim(T('名次','Place')),`#9 ${dn(2)}`,T('下降 2 名','down 2 places')]),
+  '增、減':()=>row(tb('auto auto',[T('上週','Last week'),T('這週','This week')],[I('A'),I('A')],[s('fd',I('B')),`${s('fd',I('B'))} ${s('out',U('減'))}`],['–',`${I('C')} ${s('new',U('增'))}`]),ar,col(b(U('增')+' 1')+pt(),b(U('減')+' 1'))),
+  '挑選模式':()=>col(seg(0),row(box([1,0,1].map((x,i)=>d('li',ck(x)+' '+I('ABC'[i]))).join('')),pt())),
+  '本週清單、本期清單':()=>col(seg(1),row(box(['A','C'].map(x=>d('li',ck(1)+' '+I(x))).join('')),ar,cap(T('全部換下來','Total cost'),eq('20 + 35 = 55')))),
+  '貼上名單':()=>row(box(`${I('A')}<br>${I('C')}<br>${I('Z')}`,'in'),ar,box(`${d('li',ck(1)+' '+I('A'))}${d('li',ck(1)+' '+I('C'))}${d('li',bad(T('找不到 ','Not found: ')+I('Z')))}`)),
+  '清空':()=>row(box(ck(1)+ck(1)+ck(1)),b(U('清空本週'))+pt(),ar,box(ck(0)+ck(0)+ck(0))),
+  '作者清單':()=>col(seg(2),row(menu(op(T('這週','This week'),'on'),op(T('上週','Last week')),op(T('兩週前','2 weeks ago'))),ar,dim(T('價格都是現在的','all at current prices')))),
+  '本週沒有…':()=>col(s('warn',U('本週沒有')+' …'),ad,row(s('cut',T('相關商品','Related items')),dim(T('不列入每小時排行','left out of per-hour rankings')))),
+  /* 6 紫卡與買賣排行 */
+  '紫卡行情：比較週數':()=>col(row(b(1),b(2),b(4,'on'),b(8),inp(4)),row(cap(T('4 週前','4 weeks ago'),eq(250)),ar,cap(T('本週','This week'),eq(300)),up('20%'))),
+  '紫卡行情：類型和門檻':()=>row(b(T('步槍','Rifle')+' ▾'),ar,tb('auto auto auto',[T('武器','Weapon'),T('已洗','Rolled'),T('漲跌','Change')],[W('A'),['300','r'],[up('20%'),'r']],[s('cut',W('B')),[s('cut','10'),'r'],[s('cut','▲90%'),'r']])),
+  '紫卡詞條':()=>row(col(row(dim(T('最少掛單','Min listings')),inp(1000)),ad,row(dim(T('最少掛單','Min listings')),inp(300))),col(box(W('A')),ad,box(`${W('A')}<br>${hl(W('B'))}`))),
+  '紫卡連結':()=>col(row(hl(W()+' ↗')+pt(),ar,T('這把的紫卡，便宜在前','its rivens, cheapest first')),row(hl(T('詞條','Stat')+' ↗')+pt(),ar,T('再加上這個詞條','with that stat too'))),
+  '類別、最少價格':()=>row(b(U('類別')+' ▾'),ar,b(U('全部來源')+' ▾'),ar,filt('價格 ≥',5)),
+  '週/日價差比較':()=>col(row(b(U('N天前'),'on'),b(U('前N天中位數'))),`<svg class="gv-ch" viewBox="0 0 300 92"><polyline points="20,40 62,46 104,14 146,42 188,44 230,40 282,58"/><path class="m" d="M20 42H240"/><circle cx="20" cy="40" r="6"/><circle class="e" cx="282" cy="58" r="6"/></svg>`,`<div class="gv-row gv-btw">${dim(T('● 那一天的價格','● that day'))}${dim(T('┄ 那幾天的中位數','┄ median of those days'))}${dim(T('● 今天','● today'))}</div>`),
+  '交易機會榜：共用選項':()=>row(cap(b(U('最新一筆')),eq(95)),cap(b(U('近7天中位數'),'on'),row(...[70,72,71,70,72,71].map(x=>s('mi',x)),hl(71)))),
+  '升級利潤榜':()=>col(row(cap(U('0等最低賣'),eq(10)),'×',cap(T('份數','Copies'),hl(21)),'=',cap(U('升滿成本'),eq(210))),row(cap(U('滿等最高買'),eq(270)),'−',cap(U('升滿成本'),eq(210)),'=',cap(U('利潤'),good('60')))),
+  '轉手利潤榜':()=>row(cap(T('掛買單買到','Buy order fills'),eq(50)),ar,cap(T('掛賣單賣掉','Sell order fills'),eq(80)),'=',cap(U('利潤'),hl('+30'))),
+  '只列前 100 名':()=>row(box(`<b>${T('漲幅排行','Top gainers')} ${hl(1023)}</b><br>1<br>2<br>⋮<br>100`),ar,inp('🔍 |'),dim(T('找後面的商品','find the rest'))),
+  '快照紀錄':()=>row(b(T('01/01 早上','Jan 1, morning')+' ▾')+pt(),menu(op(T('01/01 早上','Jan 1, morning'),'on'),op(T('12/31 晚上','Dec 31, evening')),op(T('12/31 早上','Dec 31, morning')))),
+  /* 7 整理畫面 */
+  '隱藏商品':()=>row(box(`${d('li',xx+' '+I('A'))}${d('li',xx+pt()+' '+I('B'))}${d('li',xx+' '+I('C'))}`),ar,box(`${d('li',xx+' '+I('A'))}${d('li',xx+' '+I('C'))}`)),
+  '隱藏欄位':()=>row(b(U('欄位')+' ▾')+pt(),menu(op(ck(1)+' '+U('掛買單總數')),op(ck(0)+' '+U('價差')))),
+  '隱藏頁面':()=>row(pg(op(U('新商品')+xx),op(U('概覽')+xx+pt(),'on'),op(U('兌換')+xx)),ar,pg(op(U('新商品')+xx),op(U('兌換')+xx))),
+  '隱藏小頁面':()=>row(b(U('小頁面')+' ▾')+pt(),menu(op(ck(1)+' '+T('表 1','Table 1')),op(ck(0)+' '+T('表 2','Table 2')),op(ck(1)+' '+T('表 3','Table 3'))),ar,col(b(T('表 1','Table 1')),b(T('表 3','Table 3')))),
+  '調整順序':()=>row(pg(op(s('grab',U('概覽'))+pt(),'on'),op(U('本週重點')),op(U('新商品'))),ar,pg(op(U('本週重點')),op(U('新商品')),op(U('概覽'),'on'))),
+  '還原':()=>tb('auto auto auto',null,...[['商品','Items',U('設定'),U('全部還原')],['頁面','Pages',T('頁面選單最下面','Bottom of page menu'),U('顯示全部頁面')],['小頁面','Sub-pages',U('小頁面')+' ▾',U('此頁還原預設')]].map(x=>[dim(T(x[0],x[1])),x[2],b(x[3])])),
+  '圖釘':()=>row(cap(good(T('釘一邊','One side')),d('scr','<i class="p"></i><i class="c"></i>')),cap(bad(T('兩邊都釘，會擠','Both: cramped')),d('scr','<i class="p"></i><i class="c"></i><i class="p"></i>'))),
+  /* 8 設定與回報 */
+  '語言、字體大小':()=>col(row(b('繁',S.lang==='t'?'on':''),b('简',S.lang==='s'?'on':''),b('EN',S.lang==='e'?'on':'')),row(b('A−'),dim('100%'),b('A+'))),
+  '漲跌顏色':()=>row(cap(T('紅漲綠跌','Red up'),box('<span class="gv-cr">▲5</span>　<span class="gv-cg">▼5</span>')),cap(T('綠漲紅跌','Green up'),box('<span class="gv-cg">▲5</span>　<span class="gv-cr">▼5</span>'))),
+  '詞條顏色（紫卡）':()=>row(...[['cg','cr'],['cr','cg'],['cc','cv']].map(c=>box(`<span class="gv-${c[0]}">＋ ${T('正面','Positive')}</span><br><span class="gv-${c[1]}">－ ${T('負面','Negative')}</span>`))),
+  '滑鼠圖示':()=>col(row(...['原生','箭頭','準星','放大鏡'].map((x,i)=>b(U(x),i===2?'on':''))),d('sl','<i></i>')),
+  '備份':()=>row(cap(T('這台裝置','This device'),b(U('匯出備份'))),ar,s('file','.json'),ar,cap(T('另一台裝置','Another device'),b(U('匯入備份')))),
+  '回報問題與建議':()=>row(num(1,b(U('網站操作問題'),'on')),num(2,inp(T('哪一頁、發生什麼…','Which page, what happened…'))),num(3,b(U('送出回報'),'gold'))),
+  '想附圖片':()=>row(s('lnk',T('Google 表單連結','Google Form link'))+pt(),ar,T('登入 Google','Google sign-in'),ar,s('img','<svg viewBox="0 0 30 22"><path d="M2 2H28V20H2ZM4 18L11 10L16 15L20 11L26 18"/><circle cx="21" cy="7" r="2"/></svg>')),
+  '畫面和這裡寫的不一樣':()=>row(box('r84'),isMb()?b('⟳'):s('key','Ctrl')+'+'+s('key','F5'),ar,box(hl(VER.split(' ')[1])))
+  };
+  /* 各頁最上面的大圖 */
+  const H={
+  ladder:()=>{const o=(c,l,p,x='')=>`<div class="gv-od ${c}"><span>${l}</span><b>${p}</b>${x}</div>`;
+    return `<div class="gv-hero gv-ld"><div class="gv-who"><b>${T('你是買家','You are buying')}</b><p>${T('現在就買：付 90','Buy now: pay 90')}</p><p>${T('願意等：掛 71 的買單，比最高買多一點','Can wait: post a buy order at 71, just above the Top Bid')}</p></div>
+<div class="gv-book">${o('a',T('賣家 C','Seller C'),100)}${o('a',T('賣家 B','Seller B'),95)}${o('a best',T('最低賣','Low Ask'),90)}<div class="gv-gap">${T('價差 20：差越多，等越划算','Spread 20: the wider, the more waiting pays')}</div>${o('q best',T('最高買','Top Bid'),70)}${o('q',T('買家 B','Buyer B'),65)}${o('q',T('買家 C','Buyer C'),60)}</div>
+<div class="gv-who r"><b>${T('你是賣家','You are selling')}</b><p>${T('現在就賣：拿 70','Sell now: get 70')}</p><p>${T('願意等：掛 89 的賣單，比最低賣少一點','Can wait: list at 89, just below the Low Ask')}</p></div></div>`},
+  map:()=>{const m=isMb(),n=(i,h)=>`<span class="gv-mk"><i class="gv-n">${i}</i>${h}</span>`;
+    const q=n(m?1:2,inp(U('搜尋'))),mn=n(3,filt('最少買單',0)),wd=n(m?2:1,row(b(U('週'),'on'),b(U('日')))),src=n(4,b(U('全部來源')+' ▾')),mv=n(5,filt('最低值',0)),sp=b(U('小頁面')+' ▾'),hd=n(6,`<b class="gv-hd">${U('價格')} ↕</b>`),nm=n(7,hl(I()));
+    return `<div class="gv-hero gv-map">${m?`<div class="gv-ba">${q}${b(U('選項')+' ⌃')}</div><div class="gv-ba">${wd}${mn}${src}${mv}</div>`:`<div class="gv-ba">${wd}${q}${mn}<em></em>${sp}</div><div class="gv-ba">${src}${b(U('欄位')+' ▾')}${mv}</div>`}<div class="gv-ba l"><b class="gv-hd">${U('商品名')}</b><em></em>${hd}</div><div class="gv-ba l">${nm}<em></em>45</div></div>`},
+  goal:()=>`<div class="gv-hero gv-goal">${[['這週有什麼值得注意','What is worth a look this week','本週'],['該去刷什麼','What to farm','刷取'],['手上的聲望、遺物、代幣換什麼','What to trade standing, relics or tokens for','兌換'],['紫卡值多少','What a riven is worth','紫卡'],['買低賣高','Buy low, sell high','倒賣'],['查一個商品','Look up one item','查詢']].map(x=>`<div><span>${T(x[0],x[1])}</span>${ar}<b>${U(x[2])}</b></div>`).join('')}</div>`
+  };
+  return {f:k=>F[k]?F[k]():'',hero:k=>H[k]?H[k]():'',bars}})();
 /* 週價算式：和 scripts/wfm_core.py 的 weekly() 一致，改算法時兩邊要一起改。權重和例子的答案都由程式算出 */
 function gdCalc(){const z=(t,e)=>esc(tx([t,e])),pr=[20,22,20,25,30,30,30,30],w=pr.map((_,d)=>.5**(d/3)),sum=w.reduce((a,b)=>a+b,0),f2=x=>x.toFixed(2);
-  const so=pr.map((p,d)=>[p,w[d]]).sort((a,b)=>a[0]-b[0]),ps=[...new Set(pr)].sort((a,b)=>a-b),ans=wmedian(so.map(x=>x.slice()));let c=0;
-  const row=(h,a)=>`<tr><th>${h}</th>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`;
-  const st=ps.map(p=>{c+=so.filter(x=>x[0]===p).reduce((a,x)=>a+x[1],0);return p===ans?`<b>${p} → ${f2(c)}</b>`:p<ans?`${p} → ${f2(c)}`:''}).filter(Boolean).join(z('，',', '));
-  return `<div class="gcx"><p>${z('週價是「越近的日子影響越大」的中位數：今天的價格最重，每往前 3 天，影響力減半。','The weekly price is a median where recent days count more: today weighs the most, and the weight halves every 3 days back.')}</p>
-<div class="gfm">${z('權重 = 0.5','weight = 0.5')}<sup>${z('距今天數 ÷ 3','days ago ÷ 3')}</sup></div>
-<div class="gtw"><table>${row(z('距今天數','Days ago'),pr.map((_,d)=>d||z('0（今天）','0 (today)')))}${row(z('權重','Weight'),w.map(f2))}${row(z('例：當天價格','Example price'),pr)}</table></div>
-<ol><li>${z('把這幾天的價格由低到高排好，各自帶著當天的權重。','Sort the prices from low to high, each keeping its day\'s weight.')}</li>
-<li>${z(`權重全部加起來是 ${f2(sum)}，一半是 ${f2(sum/2)}。`,`All the weights add up to ${f2(sum)}; half of that is ${f2(sum/2)}.`)}</li>
-<li>${z('從最低價開始累加權重，第一個超過一半的價格就是週價（剛好等於一半時，取它和下一個價格的平均）：','Add up the weights from the lowest price. The first price to pass half is the weekly price (if it lands exactly on half, average it with the next price):')} ${st}</li></ol>
-<p>${z(`這個例子的週價是 ${ans}。如果每天一樣重，中位數會是 ${median(pr)}，還停在幾天前的高價；加權後比較快跟上最近的降價。`,`The weekly price here is ${ans}. With equal days the median would be ${median(pr)}, still stuck at the older, higher price; weighting follows the recent drop sooner.`)}</p></div>`}
+  const ps=[...new Set(pr)].sort((a,b)=>a-b),gw=ps.map(p=>pr.reduce((a,x,d)=>a+(x===p?w[d]:0),0)),ans=wmedian(pr.map((p,d)=>[p,w[d]]).sort((a,b)=>a[0]-b[0]));
+  const step=(n,t,h)=>`<div class="gv-st"><p><i class="gv-n">${n}</i>${t}</p>${h}</div>`;
+  return `<div class="gv-calc"><p class="gv-lead">${z('週價是「越近的日子影響越大」的中位數：今天的價格最重，每往前 3 天，影響力減半。','The weekly price is a median where recent days count more: today weighs the most, and the weight halves every 3 days back.')}<span class="gv-fm">${z('權重 = 0.5','weight = 0.5')}<sup>${z('距今天數 ÷ 3','days ago ÷ 3')}</sup></span></p>
+<div class="gv-2">${step(1,z('越近的日子，權重（長條）越高，亮色的三條每隔 3 天減半一次。下面的數字是例子裡當天的價格。','The nearer the day, the taller its weight (bar); the bright bars are 3 days apart and halve each time. The number below is that day\'s example price.'),
+`<div class="gv-wk">${w.map((x,d)=>`<div class="${d%3?'':'k'}"><u>${f2(x)}</u><i style="height:${(x*6).toFixed(2)}em"></i><b>${pr[d]}</b><span>${d?(S.lang==='e'?d+'d':z(d+' 天前','')):z('今天','Today')}</span></div>`).reverse().join('')}</div>`)}
+${step(2,z(`價格由低到高排成一條，長度就是權重。從左邊走到一半（${f2(sum)} 的一半是 ${f2(sum/2)}），落在哪個價格，那就是週價。`,`Line the prices up from low to high; the length is the weight. Walk to the halfway point (half of ${f2(sum)} is ${f2(sum/2)}). The price you land on is the weekly price.`),
+`<div class="gv-half"><em>${z('一半','Half')} ${f2(sum/2)}</em><div>${ps.map((p,i)=>`<i class="${p===ans?'on':''}" style="flex:${gw[i].toFixed(4)}">${p}</i>`).join('')}</div><p>${z('便宜','Cheap')}<span></span>${z('貴','Expensive')}</p></div><p>${z('週價','Weekly price')} <b class="gv-big">${ans}</b><span class="gv-dim">${z(`每天一樣重的話會是 ${median(pr)}，還停在幾天前的高價；加權後比較快跟上最近的降價。剛好落在兩個價格中間時，取它們的平均。`,`With equal days it would be ${median(pr)}, still stuck at the older, higher price; weighting follows the recent drop sooner. If it lands exactly between two prices, their average is used.`)}</span></p>`)}</div></div>`}
 function gdDraw(){const m=isMb(),g=GUIDE[gdI],e=S.lang==='e',z0=s=>conv(s,S.lang),z=s=>esc(z0(s)),rows=(m&&g.m||g.d||[]).filter(r=>!r[4]||r[4]===(m?'m':'d'));
+  const mp=g.hero==='map'?[...(m?['搜尋','週、日按鈕']:['週、日按鈕','搜尋']),'最少買單、最少賣單','來源選單','最低值、最低期望值','排序','點商品名']:[];   /* 大圖上的編號，卡片照編號排 */
+  if(mp.length)rows.sort((a,b)=>(mp.indexOf(a[0])+1||99)-(mp.indexOf(b[0])+1||99));
   let h='';if(g.mock)h+=gdMock(m);   /* 手機橫拿時按鈕在右側，CSS 會藏起這張直拿的示意圖 */
   if(g.pages)h+='<div class="gp">'+CATS.slice(1).map(c=>{const ps=c[1].map(id=>PAGES.find(p=>p.id===id)).filter(p=>p&&INFO[p.id]);return ps.length?`<h4>${z(c[0])}</h4>`+ps.map(p=>`<button data-p="${p.id}"><b>${z(p.name)}</b><span>${esc(tx(INFO[p.id].see))}</span></button>`).join(''):''}).join('')+'</div>';
   if(g.calc)h+=gdCalc();
-  if(!g.pages)h+='<dl class="'+(g.mock?'g0':'')+'">'+rows.map(r=>`<div><dt>${r[0]==='i'?GD_I:esc(e?r[2]:z0(r[0]))}</dt><dd>${esc(tx([r[1],r[3]]))}</dd></div>`).join('')+'</dl>';
+  if(g.hero)h=GV.hero(g.hero)+h;
+  if(!g.pages)h+='<dl class="gv-dl">'+rows.map(r=>{const f=GV.f(r[0]),k=mp.indexOf(r[0])+1;return `<div><dt>${k?`<i class="gv-n">${k}</i>`:''}${r[0]==='i'?GD_I:esc(e?r[2]:z0(r[0]))}</dt>${f?`<div class="gv-fig">${f}</div>`:''}<dd>${esc(tx([r[1],r[3]]))}</dd></div>`}).join('')+'</dl>';
   if(g.f)h+=`<p class="gf">${esc(tx(m||!g.f[1]?[g.f[0],g.f[2]]:[g.f[1],g.f[3]]))}</p>`;
   gd.innerHTML=`<div class="gbx" role="dialog" aria-modal="true" aria-label="${z('使用指南')}"><div class="gh1"><span>${z('使用指南')}</span><button class="gx" aria-label="${z('關閉')}">×</button></div><div class="gtb${e?' en':''}">${GUIDE.map((x,i)=>`<button data-i="${i}" class="${i===gdI?'on':''}">${i+1}. ${z(x.t)}</button>`).join('')}</div><div class="gc">${h}</div><div class="gft"><button data-i="${gdI-1}" ${gdI?'':'disabled'}>${z('上一步')}</button><i>${gdI+1} / ${GUIDE.length}</i><button class="gn" data-i="${gdI+1}">${z(gdI<GUIDE.length-1?'下一步':'開始使用')}</button></div></div>`;
   gd.querySelector('.gx').onclick=gdClose;
